@@ -8,7 +8,7 @@
 | `industries` | 行业，最多 8 个：`general`（通用）、`manufacturing`、`retail`、`distribution`、`hospitality`、`healthcare`、`education`、`finance`、`professional-services`、`construction`、`real-estate`、`energy`、`logistics`、`agriculture`、`nonprofit`、`public-sector` |
 | `domains` | 业务领域（不是能力契约；旧名 `capabilities` 仅作兼容保留），最多 8 个：`sales`、`marketing`、`service`、`hr`、`payroll`、`accounting`、`inventory`、`purchasing`、`production`、`projects`、`assets`、`maintenance`、`quality`、`learning`、`knowledge`、`lending`、`operations`、`master-data` |
 | `keywords` | 自由关键词，最多 10 个，小写、无空格、不超过 32 个字符；进市场搜索 |
-| `stage` | `stable`、`preview`、`test`；市场默认不列 `test` |
+| `stage` | `stable`、`preview`、`test`；市场默认展示全部已发布产品包；阶段仅用于成熟度标记与用户筛选，内部验收夹具不发布 |
 | `source` | `ecosystem`、`app`、`relation` 必填，`version`、`license` 可选 |
 
 ```yaml
