@@ -50,3 +50,5 @@ view:
   group: none
   filters: []
   search: ""
+  reports:
+    - {name: project_summary, title: Project summary, group: state, subGroup: manager, measure: "sum:hours"}

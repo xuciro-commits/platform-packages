@@ -80,36 +80,36 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Project Summary",
-      "target": "projects.erp_project_summary",
+      "target": "projects.project--project_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "report",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Aggregates logged hours by project status and manager from the existing project records."
     },
     {
       "reference": "Timesheet Billing Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Timesheet Billing Summary",
-      "target": "projects.erp_timesheet_billing_summary",
+      "target": "projects.timelog--billing_hours",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "report",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Groups reported hours by project and billable flag. Billing rates and invoices remain open."
     },
     {
       "reference": "Daily Timesheet Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Daily Timesheet Summary",
-      "target": "projects.erp_daily_timesheet_summary",
+      "target": "projects.timelog--daily_timesheet",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "report",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Aggregates the caller's visible time entries by day and person."
     },
     {
       "reference": "Delayed Tasks Summary",
@@ -266,9 +266,6 @@
     {
       "title": "Reports",
       "pages": [
-        "projects.erp_project_summary",
-        "projects.erp_timesheet_billing_summary",
-        "projects.erp_daily_timesheet_summary",
         "projects.erp_delayed_tasks_summary",
         "projects.erp_project_wise_stock_tracking"
       ]
@@ -303,6 +300,6 @@
   ],
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
-    "Flat groups, browser unverified. Existing route/menu order changes require regression."
+    "The project, billing and daily hours reports were checked with installed package data."
   ]
 }

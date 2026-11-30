@@ -34,3 +34,6 @@ view:
   group: none
   filters: []
   search: ""
+  reports:
+    - {name: billing_hours, title: Timesheet billing summary, group: project, subGroup: billable, measure: "sum:hours"}
+    - {name: daily_timesheet, title: Daily timesheet summary, group: "workdate:day", subGroup: person, measure: "sum:hours"}
