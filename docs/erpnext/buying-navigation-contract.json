@@ -164,12 +164,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Supplier Quotation Comparison",
-      "target": "purchasing.quotation_comparison",
+      "target": "purchasing.quotecomparison",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Comparable pricing, currencies and quote selection are not implemented."
+      "note": "Creates a comparison snapshot for two qualifying quotes with the same request, quantity and currency. W2-011 verifies the supported comparison."
     },
     {
       "reference": "Accounts Payable",
@@ -289,8 +289,7 @@
     "purchasing.receiptline",
     "purchasing.requisitionline",
     "purchasing.rfqline",
-    "purchasing.quotationline",
-    "purchasing.quotecomparison"
+    "purchasing.quotationline"
   ],
   "groups": [
     {
@@ -312,7 +311,7 @@
         "purchasing.purchase_analytics",
         "purchasing.order_analysis",
         "purchasing.purchase_register",
-        "purchasing.quotation_comparison",
+        "purchasing.quotecomparison",
         "purchasing.accounts_payable",
         "purchasing.payable_summary"
       ]
@@ -340,8 +339,7 @@
         "purchasing.receiptline",
         "purchasing.requisitionline",
         "purchasing.rfqline",
-        "purchasing.quotationline",
-        "purchasing.quotecomparison"
+        "purchasing.quotationline"
       ]
     }
   ],

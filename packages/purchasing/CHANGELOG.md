@@ -11,6 +11,7 @@
 ## 0.2.6
 
 - Inactive item counts on purchase orders and their approval checks use the current item status.
+- Lists the working quote comparison snapshots under Reports and removes the old comparison placeholder.
 
 ## 0.2.5
 
