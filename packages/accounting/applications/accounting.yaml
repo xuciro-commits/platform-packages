@@ -4,12 +4,13 @@
   "icon": "scale",
   "pages": [
     "accounting.home",
-    "accounting.dashboard",
     "accounting.account",
     "accounting.sales_invoice",
     "accounting.purchase_invoice",
     "accounting.payment_entry",
     "accounting.journal",
+    "accounting.journalline",
+    "accounting.book",
     "accounting.trial_balance_for_party",
     "accounting.profit_and_loss",
     "accounting.balance_sheet",
@@ -30,6 +31,8 @@
     "accounting.cost_center_allocation",
     "accounting.monthly_distribution",
     "accounting.budget_variance",
+    "accounting.postingrule",
+    "accounting.period",
     "accounting.company",
     "accounting.fiscal_year",
     "accounting.chart_of_cost_centers",
@@ -40,10 +43,6 @@
     "accounting.payment_terms_template",
     "accounting.currency_exchange",
     "accounting.settings",
-    "accounting.book",
-    "accounting.journalline",
-    "accounting.period",
-    "accounting.postingrule",
     "accounting.entryline"
   ],
   "groups": [
@@ -51,7 +50,6 @@
       "title": "Overview",
       "pages": [
         "accounting.home",
-        "accounting.dashboard",
         "accounting.account",
         "accounting.sales_invoice",
         "accounting.purchase_invoice",
