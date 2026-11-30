@@ -1,0 +1,9 @@
+title: Submit action evidence
+from: [open]
+roles: [inspector, manager]
+inputs:
+  - {name: evidence, title: Completion evidence, type: longtext, required: true}
+transaction:
+  steps:
+    - target: $subject
+      set: {evidence: input.evidence, submittedby: "me()", state: "'submitted'"}

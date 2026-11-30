@@ -1,0 +1,28 @@
+name: procedure
+namespace: quality
+title: Quality procedure
+plural: Quality procedures
+icon: clipboard-document-list
+display: title
+sets:
+  steps: {object: quality.procedurestep, limit: 51}
+fields:
+  - {name: title, title: Procedure name, type: text, required: true, search: true}
+  - {name: code, title: Procedure code, type: text, required: true, search: true}
+  - {name: versioncode, title: Procedure version, type: integer, required: true, default: "1"}
+  - {name: owner, title: Process owner, type: member, required: true}
+  - {name: scope, title: Procedure scope, type: longtext, required: true}
+  - {name: stepcount, title: Procedure steps, type: integer, live: "count(steps)"}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: active, title: Active, tone: success}
+  - {name: retired, title: Retired, tone: neutral}
+actions: [activate, retire]
+constraints:
+  - {name: procedureversion, kind: unique, fields: [code, versioncode], message: This procedure code and version already exist.}
+  - {name: positiveversion, kind: expression, fields: [versioncode], expr: "versioncode > 0", message: Procedure version must be positive.}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [code, title, versioncode, owner, stepcount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}

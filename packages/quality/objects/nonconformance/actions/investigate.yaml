@@ -1,0 +1,9 @@
+title: Record cause
+from: [open, investigating]
+roles: [manager]
+inputs:
+  - {name: rootcause, title: Root cause, type: longtext, required: true}
+transaction:
+  steps:
+    - target: $subject
+      set: {rootcause: input.rootcause, state: "'investigating'"}

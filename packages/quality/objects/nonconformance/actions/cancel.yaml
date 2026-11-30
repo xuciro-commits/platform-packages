@@ -1,0 +1,9 @@
+title: Cancel finding
+from: [open]
+roles: [manager]
+transaction:
+  guard: "actioncount = 0"
+  message: A finding with assigned actions cannot be cancelled.
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}

@@ -1,0 +1,9 @@
+title: Activate procedure
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "stepcount > 0"
+  message: Add at least one step before activating the procedure.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}

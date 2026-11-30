@@ -1,0 +1,9 @@
+title: Request changes
+from: [submitted]
+roles: [manager]
+inputs:
+  - {name: notes, title: Verification notes, type: longtext, required: true}
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'open'", reviewnote: input.notes}

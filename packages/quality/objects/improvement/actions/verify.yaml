@@ -1,0 +1,9 @@
+title: Verify action
+from: [submitted]
+roles: [manager]
+inputs:
+  - {name: notes, title: Verification notes, type: longtext, required: true}
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'verified'", reviewnote: input.notes, verifiedby: "me()", verifiedat: "now()"}
