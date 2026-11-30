@@ -1,0 +1,49 @@
+name: inspection
+namespace: quality
+title: Quality inspection
+plural: Quality inspections
+icon: clipboard-document-check
+display: title
+naming: QI-{year}-{n:5}
+sets:
+  readings: {object: quality.reading, limit: 200}
+fields:
+  - {name: title, title: Inspection reference, type: text, required: true, search: true}
+  - {name: template, title: Inspection template, type: reference, ref: quality.inspectiontemplate, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: direction, title: Inspection stage, type: choice, required: true, choices: "incoming:Incoming,inprocess:In process,outgoing:Outgoing"}
+  - {name: source, title: Source document number, type: text, required: true, search: true}
+  - {name: samplecount, title: Sample size, type: integer, required: true}
+  - {name: inspectedon, title: Inspected on, type: date, required: true, default: today}
+  - {name: inspector, title: Inspector, type: member, readOnly: true}
+  - {name: recordedcount, title: Recorded readings, type: integer, live: "count(readings)"}
+  - {name: failedcount, title: Failed readings, type: integer, live: "sum(readings, if(item.passed = true, 0, 1))"}
+  - {name: reviewedby, title: Reviewed by, type: member, readOnly: true}
+  - {name: reviewedat, title: Reviewed at, type: datetime, readOnly: true}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: accepted, title: Accepted, tone: success}
+  - {name: rejected, title: Rejected, tone: danger}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [review, cancel]
+constraints:
+  - {name: samplelimits, kind: expression, fields: [samplecount], expr: "samplecount >= 1 and samplecount <= 10", message: Sample size must be between 1 and 10.}
+createTransaction:
+  guard: "template.state = 'active'"
+  message: Select an active inspection template.
+  steps:
+    - target: $subject
+      set: {inspector: "me()"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view:
+  version: 1
+  layout: table
+  columns: [title, material, direction, source, samplecount, recordedcount, failedcount, inspector, reviewedby, inspectedon, state]
+  sort: [{sortKey: inspectedon, direction: descending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""

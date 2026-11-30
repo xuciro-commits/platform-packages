@@ -1,0 +1,15 @@
+title: Revise reading
+from: [active]
+roles: [inspector, manager]
+inputs:
+  - {name: value, title: Measured value, type: decimal}
+  - {name: visualresult, title: Visual result, type: choice, choices: "pass:Pass,fail:Fail"}
+transaction:
+  guard: "inspection.state = 'draft'"
+  message: Revise readings while the inspection is a draft.
+  steps:
+    - target: $subject
+      set:
+        value: input.value
+        visualresult: input.visualresult
+        recordedby: "me()"

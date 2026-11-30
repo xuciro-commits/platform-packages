@@ -1,0 +1,9 @@
+title: Activate template
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "criteriacount > 0"
+  message: Add at least one criterion before activating the template.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}

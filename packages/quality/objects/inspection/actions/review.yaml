@@ -1,0 +1,12 @@
+title: Issue inspection decision
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "recordedcount = samplecount * template.criteriacount"
+  message: Record a reading for every criterion in every sample before issuing a decision.
+  steps:
+    - target: $subject
+      set:
+        state: "if(failedcount = 0, 'accepted', 'rejected')"
+        reviewedby: "me()"
+        reviewedat: "now()"

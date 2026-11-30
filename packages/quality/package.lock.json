@@ -1,14 +1,49 @@
 {
   "format": 2,
   "package": "quality",
-  "version": "0.1.0",
-  "requires": [],
-  "artifact": "sha256:2d0b12ffcad778f56c3a27736f4186cc90da466148ccc16d28dc613678a45d85",
+  "version": "0.1.1",
+  "requires": [
+    "item-master@^0.1.2"
+  ],
+  "artifact": "sha256:6df0eb0f0bc72459ee72e9f5de244767850e8e40b8a7fad2cdba8e0a5954ce46",
   "assets": {
     "app/quality": {
-      "digest": "sha256:7b0a634a3026833dc89d1bb879565585ee8c73a53de8800ec8f7d07973054ea7",
+      "digest": "sha256:d9f09832143b4366a6224a63e8ca7cdc0ca9346a1a7fe953dd5b3c910ebdf715",
       "contractVersion": 1,
       "sourceVersion": "1"
+    },
+    "object/quality.criterion": {
+      "digest": "sha256:529e79b1df0521c67e3dbd951cf8995a526c498dc52571fa01dcd5d8f16080f9",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.42c162a82784177ae8baac14167c6be51db594a7b8863d8f83cce6617a55c6b8",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.inspection": {
+      "digest": "sha256:d4d910aeab15ba7bf3b97b6c8f2f7ac6151bdf932582eb637d6175d949c71e27",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.aedc1e5a3454446ae0931a2fa2c332a6789bf23cd9c81137e0d59bb6a756e99e",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.inspectiontemplate": {
+      "digest": "sha256:5d6e06a93fe49e8306b32ef1088d76c1eb308aeb390e75838cb451c9be8cf9d0",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.a1fe86fbca0991ce2ce2af2c47f902112b658465c0ee41ce30f9be94e5f64c19",
+          "family": 1
+        }
+      ]
     },
     "object/quality.navpending": {
       "digest": "sha256:ddaa19cb1c2aa52ae8764e2462ca3a0d188b25f46baa96a0e146ef3d171a3bee",
@@ -21,6 +56,22 @@
         }
       ]
     },
+    "object/quality.reading": {
+      "digest": "sha256:23588b8314ddbd645f0e82cd7c746afcde27d2131e0fd1bd61c195b7194e9395",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.20d2e804c3107d07eb8a134581eb7552c20d8a514165aaf2726b6241425a8e25",
+          "family": 1
+        }
+      ]
+    },
+    "page/quality.criterion": {
+      "digest": "sha256:997266f1beb7dd2b7b497570a5643b1c9e9bf3f0826f0d54418fb2ef4561ca0a",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/quality.feedback_template": {
       "digest": "sha256:e93d9550c116a96e696028c54f5b11c6461c33b85646742fc441e9e881f6c78c",
       "contractVersion": 1,
@@ -28,6 +79,16 @@
     },
     "page/quality.home": {
       "digest": "sha256:c8ff8be5a375a492f7cc1ae85667b8167d6e84e262a10584a69e8789d3a2a1fa",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.inspection": {
+      "digest": "sha256:8cb5f28f739ffa8cf40a690f01020f99ebda0f2ddc07ab213e64354fc480a659",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.inspectiontemplate": {
+      "digest": "sha256:368c98e692f61169e237d3b96e94559aad3058ca3eee4e7d876554c9ba81a030",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -66,18 +127,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/quality.quality_inspection": {
-      "digest": "sha256:65415d02b3e0b0d64e84f79c9390f613ac3031aefe85521d46f32e276c0338b1",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/quality.quality_inspection_summary": {
       "digest": "sha256:cba1fd7f61b74151ea8de56b0e54abead84c4d92acbc6981e1b7bfdd757934a7",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/quality.quality_inspection_template": {
-      "digest": "sha256:87bc25b244e17445ae7447f6fe39767b3e3dac447cebcfac3b7a556e846e3f9b",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -93,6 +144,11 @@
     },
     "page/quality.quality_review": {
       "digest": "sha256:bfb19c28546709df37a15dfce1e06d6fb104539a251006948428dfb96bf327b5",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.reading": {
+      "digest": "sha256:fbbdaee52839e3b4106363bddae3ac01935debca3e55b0a0983736b17d9339a3",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

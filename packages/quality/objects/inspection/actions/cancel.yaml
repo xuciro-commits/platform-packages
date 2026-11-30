@@ -1,0 +1,7 @@
+title: Cancel inspection
+from: [draft]
+roles: [inspector, manager]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}
