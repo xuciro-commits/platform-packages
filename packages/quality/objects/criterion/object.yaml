@@ -1,0 +1,35 @@
+name: criterion
+namespace: quality
+title: Inspection criterion
+plural: Inspection criteria
+icon: document-text
+display: title
+fields:
+  - {name: template, title: Inspection template, type: reference, ref: quality.inspectiontemplate, inverse: criteria, required: true}
+  - {name: title, title: Criterion name, type: text, required: true, search: true}
+  - {name: method, title: Inspection method, type: choice, required: true, choices: "range:Numeric range,visual:Visual check"}
+  - {name: lowerbound, title: Minimum reading, type: decimal}
+  - {name: upperbound, title: Maximum reading, type: decimal}
+  - {name: instructions, title: Inspection instructions, type: longtext, required: true}
+  - {name: definedby, title: Defined by, type: member, readOnly: true}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: criterionname, kind: unique, fields: [template, title], message: A criterion with this name already exists in the template.}
+  - name: methodrange
+    kind: expression
+    fields: [method, lowerbound, upperbound]
+    expr: "(method = 'range' and not empty(lowerbound) and not empty(upperbound) and lowerbound <= upperbound) or (method = 'visual' and empty(lowerbound) and empty(upperbound))"
+    message: Set ordered minimum and maximum readings for a numeric criterion. Leave both blank for a visual check.
+createTransaction:
+  guard: "template.state = 'draft' and template.criteriacount <= 20"
+  message: Only a draft template can receive criteria, up to a total of 20.
+  steps:
+    - target: $subject
+      set: {definedby: "me()"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [template, title, method, lowerbound, upperbound, instructions], sort: [], group: template, lanes: "", filters: [], search: ""}

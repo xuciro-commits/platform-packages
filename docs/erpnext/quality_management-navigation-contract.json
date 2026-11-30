@@ -25,12 +25,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Inspection",
-      "target": "quality.quality_inspection",
+      "target": "quality.inspection",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Records material, stage, source number and per-sample readings. A manager issues the decision from a complete sample. Upstream document enforcement remains open."
     },
     {
       "reference": "Quality Goal",
@@ -213,12 +213,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Inspection Template",
-      "target": "quality.quality_inspection_template",
+      "target": "quality.inspectiontemplate",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Versioned templates support numeric bounds and visual checks with locked published criteria."
     },
     {
       "reference": "Feedback Template",
@@ -233,13 +233,16 @@
       "note": "Business implementation pending; no operations."
     }
   ],
-  "additional": [],
+  "additional": [
+    "quality.criterion",
+    "quality.reading"
+  ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "quality.home",
-        "quality.quality_inspection",
+        "quality.inspection",
         "quality.quality_goal",
         "quality.quality_procedure",
         "quality.quality_review",
@@ -272,13 +275,16 @@
     {
       "title": "Setup",
       "pages": [
-        "quality.quality_inspection_template",
+        "quality.inspectiontemplate",
         "quality.feedback_template"
       ]
     },
     {
       "title": "Additional operations",
-      "pages": []
+      "pages": [
+        "quality.criterion",
+        "quality.reading"
+      ]
     }
   ],
   "limitations": [

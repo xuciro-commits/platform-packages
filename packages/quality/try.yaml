@@ -1,0 +1,47 @@
+roles: {quality: manager, item: steward, uom: user}
+at: 2026-11-28T09:00:00Z
+members:
+  lead: {roles: {quality: manager, item: user, uom: user}}
+  tech: {roles: {quality: inspector, item: user, uom: user}}
+  audit: {roles: {quality: reader, item: user, uom: user}}
+steps:
+  - {do: item.master.create, on: item.master/BRACKET, with: {title: Mounting bracket, code: BRACKET, kind: goods, unit: pcs}}
+  - {do: quality.inspectiontemplate.create, on: quality.inspectiontemplate/T1, as: lead, with: {title: Mounting bracket inspection, code: BRACKET, versioncode: 1}, expect: {state: draft}}
+  - {do: quality.inspectiontemplate.activate, on: quality.inspectiontemplate/T1, as: lead, refused: true}
+  - {do: quality.inspectiontemplate.create, on: quality.inspectiontemplate/T1-DUP, as: lead, with: {title: Duplicate template, code: BRACKET, versioncode: 1}, refused: true}
+  - {do: quality.inspectiontemplate.create, on: quality.inspectiontemplate/T2, as: lead, with: {title: Mounting bracket inspection v2, code: BRACKET, versioncode: 2}}
+  - {do: quality.criterion.create, on: quality.criterion/BAD-RANGE, as: lead, with: {template: T1, title: Gap, method: range, lowerbound: 4, upperbound: 2, instructions: Measure the gap.}, refused: true}
+  - {do: quality.criterion.create, on: quality.criterion/GAP, as: lead, with: {template: T1, title: Gap, method: range, lowerbound: 0, upperbound: 8, instructions: Measure the gap in millimeters.}}
+  - {do: quality.criterion.revise, on: quality.criterion/GAP, as: lead, with: {title: Gap, method: range, lowerbound: 0, upperbound: 10, instructions: Measure the gap in millimeters.}, expect: {upperbound: 10}}
+  - {do: quality.criterion.create, on: quality.criterion/FINISH, as: lead, with: {template: T1, title: Surface finish, method: visual, instructions: Confirm the surface has no visible cracks.}}
+  - {do: quality.criterion.create, on: quality.criterion/OTHER, as: lead, with: {template: T2, title: Label, method: visual, instructions: Confirm the label is legible.}}
+  - {read: quality.inspectiontemplate/T1, as: audit, expect: {criteriacount: 2}}
+  - {do: quality.inspectiontemplate.activate, on: quality.inspectiontemplate/T1, as: tech, refused: true}
+  - {do: quality.inspectiontemplate.activate, on: quality.inspectiontemplate/T1, as: lead, expect: {state: active}}
+  - {do: quality.criterion.create, on: quality.criterion/TOO-LATE, as: lead, with: {template: T1, title: Shape, method: visual, instructions: Inspect the shape.}, refused: true}
+  - {do: quality.criterion.revise, on: quality.criterion/GAP, as: lead, with: {title: Gap, method: range, lowerbound: 0, upperbound: 30, instructions: Measure the gap.}, refused: true}
+  - {do: quality.inspection.create, on: quality.inspection/DRAFT-TEMPLATE, as: tech, with: {title: Draft template, template: T2, material: BRACKET, direction: incoming, source: RECEIPT-1, samplecount: 1}, refused: true}
+  - {do: quality.inspection.create, on: quality.inspection/NO-SAMPLES, as: tech, with: {title: Empty sample, template: T1, material: BRACKET, direction: incoming, source: RECEIPT-1, samplecount: 0}, refused: true}
+  - {do: quality.inspection.create, on: quality.inspection/REJECTED, as: tech, with: {title: Incoming bracket lot, template: T1, material: BRACKET, direction: incoming, source: RECEIPT-1, samplecount: 2}, expect: {state: draft, inspector: tech}}
+  - {do: quality.reading.create, on: quality.reading/WRONG-TEMPLATE, as: tech, with: {inspection: REJECTED, criterion: OTHER, sampleindex: 1, visualresult: pass}, refused: true}
+  - {do: quality.reading.create, on: quality.reading/WRONG-SAMPLE, as: tech, with: {inspection: REJECTED, criterion: GAP, sampleindex: 3, value: 4}, refused: true}
+  - {do: quality.reading.create, on: quality.reading/MISSING-VALUE, as: tech, with: {inspection: REJECTED, criterion: GAP, sampleindex: 1}, refused: true}
+  - {do: quality.reading.create, on: quality.reading/GAP-1, as: tech, with: {inspection: REJECTED, criterion: GAP, sampleindex: 1, value: 0}, expect: {value: 0, passed: true}}
+  - {do: quality.reading.create, on: quality.reading/GAP-1-DUP, as: tech, with: {inspection: REJECTED, criterion: GAP, sampleindex: 1, value: 2}, refused: true}
+  - {do: quality.inspection.review, on: quality.inspection/REJECTED, as: lead, refused: true}
+  - {do: quality.reading.create, on: quality.reading/GAP-2, as: tech, with: {inspection: REJECTED, criterion: GAP, sampleindex: 2, value: 11}, expect: {passed: false}}
+  - {do: quality.reading.revise, on: quality.reading/GAP-2, as: tech, with: {value: 10}, expect: {passed: true}}
+  - {do: quality.reading.create, on: quality.reading/FINISH-1, as: tech, with: {inspection: REJECTED, criterion: FINISH, sampleindex: 1, visualresult: pass}, expect: {passed: true}}
+  - {do: quality.reading.create, on: quality.reading/FINISH-2, as: tech, with: {inspection: REJECTED, criterion: FINISH, sampleindex: 2, visualresult: fail}, expect: {passed: false}}
+  - {do: quality.inspection.review, on: quality.inspection/REJECTED, as: tech, refused: true}
+  - {do: quality.inspection.review, on: quality.inspection/REJECTED, as: lead, expect: {state: rejected, reviewedby: lead}}
+  - {read: quality.inspection/REJECTED, as: audit, expect: {recordedcount: 4, failedcount: 1}}
+  - {do: quality.reading.revise, on: quality.reading/FINISH-2, as: tech, with: {visualresult: pass}, refused: true}
+  - {do: quality.inspection.cancel, on: quality.inspection/REJECTED, as: lead, refused: true}
+  - {do: quality.inspection.create, on: quality.inspection/ACCEPTED, as: tech, with: {title: Outgoing bracket lot, template: T1, material: BRACKET, direction: outgoing, source: DELIVERY-1, samplecount: 1}}
+  - {do: quality.inspectiontemplate.retire, on: quality.inspectiontemplate/T1, as: lead, expect: {state: retired}}
+  - {do: quality.inspection.create, on: quality.inspection/RETIRED-TEMPLATE, as: tech, with: {title: Retired template, template: T1, material: BRACKET, direction: incoming, source: RECEIPT-2, samplecount: 1}, refused: true}
+  - {do: quality.reading.create, on: quality.reading/ACCEPTED-GAP, as: tech, with: {inspection: ACCEPTED, criterion: GAP, sampleindex: 1, value: 10}}
+  - {do: quality.reading.create, on: quality.reading/ACCEPTED-FINISH, as: tech, with: {inspection: ACCEPTED, criterion: FINISH, sampleindex: 1, visualresult: pass}}
+  - {do: quality.inspection.review, on: quality.inspection/ACCEPTED, as: lead, expect: {state: accepted, reviewedby: lead}}
+  - {read: quality.inspection/ACCEPTED, as: audit, expect: {recordedcount: 2, failedcount: 0}}

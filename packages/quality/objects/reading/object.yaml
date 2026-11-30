@@ -1,0 +1,35 @@
+name: reading
+namespace: quality
+title: Inspection reading
+plural: Inspection readings
+icon: clipboard-document-list
+display: criterion
+fields:
+  - {name: inspection, title: Quality inspection, type: reference, ref: quality.inspection, inverse: readings, required: true}
+  - {name: criterion, title: Inspection criterion, type: reference, ref: quality.criterion, required: true}
+  - {name: sampleindex, title: Sample number, type: integer, required: true}
+  - {name: value, title: Measured value, type: decimal}
+  - {name: visualresult, title: Visual result, type: choice, choices: "pass:Pass,fail:Fail"}
+  - {name: passed, title: Meets criterion, type: boolean, live: "if(criterion.method = 'range', value >= criterion.lowerbound and value <= criterion.upperbound, visualresult = 'pass')"}
+  - {name: recordedby, title: Recorded by, type: member, readOnly: true}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: readingidentity, kind: unique, fields: [inspection, criterion, sampleindex], message: This sample already has a reading for the selected criterion.}
+  - name: readingmethod
+    kind: expression
+    fields: [criterion, value, visualresult]
+    expr: "(criterion.method = 'range' and not empty(value) and empty(visualresult)) or (criterion.method = 'visual' and empty(value) and not empty(visualresult))"
+    message: Enter a numeric reading or a visual result as required by the criterion.
+createTransaction:
+  guard: "inspection.state = 'draft' and criterion.template = inspection.template and sampleindex >= 1 and sampleindex <= inspection.samplecount"
+  message: Select a draft inspection, one of its template criteria and a valid sample number.
+  steps:
+    - target: $subject
+      set: {recordedby: "me()"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [inspection, sampleindex, criterion, value, visualresult, passed, recordedby], sort: [{sortKey: sampleindex, direction: ascending}], group: inspection, lanes: "", filters: [], search: ""}

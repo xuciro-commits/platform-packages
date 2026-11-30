@@ -1,0 +1,21 @@
+title: Revise criterion
+from: [active]
+roles: [manager]
+inputs:
+  - {name: title, title: Criterion name, type: text, required: true}
+  - {name: method, title: Inspection method, type: choice, required: true, choices: "range:Numeric range,visual:Visual check"}
+  - {name: lowerbound, title: Minimum reading, type: decimal}
+  - {name: upperbound, title: Maximum reading, type: decimal}
+  - {name: instructions, title: Inspection instructions, type: longtext, required: true}
+transaction:
+  guard: "template.state = 'draft'"
+  message: Revise criteria while the inspection template is a draft.
+  steps:
+    - target: $subject
+      set:
+        title: input.title
+        method: input.method
+        lowerbound: input.lowerbound
+        upperbound: input.upperbound
+        instructions: input.instructions
+        definedby: "me()"

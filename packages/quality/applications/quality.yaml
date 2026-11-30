@@ -4,7 +4,7 @@
   "icon": "clipboard-document-check",
   "pages": [
     "quality.home",
-    "quality.quality_inspection",
+    "quality.inspection",
     "quality.quality_goal",
     "quality.quality_procedure",
     "quality.quality_review",
@@ -17,15 +17,17 @@
     "quality.quality_feedback",
     "quality.maintenance_schedule",
     "quality.maintenance_visit",
-    "quality.quality_inspection_template",
-    "quality.feedback_template"
+    "quality.inspectiontemplate",
+    "quality.feedback_template",
+    "quality.criterion",
+    "quality.reading"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "quality.home",
-        "quality.quality_inspection",
+        "quality.inspection",
         "quality.quality_goal",
         "quality.quality_procedure",
         "quality.quality_review",
@@ -58,13 +60,16 @@
     {
       "title": "Setup",
       "pages": [
-        "quality.quality_inspection_template",
+        "quality.inspectiontemplate",
         "quality.feedback_template"
       ]
     },
     {
       "title": "Additional operations",
-      "pages": []
+      "pages": [
+        "quality.criterion",
+        "quality.reading"
+      ]
     }
   ]
 }
