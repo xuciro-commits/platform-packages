@@ -1,0 +1,7 @@
+title: Retire goal
+from: [draft, active]
+roles: [manager]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'retired'"}

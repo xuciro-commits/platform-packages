@@ -3,15 +3,12 @@
   "title": "Quality management",
   "icon": "clipboard-document-check",
   "pages": [
-    "quality.home",
     "quality.inspection",
-    "quality.quality_goal",
+    "quality.goal",
     "quality.procedure",
-    "quality.quality_review",
+    "quality.review",
     "quality.nonconformance",
     "quality.improvement",
-    "quality.quality_inspection_summary",
-    "quality.review",
     "quality.maintenance_schedules",
     "quality.quality_meeting",
     "quality.quality_feedback",
@@ -21,17 +18,18 @@
     "quality.feedback_template",
     "quality.criterion",
     "quality.reading",
-    "quality.procedurestep"
+    "quality.procedurestep",
+    "quality.objective",
+    "quality.goalresult"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "quality.home",
         "quality.inspection",
-        "quality.quality_goal",
+        "quality.goal",
         "quality.procedure",
-        "quality.quality_review",
+        "quality.review",
         "quality.nonconformance",
         "quality.improvement"
       ]
@@ -39,8 +37,6 @@
     {
       "title": "Reports",
       "pages": [
-        "quality.quality_inspection_summary",
-        "quality.review",
         "quality.maintenance_schedules"
       ]
     },
@@ -70,8 +66,16 @@
       "pages": [
         "quality.criterion",
         "quality.reading",
-        "quality.procedurestep"
+        "quality.procedurestep",
+        "quality.objective",
+        "quality.goalresult"
       ]
     }
+  ],
+  "dashboard": [
+    {"title": "Open inspections", "kind": "metric", "object": "quality.inspection", "domain": [["state", "=", "draft"]]},
+    {"title": "Inspections by decision", "kind": "bar", "object": "quality.inspection", "domain": [["state", "in", ["accepted", "rejected"]]], "group": "state"},
+    {"title": "Open findings", "kind": "metric", "object": "quality.nonconformance", "domain": [["state", "in", ["open", "investigating"]]]},
+    {"title": "Active goals", "kind": "metric", "object": "quality.goal", "domain": [["state", "=", "active"]]}
   ]
 }

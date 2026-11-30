@@ -1,0 +1,12 @@
+title: Revise measurement
+from: [active]
+roles: [inspector, manager]
+inputs:
+  - {name: measured, title: Measured value, type: decimal}
+  - {name: evidence, title: Measurement evidence, type: longtext, required: true}
+transaction:
+  guard: "review.state = 'draft' and not empty(input.measured)"
+  message: Enter a measured value and revise measurements while the review is a draft.
+  steps:
+    - target: $subject
+      set: {measured: input.measured, evidence: input.evidence}

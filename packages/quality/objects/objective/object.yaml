@@ -1,0 +1,29 @@
+name: objective
+namespace: quality
+title: Quality objective
+plural: Quality objectives
+icon: document-text
+display: title
+fields:
+  - {name: goal, title: Quality goal, type: reference, ref: quality.goal, inverse: objectives, required: true}
+  - {name: title, title: Metric, type: text, required: true, search: true}
+  - {name: target, title: Target value, type: decimal}
+  - {name: unit, title: Metric unit, type: text, required: true}
+  - {name: direction, title: Target condition, type: choice, required: true, choices: "atleast:At least,atmost:At most"}
+  - {name: method, title: Measurement method, type: longtext, required: true}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: uniquemetric, kind: unique, fields: [goal, title], message: A metric with this name already exists in the goal.}
+createTransaction:
+  guard: "goal.state = 'draft' and goal.objectivecount <= 20 and not empty(target)"
+  message: Enter a target value on a draft goal with no more than 20 objectives.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [goal, title, target, unit, direction, method], sort: [], group: goal, lanes: "", filters: [], search: ""}

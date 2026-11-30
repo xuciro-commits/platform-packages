@@ -1,0 +1,28 @@
+name: goal
+namespace: quality
+title: Quality goal
+plural: Quality goals
+icon: clipboard-document-check
+display: title
+sets:
+  objectives: {object: quality.objective, limit: 21}
+  reviews: {object: quality.review, limit: 100}
+fields:
+  - {name: title, title: Goal name, type: text, required: true, search: true}
+  - {name: procedure, title: Quality procedure, type: reference, ref: quality.procedure}
+  - {name: owner, title: Goal owner, type: member, required: true}
+  - {name: starts, title: Starts on, type: date, required: true}
+  - {name: ends, title: Ends on, type: date, required: true}
+  - {name: objectivecount, title: Quality objectives, type: integer, live: "count(objectives)"}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: active, title: Active, tone: success}
+  - {name: retired, title: Retired, tone: neutral}
+actions: [activate, retire]
+constraints:
+  - {name: goalperiod, kind: expression, fields: [starts, ends], expr: "starts <= ends", message: The end date cannot precede the start date.}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, procedure, owner, starts, ends, objectivecount, state], sort: [{sortKey: ends, direction: ascending}], group: state, lanes: "", filters: [], search: ""}

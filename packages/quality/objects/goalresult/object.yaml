@@ -1,0 +1,28 @@
+name: goalresult
+namespace: quality
+title: Objective result
+plural: Objective results
+icon: document-text
+display: objective
+fields:
+  - {name: review, title: Quality review, type: reference, ref: quality.review, inverse: results, required: true}
+  - {name: objective, title: Quality objective, type: reference, ref: quality.objective, required: true}
+  - {name: measured, title: Measured value, type: decimal}
+  - {name: evidence, title: Measurement evidence, type: longtext, required: true}
+  - {name: met, title: Meets objective, type: boolean, live: "if(objective.direction = 'atleast', measured >= objective.target, measured <= objective.target)"}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: measuredonce, kind: unique, fields: [review, objective], message: This review already has a result for the selected objective.}
+createTransaction:
+  guard: "review.state = 'draft' and objective.goal = review.goal and not empty(measured)"
+  message: Enter a measured value for an objective in the draft review.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [review, objective, measured, met, evidence], sort: [], group: review, lanes: "", filters: [], search: ""}

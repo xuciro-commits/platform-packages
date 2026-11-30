@@ -78,3 +78,30 @@ steps:
   - {do: quality.procedure.retire, on: quality.procedure/QP1, as: lead, expect: {state: retired}}
   - {do: quality.nonconformance.create, on: quality.nonconformance/NC2, as: tech, with: {title: Historical label check, procedure: QP1, details: A past receipt was not checked., severity: minor, owner: lead}, expect: {state: open}}
   - {do: quality.nonconformance.cancel, on: quality.nonconformance/NC2, as: lead, expect: {state: cancelled}}
+  - {do: quality.goal.create, on: quality.goal/BAD-PERIOD, as: lead, with: {title: Reversed period, owner: lead, starts: "2026-11-30", ends: "2026-11-01"}, refused: true}
+  - {do: quality.goal.create, on: quality.goal/G1, as: lead, with: {title: November quality plan, owner: lead, starts: "2026-11-01", ends: "2026-11-30"}, expect: {state: draft}}
+  - {do: quality.goal.activate, on: quality.goal/G1, as: lead, refused: true}
+  - {do: quality.objective.create, on: quality.objective/MISSING-TARGET, as: lead, with: {goal: G1, title: Missing target, unit: Percent, direction: atleast, method: Calculate the ratio.}, refused: true}
+  - {do: quality.objective.create, on: quality.objective/ON-TIME, as: lead, with: {goal: G1, title: On-time checks, target: 90, unit: Percent, direction: atleast, method: Divide on-time checks by all completed checks.}}
+  - {do: quality.objective.create, on: quality.objective/DEFECT, as: lead, with: {goal: G1, title: Defect rate, target: 2, unit: Percent, direction: atmost, method: Divide rejected units by the sample count.}}
+  - {do: quality.objective.revise, on: quality.objective/DEFECT, as: lead, with: {title: Defect rate, target: 2.5, unit: Percent, direction: atmost, method: Divide rejected units by inspected units.}, expect: {target: 2.5}}
+  - {do: quality.goal.activate, on: quality.goal/G1, as: lead, expect: {state: active, objectivecount: 2}}
+  - {do: quality.goal.create, on: quality.goal/G2, as: lead, with: {title: Other quality plan, owner: lead, starts: "2026-11-01", ends: "2026-11-30"}}
+  - {do: quality.objective.create, on: quality.objective/WRONG, as: lead, with: {goal: G2, title: Label defects, target: 0, unit: Count, direction: atmost, method: Sum the defect reports.}, expect: {target: 0}}
+  - {do: quality.objective.revise, on: quality.objective/DEFECT, as: lead, with: {title: Defect rate, target: 8, unit: Percent, direction: atmost, method: Divide rejects by all units.}, refused: true}
+  - {do: quality.review.create, on: quality.review/OUTSIDE, as: tech, with: {title: October review, goal: G1, reviewedon: "2026-10-31"}, refused: true}
+  - {do: quality.review.create, on: quality.review/WEEK1, as: tech, with: {title: November opening review, goal: G1, reviewedon: "2026-11-07"}}
+  - {do: quality.review.create, on: quality.review/DUP-DATE, as: tech, with: {title: Duplicate review, goal: G1, reviewedon: "2026-11-07"}, refused: true}
+  - {do: quality.goalresult.create, on: quality.goalresult/FOREIGN, as: tech, with: {review: WEEK1, objective: WRONG, measured: 0, evidence: No issues in the label log.}, refused: true}
+  - {do: quality.goalresult.create, on: quality.goalresult/MISSING, as: tech, with: {review: WEEK1, objective: ON-TIME, evidence: Result unavailable.}, refused: true}
+  - {do: quality.goalresult.create, on: quality.goalresult/ON-TIME-R1, as: tech, with: {review: WEEK1, objective: ON-TIME, measured: 90, evidence: 9 of 10 completed on time.}, expect: {met: true}}
+  - {do: quality.review.finalize, on: quality.review/WEEK1, as: lead, refused: true}
+  - {do: quality.goalresult.create, on: quality.goalresult/DEFECT-R1, as: tech, with: {review: WEEK1, objective: DEFECT, measured: 2.4, evidence: 12 rejected units of 500.}, expect: {met: true}}
+  - {do: quality.goalresult.revise, on: quality.goalresult/DEFECT-R1, as: tech, with: {measured: 2.6, evidence: Corrected count is 13 of 500.}, expect: {met: false}}
+  - {do: quality.review.finalize, on: quality.review/WEEK1, as: tech, refused: true}
+  - {do: quality.review.finalize, on: quality.review/WEEK1, as: lead, expect: {state: failed, missedcount: 1, reviewedby: lead}}
+  - {do: quality.goalresult.revise, on: quality.goalresult/DEFECT-R1, as: tech, with: {measured: 1, evidence: Post-review adjustment.}, refused: true}
+  - {do: quality.review.create, on: quality.review/WEEK2, as: tech, with: {title: November follow-up, goal: G1, reviewedon: "2026-11-14"}}
+  - {do: quality.goalresult.create, on: quality.goalresult/ON-TIME-R2, as: tech, with: {review: WEEK2, objective: ON-TIME, measured: 100, evidence: All checklists closed by the due date.}}
+  - {do: quality.goalresult.create, on: quality.goalresult/DEFECT-R2, as: tech, with: {review: WEEK2, objective: DEFECT, measured: 0, evidence: The inspected lot had no rejected samples.}, expect: {measured: 0, met: true}}
+  - {do: quality.review.finalize, on: quality.review/WEEK2, as: lead, expect: {state: passed, missedcount: 0, reviewedby: lead}}
