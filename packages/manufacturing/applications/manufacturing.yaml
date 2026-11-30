@@ -4,18 +4,17 @@
   "icon": "building-office",
   "pages": [
     "manufacturing.home",
-    "manufacturing.dashboard",
     "manufacturing.bom",
     "manufacturing.mrprun",
-    "manufacturing.plannedworkorder",
-    "manufacturing.plannedrequisition",
     "manufacturing.workorder",
     "manufacturing.job_card",
     "manufacturing.stock_entry",
+    "manufacturing.plannedworkorder",
     "manufacturing.production_analytics",
     "manufacturing.work_order_summary",
     "manufacturing.job_card_summary",
     "manufacturing.production_planning_report",
+    "manufacturing.plannedrequisition",
     "manufacturing.subcontracting_order",
     "manufacturing.subcontracting_receipt",
     "manufacturing.subcontracting_bom",
@@ -41,14 +40,12 @@
       "title": "Overview",
       "pages": [
         "manufacturing.home",
-        "manufacturing.dashboard",
         "manufacturing.bom",
         "manufacturing.mrprun",
-        "manufacturing.plannedworkorder",
-        "manufacturing.plannedrequisition",
         "manufacturing.workorder",
         "manufacturing.job_card",
-        "manufacturing.stock_entry"
+        "manufacturing.stock_entry",
+        "manufacturing.plannedworkorder"
       ]
     },
     {
@@ -57,7 +54,8 @@
         "manufacturing.production_analytics",
         "manufacturing.work_order_summary",
         "manufacturing.job_card_summary",
-        "manufacturing.production_planning_report"
+        "manufacturing.production_planning_report",
+        "manufacturing.plannedrequisition"
       ]
     },
     {

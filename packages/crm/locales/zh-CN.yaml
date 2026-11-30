@@ -278,8 +278,6 @@ Work this lead again.: 重新跟进这条线索。
 "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.": 涵盖首响时效与资格认定的线索跟进、每笔在途商机必有下一步动作的阶段漏斗、客户与商机干系人角色、产品报价、跟进纪要、赢单丢单复盘与销售仪表盘。
 salesrep: 销售代表
 salesmanager: 销售主管
-"[Pending] Home": "【待实现】CRM首页"
-"Not implemented: Home requires domain modeling, authorization and independent acceptance.": "待实现：CRM首页，尚需业务建模、授权及独立验收。"
 "Reports": "报表"
 "[Pending] Sales Analytics": "【待实现】销售分析"
 "Not implemented: Sales Analytics requires domain modeling, authorization and independent acceptance.": "待实现：销售分析，尚需业务建模、授权及独立验收。"

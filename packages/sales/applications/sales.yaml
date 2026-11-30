@@ -4,7 +4,6 @@
   "icon": "shopping-cart",
   "pages": [
     "sales.home",
-    "sales.dashboard",
     "sales.customer",
     "sales.quotation",
     "sales.sales_order",
@@ -39,7 +38,6 @@
       "title": "Overview",
       "pages": [
         "sales.home",
-        "sales.dashboard",
         "sales.customer",
         "sales.quotation",
         "sales.sales_order",

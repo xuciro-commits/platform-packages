@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Use the existing manufacturing dashboard and link MRP purchasing proposals in Reports.
+
 ## 0.2.0
 
 - Added multi-level `bom` and `bomline` with component usage and scrap rate.

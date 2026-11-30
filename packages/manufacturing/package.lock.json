@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "manufacturing",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
@@ -9,10 +9,10 @@
     "gl-contract@^0.1.0",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:ce105fef99ac61e4399dd23cf9ea5f8a80756d7647841d557c764a6974876f26",
+  "artifact": "sha256:0d395255bcf9f8c5a6dfd07162cc437e29daca5b92108a49884398ccf22fdb28",
   "assets": {
     "app/manufacturing": {
-      "digest": "sha256:60baebc834f1b6cd77c284651f0c3935e1e4c1600cfeadc4f9e8d70f66c6eab2",
+      "digest": "sha256:5cd5b1f4ecfc6e4a0716ee7f70db1c94e554993934d00d8497ce80142b5669ed",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -142,11 +142,6 @@
     },
     "page/manufacturing.costentry": {
       "digest": "sha256:581288847e62c51e9a8a8f51a4f092b9d663cc79c8eee457cff02ac7f01d0358",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/manufacturing.dashboard": {
-      "digest": "sha256:df171abe01a6b6bf2c9bd01b6d413698196d046e6907a92741115b448efa4a6e",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

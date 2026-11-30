@@ -9,8 +9,6 @@
   "Navigation candidate only; no business posting or settings operations.": "仅导航候选，不含业务过账或设置操作。",
   "[Pending] Home": "【待实现】销售首页",
   "Not implemented: Home requires domain modeling, authorization and independent acceptance.": "待实现：销售首页，尚需业务建模、授权及独立验收。",
-  "[Pending] Dashboard": "【待实现】销售仪表盘",
-  "Not implemented: Dashboard requires domain modeling, authorization and independent acceptance.": "待实现：销售仪表盘，尚需业务建模、授权及独立验收。",
   "[Pending] Customer": "【待实现】客户",
   "Not implemented: Customer requires domain modeling, authorization and independent acceptance.": "待实现：客户，尚需业务建模、授权及独立验收。",
   "[Pending] Quotation": "【待实现】销售报价",
