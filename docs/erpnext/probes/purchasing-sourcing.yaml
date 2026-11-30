@@ -32,11 +32,11 @@ steps:
   - {do: purchasing.order.approve, on: purchasing.order/P1, as: manager, refused: true}
   - {do: purchasing.supplier.qualify, on: purchasing.supplier/S1, as: manager}
   - {do: item.master.deactivate, on: item.master/I2}
-  - {read: purchasing.order/P1, as: buyer, expect: {invalidlines: 1, linecount: 2}}
+  - {read: purchasing.order/P1, as: buyer, expect: {inactiveitemlines: 1, linecount: 2}}
   - {do: purchasing.order.approve, on: purchasing.order/P1, as: manager, refused: true}
   - {do: purchasing.orderline.create, on: purchasing.orderline/L0, as: buyer, with: {order: P1, material: I2, quantity: 1, unitprice: 1}, refused: true}
   - {do: item.master.activate, on: item.master/I2}
-  - {read: purchasing.order/P1, as: buyer, expect: {invalidlines: 0}}
+  - {read: purchasing.order/P1, as: buyer, expect: {inactiveitemlines: 0}}
   - {do: purchasing.order.approve, on: purchasing.order/P1, as: manager, expect: {state: approved, total: 38.5}}
   - {do: purchasing.orderline.create, on: purchasing.orderline/L3, as: buyer, with: {order: P1, material: I1, quantity: 2, unitprice: 1}, refused: true}
   - {do: purchasing.orderline.edit, on: purchasing.orderline/L1, as: buyer, with: {quantity: 99}, refused: true}

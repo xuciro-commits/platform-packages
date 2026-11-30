@@ -88,6 +88,7 @@ manager: 采购主管
 "Active": "已启用"
 "Inactive": "已停用"
 "Inactive item lines": "未启用物料行数"
+"Inactive item lines at entry": "录入时未启用物料行数"
 "Only draft orders accept new lines for active items.": "仅草稿订单可新增启用物料明细。"
 
 "Pending feature": "待实现功能"

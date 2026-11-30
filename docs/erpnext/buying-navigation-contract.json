@@ -96,12 +96,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Purchase Receipt",
-      "target": "purchasing.purchase_receipt",
+      "target": "purchasing.receipt",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Stock receipt and purchase fulfillment require verified cross-package contracts (IB-ERP-0003/0006)."
+      "note": "The receipt page posts through the stock and ledger contracts. Platform ERP stage 4 verified the receipt flow and printing."
     },
     {
       "reference": "Purchase Invoice",
@@ -286,6 +286,7 @@
   ],
   "additional": [
     "purchasing.orderline",
+    "purchasing.receiptline",
     "purchasing.requisitionline",
     "purchasing.rfqline",
     "purchasing.quotationline",
@@ -301,7 +302,7 @@
         "purchasing.rfq",
         "purchasing.quotation",
         "purchasing.order",
-        "purchasing.purchase_receipt",
+        "purchasing.receipt",
         "purchasing.purchase_invoice"
       ]
     },
@@ -336,6 +337,7 @@
       "title": "Additional operations",
       "pages": [
         "purchasing.orderline",
+        "purchasing.receiptline",
         "purchasing.requisitionline",
         "purchasing.rfqline",
         "purchasing.quotationline",
@@ -344,7 +346,7 @@
     }
   ],
   "limitations": [
-    "Platform uses flat sections; collapse state and exact dashboard order not supported by current contract.",
+    "The current package declares flat sidebar groups.",
     "All pages require actual browser verification. Placeholder pages expose only read-only empty technical marker object, no fake business records or create actions."
   ]
 }

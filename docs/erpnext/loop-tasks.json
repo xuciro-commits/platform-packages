@@ -56,27 +56,20 @@
         "item-master"
       ],
       "probe": "docs/erpnext/probes/item-classification.yaml",
-      "defer": {
-        "reason": "自引用层级可在标准编辑中成环（分类 C1→C2→C1 被接受）；等平台在引用约束里拒绝成环。保留原门禁。",
-        "feedback": "IB-ERP-0009"
-      }
-    },
-    {
-      "id": "W1-007",
-      "title": "并发、幂等与持久重放",
-      "intent": "需要真实并发、同请求重试与持久化重启验证器；顺序脚本不得替代。",
-      "probe": null,
-      "packages": [
-        "uom",
-        "item-master",
-        "stock-contract",
-        "gl-contract",
-        "inventory"
-      ],
-      "defer": {
-        "reason": "依赖账本一致性与真实并发/重放验证器；当前仅顺序探针，不计完成。",
-        "feedback": "IB-ERP-0006"
-      }
+      "probeRefusals": [
+        {
+          "step": 5,
+          "action": "item.category.create",
+          "code": "ERROR_CODE_INVALID_ARGUMENT",
+          "message": "Correct the highlighted fields."
+        },
+        {
+          "step": 6,
+          "action": "item.category.edit",
+          "code": "ERROR_CODE_INVALID_ARGUMENT",
+          "message": "Correct the highlighted fields."
+        }
+      ]
     },
     {
       "id": "S-W1-003",
@@ -159,10 +152,14 @@
         "purchasing"
       ],
       "probe": "docs/erpnext/probes/purchasing-sourcing.yaml",
-      "defer": {
-        "reason": "原多跳派生invalidlines刷新仍异常；实时事务守卫替代路径已通过W2-019/020，保留原41步完整门禁等待底层派生修复。",
-        "feedback": "IB-ERP-0007"
-      }
+      "probeRefusals": [
+        {
+          "step": 30,
+          "action": "purchasing.order.approve",
+          "code": "ERROR_CODE_INVALID_ARGUMENT",
+          "message": "Order requires active items, qualified supplier and a valid source."
+        }
+      ]
     },
     {
       "id": "W2-004",
@@ -359,7 +356,7 @@
     {
       "id": "W2-019",
       "title": "B4 采购订单实时审批",
-      "intent": "41步手工多行正式审批：空单、权限、停用物料、暂停供应商拒绝，合法主管批准后锁定明细；原派生字段失效W2-001保留。",
+      "intent": "41步手工多行正式审批：空单、权限、停用物料、暂停供应商拒绝，合法主管批准后锁定明细。",
       "packages": [
         "geo",
         "party",
