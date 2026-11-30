@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const fail=m=>{throw Error(m)};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const virtualEntry=e=>e.implementation==='dashboard'||e.implementation==='report';
 export function verify(contract,raw,artifact){
  const entries=contract.entries;
  if(!Array.isArray(entries)||!same(entries.map(x=>[x.reference,x.kind]),raw.map(x=>[x.label,x.type==='Section Break'?'group':'page'])))fail('source navigation omitted or reordered: '+contract.module);
@@ -15,10 +16,16 @@ export function verify(contract,raw,artifact){
  const assets=artifact.blueprint.assets,app=assets.find(a=>a.ref.kind==='app'&&a.ref.name===namespace)?.body;
  if(!app)fail('missing application');
  const supplemental=contract.supplemental??[];
- if(!Array.isArray(supplemental)||supplemental.some(e=>e.kind!=='page'||!e.group||!e.target||e.implementation==='dashboard'))fail('invalid supplemental page');
+ if(!Array.isArray(supplemental)||supplemental.some(e=>e.kind!=='page'||!e.group||!e.target||virtualEntry(e)))fail('invalid supplemental page');
  const groups=[{title:'Overview',pages:[]}];let group=groups[0];
- for(const e of entries){if(e.kind==='group'){group={title:contract.groupTitles?.[e.reference]??e.reference,pages:[]};groups.push(group)}else if(e.implementation!=='dashboard')group.pages.push(e.target)}
- for(const e of supplemental){const g=groups.find(g=>g.title===e.group);if(!g)fail('unknown supplemental group');g.pages.push(e.target)}
+ for(const e of entries){if(e.kind==='group'){group={title:contract.groupTitles?.[e.reference]??e.reference,pages:[]};groups.push(group)}else if(!virtualEntry(e))group.pages.push(e.target)}
+ for(const e of supplemental){
+  const g=groups.find(g=>g.title===e.group);
+  if(!g)fail('unknown supplemental group');
+  const index=e.before?g.pages.indexOf(e.before):g.pages.length;
+  if(index<0)fail('unknown supplemental position: '+e.before);
+  g.pages.splice(index,0,e.target);
+ }
  const extra=contract.additionalGroups??[{title:'Additional operations',pages:contract.additional}];
  if(!same(extra.flatMap(g=>g.pages),contract.additional))fail('additional groups mismatch');
  for(const g of groups){const roles=contract.groupRoles?.[g.title];if(roles)g.roles=roles}
@@ -37,6 +44,13 @@ export function verify(contract,raw,artifact){
  for(const e of [...entries,...supplemental]){
   if(e.kind!=='page')continue;if(!supplemental.includes(e))links++;
   if(e.implementation==='dashboard'){if(e.target!=='dashboard'||!app.dashboard?.length)fail('dashboard absent');continue}
+  if(e.implementation==='report'){
+   const [type,name]=(e.target??'').split('--');
+   const model=assets.find(a=>a.ref.kind==='object'&&a.ref.name===type)?.body;
+   const visible=assets.some(a=>a.ref.kind==='page'&&a.body.object?.name===type&&groups.some(g=>g.layout!=='settings'&&g.pages.includes(a.ref.name)));
+   if(!name||e.target!==type+'--'+name||!visible||!model?.view?.reports?.some(r=>r.name===name))fail('report absent: '+e.target);
+   continue;
+  }
   const p=assets.find(a=>a.ref.kind==='page'&&a.ref.name===e.target)?.body;
   if(!p)fail('missing page '+e.target);
   if(e.implementation==='pending'){placeholders++;if(p.object?.name!==marker||!p.title.startsWith('[Pending] ')||!p.description?.startsWith('Not implemented: ')||p.actionTriggers?.length)fail('misleading placeholder '+e.target)}

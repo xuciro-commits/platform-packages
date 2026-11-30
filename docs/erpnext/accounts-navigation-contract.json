@@ -25,12 +25,12 @@
       "kind": "page",
       "sourceType": "Dashboard",
       "sourceTarget": "Accounts",
-      "target": "accounting.dashboard",
+      "target": "dashboard",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "dashboard",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "The existing accounting dashboard shows live journal and accounting-period metrics."
     },
     {
       "reference": "Chart of Accounts",
@@ -42,7 +42,7 @@
       "implementation": "partial",
       "status": "partial",
       "browserVerified": false,
-      "note": "Draft account or journal model only; no legal entity, actual posting or browser acceptance."
+      "note": "Chart of accounts supports account groups, postable accounts and account balances within a book."
     },
     {
       "reference": "Sales Invoice",
@@ -90,7 +90,7 @@
       "implementation": "partial",
       "status": "partial",
       "browserVerified": false,
-      "note": "Draft account or journal model only; no legal entity, actual posting or browser acceptance."
+      "note": "Supports balanced voucher posting and reversal into the general ledger."
     },
     {
       "reference": "Reports",
@@ -105,24 +105,24 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "General Ledger",
-      "target": "accounting.general_ledger",
+      "target": "accounting.journalline",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Immutable posted journal lines show account, date, debit, credit and originating document."
     },
     {
       "reference": "Trial Balance",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Trial Balance",
-      "target": "accounting.trial_balance",
+      "target": "accounting.journalline--trial_balance",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "The existing report groups posted net amounts by account for a selected period and links to the underlying entries."
     },
     {
       "reference": "Trial Balance for Party",
@@ -518,16 +518,48 @@
     }
   ],
   "additional": [
-    "accounting.book",
-    "accounting.journalline",
-    "accounting.period"
+    "accounting.entryline"
+  ],
+  "supplemental": [
+    {
+      "reference": "Accounting books",
+      "kind": "page",
+      "target": "accounting.book",
+      "group": "Reports",
+      "before": "accounting.trial_balance_for_party",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Shows ledger reconciliation, in-flight vouchers and trial balance difference."
+    },
+    {
+      "reference": "Posting rules",
+      "kind": "page",
+      "target": "accounting.postingrule",
+      "group": "Setup",
+      "before": "accounting.company",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Maintains the posting accounts for supported source document events."
+    },
+    {
+      "reference": "Accounting periods",
+      "kind": "page",
+      "target": "accounting.period",
+      "group": "Setup",
+      "before": "accounting.company",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Sets periods and closes them subject to ledger reconciliation and balance checks."
+    }
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "accounting.home",
-        "accounting.dashboard",
         "accounting.account",
         "accounting.sales_invoice",
         "accounting.purchase_invoice",
@@ -538,8 +570,8 @@
     {
       "title": "Reports",
       "pages": [
-        "accounting.general_ledger",
-        "accounting.trial_balance",
+        "accounting.journalline",
+        "accounting.book",
         "accounting.trial_balance_for_party",
         "accounting.profit_and_loss",
         "accounting.balance_sheet",
@@ -580,6 +612,8 @@
     {
       "title": "Setup",
       "pages": [
+        "accounting.postingrule",
+        "accounting.period",
         "accounting.company",
         "accounting.fiscal_year",
         "accounting.chart_of_cost_centers",
@@ -595,9 +629,7 @@
     {
       "title": "Additional operations",
       "pages": [
-        "accounting.book",
-        "accounting.journalline",
-        "accounting.period"
+        "accounting.entryline"
       ]
     }
   ],
