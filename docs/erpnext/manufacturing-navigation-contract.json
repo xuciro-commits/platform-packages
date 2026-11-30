@@ -25,12 +25,12 @@
       "kind": "page",
       "sourceType": "Dashboard",
       "sourceTarget": "Manufacturing",
-      "target": "manufacturing.dashboard",
+      "target": "dashboard",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "dashboard",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Existing manufacturing dashboard shows active BOMs, planning proposals and work orders."
     },
     {
       "reference": "BOM",
@@ -39,34 +39,34 @@
       "sourceTarget": "BOM",
       "target": "manufacturing.bom",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Supports multi-level bills of materials, component quantities and scrap rates."
     },
     {
       "reference": "Production Plan",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Production Plan",
-      "target": "manufacturing.production_plan",
+      "target": "manufacturing.mrprun",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "MRP runs produce traceable work-order and requisition proposals."
     },
     {
       "reference": "Work Order",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Work Order",
-      "target": "manufacturing.work_order",
+      "target": "manufacturing.workorder",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Work orders support release, component issue and costed finished-goods receipt."
     },
     {
       "reference": "Job Card",
@@ -153,12 +153,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Material Requirements Planning Report",
-      "target": "manufacturing.material_requirements_planning_report",
+      "target": "manufacturing.plannedrequisition",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Shows the net quantities, deadlines and calculation for planned purchases; covers the purchasing portion of MRP output."
     },
     {
       "reference": "Subcontracting",
@@ -377,18 +377,22 @@
       "note": "Business implementation pending; no operations."
     }
   ],
-  "additional": [],
+  "additional": [
+    "manufacturing.bomline",
+    "manufacturing.workorderline",
+    "manufacturing.costentry"
+  ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "manufacturing.home",
-        "manufacturing.dashboard",
         "manufacturing.bom",
-        "manufacturing.production_plan",
-        "manufacturing.work_order",
+        "manufacturing.mrprun",
+        "manufacturing.workorder",
         "manufacturing.job_card",
-        "manufacturing.stock_entry"
+        "manufacturing.stock_entry",
+        "manufacturing.plannedworkorder"
       ]
     },
     {
@@ -398,7 +402,7 @@
         "manufacturing.work_order_summary",
         "manufacturing.job_card_summary",
         "manufacturing.production_planning_report",
-        "manufacturing.material_requirements_planning_report"
+        "manufacturing.plannedrequisition"
       ]
     },
     {
@@ -434,11 +438,27 @@
     },
     {
       "title": "Additional operations",
-      "pages": []
+      "pages": [
+        "manufacturing.bomline",
+        "manufacturing.workorderline",
+        "manufacturing.costentry"
+      ]
     }
   ],
   "limitations": [
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
+  ],
+  "supplemental": [
+    {
+      "reference": "Planned work orders",
+      "kind": "page",
+      "target": "manufacturing.plannedworkorder",
+      "group": "Overview",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "The existing list shows MRP work-order proposals and their demand provenance."
+    }
   ]
 }

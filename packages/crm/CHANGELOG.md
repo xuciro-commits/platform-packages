@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Use the existing CRM dashboard for the source Home entry and remove its duplicate placeholder.
+
 ## 0.3.6
 
 - 为全部启用归档的对象标准归档动作与线索、联系人、活动的外呼动作（`dial`）标注 `ask` 先问声明及中英文原因，智能体调用时转入发起人收件箱等待批准。

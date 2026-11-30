@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "sales",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "requires": [
     "geo@^0.1.0",
     "party@^0.2.2",
@@ -11,10 +11,10 @@
     "gl-contract@^0.1.0",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:b5eee5a43bb0ea3bace3eb6ee71e6ec1f89166ed54a62ee6df92d7a56f1e6ce1",
+  "artifact": "sha256:890a82a8ef5958d54ef91c56a946352217202a1b7d77622a14703bb6539fe946",
   "assets": {
     "app/sales": {
-      "digest": "sha256:345b5d4f032743d2739b5414d3bcbf453f2be22027a2aabd0e6ee3c6584c0f48",
+      "digest": "sha256:8bf8df0419d4eb1f8fd869ac897559fa38f565c1c36d3bd1aaab974f18a55ec1",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -166,11 +166,6 @@
     },
     "page/sales.customergroup": {
       "digest": "sha256:94aa27e2b1ece920147d10d4da9baf13e1433700d1461c70c9042547f8e3f16a",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/sales.dashboard": {
-      "digest": "sha256:707d2ce45b3b58c10d7224d92481a1118b62993ce0263613eeee383fa3ecf941",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

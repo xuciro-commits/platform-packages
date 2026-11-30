@@ -25,12 +25,12 @@
       "kind": "page",
       "sourceType": "Dashboard",
       "sourceTarget": "Selling",
-      "target": "sales.dashboard",
+      "target": "dashboard",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "dashboard",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Existing sales dashboard shows live order, delivery and invoice metrics."
     },
     {
       "reference": "Customer",
@@ -39,10 +39,10 @@
       "sourceTarget": "Customer",
       "target": "sales.customer",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer records extend the shared organization master."
     },
     {
       "reference": "Quotation",
@@ -63,10 +63,10 @@
       "sourceTarget": "Sales Order",
       "target": "sales.sales_order",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Supported order lines, confirmation and optional inventory reservation."
     },
     {
       "reference": "Delivery Note",
@@ -75,10 +75,10 @@
       "sourceTarget": "Delivery Note",
       "target": "sales.delivery_note",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Supported delivery lines, posting and optional outbound inventory costing."
     },
     {
       "reference": "Sales Invoice",
@@ -87,10 +87,10 @@
       "sourceTarget": "Sales Invoice",
       "target": "sales.sales_invoice",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Supported invoice lines, posting and optional general-ledger integration."
     },
     {
       "reference": "Reports",
@@ -263,10 +263,10 @@
       "sourceTarget": "Customer Group",
       "target": "sales.customer_group",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Groups can be maintained and assigned to customers."
     },
     {
       "reference": "Territory",
@@ -275,10 +275,10 @@
       "sourceTarget": "Territory",
       "target": "sales.territory",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Territories can be maintained and assigned to customers."
     },
     {
       "reference": "Sales Person",
@@ -305,13 +305,21 @@
       "note": "Business implementation pending; no operations."
     }
   ],
-  "additional": [],
+  "additional": [
+    "sales.order",
+    "sales.orderline",
+    "sales.delivery",
+    "sales.deliveryline",
+    "sales.costentry",
+    "sales.invoice",
+    "sales.invoiceline",
+    "sales.customergroup"
+  ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "sales.home",
-        "sales.dashboard",
         "sales.customer",
         "sales.quotation",
         "sales.sales_order",
@@ -356,7 +364,16 @@
     },
     {
       "title": "Additional operations",
-      "pages": []
+      "pages": [
+        "sales.order",
+        "sales.orderline",
+        "sales.delivery",
+        "sales.deliveryline",
+        "sales.costentry",
+        "sales.invoice",
+        "sales.invoiceline",
+        "sales.customergroup"
+      ]
     }
   ],
   "limitations": [

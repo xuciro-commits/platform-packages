@@ -1,15 +1,15 @@
 {
   "format": 2,
   "package": "crm",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "requires": [
     "party@^0.2.0",
     "call@^0.1.0"
   ],
-  "artifact": "sha256:1544706cfd7ca226b73ebbf9e2e717e06be6c7e9798727fa27eeae9bf3cac90a",
+  "artifact": "sha256:0171f413170fa54e22b8440469eb09c276065c4b8b2f5c2b655769b70a814529",
   "assets": {
     "app/crm": {
-      "digest": "sha256:0fd061890b4bf99697e448c4bc6f5614b51583c8ae757804b83ae4356aa660a9",
+      "digest": "sha256:be214569ddc47bb9d342afb519e4ab3cf80dbce97f4f855b9454eaad7af551b9",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -367,11 +367,6 @@
     },
     "page/crm.erp_first_response_time_for_opportunity": {
       "digest": "sha256:de5ca616237c8dfeeddb0d82f84a48bf561fa1d0328b84f1038b67fe7094ba5f",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_home": {
-      "digest": "sha256:7748e17a7a4de52a716109b42d862917ccaae786862faefbb926579100756fd6",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

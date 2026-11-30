@@ -1,3 +1,7 @@
+## 0.2.3
+
+- Use the existing sales dashboard and remove its duplicate placeholder.
+
 ## 0.2.2
 
 - Provided `demand.plan/1#demands` on `sales.orderline` exposing open confirmed customer demand quantities and due dates for MRP.

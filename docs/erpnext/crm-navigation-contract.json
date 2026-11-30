@@ -12,12 +12,12 @@
       "kind": "page",
       "sourceType": "Dashboard",
       "sourceTarget": "CRM",
-      "target": "crm.erp_home",
+      "target": "dashboard",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "dashboard",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Existing CRM dashboard shows live pipeline, lead and forecast metrics."
     },
     {
       "reference": "Lead",
@@ -515,7 +515,6 @@
     {
       "title": "Overview",
       "pages": [
-        "crm.erp_home",
         "crm.lead",
         "crm.deal",
         "crm.account"
