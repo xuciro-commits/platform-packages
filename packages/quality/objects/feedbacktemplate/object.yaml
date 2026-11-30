@@ -1,0 +1,26 @@
+name: feedbacktemplate
+namespace: quality
+title: Feedback template
+plural: Feedback templates
+icon: document-text
+display: title
+sets:
+  questions: {object: quality.feedbackquestion, limit: 21}
+fields:
+  - {name: title, title: Template name, type: text, required: true, search: true}
+  - {name: code, title: Template code, type: text, required: true, search: true}
+  - {name: versioncode, title: Template version, type: integer, required: true, default: "1"}
+  - {name: questioncount, title: Feedback questions, type: integer, live: "count(questions)"}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: active, title: Active, tone: success}
+  - {name: retired, title: Retired, tone: neutral}
+actions: [activate, retire]
+constraints:
+  - {name: templateversion, kind: unique, fields: [code, versioncode], message: This template code and version already exist.}
+  - {name: positiveversion, kind: expression, fields: [versioncode], expr: "versioncode > 0", message: Template version must be positive.}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, code, versioncode, questioncount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}

@@ -14,3 +14,4 @@ roots:
 artifact: "quality.json"
 requires:
   - item-master@^0.1.2
+  - party@^0.2.2

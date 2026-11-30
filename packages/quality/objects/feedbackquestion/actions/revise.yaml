@@ -1,0 +1,12 @@
+title: Revise feedback question
+from: [active]
+roles: [manager]
+inputs:
+  - {name: position, title: Question number, type: integer, required: true}
+  - {name: prompt, title: Question, type: text, required: true}
+transaction:
+  guard: "template.state = 'draft'"
+  message: Revise feedback questions while the template is a draft.
+  steps:
+    - target: $subject
+      set: {position: input.position, prompt: input.prompt}

@@ -1,0 +1,11 @@
+title: Record decision
+from: [scheduled, decided]
+roles: [manager]
+inputs:
+  - {name: decision, title: Decision, type: longtext, required: true}
+transaction:
+  guard: "meeting.state = 'scheduled' and meeting.scheduledon <= today()"
+  message: Record decisions from the meeting date until the meeting is closed.
+  steps:
+    - target: $subject
+      set: {decision: input.decision, state: "'decided'"}

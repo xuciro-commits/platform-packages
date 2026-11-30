@@ -1,0 +1,28 @@
+name: feedbackanswer
+namespace: quality
+title: Feedback answer
+plural: Feedback answers
+icon: document-text
+display: question
+fields:
+  - {name: feedback, title: Quality feedback, type: reference, ref: quality.feedback, inverse: answers, required: true}
+  - {name: question, title: Feedback question, type: reference, ref: quality.feedbackquestion, required: true}
+  - {name: score, title: Feedback score, type: integer}
+  - {name: comment, title: Feedback comment, type: longtext}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: uniqueanswer, kind: unique, fields: [feedback, question], message: This feedback already has an answer to this question.}
+  - {name: nonemptyanswer, kind: expression, fields: [score, comment], expr: "(empty(score) or (score >= 1 and score <= 5)) and (not empty(score) or not empty(comment))", message: Enter a score between 1 and 5 or a written comment.}
+createTransaction:
+  guard: "feedback.state = 'draft' and feedback.template = question.template"
+  message: Select draft feedback and one of its template questions.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [feedback, question, score, comment], sort: [], group: feedback, lanes: "", filters: [], search: ""}

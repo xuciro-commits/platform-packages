@@ -1,0 +1,12 @@
+title: Revise feedback answer
+from: [active]
+roles: [inspector, manager]
+inputs:
+  - {name: score, title: Feedback score, type: integer}
+  - {name: comment, title: Feedback comment, type: longtext}
+transaction:
+  guard: "feedback.state = 'draft'"
+  message: Revise answers while feedback is a draft.
+  steps:
+    - target: $subject
+      set: {score: input.score, comment: input.comment}

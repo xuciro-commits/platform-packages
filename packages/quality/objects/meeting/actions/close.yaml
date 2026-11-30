@@ -1,0 +1,12 @@
+title: Close meeting
+from: [scheduled]
+roles: [manager]
+inputs:
+  - {name: attendees, title: Attendees, type: longtext, required: true}
+  - {name: minutes, title: Meeting minutes, type: longtext, required: true}
+transaction:
+  guard: "scheduledon <= today() and topiccount > 0 and undecidedcount = 0"
+  message: Record decisions for the completed meeting before closing it.
+  steps:
+    - target: $subject
+      set: {attendees: input.attendees, minutes: input.minutes, closedby: "me()", state: "'closed'"}

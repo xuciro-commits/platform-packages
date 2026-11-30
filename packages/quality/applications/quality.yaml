@@ -10,17 +10,20 @@
     "quality.nonconformance",
     "quality.improvement",
     "quality.maintenance_schedules",
-    "quality.quality_meeting",
-    "quality.quality_feedback",
+    "quality.meeting",
+    "quality.feedback",
     "quality.maintenance_schedule",
     "quality.maintenance_visit",
     "quality.inspectiontemplate",
-    "quality.feedback_template",
+    "quality.feedbacktemplate",
     "quality.criterion",
     "quality.reading",
     "quality.procedurestep",
     "quality.objective",
-    "quality.goalresult"
+    "quality.goalresult",
+    "quality.meetingtopic",
+    "quality.feedbackquestion",
+    "quality.feedbackanswer"
   ],
   "groups": [
     {
@@ -43,8 +46,8 @@
     {
       "title": "Meetings & Feedback",
       "pages": [
-        "quality.quality_meeting",
-        "quality.quality_feedback"
+        "quality.meeting",
+        "quality.feedback"
       ]
     },
     {
@@ -58,7 +61,7 @@
       "title": "Setup",
       "pages": [
         "quality.inspectiontemplate",
-        "quality.feedback_template"
+        "quality.feedbacktemplate"
       ]
     },
     {
@@ -68,7 +71,10 @@
         "quality.reading",
         "quality.procedurestep",
         "quality.objective",
-        "quality.goalresult"
+        "quality.goalresult",
+        "quality.meetingtopic",
+        "quality.feedbackquestion",
+        "quality.feedbackanswer"
       ]
     }
   ],

@@ -3,12 +3,13 @@
   "package": "quality",
   "version": "0.1.1",
   "requires": [
-    "item-master@^0.1.2"
+    "item-master@^0.1.2",
+    "party@^0.2.2"
   ],
-  "artifact": "sha256:fc3878687c08d9ea7b21fa4123d318d7f8912f688b9ad5f987d2de2727efb9ef",
+  "artifact": "sha256:e02aadeaef9f2ba76cdfd21970dd429032b9ace2581a0361548a2f9f6cbebbac",
   "assets": {
     "app/quality": {
-      "digest": "sha256:03ee1eb665ae62e99932b9695ef4b34db934122f7b4df86b4691d830c81394ed",
+      "digest": "sha256:e990159f0b5dbb7b3adc5bc6d7d6672873bf98179d1b128fbf2075b4d8567451",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -19,6 +20,50 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.42c162a82784177ae8baac14167c6be51db594a7b8863d8f83cce6617a55c6b8",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.feedback": {
+      "digest": "sha256:092943fdfac7b3efb9d96fd1e0a33346c2a82a2d38bc5c427881c04091ae9dff",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.122ce66a4d2de582d2cd39551ebecf2857fe57ca75644bf9c8a0db2344a7cc77",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.feedbackanswer": {
+      "digest": "sha256:7236112ebafabe9cf7aa8b8926f6f0a2fc2a3dd6a94b10e1add6a2f8bcae7cf4",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.9802e8f29300ea7b7dbd8299726388e04643d07f35c2bd0c2f1d6143b8a31e08",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.feedbackquestion": {
+      "digest": "sha256:db4ac557f4f4524e91c2c7850e6e4f22e2dab302933fc967d2e593543ecb2fbd",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.5b7bededbdcdbbffc429d9aef8f235a8d5a8f150e7fad7e714ac47f070b8eb0f",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.feedbacktemplate": {
+      "digest": "sha256:6d3d907ea959f49ad0f0a20b2af2b06720d960d62d4cf57e19bf2a60ae72583c",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.53cc74ccf2b29c42ffeacb3797bf5cf1f2ff3b4c459128e4ce13bdf13db26fd6",
           "family": 1
         }
       ]
@@ -46,12 +91,12 @@
       ]
     },
     "object/quality.improvement": {
-      "digest": "sha256:7f9e5d82fd46d113565bee184b8cb099b3bad484254c720a1f54a83e439f45b9",
+      "digest": "sha256:6da29a6842edd58c6e4350e6f0c656905ac2a549bae4ae2e955c0c72a8379925",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.b2c67d343acae3db5759df850decdfff3a4a2264ce68543987a7d4e64248b1a6",
+          "version": "schema.sha256.d9e0e185e769fc39daaab63ba10519ec6db47ed1bf8b36dad4a4a36f0ec36c36",
           "family": 1
         }
       ]
@@ -74,6 +119,28 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.a1fe86fbca0991ce2ce2af2c47f902112b658465c0ee41ce30f9be94e5f64c19",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.meeting": {
+      "digest": "sha256:a6abfab223d014573ab94683f45c942c021ead79510f0cc99ac0fba98bba295d",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.6c7ed4a0748f263e193436d4880719ff2a2a4718acb630fb2e926b0745c40b94",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.meetingtopic": {
+      "digest": "sha256:80011ea941e2cdf35ec8f9a1641c8b2c59dca49756393545786e17016fcbc176",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.4e5716df89ea64fd215b934e82c5c7d14f97a399e8eef820c21da7b756944dfa",
           "family": 1
         }
       ]
@@ -160,8 +227,23 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/quality.feedback_template": {
-      "digest": "sha256:e93d9550c116a96e696028c54f5b11c6461c33b85646742fc441e9e881f6c78c",
+    "page/quality.feedback": {
+      "digest": "sha256:d54c72b8f43854e2e33caefddb7f0910555a149a5264096091c7730549ba39db",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.feedbackanswer": {
+      "digest": "sha256:22e72a69a383cc8b22f5c11dbad7f111a66e2728a845a8ae01f88c8a2ce04c59",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.feedbackquestion": {
+      "digest": "sha256:c8dd61c609b89eaddf21186da611b5fadc5e8f44abdf7ebd3453cfc4d22d8603",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.feedbacktemplate": {
+      "digest": "sha256:e4fad126d74b542a0ebe3f78384488593c9a871ed1c427a8c5c2c960c127c591",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -176,7 +258,7 @@
       "sourceVersion": "1"
     },
     "page/quality.improvement": {
-      "digest": "sha256:bd101734a9bf359b53de86d6a0ba8eed53dbda41367309e0d1eb36cfc5b11c78",
+      "digest": "sha256:ee9822bab8228669fdd5d7362d4119c46f84cd0cc4284508b11eec25c0e4d4e7",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -205,6 +287,16 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/quality.meeting": {
+      "digest": "sha256:36d7b68e2eaee756fd1123bfad0219fe6f51a8398547bf5d06f4583bf133569c",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.meetingtopic": {
+      "digest": "sha256:c5ee97f510de1fd7343e5516ae67d31081a6934b7132a1c11a8aad8b80bed104",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/quality.nonconformance": {
       "digest": "sha256:dab0e361efe6afdb9bb8fda175b67f1324d8e4aea70ba31247798d3a025e1dbb",
       "contractVersion": 1,
@@ -222,16 +314,6 @@
     },
     "page/quality.procedurestep": {
       "digest": "sha256:5181fb5fd57f47645d4b2eb55b01bcbe70d305b34054c0db4673fba6a8b4483f",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/quality.quality_feedback": {
-      "digest": "sha256:0893009a1bbc81bcbc0b367a92c7fa1b1841e58f7e0f5e92abdf12c9c53bb47a",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/quality.quality_meeting": {
-      "digest": "sha256:97a97b1949e541dcbc8229fe2e005f9aa28ec329a21bfc386988e8ef390fc6d5",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

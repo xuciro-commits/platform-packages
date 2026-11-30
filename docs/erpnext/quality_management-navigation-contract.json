@@ -17,7 +17,7 @@
       "group": "Overview",
       "implementation": "dashboard",
       "status": "partial",
-      "browserVerified": false,
+      "browserVerified": true,
       "note": "Shows inspections, decisions, open findings and active goals based on actual records."
     },
     {
@@ -109,7 +109,7 @@
       "group": "Reports",
       "implementation": "report",
       "status": "partial",
-      "browserVerified": false,
+      "browserVerified": true,
       "note": "Counts actual inspection records by decision and material."
     },
     {
@@ -121,7 +121,7 @@
       "group": "Reports",
       "implementation": "report",
       "status": "partial",
-      "browserVerified": false,
+      "browserVerified": true,
       "note": "Counts recorded reviews by result and goal."
     },
     {
@@ -149,24 +149,24 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Meeting",
-      "target": "quality.quality_meeting",
+      "target": "quality.meeting",
       "group": "Meetings & Feedback",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Records ordered topics, decisions, attendees, minutes and follow-up actions."
     },
     {
       "reference": "Quality Feedback",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Feedback",
-      "target": "quality.quality_feedback",
+      "target": "quality.feedback",
       "group": "Meetings & Feedback",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Records feedback from a member or a customer organization and issues a manager assessment. External respondent access remains open."
     },
     {
       "reference": "Maintenance",
@@ -225,12 +225,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Feedback Template",
-      "target": "quality.feedback_template",
+      "target": "quality.feedbacktemplate",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Versioned templates publish an ordered set of questions with scores or written responses."
     }
   ],
   "additional": [
@@ -238,7 +238,10 @@
     "quality.reading",
     "quality.procedurestep",
     "quality.objective",
-    "quality.goalresult"
+    "quality.goalresult",
+    "quality.meetingtopic",
+    "quality.feedbackquestion",
+    "quality.feedbackanswer"
   ],
   "groups": [
     {
@@ -261,8 +264,8 @@
     {
       "title": "Meetings & Feedback",
       "pages": [
-        "quality.quality_meeting",
-        "quality.quality_feedback"
+        "quality.meeting",
+        "quality.feedback"
       ]
     },
     {
@@ -276,7 +279,7 @@
       "title": "Setup",
       "pages": [
         "quality.inspectiontemplate",
-        "quality.feedback_template"
+        "quality.feedbacktemplate"
       ]
     },
     {
@@ -286,12 +289,15 @@
         "quality.reading",
         "quality.procedurestep",
         "quality.objective",
-        "quality.goalresult"
+        "quality.goalresult",
+        "quality.meetingtopic",
+        "quality.feedbackquestion",
+        "quality.feedbackanswer"
       ]
     }
   ],
   "limitations": [
-    "Flat group projection only; no browser verification.",
+    "Dashboard, summary, feedback and meeting routes were checked with installed package data. Other browser scenarios are recorded on their source entries.",
     "Placeholders contain no business operations."
   ]
 }
