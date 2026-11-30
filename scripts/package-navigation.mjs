@@ -7,7 +7,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const fail=m=>{throw Error(m)};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const virtualEntry=e=>e.implementation==='dashboard'||e.implementation==='report';
-export function verify(contract,raw,artifact){
+const noteEntry=e=>({kind:'note',id:e.target,title:e.title,body:e.body});
+export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
  const entries=contract.entries;
  if(!Array.isArray(entries)||!same(entries.map(x=>[x.reference,x.kind]),raw.map(x=>[x.label,x.type==='Section Break'?'group':'page'])))fail('source navigation omitted or reordered: '+contract.module);
  for(let i=0;i<raw.length;i++){const x=raw[i],e=entries[i];if(e.kind==='page'&&(Object.hasOwn(x,'link_type')&&x.link_type!==e.sourceType||Object.hasOwn(x,'link_to')&&x.link_to!==e.sourceTarget))fail('source page identity mismatch: '+e.reference);if(e.kind==='group'&&Object.hasOwn(x,'collapsible')&&!!x.collapsible!==e.foldable)fail('source foldable flag mismatch: '+e.reference)}
@@ -18,10 +19,15 @@ export function verify(contract,raw,artifact){
  const supplemental=contract.supplemental??[];
  if(!Array.isArray(supplemental)||supplemental.some(e=>e.kind!=='page'||!e.group||!e.target||virtualEntry(e)))fail('invalid supplemental page');
  const groups=[{title:'Overview',pages:[]}];let group=groups[0];
- for(const e of entries){if(e.kind==='group'){group={title:contract.groupTitles?.[e.reference]??e.reference,pages:[]};groups.push(group)}else if(!virtualEntry(e))group.pages.push(e.target)}
+ for(const e of entries){
+  if(e.kind==='group'){group={title:contract.groupTitles?.[e.reference]??e.reference,pages:[]};groups.push(group)}
+  else if(e.implementation==='shared')(group.entries??=[]).push(noteEntry(e));
+  else if(!virtualEntry(e))group.pages.push(e.target);
+ }
  for(const e of supplemental){
   const g=groups.find(g=>g.title===e.group);
   if(!g)fail('unknown supplemental group');
+  if(e.implementation==='shared'){(g.entries??=[]).push(noteEntry(e));continue}
   const index=e.before?g.pages.indexOf(e.before):g.pages.length;
   if(index<0)fail('unknown supplemental position: '+e.before);
   g.pages.splice(index,0,e.target);
@@ -44,6 +50,16 @@ export function verify(contract,raw,artifact){
  for(const e of [...entries,...supplemental]){
   if(e.kind!=='page')continue;if(!supplemental.includes(e))links++;
   if(e.implementation==='dashboard'){if(e.target!=='dashboard'||!app.dashboard?.length)fail('dashboard absent');continue}
+  if(e.implementation==='shared'){
+   const destination=e.destination;
+   const targetAssets=(destination?.package===contract.package?artifact:sharedArtifacts.get(destination?.package))?.blueprint.assets;
+   const targetApp=targetAssets?.find(a=>a.ref.kind==='app'&&a.ref.name===destination.app)?.body;
+   const targetPage=targetAssets?.find(a=>a.ref.kind==='page'&&a.ref.name===destination.page)?.body;
+   const route=destination&&`/${destination.app}/${destination.page}`;
+   if(!e.title||!route||!e.body?.includes(']('+route+')'))fail('shared route absent: '+e.reference);
+   if(!targetApp?.pages?.includes(destination.page)||!targetPage||targetPage.object?.name?.endsWith('.navpending')||targetPage.title.startsWith('[Pending] '))fail('shared destination absent: '+e.reference);
+   continue;
+  }
   if(e.implementation==='report'){
    const [type,name]=(e.target??'').split('--');
    const model=assets.find(a=>a.ref.kind==='object'&&a.ref.name===type)?.body;
@@ -65,9 +81,20 @@ export function run(contractPath,pkg=process.env.PACKAGE_LOOP_PKG||path.join(os.
  const raw=JSON.parse(execFileSync('git',['-C',path.resolve(root,'../Frappe/erpnext'),'show',contract.source.commit+':'+contract.source.path],{encoding:'utf8',timeout:10000})).items;
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'package-navigation-'));
  try{
- const file=path.join(tmp,'artifact.json');
- execFileSync(pkg,['build','-o',file,'packages/'+contract.package],{cwd:root,encoding:'utf8',timeout:30000});
- return verify(contract,raw,JSON.parse(fs.readFileSync(file,'utf8')));
+ const artifacts=new Map();
+ const packageNames=new Set([contract.package]);
+ for(const entry of [...contract.entries,...(contract.supplemental??[])]){
+  if(entry.implementation!=='shared')continue;
+  const name=entry.destination?.package;
+  if(typeof name!=='string'||!/^[a-z][a-z0-9-]*$/.test(name))fail('invalid shared destination package: '+entry.reference);
+  packageNames.add(name);
+ }
+ for(const name of packageNames){
+  const file=path.join(tmp,name+'.json');
+  execFileSync(pkg,['build','-o',file,'packages/'+name],{cwd:root,encoding:'utf8',timeout:30000});
+  artifacts.set(name,JSON.parse(fs.readFileSync(file,'utf8')));
+ }
+ return verify(contract,raw,artifacts.get(contract.package),artifacts);
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 }
 

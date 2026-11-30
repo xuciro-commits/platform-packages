@@ -32,3 +32,22 @@ test('an existing object report is linked through its visible page and keeps sup
  reports.pop();
  assert.throws(()=>verify(c,raw,a),/report absent/);
 });
+
+test('a shared navigation entry reaches an implemented page of its owning application', () => {
+ const {c,raw,a}=fixture();
+ const body='[Open receipts](/buying/purchase.receipts)';
+ const e={reference:'Receipts',kind:'page',implementation:'shared',target:'receipts',title:'Receipts',body,destination:{package:'purchase',app:'buying',page:'purchase.receipts'}};
+ c.entries.push(e);
+ raw.push({label:'Receipts',type:'Link'});
+ const note={kind:'note',id:'receipts',title:'Receipts',body};
+ c.groups[1].entries=[note];
+ a.blueprint.assets[0].body.groups[1].entries=[note];
+ const pages=['purchase.receipts'];
+ const page={title:'Receipts',object:{name:'purchase.receipt'}};
+ const other={blueprint:{assets:[{ref:{kind:'app',name:'buying'},body:{pages}},{ref:{kind:'page',name:'purchase.receipts'},body:page}]}};
+ const shared=new Map([['purchase',other]]);
+ assert.equal(verify(c,raw,a,shared).links,3);
+ assert.throws(()=>verify(c,raw,a),/shared destination absent/);
+ page.object.name='purchase.navpending';
+ assert.throws(()=>verify(c,raw,a,shared),/shared destination absent/);
+});

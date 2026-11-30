@@ -1,3 +1,7 @@
+## 0.3.3
+
+- 增加采购收货、销售交付和质量检验的实际跳转入口，库存台账、期间余额和预留可用量使用现有库存数据。
+
 ## 0.3.2
 
 - Added `inventory.stockbook` (`stock.close/1`) with `closedBeforeRecord` on `inventory.movement` and optional `gl.post/1` voucher emission on stock count adjustments.
