@@ -8,6 +8,7 @@ members:
   mei: {roles: {build: user, projects: member}, units: {DELIVERY: member}}
   tao: {roles: {build: user, projects: member}, units: {DELIVERY: member}}
   lan: {roles: {build: user, projects: member}, units: {DESIGN: member}}
+  rui: {roles: {build: user, projects: manager}, units: {DELIVERY: member}}
 steps:
   - do: party.organization.create
     on: party.organization/O1
@@ -60,6 +61,9 @@ steps:
   - read: projects.project/P1
     show: [hours, billablehours]
     expect: {hours: 7.5, billablehours: 3.5}
+  - {do: projects.projectupdate.create, on: projects.projectupdate/FUTURE, with: {project: P1, title: Future update, on: "2026-11-24", summary: Awaiting work.}, refused: true}
+  - {do: projects.projectupdate.create, on: projects.projectupdate/MEMBER, as: mei, with: {project: P1, title: Unauthorized publication, summary: Awaiting review.}, refused: true}
+  - {do: projects.projectupdate.create, on: projects.projectupdate/UP1, as: rui, with: {project: P1, title: Initial update, summary: Wireframes underway., nextsteps: Complete the remaining work.}, expect: {state: published, publishedby: rui, projectstatus: active, hours: 7.5, opentasks: 3}}
   - read: projects.task/T2
     as: mei
     show: [title, after]
@@ -91,6 +95,10 @@ steps:
     on: projects.project/P1
     show: [state, progress, opentasks]
     expect: {state: completed, progress: 100, opentasks: 0}
+  - {read: projects.projectupdate/UP1, as: mei, expect: {projectstatus: active, hours: 7.5, opentasks: 3}}
+  - {do: projects.projectupdate.edit, on: projects.projectupdate/UP1, as: rui, with: {summary: Replaced history.}, refused: true}
+  - {do: projects.projectupdate.create, on: projects.projectupdate/UP2, with: {project: P1, title: Final update, summary: Project completed., supersedes: UP1}, expect: {projectstatus: completed, progress: 100, hours: 7.5, supersedes: UP1}}
+  - {do: projects.projectupdate.create, on: projects.projectupdate/WRONG-PROJECT, with: {project: demo-project-1, title: Unrelated correction, summary: The records are unrelated., supersedes: UP1}, refused: true}
   - read: projects.project/demo-project-1
     show: [title, state, taskcount, hours]
     expect: {state: active}

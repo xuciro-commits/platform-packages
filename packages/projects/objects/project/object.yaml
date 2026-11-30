@@ -6,7 +6,9 @@ icon: folder
 display: title
 naming: PRJ-{year}-{n:4}
 scope: {owner: manager}
-sets: {tasks: {object: projects.task, limit: 500}}
+sets:
+  tasks: {object: projects.task, limit: 500}
+  updates: {object: projects.projectupdate, limit: 50}
 
 fields:
   - {name: title, title: Project, type: text, required: true, search: true, group: Project}
