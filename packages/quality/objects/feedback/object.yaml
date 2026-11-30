@@ -1,0 +1,41 @@
+name: feedback
+namespace: quality
+title: Quality feedback
+plural: Quality feedback
+icon: document-text
+display: title
+naming: QF-{year}-{n:5}
+sets:
+  answers: {object: quality.feedbackanswer, limit: 20}
+fields:
+  - {name: title, title: Feedback reference, type: text, required: true, search: true}
+  - {name: template, title: Feedback template, type: reference, ref: quality.feedbacktemplate, required: true}
+  - {name: source, title: Feedback source, type: choice, required: true, choices: "member:Internal member,customer:Customer"}
+  - {name: respondent, title: Responding member, type: member}
+  - {name: organization, title: Customer organization, type: reference, ref: party.organization}
+  - {name: receivedon, title: Received on, type: date, required: true, default: today}
+  - {name: answercount, title: Answered questions, type: integer, live: "count(answers)"}
+  - {name: reviewnote, title: Feedback assessment, type: longtext, readOnly: true}
+  - {name: reviewedby, title: Reviewed by, type: member, readOnly: true}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: submitted, title: Submitted, tone: info}
+  - {name: reviewed, title: Reviewed, tone: success}
+actions: [submit, review]
+constraints:
+  - name: respondentkind
+    kind: expression
+    fields: [source, respondent, organization]
+    expr: "(source = 'member' and not empty(respondent) and empty(organization)) or (source = 'customer' and empty(respondent) and not empty(organization))"
+    message: Select a member for internal feedback or an organization for customer feedback.
+createTransaction:
+  guard: "template.state = 'active'"
+  message: Select an active feedback template.
+  steps:
+    - target: $subject
+      set: {state: "'draft'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, source, respondent, organization, receivedon, answercount, reviewedby, state], sort: [{sortKey: receivedon, direction: descending}], group: state, lanes: "", filters: [], search: ""}

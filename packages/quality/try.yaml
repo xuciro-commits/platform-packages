@@ -1,9 +1,9 @@
-roles: {quality: manager, item: steward, uom: user}
+roles: {quality: manager, item: steward, uom: user, party: user, geo: user}
 at: 2026-11-28T09:00:00Z
 members:
-  lead: {roles: {quality: manager, item: user, uom: user}}
-  tech: {roles: {quality: inspector, item: user, uom: user}}
-  audit: {roles: {quality: reader, item: user, uom: user}}
+  lead: {roles: {quality: manager, item: user, uom: user, party: user, geo: user}}
+  tech: {roles: {quality: inspector, item: user, uom: user, party: user, geo: user}}
+  audit: {roles: {quality: reader, item: user, uom: user, party: user, geo: user}}
 steps:
   - {do: item.master.create, on: item.master/BRACKET, with: {title: Mounting bracket, code: BRACKET, kind: goods, unit: pcs}}
   - {do: quality.inspectiontemplate.create, on: quality.inspectiontemplate/T1, as: lead, with: {title: Mounting bracket inspection, code: BRACKET, versioncode: 1}, expect: {state: draft}}
@@ -105,3 +105,31 @@ steps:
   - {do: quality.goalresult.create, on: quality.goalresult/ON-TIME-R2, as: tech, with: {review: WEEK2, objective: ON-TIME, measured: 100, evidence: All checklists closed by the due date.}}
   - {do: quality.goalresult.create, on: quality.goalresult/DEFECT-R2, as: tech, with: {review: WEEK2, objective: DEFECT, measured: 0, evidence: The inspected lot had no rejected samples.}, expect: {measured: 0, met: true}}
   - {do: quality.review.finalize, on: quality.review/WEEK2, as: lead, expect: {state: passed, missedcount: 0, reviewedby: lead}}
+  - {do: party.organization.create, on: party.organization/QA-CUSTOMER, with: {name: Harbor Assembly}}
+  - {do: quality.feedbacktemplate.create, on: quality.feedbacktemplate/FT1, as: lead, with: {title: Bracket customer survey, code: BRACKET-FEEDBACK}}
+  - {do: quality.feedbacktemplate.activate, on: quality.feedbacktemplate/FT1, as: lead, refused: true}
+  - {do: quality.feedbackquestion.create, on: quality.feedbackquestion/FQ1, as: lead, with: {template: FT1, position: 1, prompt: Evaluate the fit.}}
+  - {do: quality.feedbackquestion.create, on: quality.feedbackquestion/FQ2, as: lead, with: {template: FT1, position: 2, prompt: Describe any packaging issues.}}
+  - {do: quality.feedbacktemplate.activate, on: quality.feedbacktemplate/FT1, as: lead, expect: {state: active, questioncount: 2}}
+  - {do: quality.feedbackquestion.revise, on: quality.feedbackquestion/FQ1, as: lead, with: {position: 1, prompt: Evaluate the color.}, refused: true}
+  - {do: quality.feedback.create, on: quality.feedback/INVALID-RESPONDENT, as: tech, with: {title: Mixed source, template: FT1, source: customer, respondent: tech, organization: QA-CUSTOMER}, refused: true}
+  - {do: quality.feedback.create, on: quality.feedback/FB1, as: tech, with: {title: Harbor Assembly feedback, template: FT1, source: customer, organization: QA-CUSTOMER}, expect: {state: draft}}
+  - {do: quality.feedbackanswer.create, on: quality.feedbackanswer/OUTSIDE-SCORE, as: tech, with: {feedback: FB1, question: FQ1, score: 6}, refused: true}
+  - {do: quality.feedbackanswer.create, on: quality.feedbackanswer/FA1, as: tech, with: {feedback: FB1, question: FQ1, score: 4}}
+  - {do: quality.feedback.submit, on: quality.feedback/FB1, as: tech, refused: true}
+  - {do: quality.feedbackanswer.create, on: quality.feedbackanswer/FA2, as: tech, with: {feedback: FB1, question: FQ2, comment: Two cartons arrived open.}}
+  - {do: quality.feedback.submit, on: quality.feedback/FB1, as: tech, expect: {state: submitted, answercount: 2}}
+  - {do: quality.feedbackanswer.revise, on: quality.feedbackanswer/FA1, as: tech, with: {score: 1}, refused: true}
+  - {do: quality.feedback.review, on: quality.feedback/FB1, as: tech, with: {notes: Investigate cartons.}, refused: true}
+  - {do: quality.feedback.review, on: quality.feedback/FB1, as: lead, with: {notes: Review packaging seal process.}, expect: {state: reviewed, reviewedby: lead}}
+  - {do: quality.feedback.create, on: quality.feedback/INTERNAL, as: tech, with: {title: Operator feedback, template: FT1, source: member, respondent: tech}}
+  - {do: quality.meeting.create, on: quality.meeting/QM1, as: lead, with: {title: Packaging follow-up, scheduledon: "2026-11-27", facilitator: lead}}
+  - {do: quality.meetingtopic.create, on: quality.meetingtopic/MT1, as: lead, with: {meeting: QM1, position: 1, title: Carton seals, feedback: FB1}}
+  - {do: quality.meetingtopic.create, on: quality.meetingtopic/MT2, as: lead, with: {meeting: QM1, position: 2, title: Defect trend, review: WEEK2}}
+  - {do: quality.meeting.close, on: quality.meeting/QM1, as: lead, with: {attendees: Lead and operator, minutes: Discussed the open packaging problem.}, refused: true}
+  - {do: quality.meetingtopic.recorddecision, on: quality.meetingtopic/MT1, as: lead, with: {decision: Add a visual seal check.}, expect: {state: decided}}
+  - {do: quality.meetingtopic.recorddecision, on: quality.meetingtopic/MT2, as: lead, with: {decision: Continue the defect review next week.}}
+  - {do: quality.improvement.create, on: quality.improvement/BEFORE-MINUTES, as: lead, with: {title: Agreed seal inspection, meeting: QM1, feedback: FB1, category: preventive, instructions: Add a packaging check., assignee: tech}, refused: true}
+  - {do: quality.meeting.close, on: quality.meeting/QM1, as: lead, with: {attendees: Lead and operator, minutes: Check carton seals each shift.}, expect: {state: closed, closedby: lead}}
+  - {do: quality.meetingtopic.recorddecision, on: quality.meetingtopic/MT1, as: lead, with: {decision: Change the minutes.}, refused: true}
+  - {do: quality.improvement.create, on: quality.improvement/SEALS, as: lead, with: {title: Agreed seal inspection, meeting: QM1, feedback: FB1, category: preventive, instructions: Add a packaging check., assignee: tech}, expect: {meeting: QM1, feedback: FB1}}

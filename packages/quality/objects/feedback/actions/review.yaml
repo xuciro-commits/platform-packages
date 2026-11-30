@@ -1,0 +1,9 @@
+title: Review feedback
+from: [submitted]
+roles: [manager]
+inputs:
+  - {name: notes, title: Feedback assessment, type: longtext, required: true}
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'reviewed'", reviewnote: input.notes, reviewedby: "me()"}

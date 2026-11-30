@@ -1,0 +1,31 @@
+name: meetingtopic
+namespace: quality
+title: Agenda topic
+plural: Agenda topics
+icon: document-text
+display: title
+fields:
+  - {name: meeting, title: Quality meeting, type: reference, ref: quality.meeting, inverse: topics, required: true}
+  - {name: position, title: Agenda number, type: integer, required: true}
+  - {name: title, title: Agenda subject, type: text, required: true, search: true}
+  - {name: review, title: Quality review, type: reference, ref: quality.review}
+  - {name: feedback, title: Quality feedback, type: reference, ref: quality.feedback}
+  - {name: decision, title: Decision, type: longtext, readOnly: true}
+states:
+  - {name: scheduled, title: Scheduled, tone: info}
+  - {name: decided, title: Discussed, tone: success}
+actions: [recorddecision]
+constraints:
+  - {name: uniqueposition, kind: unique, fields: [meeting, position], message: This agenda number already exists in the meeting.}
+  - {name: positiveposition, kind: expression, fields: [position], expr: "position > 0", message: Agenda number must be positive.}
+createTransaction:
+  guard: "meeting.state = 'scheduled' and meeting.topiccount <= 50"
+  message: A scheduled meeting can have up to 50 topics.
+  steps:
+    - target: $subject
+      set: {state: "'scheduled'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [meeting, position, title, review, feedback, decision, state], sort: [{sortKey: position, direction: ascending}], group: meeting, lanes: "", filters: [], search: ""}

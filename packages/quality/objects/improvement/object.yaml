@@ -8,6 +8,8 @@ naming: QA-{year}-{n:5}
 fields:
   - {name: title, title: Action name, type: text, required: true, search: true}
   - {name: finding, title: Nonconformance, type: reference, ref: quality.nonconformance, inverse: improvements}
+  - {name: meeting, title: Quality meeting, type: reference, ref: quality.meeting, inverse: improvements}
+  - {name: feedback, title: Quality feedback, type: reference, ref: quality.feedback}
   - {name: category, title: Action category, type: choice, required: true, choices: "corrective:Corrective,preventive:Preventive"}
   - {name: instructions, title: Required action, type: longtext, required: true}
   - {name: assignee, title: Assignee, type: member, required: true}
@@ -25,8 +27,8 @@ actions: [complete, verify, requestchanges]
 constraints:
   - {name: assignedcompletion, kind: expression, fields: [submittedby, assignee], expr: "empty(submittedby) or submittedby = assignee", message: Only the assignee can submit completion evidence.}
 createTransaction:
-  guard: "(category = 'preventive' or not empty(finding)) and (empty(finding) or ((finding.state = 'open' or finding.state = 'investigating') and finding.actioncount <= 100))"
-  message: Link corrective actions to an open finding. A finding can have up to 100 actions.
+  guard: "(category = 'preventive' or not empty(finding)) and (empty(finding) or ((finding.state = 'open' or finding.state = 'investigating') and finding.actioncount <= 100)) and (empty(meeting) or meeting.state = 'closed') and (empty(feedback) or feedback.state = 'reviewed')"
+  message: Link corrective actions to an open finding with room for more actions. Select a closed meeting or reviewed feedback if linking those records.
   steps:
     - target: $subject
       set: {state: "'open'"}
@@ -34,4 +36,4 @@ access:
   - {role: reader, read: all}
   - {role: inspector, read: all}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, finding, category, assignee, dueon, submittedby, verifiedby, state], sort: [{sortKey: dueon, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, finding, meeting, feedback, category, assignee, dueon, submittedby, verifiedby, state], sort: [{sortKey: dueon, direction: ascending}], group: state, lanes: "", filters: [], search: ""}

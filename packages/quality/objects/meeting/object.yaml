@@ -1,0 +1,29 @@
+name: meeting
+namespace: quality
+title: Quality meeting
+plural: Quality meetings
+icon: calendar
+display: title
+naming: QM-{year}-{n:5}
+sets:
+  topics: {object: quality.meetingtopic, limit: 51}
+  improvements: {object: quality.improvement, limit: 100}
+fields:
+  - {name: title, title: Meeting name, type: text, required: true, search: true}
+  - {name: scheduledon, title: Meeting date, type: date, required: true}
+  - {name: facilitator, title: Facilitator, type: member, required: true}
+  - {name: topiccount, title: Agenda topics, type: integer, live: "count(topics)"}
+  - {name: undecidedcount, title: Undecided topics, type: integer, live: "sum(topics, if(item.state = 'decided', 0, 1))"}
+  - {name: attendees, title: Attendees, type: longtext, readOnly: true}
+  - {name: minutes, title: Meeting minutes, type: longtext, readOnly: true}
+  - {name: closedby, title: Recorded by, type: member, readOnly: true}
+states:
+  - {name: scheduled, title: Scheduled, tone: info}
+  - {name: closed, title: Closed, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [close, cancel]
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, scheduledon, facilitator, topiccount, undecidedcount, state], sort: [{sortKey: scheduledon, direction: descending}], group: state, lanes: "", filters: [], search: ""}

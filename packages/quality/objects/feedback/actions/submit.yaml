@@ -1,0 +1,9 @@
+title: Submit feedback
+from: [draft]
+roles: [inspector, manager]
+transaction:
+  guard: "answercount = template.questioncount"
+  message: Answer all questions before submitting feedback.
+  steps:
+    - target: $subject
+      set: {state: "'submitted'"}

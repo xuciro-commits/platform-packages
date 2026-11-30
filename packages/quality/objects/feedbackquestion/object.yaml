@@ -1,0 +1,27 @@
+name: feedbackquestion
+namespace: quality
+title: Feedback question
+plural: Feedback questions
+icon: document-text
+display: prompt
+fields:
+  - {name: template, title: Feedback template, type: reference, ref: quality.feedbacktemplate, inverse: questions, required: true}
+  - {name: position, title: Question number, type: integer, required: true}
+  - {name: prompt, title: Question, type: text, required: true, search: true}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: questionposition, kind: unique, fields: [template, position], message: This question number already exists in the template.}
+  - {name: positiveposition, kind: expression, fields: [position], expr: "position > 0", message: Question number must be positive.}
+createTransaction:
+  guard: "template.state = 'draft' and template.questioncount <= 20"
+  message: Only a draft feedback template can receive questions, up to a total of 20.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [template, position, prompt], sort: [{sortKey: position, direction: ascending}], group: template, lanes: "", filters: [], search: ""}

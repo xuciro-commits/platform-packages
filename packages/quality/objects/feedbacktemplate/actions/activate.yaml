@@ -1,0 +1,9 @@
+title: Activate feedback template
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "questioncount > 0"
+  message: Add at least one question before activating the template.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
