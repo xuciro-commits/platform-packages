@@ -5,10 +5,10 @@
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:4f813eb032c27b98c7dc3c2223e761c2e1bcd07edc847d7a642baaaaab9f17cc",
+  "artifact": "sha256:7a1a353bb5ba5bce76b335e66b03f98f00f4a01ef83e2b5b78d0a75fedc36255",
   "assets": {
     "app/projects": {
-      "digest": "sha256:d9e2ddd377a8f9a2182398301e4c76a43f20481741048adf8700375754015463",
+      "digest": "sha256:3bc391451c6eb63260bd86e2aabeff2ba8383e887fcf0214994ac0e3e359bf11",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -40,13 +40,17 @@
       ]
     },
     "object/projects.project": {
-      "digest": "sha256:a20af1875e42260019466dd8876d79c544a4113a66ae5e1fc81b4d6be298cac1",
+      "digest": "sha256:3494d6e4167e89014e6a200c41564b42796b78183cd7b2438d697c40f514fbed",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.721424ed7a9310878f652a2fd91b7f22fc15270972d34cc2a9f6e7a7fa5c48c5",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.7b30ab0955bef1bdd5efa38ed86d8b440916ec6812bda6735ad5a35e5f7cd955",
+          "family": 2
         }
       ]
     },
@@ -57,6 +61,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.eb69ece0944e30f7118d7e754dac84bbf06dc0227943f090f890b63ab527920c",
+          "family": 1
+        }
+      ]
+    },
+    "object/projects.projectupdate": {
+      "digest": "sha256:6a5d2b27f5ecff97c546ac8adc9742d765ca3ec43860ea2397cce2f03c23a1ce",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.dd7c85ac2b28e4c0f720fcfc8147dfe9c6807f9189f2e0e65882058da87b9108",
           "family": 1
         }
       ]
@@ -129,11 +144,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/projects.erp_project_update": {
-      "digest": "sha256:5bde355adf343a162c40f4cf7430befb4311b936194cc310fc6ce7843f5687e9",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/projects.erp_project_wise_stock_tracking": {
       "digest": "sha256:309a7edb2edf14606d01d4415a43bf22d8c9ecd7ad6740f780861b9224e93d7c",
       "contractVersion": 1,
@@ -156,6 +166,11 @@
     },
     "page/projects.projecttype": {
       "digest": "sha256:daee203ef24b73e4f4d4ec6694837aa135b50cb640a5444bc86e6461a1635b2e",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/projects.projectupdate": {
+      "digest": "sha256:26af88373d574efb389218e3aa4257b56eb697d972e280b05147e511cabcb5e2",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

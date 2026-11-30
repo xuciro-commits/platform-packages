@@ -208,12 +208,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Project Update",
-      "target": "projects.erp_project_update",
+      "target": "projects.projectupdate",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Publishes dated project snapshots with actual hours, progress and open task count. Project details retain the history. Outbound delivery remains open."
     },
     {
       "reference": "Settings",
@@ -278,7 +278,7 @@
         "projects.erp_project_type",
         "projects.erp_task_type",
         "projects.erp_project_template",
-        "projects.erp_project_update",
+        "projects.projectupdate",
         "projects.erp_settings"
       ],
       "roles": [
@@ -300,6 +300,6 @@
   ],
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
-    "The project, billing and daily hours reports were checked with installed package data."
+    "The project, billing and daily hours reports and the published update in the project detail were checked with installed package data."
   ]
 }

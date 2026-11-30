@@ -1,0 +1,36 @@
+name: projectupdate
+namespace: projects
+title: Project update
+plural: Project updates
+icon: document-text
+display: title
+naming: UPD-{year}-{n:5}
+fields:
+  - {name: title, title: Update title, type: text, required: true, search: true}
+  - {name: project, title: Project, type: reference, ref: projects.project, inverse: updates, required: true}
+  - {name: on, title: Date, type: date, required: true, default: today}
+  - {name: summary, title: Update summary, type: longtext, required: true}
+  - {name: nextsteps, title: Next steps, type: longtext}
+  - {name: supersedes, title: Corrects update, type: reference, ref: projects.projectupdate}
+  - {name: publishedby, title: Published by, type: member, readOnly: true}
+  - {name: projectstatus, title: Project status at publication, type: choice, choices: "planned:Planned,active:Active,onhold:On hold,completed:Completed,canceled:Canceled", readOnly: true}
+  - {name: progress, title: Progress %, type: decimal, readOnly: true}
+  - {name: hours, title: Logged hours, type: decimal, readOnly: true}
+  - {name: opentasks, title: Open tasks, type: integer, readOnly: true}
+states:
+  - {name: published, title: Published, tone: success}
+createTransaction:
+  guard: "on <= today() and (empty(supersedes) or supersedes.project = project)"
+  message: Publish an update dated today or earlier. Corrections must refer to the same project.
+  steps:
+    - target: $subject
+      set:
+        publishedby: "me()"
+        projectstatus: project.state
+        progress: "coalesce(project.progress, 0)"
+        hours: "coalesce(project.hours, 0)"
+        opentasks: "coalesce(project.opentasks, 0)"
+access:
+  - {role: member, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [on, title, project, projectstatus, progress, hours, opentasks, publishedby], sort: [{sortKey: on, direction: descending}], group: project, lanes: "", filters: [], search: ""}
