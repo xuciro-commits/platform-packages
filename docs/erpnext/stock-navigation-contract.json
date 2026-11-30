@@ -96,24 +96,38 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Purchase Receipt",
-      "target": "inventory.receipt",
+      "target": "purchase_receipts",
       "group": "Overview",
-      "implementation": "partial",
+      "implementation": "shared",
       "status": "partial",
-      "browserVerified": false,
-      "note": "Unverified intake draft only; no procurement authority or stock posting (IB-ERP-0003/0006/0007)."
+      "browserVerified": true,
+      "note": "Receipt intake uses the purchasing package; posted receipts produce inventory facts when connected.",
+      "title": "Purchase receipts",
+      "body": "[Open Purchasing receipts](/purchasing/purchasing.receipt)",
+      "destination": {
+        "package": "purchasing",
+        "app": "purchasing",
+        "page": "purchasing.receipt"
+      }
     },
     {
       "reference": "Delivery Note",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Delivery Note",
-      "target": "inventory.delivery_note",
+      "target": "sales_deliveries",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Sales fulfillment and stock issue are not implemented."
+      "implementation": "shared",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Delivery documents use the sales package and can post movements to the connected stock provider.",
+      "title": "Sales deliveries",
+      "body": "[Open Sales delivery notes](/sales/sales.delivery_note)",
+      "destination": {
+        "package": "sales",
+        "app": "sales",
+        "page": "sales.delivery_note"
+      }
     },
     {
       "reference": "Reports",
@@ -128,24 +142,31 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Stock Ledger",
-      "target": "inventory.stock_ledger",
+      "target": "stock_ledger",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Authorized historical stock ledger requires verified aggregation (IB-ERP-0005/0006)."
+      "implementation": "shared",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Posted inventory movements show quantity, cost, date and the originating document.",
+      "title": "Stock ledger",
+      "body": "[Open posted stock movements](/inventory/inventory.movement)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.movement"
+      }
     },
     {
       "reference": "Stock Balance",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Stock Balance",
-      "target": "inventory.stock_balance",
+      "target": "inventory.movement--period_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Warehouse and period balance reports are not implemented (IB-ERP-0005/0006)."
+      "implementation": "report",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "Uses the existing quantity period report by item and warehouse. Valuation is available in the stock value period report."
     },
     {
       "reference": "Stock Projected Qty",
@@ -220,12 +241,19 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Inspection",
-      "target": "inventory.quality_inspection",
+      "target": "quality_inspections",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
-      "browserVerified": false,
-      "note": "Quality inspection package is not implemented."
+      "implementation": "shared",
+      "status": "partial",
+      "browserVerified": true,
+      "note": "The quality package owns inspection decisions. Inventory enforcement remains open.",
+      "title": "Quality inspections",
+      "body": "[Open Quality inspections](/quality/quality.inspection)",
+      "destination": {
+        "package": "quality",
+        "app": "quality",
+        "page": "quality.inspection"
+      }
     },
     {
       "reference": "Packing Slip",
@@ -364,11 +392,7 @@
       "note": "Organization inventory policy is not implemented."
     }
   ],
-  "additional": [
-    "inventory.position",
-    "inventory.reservation",
-    "inventory.receiptline"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -376,22 +400,46 @@
         "inventory.home",
         "inventory.item",
         "inventory.warehouse",
+        "inventory.reservation",
         "inventory.request",
         "inventory.movement",
-        "inventory.count",
-        "inventory.receipt",
-        "inventory.delivery_note"
+        "inventory.count"
+      ],
+      "entries": [
+        {
+          "title": "Purchase receipts",
+          "body": "[Open Purchasing receipts](/purchasing/purchasing.receipt)",
+          "kind": "note",
+          "id": "purchase_receipts"
+        },
+        {
+          "title": "Sales deliveries",
+          "body": "[Open Sales delivery notes](/sales/sales.delivery_note)",
+          "kind": "note",
+          "id": "sales_deliveries"
+        }
       ]
     },
     {
       "title": "Reports",
       "pages": [
-        "inventory.stock_ledger",
-        "inventory.stock_balance",
         "inventory.stock_projected_qty",
         "inventory.stock_ageing",
-        "inventory.stock_analytics",
-        "inventory.available_qty"
+        "inventory.stock_analytics"
+      ],
+      "entries": [
+        {
+          "title": "Stock ledger",
+          "body": "[Open posted stock movements](/inventory/inventory.movement)",
+          "kind": "note",
+          "id": "stock_ledger"
+        },
+        {
+          "title": "Available quantity at reservation",
+          "body": "[Open reservation quantities](/inventory/inventory.reservation)",
+          "kind": "note",
+          "id": "reservation_availability"
+        }
       ]
     },
     {
@@ -399,8 +447,15 @@
       "pages": [
         "inventory.pick_list",
         "inventory.landed_cost",
-        "inventory.quality_inspection",
         "inventory.packing_slip"
+      ],
+      "entries": [
+        {
+          "title": "Quality inspections",
+          "body": "[Open Quality inspections](/quality/quality.inspection)",
+          "kind": "note",
+          "id": "quality_inspections"
+        }
       ]
     },
     {
@@ -422,32 +477,33 @@
         "inventory.stock_settings",
         "inventory.variant_settings",
         "inventory.delivery_settings",
-        "inventory.stock_reposting_settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "inventory.position",
-        "inventory.reservation",
-        "inventory.receiptline"
+        "inventory.stock_reposting_settings",
+        "inventory.stockbook"
       ]
     }
   ],
   "limitations": [
-    "Platform uses flat sections; collapse state and exact dashboard order not supported by current contract.",
-    "All pages require actual browser verification. Placeholder pages expose only read-only empty technical marker object, no fake business records or create actions."
+    "The stock ledger, period quantity, reservation snapshot and three partner application routes were checked in Chrome with co-installed packages.",
+    "Placeholder pages use a read-only technical marker. Each remaining source feature has its own entry."
   ],
   "supplemental": [
     {
       "reference": "Available quantity",
       "kind": "page",
-      "target": "inventory.available_qty",
+      "target": "reservation_availability",
       "group": "Reports",
-      "implementation": "alias",
+      "implementation": "shared",
       "status": "partial",
       "source": "user screenshot",
-      "browserVerified": false
+      "browserVerified": true,
+      "title": "Available quantity at reservation",
+      "body": "[Open reservation quantities](/inventory/inventory.reservation)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.reservation"
+      },
+      "note": "Shows availability at the time of the reservation, from on-hand stock and existing reservations."
     },
     {
       "reference": "Item variant settings",
@@ -478,6 +534,28 @@
       "status": "placeholder",
       "source": "user screenshot",
       "browserVerified": false
+    },
+    {
+      "reference": "Reservations",
+      "kind": "page",
+      "target": "inventory.reservation",
+      "group": "Overview",
+      "before": "inventory.request",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Tracks active and released stock reservations."
+    },
+    {
+      "reference": "Stock ledger controls",
+      "kind": "page",
+      "target": "inventory.stockbook",
+      "group": "Setup",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Controls the earliest posting date for inventory movements."
     }
-  ]
+  ],
+  "additionalGroups": []
 }
