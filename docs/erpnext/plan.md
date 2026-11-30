@@ -209,3 +209,9 @@ Loop 新增可选 probeRefusals（1–64个，step/action/code/message 精确匹
 - 设计取代：W2-012/013 的 BAD5 原断言“单报价单明细”，已被 W2-015 的累计占用取代；改成超出需求余量（8+3>10）仍被拒绝。
 - 模型取代、任务删除：W1-003/004/005/006/008/010/011 与 W2-018 针对旧的 inventory.position 余额模型，阶段 4 改为宿主账本与 purchasing.receipt；W2-016/017 针对旧的会计草稿，阶段 4 改为总账账本与期间关账。验收改由各包 try.yaml 与平台 ERP 门槛承担。
 - 平台缺口：W1-009 第 6 步，分类上级改成自己的子分类被接受（标准编辑可成环），延期到 IB-ERP-0009，平台硬化波处理。
+
+## 2026-11-29 恢复 ERP 验收
+
+- W1-009（IB-ERP-0009）的物料分类原探针在平台 `7e0c33939` 上通过 25 步，自指与改挂下级均按 `parent` 字段拒绝。
+- W2-001（IB-ERP-0007）保留 41 步采购验收。`purchasing@0.2.6` 保留录入快照 `invalidlines`。新装及带旧订单从 `0.2.5` 升级均核对了实时 `inactiveitemlines`，停用后计数为 1 并拒绝审批，启用后归零并允许审批。
+- W1-007（IB-ERP-0006）的并发与万笔重放由平台 ERP 验收覆盖。另用 `7e0c33939` 和 `inventory@0.3.2` 在独立 PostgreSQL 租户核对同键重试返回相同回执、两笔并发出库只接受一笔、全量重放后两条事实与余额一致。队列已移除该延期项。[ERP 阶段 4 验收](https://github.com/xuciro-commits/platform/blob/ed2702149e072493d25afe2529779fa3db98de32/idea/release/erp-steps1-6-gate/REPORT.md)

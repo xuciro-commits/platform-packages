@@ -21,7 +21,8 @@ fields:
   - {name: terms, title: Terms, type: longtext, group: Commercial}
   - {name: remarks, title: Remarks, type: longtext, group: Commercial}
   - {name: total, title: Net amount, type: decimal, formula: sum(lines.amount), group: Totals}
-  - {name: invalidlines, title: Inactive item lines, type: integer, formula: "sum(lines, if(item.itemstate = 'active', 0, 1))", group: Totals}
+  - {name: invalidlines, title: Inactive item lines at entry, type: integer, formula: "sum(lines, if(item.itemstate = 'active', 0, 1))", group: Totals}
+  - {name: inactiveitemlines, title: Inactive item lines, type: integer, live: "sum(lines, if(item.material.state = 'active', 0, 1))", group: Totals}
   - {name: linecount, title: Line count, type: integer, formula: count(lines), group: Totals}
 states:
   - {name: draft, title: Draft, tone: neutral}

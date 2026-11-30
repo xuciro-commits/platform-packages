@@ -8,6 +8,10 @@
 
 # Changelog
 
+## 0.2.6
+
+- Inactive item counts on purchase orders and their approval checks use the current item status.
+
 ## 0.2.5
 
 - Purchase orders and order lines no longer grant the standard edit: lines change only through `revise`, which keeps the source, allocation and draft guards; approved orders stay locked.

@@ -63,58 +63,9 @@
           "kind": "boolean",
           "args": [
             {
-              "op": "sum",
+              "op": "",
               "kind": "integer",
-              "agg": {
-                "source": "lines"
-              },
-              "in": {
-                "op": "if",
-                "kind": "integer",
-                "args": [
-                  {
-                    "op": "=",
-                    "kind": "boolean",
-                    "args": [
-                      {
-                        "op": "path",
-                        "kind": "choice",
-                        "args": [
-                          {
-                            "op": "",
-                            "kind": "reference",
-                            "ref": "item.material"
-                          }
-                        ],
-                        "path": [
-                          "state"
-                        ]
-                      },
-                      {
-                        "op": "",
-                        "kind": "choice",
-                        "lit": {
-                          "value": "active"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "op": "",
-                    "kind": "integer",
-                    "lit": {
-                      "value": 0
-                    }
-                  },
-                  {
-                    "op": "",
-                    "kind": "integer",
-                    "lit": {
-                      "value": 1
-                    }
-                  }
-                ]
-              }
+              "ref": "inactiveitemlines"
             },
             {
               "op": "",
