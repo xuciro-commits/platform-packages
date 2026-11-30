@@ -6,10 +6,10 @@
     "quality.home",
     "quality.inspection",
     "quality.quality_goal",
-    "quality.quality_procedure",
+    "quality.procedure",
     "quality.quality_review",
-    "quality.non_conformance",
-    "quality.quality_action",
+    "quality.nonconformance",
+    "quality.improvement",
     "quality.quality_inspection_summary",
     "quality.review",
     "quality.maintenance_schedules",
@@ -20,7 +20,8 @@
     "quality.inspectiontemplate",
     "quality.feedback_template",
     "quality.criterion",
-    "quality.reading"
+    "quality.reading",
+    "quality.procedurestep"
   ],
   "groups": [
     {
@@ -29,10 +30,10 @@
         "quality.home",
         "quality.inspection",
         "quality.quality_goal",
-        "quality.quality_procedure",
+        "quality.procedure",
         "quality.quality_review",
-        "quality.non_conformance",
-        "quality.quality_action"
+        "quality.nonconformance",
+        "quality.improvement"
       ]
     },
     {
@@ -68,7 +69,8 @@
       "title": "Additional operations",
       "pages": [
         "quality.criterion",
-        "quality.reading"
+        "quality.reading",
+        "quality.procedurestep"
       ]
     }
   ]

@@ -45,3 +45,36 @@ steps:
   - {do: quality.reading.create, on: quality.reading/ACCEPTED-FINISH, as: tech, with: {inspection: ACCEPTED, criterion: FINISH, sampleindex: 1, visualresult: pass}}
   - {do: quality.inspection.review, on: quality.inspection/ACCEPTED, as: lead, expect: {state: accepted, reviewedby: lead}}
   - {read: quality.inspection/ACCEPTED, as: audit, expect: {recordedcount: 2, failedcount: 0}}
+  - {do: quality.procedure.create, on: quality.procedure/QP1, as: lead, with: {title: Incoming bracket checks, code: INCOMING, versioncode: 1, owner: lead, scope: Applies to incoming bracket lots.}}
+  - {do: quality.procedure.activate, on: quality.procedure/QP1, as: lead, refused: true}
+  - {do: quality.nonconformance.create, on: quality.nonconformance/DRAFT-PROCEDURE, as: tech, with: {title: Draft procedure deviation, procedure: QP1, details: A step was missed., severity: minor, owner: lead}, refused: true}
+  - {do: quality.procedurestep.create, on: quality.procedurestep/STEP1, as: lead, with: {procedure: QP1, title: Confirm the receipt, stepnumber: 1, instructions: Match the receipt to the physical lot.}}
+  - {do: quality.procedurestep.create, on: quality.procedurestep/DUP-STEP, as: lead, with: {procedure: QP1, title: Check the label, stepnumber: 1, instructions: Compare the lot label.}, refused: true}
+  - {do: quality.procedurestep.create, on: quality.procedurestep/STEP2, as: lead, with: {procedure: QP1, title: Check the surface, stepnumber: 2, instructions: Look for cracks.}}
+  - {do: quality.procedurestep.revise, on: quality.procedurestep/STEP2, as: lead, with: {title: Check the surface, stepnumber: 2, instructions: Look for cracks under a lamp., evidence: Record the affected sample.}, expect: {evidence: Record the affected sample.}}
+  - {do: quality.procedure.activate, on: quality.procedure/QP1, as: lead, expect: {state: active, stepcount: 2}}
+  - {do: quality.procedurestep.revise, on: quality.procedurestep/STEP2, as: lead, with: {title: Check the surface, stepnumber: 2, instructions: Inspect a single sample.}, refused: true}
+  - {do: quality.nonconformance.create, on: quality.nonconformance/GOOD-INSPECTION, as: tech, with: {title: Accepted inspection, inspection: ACCEPTED, details: There was no rejection., severity: minor, owner: lead}, refused: true}
+  - {do: quality.nonconformance.create, on: quality.nonconformance/MISSING-SOURCE, as: tech, with: {title: Missing source, details: Source unavailable., severity: minor, owner: lead}, refused: true}
+  - {do: quality.nonconformance.create, on: quality.nonconformance/NC1, as: tech, with: {title: Cracked bracket, inspection: REJECTED, procedure: QP1, details: Second sample shows a surface crack., severity: major, owner: lead}, expect: {reportedby: tech, state: open}}
+  - {do: quality.nonconformance.investigate, on: quality.nonconformance/NC1, as: tech, with: {rootcause: Incorrect fixture setting.}, refused: true}
+  - {do: quality.nonconformance.investigate, on: quality.nonconformance/NC1, as: lead, with: {rootcause: Incorrect fixture setting.}, expect: {state: investigating}}
+  - {do: quality.nonconformance.resolve, on: quality.nonconformance/NC1, as: lead, refused: true}
+  - {do: quality.improvement.create, on: quality.improvement/ORPHAN, as: lead, with: {title: Unlinked correction, category: corrective, instructions: Inspect the sample., assignee: tech}, refused: true}
+  - {do: quality.improvement.create, on: quality.improvement/QA1, as: lead, with: {title: Adjust fixture, finding: NC1, category: corrective, instructions: Set the correct clamping value., assignee: tech, dueon: "2026-12-01"}, expect: {state: open}}
+  - {do: quality.improvement.create, on: quality.improvement/QA2, as: lead, with: {title: Add a setup check, finding: NC1, category: preventive, instructions: Record clamping verification at setup., assignee: tech}, expect: {state: open}}
+  - {do: quality.improvement.complete, on: quality.improvement/QA1, as: lead, with: {evidence: Fixture adjusted.}, refused: true}
+  - {do: quality.improvement.complete, on: quality.improvement/QA1, as: tech, with: {evidence: Fixture adjusted.}, expect: {state: submitted, submittedby: tech}}
+  - {do: quality.improvement.verify, on: quality.improvement/QA1, as: tech, with: {notes: Fixture checked.}, refused: true}
+  - {do: quality.improvement.requestchanges, on: quality.improvement/QA1, as: lead, with: {notes: Add the clamp reading.}, expect: {state: open, reviewnote: Add the clamp reading.}}
+  - {do: quality.improvement.complete, on: quality.improvement/QA1, as: tech, with: {evidence: Clamp verified at 8 N.}}
+  - {do: quality.improvement.verify, on: quality.improvement/QA1, as: lead, with: {notes: Clamp reading confirmed.}, expect: {state: verified, verifiedby: lead}}
+  - {do: quality.nonconformance.resolve, on: quality.nonconformance/NC1, as: lead, refused: true}
+  - {do: quality.improvement.complete, on: quality.improvement/QA2, as: tech, with: {evidence: Added setup clamp check to the job card.}}
+  - {do: quality.improvement.verify, on: quality.improvement/QA2, as: lead, with: {notes: Setup check confirmed.}}
+  - {do: quality.nonconformance.resolve, on: quality.nonconformance/NC1, as: lead, expect: {state: resolved, resolvedby: lead, unverifiedcount: 0, actioncount: 2}}
+  - {do: quality.improvement.create, on: quality.improvement/CLOSED-FINDING, as: lead, with: {title: Late correction, finding: NC1, category: corrective, instructions: Inspect after closing., assignee: tech}, refused: true}
+  - {do: quality.improvement.create, on: quality.improvement/PREVENT, as: lead, with: {title: Update calibration reminder, category: preventive, instructions: Add the equipment to the quarterly reminders., assignee: lead}, expect: {state: open}}
+  - {do: quality.procedure.retire, on: quality.procedure/QP1, as: lead, expect: {state: retired}}
+  - {do: quality.nonconformance.create, on: quality.nonconformance/NC2, as: tech, with: {title: Historical label check, procedure: QP1, details: A past receipt was not checked., severity: minor, owner: lead}, expect: {state: open}}
+  - {do: quality.nonconformance.cancel, on: quality.nonconformance/NC2, as: lead, expect: {state: cancelled}}

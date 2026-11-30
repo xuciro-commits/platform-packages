@@ -1,0 +1,18 @@
+title: Revise procedure step
+from: [active]
+roles: [manager]
+inputs:
+  - {name: title, title: Step name, type: text, required: true}
+  - {name: stepnumber, title: Step number, type: integer, required: true}
+  - {name: instructions, title: Work instructions, type: longtext, required: true}
+  - {name: evidence, title: Required evidence, type: longtext}
+transaction:
+  guard: "procedure.state = 'draft'"
+  message: Revise steps while the procedure is a draft.
+  steps:
+    - target: $subject
+      set:
+        title: input.title
+        stepnumber: input.stepnumber
+        instructions: input.instructions
+        evidence: input.evidence

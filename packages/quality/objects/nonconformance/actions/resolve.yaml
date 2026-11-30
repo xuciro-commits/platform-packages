@@ -1,0 +1,9 @@
+title: Resolve nonconformance
+from: [investigating]
+roles: [manager]
+transaction:
+  guard: "actioncount > 0 and unverifiedcount = 0"
+  message: Verify all assigned actions before resolving the finding.
+  steps:
+    - target: $subject
+      set: {state: "'resolved'", resolvedby: "me()", resolvedat: "now()"}

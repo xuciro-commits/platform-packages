@@ -1,0 +1,39 @@
+name: nonconformance
+namespace: quality
+title: Nonconformance
+plural: Nonconformances
+icon: clipboard-document-check
+display: title
+naming: NC-{year}-{n:5}
+sets:
+  improvements: {object: quality.improvement, limit: 101}
+fields:
+  - {name: title, title: Finding, type: text, required: true, search: true}
+  - {name: procedure, title: Quality procedure, type: reference, ref: quality.procedure}
+  - {name: inspection, title: Quality inspection, type: reference, ref: quality.inspection}
+  - {name: details, title: Finding details, type: longtext, required: true}
+  - {name: severity, title: Severity, type: choice, required: true, choices: "minor:Minor,major:Major,critical:Critical"}
+  - {name: owner, title: Process owner, type: member, required: true}
+  - {name: reportedby, title: Reported by, type: member, readOnly: true}
+  - {name: rootcause, title: Root cause, type: longtext, readOnly: true}
+  - {name: actioncount, title: Assigned actions, type: integer, live: "count(improvements)"}
+  - {name: unverifiedcount, title: Actions awaiting verification, type: integer, live: "sum(improvements, if(item.state = 'verified', 0, 1))"}
+  - {name: resolvedby, title: Resolved by, type: member, readOnly: true}
+  - {name: resolvedat, title: Resolved at, type: datetime, readOnly: true}
+states:
+  - {name: open, title: Open, tone: warning}
+  - {name: investigating, title: Investigating, tone: info}
+  - {name: resolved, title: Resolved, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [investigate, resolve, cancel]
+createTransaction:
+  guard: "(not empty(inspection) or not empty(procedure)) and (empty(inspection) or inspection.state = 'rejected') and (empty(procedure) or procedure.state = 'active' or procedure.state = 'retired')"
+  message: Report a rejected inspection or a deviation from a published procedure.
+  steps:
+    - target: $subject
+      set: {reportedby: "me()"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, severity, procedure, inspection, owner, actioncount, unverifiedcount, state], sort: [], group: state, lanes: "", filters: [], search: ""}

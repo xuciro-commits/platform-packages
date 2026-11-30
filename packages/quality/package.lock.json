@@ -5,10 +5,10 @@
   "requires": [
     "item-master@^0.1.2"
   ],
-  "artifact": "sha256:6df0eb0f0bc72459ee72e9f5de244767850e8e40b8a7fad2cdba8e0a5954ce46",
+  "artifact": "sha256:cd4d85b695335bd735da0ce72f34d290b315a64e5f76c5c82bbb0d2bfb73b54d",
   "assets": {
     "app/quality": {
-      "digest": "sha256:d9f09832143b4366a6224a63e8ca7cdc0ca9346a1a7fe953dd5b3c910ebdf715",
+      "digest": "sha256:22dc221b4778dd2a677763f838e36af7c7e504f0e9f0e409a021f1b22bf69b9e",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -19,6 +19,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.42c162a82784177ae8baac14167c6be51db594a7b8863d8f83cce6617a55c6b8",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.improvement": {
+      "digest": "sha256:7f9e5d82fd46d113565bee184b8cb099b3bad484254c720a1f54a83e439f45b9",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.b2c67d343acae3db5759df850decdfff3a4a2264ce68543987a7d4e64248b1a6",
           "family": 1
         }
       ]
@@ -56,6 +67,39 @@
         }
       ]
     },
+    "object/quality.nonconformance": {
+      "digest": "sha256:56dcfa099ab6d799f3d1a2c03990985df24af59ed9d6d25dc3745608581b0bbf",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.a28a403fcdea5b25f2561bea1b0d5b872e285717443a572f09e61e06cf9eaf4b",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.procedure": {
+      "digest": "sha256:112b37125b646dfbfe8e7cc264a160bc8973ea279a5e417bac0a206e37306ca5",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.a6f679afd51a27f1a3724d4267e185229b20ac83b8691be061af391b0089a8bd",
+          "family": 1
+        }
+      ]
+    },
+    "object/quality.procedurestep": {
+      "digest": "sha256:4c1c5d402f0269d9804be4081ced138e1124f3bb49fff643745c7851c0c7bf60",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.4dbe63f4b3813f775649573396fa2d6b62be0728c4fc975924f424e6a058f403",
+          "family": 1
+        }
+      ]
+    },
     "object/quality.reading": {
       "digest": "sha256:23588b8314ddbd645f0e82cd7c746afcde27d2131e0fd1bd61c195b7194e9395",
       "contractVersion": 1,
@@ -79,6 +123,11 @@
     },
     "page/quality.home": {
       "digest": "sha256:c8ff8be5a375a492f7cc1ae85667b8167d6e84e262a10584a69e8789d3a2a1fa",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.improvement": {
+      "digest": "sha256:bd101734a9bf359b53de86d6a0ba8eed53dbda41367309e0d1eb36cfc5b11c78",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -107,13 +156,18 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/quality.non_conformance": {
-      "digest": "sha256:955f2427774d2201761e18ad50eb7dc5b67eb0193275aa6fa7c087f4530b39ae",
+    "page/quality.nonconformance": {
+      "digest": "sha256:dab0e361efe6afdb9bb8fda175b67f1324d8e4aea70ba31247798d3a025e1dbb",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/quality.quality_action": {
-      "digest": "sha256:3f64fe84ef83b6ad3578c99a6631dd1ccfea5aa6e7e95e3e2506801c59a0ae39",
+    "page/quality.procedure": {
+      "digest": "sha256:2263d745748fc957fbbecdca96e79fe0f307a2a20057cea5556191c4e97ef25e",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/quality.procedurestep": {
+      "digest": "sha256:5181fb5fd57f47645d4b2eb55b01bcbe70d305b34054c0db4673fba6a8b4483f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -134,11 +188,6 @@
     },
     "page/quality.quality_meeting": {
       "digest": "sha256:97a97b1949e541dcbc8229fe2e005f9aa28ec329a21bfc386988e8ef390fc6d5",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/quality.quality_procedure": {
-      "digest": "sha256:328e14563325ae22a64a510651f8fb3e08085bb35d64b9db5df0e411c37faffa",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

@@ -49,12 +49,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Procedure",
-      "target": "quality.quality_procedure",
+      "target": "quality.procedure",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Versioned procedures record ordered steps, required evidence and a process owner. Activation locks the steps."
     },
     {
       "reference": "Quality Review",
@@ -73,24 +73,24 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Non Conformance",
-      "target": "quality.non_conformance",
+      "target": "quality.nonconformance",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Records deviations from published procedures or rejected inspections. Findings resolve after assigned actions are verified."
     },
     {
       "reference": "Quality Action",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Action",
-      "target": "quality.quality_action",
+      "target": "quality.improvement",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Assignees submit corrective or preventive evidence for manager verification. Reviews, goals and feedback have separate acceptance."
     },
     {
       "reference": "Reports",
@@ -235,7 +235,8 @@
   ],
   "additional": [
     "quality.criterion",
-    "quality.reading"
+    "quality.reading",
+    "quality.procedurestep"
   ],
   "groups": [
     {
@@ -244,10 +245,10 @@
         "quality.home",
         "quality.inspection",
         "quality.quality_goal",
-        "quality.quality_procedure",
+        "quality.procedure",
         "quality.quality_review",
-        "quality.non_conformance",
-        "quality.quality_action"
+        "quality.nonconformance",
+        "quality.improvement"
       ]
     },
     {
@@ -283,7 +284,8 @@
       "title": "Additional operations",
       "pages": [
         "quality.criterion",
-        "quality.reading"
+        "quality.reading",
+        "quality.procedurestep"
       ]
     }
   ],

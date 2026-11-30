@@ -1,0 +1,29 @@
+name: procedurestep
+namespace: quality
+title: Procedure step
+plural: Procedure steps
+icon: document-text
+display: title
+fields:
+  - {name: procedure, title: Quality procedure, type: reference, ref: quality.procedure, inverse: steps, required: true}
+  - {name: title, title: Step name, type: text, required: true, search: true}
+  - {name: stepnumber, title: Step number, type: integer, required: true}
+  - {name: instructions, title: Work instructions, type: longtext, required: true}
+  - {name: evidence, title: Required evidence, type: longtext}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: steporder, kind: unique, fields: [procedure, stepnumber], message: This step number already exists in the procedure.}
+  - {name: positiveorder, kind: expression, fields: [stepnumber], expr: "stepnumber > 0", message: Step number must be positive.}
+createTransaction:
+  guard: "procedure.state = 'draft' and procedure.stepcount <= 50"
+  message: Only a draft procedure can receive steps, up to a total of 50.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [procedure, stepnumber, title, instructions, evidence], sort: [{sortKey: stepnumber, direction: ascending}], group: procedure, lanes: "", filters: [], search: ""}
