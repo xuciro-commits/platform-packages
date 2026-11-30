@@ -1,13 +1,13 @@
 name: purchasing
 title: Purchasing
 icon: briefcase
-pages: [purchasing.home, purchasing.supplier, purchasing.requisition, purchasing.rfq, purchasing.quotation, purchasing.order, purchasing.receipt, purchasing.purchase_invoice, purchasing.purchase_analytics, purchasing.order_analysis, purchasing.purchase_register, purchasing.quotation_comparison, purchasing.accounts_payable, purchasing.payable_summary, purchasing.item, purchasing.item_group, purchasing.price_list, purchasing.suppliergroup, purchasing.supplier_scorecard, purchasing.buying_settings, purchasing.orderline, purchasing.receiptline, purchasing.requisitionline, purchasing.rfqline, purchasing.quotationline, purchasing.quotecomparison]
+pages: [purchasing.home, purchasing.supplier, purchasing.requisition, purchasing.rfq, purchasing.quotation, purchasing.order, purchasing.receipt, purchasing.purchase_invoice, purchasing.purchase_analytics, purchasing.order_analysis, purchasing.purchase_register, purchasing.quotecomparison, purchasing.accounts_payable, purchasing.payable_summary, purchasing.item, purchasing.item_group, purchasing.price_list, purchasing.suppliergroup, purchasing.supplier_scorecard, purchasing.buying_settings, purchasing.orderline, purchasing.receiptline, purchasing.requisitionline, purchasing.rfqline, purchasing.quotationline]
 groups:
   - {title: "Overview", pages: [purchasing.home, purchasing.supplier, purchasing.requisition, purchasing.rfq, purchasing.quotation, purchasing.order, purchasing.receipt, purchasing.purchase_invoice]}
-  - {title: "Reports", pages: [purchasing.purchase_analytics, purchasing.order_analysis, purchasing.purchase_register, purchasing.quotation_comparison, purchasing.accounts_payable, purchasing.payable_summary]}
+  - {title: "Reports", pages: [purchasing.purchase_analytics, purchasing.order_analysis, purchasing.purchase_register, purchasing.quotecomparison, purchasing.accounts_payable, purchasing.payable_summary]}
   - {title: "Items", pages: [purchasing.item, purchasing.item_group, purchasing.price_list]}
   - {title: "Setup", pages: [purchasing.suppliergroup, purchasing.supplier_scorecard, purchasing.buying_settings]}
-  - {title: "Additional operations", pages: [purchasing.orderline, purchasing.receiptline, purchasing.requisitionline, purchasing.rfqline, purchasing.quotationline, purchasing.quotecomparison]}
+  - {title: "Additional operations", pages: [purchasing.orderline, purchasing.receiptline, purchasing.requisitionline, purchasing.rfqline, purchasing.quotationline]}
 dashboard:
   - {title: Pending requisitions, kind: metric, object: purchasing.requisition, domain: [[state, "=", requested]]}
   - {title: Open invitations, kind: metric, object: purchasing.rfq, domain: [[state, "=", open]]}
