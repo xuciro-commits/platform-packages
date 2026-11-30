@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Remove the duplicate dashboard placeholder. Journal metrics remain available on the accounting dashboard, and the general ledger and trial balance are backed by posted ledger entries.
+
 ## 0.2.0
 
 - Upgraded `accounting.journalline` to an immutable `ledger: true` fact table with `closedBeforeRecord` bound to `accounting.book/DEFAULT`, signed `net` measure, and `trial_balance` / `account_summary` period summary reports with cell-to-fact-to-document drilldown.
