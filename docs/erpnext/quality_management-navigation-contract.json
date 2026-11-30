@@ -13,12 +13,12 @@
       "kind": "page",
       "sourceType": "Workspace",
       "sourceTarget": "Quality",
-      "target": "quality.home",
+      "target": "dashboard",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "dashboard",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Shows inspections, decisions, open findings and active goals based on actual records."
     },
     {
       "reference": "Quality Inspection",
@@ -37,12 +37,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Goal",
-      "target": "quality.quality_goal",
+      "target": "quality.goal",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains dated goals with numeric objectives and optional procedures. Automatic recurring review reminders remain open."
     },
     {
       "reference": "Quality Procedure",
@@ -61,12 +61,12 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Quality Review",
-      "target": "quality.quality_review",
+      "target": "quality.review",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Records actual measurements and evidence, then issues a supervisor decision from the complete set of objectives."
     },
     {
       "reference": "Non Conformance",
@@ -105,24 +105,24 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Quality Inspection Summary",
-      "target": "quality.quality_inspection_summary",
+      "target": "quality.inspection--inspection_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Counts actual inspection records by decision and material."
     },
     {
       "reference": "Review",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Review",
-      "target": "quality.review",
+      "target": "quality.review--review_outcomes",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Counts recorded reviews by result and goal."
     },
     {
       "reference": "Maintenance Schedules",
@@ -236,17 +236,18 @@
   "additional": [
     "quality.criterion",
     "quality.reading",
-    "quality.procedurestep"
+    "quality.procedurestep",
+    "quality.objective",
+    "quality.goalresult"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "quality.home",
         "quality.inspection",
-        "quality.quality_goal",
+        "quality.goal",
         "quality.procedure",
-        "quality.quality_review",
+        "quality.review",
         "quality.nonconformance",
         "quality.improvement"
       ]
@@ -254,8 +255,6 @@
     {
       "title": "Reports",
       "pages": [
-        "quality.quality_inspection_summary",
-        "quality.review",
         "quality.maintenance_schedules"
       ]
     },
@@ -285,7 +284,9 @@
       "pages": [
         "quality.criterion",
         "quality.reading",
-        "quality.procedurestep"
+        "quality.procedurestep",
+        "quality.objective",
+        "quality.goalresult"
       ]
     }
   ],

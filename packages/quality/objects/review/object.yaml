@@ -1,0 +1,46 @@
+name: review
+namespace: quality
+title: Quality review
+plural: Quality reviews
+icon: clipboard-document-list
+display: title
+naming: QR-{year}-{n:5}
+sets:
+  results: {object: quality.goalresult, limit: 20}
+fields:
+  - {name: title, title: Review reference, type: text, required: true, search: true}
+  - {name: goal, title: Quality goal, type: reference, ref: quality.goal, inverse: reviews, required: true}
+  - {name: reviewedon, title: Review date, type: date, required: true, default: today}
+  - {name: context, title: Review context, type: longtext}
+  - {name: resultcount, title: Measured objectives, type: integer, live: "count(results)"}
+  - {name: missedcount, title: Missed objectives, type: integer, live: "sum(results, if(item.met = true, 0, 1))"}
+  - {name: reviewedby, title: Reviewed by, type: member, readOnly: true}
+  - {name: finalizedat, title: Reviewed at, type: datetime, readOnly: true}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: passed, title: Goal met, tone: success}
+  - {name: failed, title: Goal missed, tone: danger}
+actions: [finalize]
+constraints:
+  - {name: reviewdate, kind: unique, fields: [goal, reviewedon], message: This goal already has a review for the selected date.}
+createTransaction:
+  guard: "goal.state = 'active' and reviewedon >= goal.starts and reviewedon <= goal.ends and reviewedon <= today()"
+  message: Select an active goal and a review date within its period.
+  steps:
+    - target: $subject
+      set: {state: "'draft'"}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view:
+  version: 1
+  layout: table
+  columns: [title, goal, reviewedon, resultcount, missedcount, reviewedby, state]
+  sort: [{sortKey: reviewedon, direction: descending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""
+  reports:
+    - {name: review_outcomes, title: Review outcomes, group: state, subGroup: goal, measure: count}

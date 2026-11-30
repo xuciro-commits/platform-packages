@@ -1,0 +1,15 @@
+title: Revise objective
+from: [active]
+roles: [manager]
+inputs:
+  - {name: title, title: Metric, type: text, required: true}
+  - {name: target, title: Target value, type: decimal}
+  - {name: unit, title: Metric unit, type: text, required: true}
+  - {name: direction, title: Target condition, type: choice, required: true, choices: "atleast:At least,atmost:At most"}
+  - {name: method, title: Measurement method, type: longtext, required: true}
+transaction:
+  guard: "goal.state = 'draft' and not empty(input.target)"
+  message: Enter a target value and revise objectives while the goal is a draft.
+  steps:
+    - target: $subject
+      set: {title: input.title, target: input.target, unit: input.unit, direction: input.direction, method: input.method}

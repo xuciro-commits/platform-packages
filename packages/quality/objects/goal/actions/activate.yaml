@@ -1,0 +1,9 @@
+title: Activate goal
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "objectivecount > 0 and (empty(procedure) or procedure.state = 'active')"
+  message: Add a measurable objective and select an active procedure if one applies.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}

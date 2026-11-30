@@ -1,0 +1,12 @@
+title: Finalize review
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "resultcount = goal.objectivecount"
+  message: Measure all objectives before finalizing the review.
+  steps:
+    - target: $subject
+      set:
+        state: "if(missedcount = 0, 'passed', 'failed')"
+        reviewedby: "me()"
+        finalizedat: "now()"
