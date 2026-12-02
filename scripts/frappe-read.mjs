@@ -58,9 +58,9 @@ function rejectDraft(message) {
   process.exit(1);
 }
 
-function fieldNeedsReview(field) {
-  const hasDefault = field.default != null && field.default !== "";
-  return field.length || hasDefault || field.fetch_from || field.read_only || field.hidden || field.permlevel ||
+function fieldNeedsReview(field, literalDefault) {
+  const unsupportedDefault = literalDefault === undefined && field.default != null && field.default !== "";
+  return field.length || unsupportedDefault || field.fetch_from || field.read_only || field.hidden || field.permlevel ||
     field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key]);
 }
 
@@ -73,12 +73,22 @@ function draftFields(name, declarations, bindings, display, tableField) {
   const data = declarations.filter((field) => field !== tableField);
   const fields = data.map((field) => {
     const isLink = field.fieldtype === "Link";
-    if (!["Data", "Text Editor", "Link"].includes(field.fieldtype) || (!isLink && field.options) || fieldNeedsReview(field)) {
+    let literalDefault;
+    if (field.fieldtype === "Check") {
+      if (field.default !== "0" && field.default !== "1") {
+        rejectDraft(`${name}.${field.fieldname} needs a literal Check default of 0 or 1`);
+      }
+      literalDefault = field.default === "1" ? "true" : "false";
+    }
+    if (!["Data", "Text Editor", "Link", "Check"].includes(field.fieldtype) || (!isLink && field.options) || fieldNeedsReview(field, literalDefault)) {
       rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported draft fields`);
     }
     const ref = isLink ? bindings.get(field.options) : undefined;
     if (isLink && !ref) rejectDraft(`${name}.${field.fieldname} needs --link '${field.options}=<namespace.object>'`);
-    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display, ref };
+    return {
+      name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd),
+      search: field.fieldname === display, ref, default: literalDefault,
+    };
   });
   const constraints = data.filter((field) => field.unique).map(({ fieldname, label }) => ({
     name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
