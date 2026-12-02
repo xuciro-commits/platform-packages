@@ -27,7 +27,7 @@ on:
 permissions:
   contents: read
 jobs:
-  packages:
+  validate-packages:
     if: ${{ inputs.target == 'cloud' || (inputs.target == 'local' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
     runs-on: ${{ fromJSON(inputs.target == 'local' && '["self-hosted","macOS","ARM64","platform-packages"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 20
