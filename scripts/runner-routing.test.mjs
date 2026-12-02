@@ -47,3 +47,16 @@ test("read-only check can repeat once in hosted environment",async()=>{
  const f=fixture("failure");f.args.retryFailure=true;await routeTarget(f.args);
  assert.deepEqual(f.targets,["local","cloud"]);
 });
+
+test("release can retry only when publication was explicitly skipped",async()=>{
+ const f=fixture("failure"); f.args.retryBeforeStep="Tag and publish";
+ const old=f.args.api.jobs;
+ f.args.api.jobs=async id=>id===1?[{status:"completed",conclusion:"failure",steps:[{name:"Build",conclusion:"failure"},{name:"Tag and publish",conclusion:"skipped"}]}]:old(id);
+ await routeTarget(f.args);assert.deepEqual(f.targets,["local","cloud"]);
+});
+test("release must not retry after publication starts",async()=>{
+ const f=fixture("failure");f.args.retryBeforeStep="Tag and publish";
+ const old=f.args.api.jobs;
+ f.args.api.jobs=async id=>id===1?[{status:"completed",conclusion:"failure",steps:[{name:"Tag and publish",conclusion:"failure",started_at:"now"}]}]:old(id);
+ await assert.rejects(routeTarget(f.args),/no fallback/);assert.deepEqual(f.targets,["local"]);
+});

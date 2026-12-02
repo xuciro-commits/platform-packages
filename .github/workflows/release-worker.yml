@@ -15,6 +15,7 @@ on:
         type: string
 permissions:
   contents: write
+  actions: read
   id-token: write
   attestations: write
 concurrency:
@@ -52,6 +53,14 @@ jobs:
           if [[ $pin =~ ^v[0-9] ]]; then echo "release=1" >> "$GITHUB_OUTPUT"
           else echo "::notice::platform.lock pins platform commit $pin; nothing is released until it pins a platform release"; fi
 
+      - name: Require successful full check for the exact candidate
+        if: steps.lock.outputs.release == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.sha }}
+        run: |
+          gh run list --workflow check.yml --branch main --commit "$EXPECTED_SHA" --status success --json event,conclusion,headSha --limit 50 | jq -e --arg sha "$EXPECTED_SHA" 'any(.[]; .headSha == $sha and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch"))'
+
       - name: Download pkg from the pinned platform release
         if: steps.lock.outputs.release == '1'
         env:
@@ -68,6 +77,7 @@ jobs:
         if: steps.lock.outputs.release == '1'
         run: |
           set -euo pipefail
+          node scripts/packages.mjs layout
           node scripts/packages.mjs catalog --check --pkg="$RUNNER_TEMP/pkg"
           node scripts/packages.mjs release --out=dist --pkg="$RUNNER_TEMP/pkg" | tee pending.txt
           if [ -s pending.txt ]; then echo "PENDING=1" >> "$GITHUB_ENV"; fi
