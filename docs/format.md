@@ -93,6 +93,10 @@ view:                         # 列表的默认样子：table、board（按 lane
 `source` 记录提交和许可，`path` 记录来源定义位置。把它们与原许可留在独立的包目录，用 `object` 补包的对象名、角色和应用入口，再用 `pkg check` 安装试跑。
 Frappe 的记录命名、权限和行为由包作者另行处理。转换内容沿用来源许可，在官方包库之外保存。参见[来源应用](sources.md)。
 
+`--table <父对象的 Table 字段>` 选择一张明细表。用 `--link` 为父 DocType、子 DocType 和保留列的引用目标绑定包内类型，再用一个或多个 `--column <子字段>` 选择明细列。
+将 `object` 和 `table.object` 分别放入包的父、子对象目录。父集合按整数 `idx` 升序读取，子行通过必填 `parent` 引用归属父记录。行号须为正，并且在同一父记录内唯一。
+检查草稿里的 `table.required`、`table.omittedFields` 和 `omittedNavigationLinks`，由包作者安排提交时机、其余列和来源的导航入口。将 `table.path` 和 `table.fieldNames` 随来源记录保存。
+
 ## 动作
 
 `objects/<对象>/actions/<动词>.yaml`，动作名取文件名。
