@@ -1,16 +1,68 @@
 #!/usr/bin/env node
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { promisify } from "node:util";
 
-const root = resolve(new URL("..", import.meta.url).pathname);
+const execFileAsync = promisify(execFile);
+const root = resolve(process.env.PLATFORM_PACKAGES_ROOT || new URL("..", import.meta.url).pathname);
 const packagesDir = join(root, "packages");
 const catalogFile = join(root, "catalog.json");
 const appearanceFile = join(root, "catalog-appearance.json");
 const catalogTitle = "Platform packages";
 const releaseURL = "https://github.com/xuciro-commits/platform-packages/releases/download/{id}/v{version}/";
+
+function baselinesDir() {
+  const base = process.env.PLATFORM_PKG_CACHE_DIR || join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "platform-packages");
+  return join(base, "baselines");
+}
+
+function baselineSlot(id) {
+  return join(baselinesDir(), encodeURIComponent(id));
+}
+
+function readCachedBaseline(p, tag) {
+  const slot = baselineSlot(p.id);
+  const metaFile = join(slot, "meta.json");
+  const cachedFile = join(slot, p.artifact);
+  if (!existsSync(metaFile) || !existsSync(cachedFile)) return null;
+  try {
+    const meta = JSON.parse(readFileSync(metaFile, "utf8"));
+    if (meta.tag !== tag || meta.artifact !== p.artifact || !/^[0-9a-f]{64}$/.test(meta.sha256)) return null;
+    if (sha256(cachedFile) !== meta.sha256) return null;
+    return { cachedFile, sha256: meta.sha256 };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedBaseline(p, tag, sourceFile, digest = sha256(sourceFile)) {
+  const dir = baselinesDir();
+  mkdirSync(dir, { recursive: true });
+  const stage = mkdtempSync(join(dir, ".tmp-"));
+  try {
+    copyFileSync(sourceFile, join(stage, p.artifact));
+    writeFileSync(join(stage, "meta.json"), JSON.stringify({ tag, artifact: p.artifact, sha256: digest }, null, 2) + "\n");
+    const slot = baselineSlot(p.id);
+    rmSync(slot, { recursive: true, force: true });
+    renameSync(stage, slot);
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
+function pruneBaselineSlots(activeIds) {
+  const dir = baselinesDir();
+  if (!existsSync(dir)) return;
+  const keep = new Set(activeIds.map((id) => encodeURIComponent(id)));
+  for (const entry of readdirSync(dir)) {
+    if (entry.startsWith(".tmp-") || !keep.has(entry)) {
+      rmSync(join(dir, entry), { recursive: true, force: true });
+    }
+  }
+}
 
 function manifest(dir) {
   const fields = {};
@@ -38,6 +90,11 @@ function packages(only) {
 
 function run(command, args, options = {}) {
   return execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], ...options });
+}
+
+async function runAsync(command, args, options = {}) {
+  const { stdout } = await execFileAsync(command, args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024, ...options });
+  return stdout;
 }
 
 function compareVersions(a, b) {
@@ -143,24 +200,83 @@ const commands = {
       }
     }
   },
-  download(list) {
+  pending(list) {
     list = list.filter(p => !p.fixtureOnly);
+    for (const p of list) {
+      const tag = `${p.id}/v${p.version}`;
+      if (run("git", ["tag", "--list", tag], { cwd: root }).trim()) continue;
+      console.log(`${tag}\t${p.name}`);
+    }
+  },
+  async download(list) {
+    list = list.filter(p => !p.fixtureOnly);
+    if (!only.length) pruneBaselineSlots(list.map((p) => p.id));
+    const misses = [];
     for (const p of list) {
       const tag = latestTag(p.id);
       if (!tag) {
+        rmSync(baselineSlot(p.id), { recursive: true, force: true });
+        if (p.artifact) rmSync(join(packagesDir, p.artifact), { force: true });
         console.log(`${p.id}: not released yet`);
         continue;
       }
-      run("gh", ["release", "download", tag, "--pattern", p.artifact, "--dir", packagesDir, "--clobber"], { cwd: root });
-      const sums = run("gh", ["release", "view", tag, "--json", "assets", "--jq", ".assets[].name"], { cwd: root });
-      if (sums.split("\n").includes("SHA256SUMS")) {
-        const listed = run("gh", ["release", "download", tag, "--pattern", "SHA256SUMS", "--output", "-"], { cwd: root });
-        const want = listed.split("\n").find((line) => line.endsWith(`  ${p.artifact}`))?.split(" ")[0];
-        const got = sha256(join(packagesDir, p.artifact));
-        if (want !== got) problems.push(`${tag}: ${p.artifact} does not match SHA256SUMS`);
+      const cached = readCachedBaseline(p, tag);
+      if (cached) {
+        const dest = join(packagesDir, p.artifact);
+        if (!existsSync(dest) || sha256(dest) !== cached.sha256) {
+          copyFileSync(cached.cachedFile, dest);
+        }
+        console.log(`${p.id}: cached baseline ${tag}`);
+        continue;
       }
-      console.log(`${p.id}: downloaded ${tag}`);
+      misses.push({ p, tag });
     }
+    const concurrency = 4;
+    let cursor = 0;
+    async function worker() {
+      while (cursor < misses.length) {
+        const { p, tag } = misses[cursor++];
+        const scratch = mkdtempSync(join(tmpdir(), "pkg-dl-"));
+        try {
+          await runAsync("gh", ["release", "download", tag, "--pattern", p.artifact, "--dir", scratch, "--clobber"], { cwd: root });
+          const downloaded = join(scratch, p.artifact);
+          const got = sha256(downloaded);
+          const sums = await runAsync("gh", ["release", "view", tag, "--json", "assets", "--jq", ".assets[].name"], { cwd: root });
+          if (sums.split("\n").includes("SHA256SUMS")) {
+            const listed = await runAsync("gh", ["release", "download", tag, "--pattern", "SHA256SUMS", "--output", "-"], { cwd: root });
+            const want = listed.split("\n").find((line) => line.endsWith(`  ${p.artifact}`))?.split(" ")[0];
+            if (want !== got) {
+              problems.push(`${tag}: ${p.artifact} does not match SHA256SUMS`);
+              continue;
+            }
+          }
+          copyFileSync(downloaded, join(packagesDir, p.artifact));
+          try {
+            writeCachedBaseline(p, tag, downloaded, got);
+          } catch {}
+          console.log(`${p.id}: downloaded ${tag}`);
+        } finally {
+          rmSync(scratch, { recursive: true, force: true });
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(concurrency, misses.length) }, () => worker()));
+  },
+  "cache-baseline"(list) {
+    if (list.length !== 1 || typeof flags.tag !== "string" || typeof flags.artifact !== "string") {
+      throw new Error("usage: node scripts/packages.mjs cache-baseline --tag=<id/vX.Y.Z> --artifact=<path> <package>");
+    }
+    const p = list[0];
+    const expectedTag = `${p.id}/v${p.version}`;
+    if (flags.tag !== expectedTag) {
+      throw new Error(`Tag ${flags.tag} does not match ${expectedTag}`);
+    }
+    const artifactPath = resolve(flags.artifact);
+    if (!existsSync(artifactPath)) {
+      throw new Error(`Artifact not found: ${artifactPath}`);
+    }
+    writeCachedBaseline(p, flags.tag, artifactPath);
+    console.log(`${p.id}: cached published baseline ${flags.tag}`);
   },
   catalog(list) {
     list = list.filter(p => !p.fixtureOnly);
@@ -224,14 +340,14 @@ const commands = {
 const [command, ...rest] = process.argv.slice(2);
 const only = rest.filter((arg) => !arg.startsWith("--"));
 const flags = Object.fromEntries(rest.filter((arg) => arg.startsWith("--")).map((arg) => {
-  const [key, value] = arg.slice(2).split("=");
-  return [key, value ?? true];
+  const idx = arg.indexOf("=");
+  return idx < 0 ? [arg.slice(2), true] : [arg.slice(2, idx), arg.slice(idx + 1)];
 }));
 const pkg = flags.pkg || process.env.PKG || "pkg";
 if (!commands[command]) {
-  console.error("usage: node scripts/packages.mjs layout|download|catalog [--check]|release [--out=dist]|reproducible [--pkg=path] [package ...]");
+  console.error("usage: node scripts/packages.mjs layout|pending|download|cache-baseline|catalog [--check]|release [--out=dist]|reproducible [--pkg=path] [package ...]");
   process.exit(2);
 }
-commands[command](packages(only));
+await commands[command](packages(only));
 for (const problem of problems) console.error(problem);
 process.exit(problems.length ? 1 : 0);
