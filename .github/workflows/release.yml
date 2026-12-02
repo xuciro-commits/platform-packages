@@ -1,11 +1,9 @@
 name: release
 on:
-  push:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
     branches: [main]
-    paths:
-      - "packages/**"
-      - "catalog.json"
-      - "platform.lock"
   workflow_dispatch:
     inputs:
       force_cloud:
@@ -18,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   route:
-    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -32,4 +30,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE_CLOUD: ${{ inputs.force_cloud }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: node scripts/runner-routing.mjs release

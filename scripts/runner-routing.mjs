@@ -18,7 +18,7 @@ export function disposition(run,jobs,elapsed,limit=queueMs){
  if(elapsed>=limit&&jobs.every(j=>j.status==="queued"||j.status==="waiting"||j.status==="pending")&&["queued","requested","waiting","pending","in_progress"].includes(run.status))return "cancel-queued";
  return "wait";
 }
-export async function routeTarget({local,cloud,api,inputs,workflow,clock=Date.now,pause=sleep,queueLimit=queueMs,retryFailure=false,log=console.log}){
+export async function routeTarget({local,cloud,api,inputs,workflow,clock=Date.now,pause=sleep,queueLimit=queueMs,retryFailure=false,retryBeforeStep=null,log=console.log}){
  const start=async target=>{
   const result=await api.dispatch(workflow,{...inputs,target,request:randomUUID()});
   if(!Number.isSafeInteger(result.workflow_run_id))throw Error("Dispatch did not return an exact run ID; refusing duplicate dispatch");
@@ -32,8 +32,8 @@ export async function routeTarget({local,cloud,api,inputs,workflow,clock=Date.no
    const state=disposition(run,jobs,clock()-began,queueLimit);
    if(state==="success")return true;
    if(state==="fail"){
-    if(isLocal&&retryFailure&&run.conclusion==="failure"){
-     log("::warning::Local check failed (run "+id+"); repeating the full check on hosted Linux");
+    if(isLocal&&run.conclusion==="failure"&&(retryFailure||(retryBeforeStep&&jobs.length===1&&jobs[0].steps?.some(s=>s.name===retryBeforeStep&&s.conclusion==="skipped")))){
+     log("::warning::Local worker failed before publication (run "+id+"); repeating the full check on hosted Linux");
      return false;
     }
     throw Error(target+" concluded "+run.conclusion+" (run "+id+"); no fallback for failed checks");
@@ -98,8 +98,8 @@ function githubAPI(){
  };
 }
 async function main(){
- const api=githubAPI(),mode=process.argv[2],sha=process.env.GITHUB_SHA;
+ const api=githubAPI(),mode=process.argv[2],sha=process.env.SOURCE_SHA||process.env.GITHUB_SHA;
  if(!["check","release"].includes(mode)||! /^[a-f0-9]{40}$/.test(sha||""))throw Error("Invalid mode or SHA");
- await routeTarget({api,workflow:mode+"-worker.yml",inputs:{sha},retryFailure:mode==="check",local:process.env.FORCE_CLOUD==="true"?null:"local",cloud:"cloud"});
+ await routeTarget({api,workflow:mode+"-worker.yml",inputs:{sha},retryFailure:mode==="check",retryBeforeStep:mode==="release"?"Tag and publish":null,local:process.env.FORCE_CLOUD==="true"?null:"local",cloud:"cloud"});
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||"").href)main().catch(e=>{console.error(e.message);process.exitCode=1});
