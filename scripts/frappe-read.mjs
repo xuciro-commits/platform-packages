@@ -3,13 +3,16 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import { basename, dirname, join, relative, sep } from "node:path";
 import { parseArgs } from "node:util";
 
-const { positionals: [appDir, ...knownDirs], values: { types: listTypes, draft, link: links = [] } } = parseArgs({
+const { positionals: [appDir, ...knownDirs], values: { types: listTypes, draft, link: links = [], table, column: columns = [] } } = parseArgs({
   allowPositionals: true,
-  options: { types: { type: "boolean" }, draft: { type: "string" }, link: { type: "string", multiple: true } },
+  options: {
+    types: { type: "boolean" }, draft: { type: "string" }, link: { type: "string", multiple: true },
+    table: { type: "string" }, column: { type: "string", multiple: true },
+  },
 });
 if (!appDir) {
   console.error("usage: node scripts/frappe-read.mjs <app checkout> [other checkouts whose DocTypes links may point to] [--types]");
-  console.error("       node scripts/frappe-read.mjs <ERPNext or HRMS checkout> --draft <DocType> [--link '<Target DocType>=<namespace.object>']");
+  console.error("       node scripts/frappe-read.mjs <ERPNext or HRMS checkout> --draft <DocType> [--link '<DocType>=<namespace.object>'] [--table <field> --column <child field>]");
   process.exit(2);
 }
 
@@ -55,7 +58,35 @@ function rejectDraft(message) {
   process.exit(1);
 }
 
-function objectDraft(dir, name, bindings, namespace) {
+function fieldNeedsReview(field) {
+  const hasDefault = field.default != null && field.default !== "";
+  return field.length || hasDefault || field.fetch_from || field.read_only || field.hidden || field.permlevel ||
+    field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key]);
+}
+
+function draftFields(name, declarations, bindings, display, tableField) {
+  const fieldNames = Object.fromEntries(declarations.map(({ fieldname }) => [fieldname, fieldname.replaceAll("_", "")]));
+  const platformNames = Object.values(fieldNames);
+  if (new Set(platformNames).size !== declarations.length || platformNames.some((key) => !/^[a-z][a-z0-9]*$/.test(key))) {
+    rejectDraft(`${name} has invalid or overlapping Platform field names after removing underscores`);
+  }
+  const data = declarations.filter((field) => field !== tableField);
+  const fields = data.map((field) => {
+    const isLink = field.fieldtype === "Link";
+    if (!["Data", "Text Editor", "Link"].includes(field.fieldtype) || (!isLink && field.options) || fieldNeedsReview(field)) {
+      rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported draft fields`);
+    }
+    const ref = isLink ? bindings.get(field.options) : undefined;
+    if (isLink && !ref) rejectDraft(`${name}.${field.fieldname} needs --link '${field.options}=<namespace.object>'`);
+    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display, ref };
+  });
+  const constraints = data.filter((field) => field.unique).map(({ fieldname, label }) => ({
+    name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
+  }));
+  return { fieldNames, fields, constraints };
+}
+
+function objectDraft(dir, name, bindings, namespace, tableName, columns) {
   const get = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", timeout: 5000 });
   const version = get("rev-parse", "HEAD").trim();
   const project = get("show", `${version}:pyproject.toml`);
@@ -64,51 +95,87 @@ function objectDraft(dir, name, bindings, namespace) {
   if (!get("show", `${version}:license.txt`).includes("Version 3, 29 June 2007")) {
     rejectDraft("The selected revision does not declare the expected GPL version");
   }
-  const matches = docTypes(join(dir, app)).filter(({ body }) => body.name === name);
-  if (matches.length !== 1) rejectDraft(`Expected one DocType named ${JSON.stringify(name)}, found ${matches.length}`);
-  const { path, body } = matches[0];
-  const sourcePath = relative(dir, path).split(sep).join("/");
-  if (get("show", `${version}:${sourcePath}`) !== readFileSync(path, "utf8")) {
-    rejectDraft("The DocType has local changes. Select a committed revision for its source record");
-  }
+  const definitions = docTypes(join(dir, app));
+  const committedType = (sourceName) => {
+    const matches = definitions.filter(({ body }) => body.name === sourceName);
+    if (matches.length !== 1) rejectDraft(`Expected one DocType named ${JSON.stringify(sourceName)}, found ${matches.length}`);
+    const { path, body } = matches[0];
+    const sourcePath = relative(dir, path).split(sep).join("/");
+    if (get("show", `${version}:${sourcePath}`) !== readFileSync(path, "utf8")) {
+      rejectDraft(`${sourceName} has local changes. Select a committed revision for its source record`);
+    }
+    return { path: sourcePath, body };
+  };
+  const { path, body } = committedType(name);
   const display = /^field:([a-z][a-z0-9_]*)$/.exec(body.autoname ?? "")?.[1];
   if (!display || body.istable || body.issingle || body.is_submittable || body.is_tree || body.is_virtual ||
-      body.actions?.length || body.states?.length || body.links?.length) {
+      body.actions?.length || body.states?.length || (tableName === undefined && body.links?.length)) {
     rejectDraft(`${name} must be a plain DocType named from one field`);
   }
   const declarations = body.fields.filter((field) => !layout.has(field.fieldtype));
   if (!declarations.some((field) => field.fieldname === display && field.fieldtype === "Data" && field.reqd && field.unique)) {
     rejectDraft(`${name}.${display} must be required and unique text`);
   }
-  const fieldNames = Object.fromEntries(declarations.map(({ fieldname }) => [fieldname, fieldname.replaceAll("_", "")]));
-  const platformNames = Object.values(fieldNames);
-  if (new Set(platformNames).size !== declarations.length || platformNames.some((key) => !/^[a-z][a-z0-9]*$/.test(key))) {
-    rejectDraft(`${name} has invalid or overlapping Platform field names after removing underscores`);
+  const tableField = tableName === undefined ? undefined : declarations.find((field) => field.fieldname === tableName);
+  if (tableName !== undefined && (tableField?.fieldtype !== "Table" || fieldNeedsReview(tableField) || tableField.unique)) {
+    rejectDraft(`${name}.${tableName} must be a plain Table field`);
   }
-  const fields = declarations.map((field) => {
-    const isLink = field.fieldtype === "Link";
-    const hasDefault = field.default != null && field.default !== "";
-    if (!["Data", "Text Editor", "Link"].includes(field.fieldtype) || (!isLink && field.options) || field.length || hasDefault || field.fetch_from || field.read_only ||
-        field.hidden || field.permlevel || field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key])) {
-      rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported draft fields`);
-    }
-    const ref = isLink ? bindings.get(field.options) : undefined;
-    if (isLink && !ref) rejectDraft(`${name}.${field.fieldname} needs --link '${field.options}=<namespace.object>'`);
-    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display, ref };
-  });
-  const constraints = declarations.filter((field) => field.unique).map(({ fieldname, label }) => ({
-    name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
-  }));
-  return {
+  const { fieldNames, fields, constraints } = draftFields(name, declarations, bindings, display, tableField);
+  const result = {
     source: { ecosystem: "frappe", app, version, license: "GPL-3.0", relation: "derived" },
-    path: sourcePath,
+    path,
     fieldNames,
     object: { title: name, namespace, display: fieldNames[display], fields, constraints },
   };
+  if (!tableField) return result;
+
+  const parentType = bindings.get(name);
+  const childType = bindings.get(tableField.options);
+  if (!parentType || !childType || parentType === childType) {
+    rejectDraft(`${name}.${tableName} needs --link bindings to distinct types for ${name} and ${tableField.options}`);
+  }
+  const child = committedType(tableField.options);
+  if (!child.body.istable) rejectDraft(`${tableField.options} must be a child DocType`);
+  const childFields = child.body.fields.filter((field) => !layout.has(field.fieldtype));
+  const selected = childFields.filter((field) => columns.includes(field.fieldname));
+  if (selected.length !== columns.length) rejectDraft(`Choose existing, distinct --column fields of ${child.body.name}`);
+  const row = draftFields(child.body.name, selected, bindings);
+  if (row.fields.some(({ name }) => name === "parent" || name === "idx")) {
+    rejectDraft(`${child.body.name} columns overlap the generated parent or idx field`);
+  }
+  const set = fieldNames[tableName];
+  result.object.name = parentType.split(".")[1];
+  result.object.sets = [
+    { name: set, from: set, object: childType, direction: "inverse", order: [{ expr: { kind: "integer", ref: "idx" } }], limit: 200 },
+  ];
+  if (body.links?.length) {
+    result.omittedNavigationLinks = body.links.map(({ link_doctype, link_fieldname }) => ({ docType: link_doctype, field: link_fieldname }));
+  }
+  result.table = {
+    path: child.path,
+    required: Boolean(tableField.reqd),
+    fieldNames: { parent: "parent", idx: "idx", ...row.fieldNames },
+    omittedFields: childFields.filter((field) => !selected.includes(field)).map((field) => field.fieldname),
+    object: {
+      name: childType.split(".")[1], title: child.body.name, namespace,
+      fields: [
+        { name: "parent", title: name, type: "reference", ref: parentType, inverse: set, required: true },
+        { name: "idx", title: "Row number", type: "integer", required: true },
+        ...row.fields,
+      ],
+      constraints: [
+        { name: "rowposition", kind: "unique", fields: ["parent", "idx"], message: "This row number is already used in the table." },
+        { name: "positiverow", kind: "expression", fields: ["idx"], expr: "idx > 0", message: "Row number must be positive." },
+        ...row.constraints,
+      ],
+    },
+  };
+  return result;
 }
 
 if (draft !== undefined) {
   if (!draft || listTypes || knownDirs.length) rejectDraft("Choose one checkout and one DocType for --draft");
+  if (Boolean(table) !== Boolean(columns.length) || table === "") rejectDraft("Use --table with one or more --column fields");
   const bindings = new Map();
   let namespace;
   for (const binding of links) {
@@ -120,10 +187,10 @@ if (draft !== undefined) {
     namespace = scope;
     bindings.set(docType, ref);
   }
-  writeFileSync(1, JSON.stringify(objectDraft(appDir, draft, bindings, namespace), null, 2) + "\n");
+  writeFileSync(1, JSON.stringify(objectDraft(appDir, draft, bindings, namespace, table, columns), null, 2) + "\n");
   process.exit(0);
 }
-if (links.length) rejectDraft("--link requires --draft");
+if (links.length || table !== undefined || columns.length) rejectDraft("--link, --table and --column require --draft");
 
 function behaviourLines(path) {
   if (!existsSync(path)) return 0;
