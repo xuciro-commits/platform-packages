@@ -3,13 +3,13 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import { basename, dirname, join, relative, sep } from "node:path";
 import { parseArgs } from "node:util";
 
-const { positionals: [appDir, ...knownDirs], values: { types: listTypes, draft } } = parseArgs({
+const { positionals: [appDir, ...knownDirs], values: { types: listTypes, draft, link: links = [] } } = parseArgs({
   allowPositionals: true,
-  options: { types: { type: "boolean" }, draft: { type: "string" } },
+  options: { types: { type: "boolean" }, draft: { type: "string" }, link: { type: "string", multiple: true } },
 });
 if (!appDir) {
   console.error("usage: node scripts/frappe-read.mjs <app checkout> [other checkouts whose DocTypes links may point to] [--types]");
-  console.error("       node scripts/frappe-read.mjs <ERPNext or HRMS checkout> --draft <DocType>");
+  console.error("       node scripts/frappe-read.mjs <ERPNext or HRMS checkout> --draft <DocType> [--link '<Target DocType>=<namespace.object>']");
   process.exit(2);
 }
 
@@ -55,7 +55,7 @@ function rejectDraft(message) {
   process.exit(1);
 }
 
-function objectDraft(dir, name) {
+function objectDraft(dir, name, bindings, namespace) {
   const get = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", timeout: 5000 });
   const version = get("rev-parse", "HEAD").trim();
   const project = get("show", `${version}:pyproject.toml`);
@@ -77,8 +77,8 @@ function objectDraft(dir, name) {
     rejectDraft(`${name} must be a plain DocType named from one field`);
   }
   const declarations = body.fields.filter((field) => !layout.has(field.fieldtype));
-  if (!declarations.some((field) => field.fieldname === display && field.reqd && field.unique)) {
-    rejectDraft(`${name}.${display} must be required and unique`);
+  if (!declarations.some((field) => field.fieldname === display && field.fieldtype === "Data" && field.reqd && field.unique)) {
+    rejectDraft(`${name}.${display} must be required and unique text`);
   }
   const fieldNames = Object.fromEntries(declarations.map(({ fieldname }) => [fieldname, fieldname.replaceAll("_", "")]));
   const platformNames = Object.values(fieldNames);
@@ -86,12 +86,15 @@ function objectDraft(dir, name) {
     rejectDraft(`${name} has invalid or overlapping Platform field names after removing underscores`);
   }
   const fields = declarations.map((field) => {
+    const isLink = field.fieldtype === "Link";
     const hasDefault = field.default != null && field.default !== "";
-    if (field.fieldtype !== "Data" || field.options || field.length || hasDefault || field.fetch_from || field.read_only ||
+    if (!["Data", "Text Editor", "Link"].includes(field.fieldtype) || (!isLink && field.options) || field.length || hasDefault || field.fetch_from || field.read_only ||
         field.hidden || field.permlevel || field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key])) {
-      rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported plain text fields`);
+      rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported draft fields`);
     }
-    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display };
+    const ref = isLink ? bindings.get(field.options) : undefined;
+    if (isLink && !ref) rejectDraft(`${name}.${field.fieldname} needs --link '${field.options}=<namespace.object>'`);
+    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display, ref };
   });
   const constraints = declarations.filter((field) => field.unique).map(({ fieldname, label }) => ({
     name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
@@ -100,15 +103,27 @@ function objectDraft(dir, name) {
     source: { ecosystem: "frappe", app, version, license: "GPL-3.0", relation: "derived" },
     path: sourcePath,
     fieldNames,
-    object: { title: name, display: fieldNames[display], fields, constraints },
+    object: { title: name, namespace, display: fieldNames[display], fields, constraints },
   };
 }
 
 if (draft !== undefined) {
   if (!draft || listTypes || knownDirs.length) rejectDraft("Choose one checkout and one DocType for --draft");
-  writeFileSync(1, JSON.stringify(objectDraft(appDir, draft), null, 2) + "\n");
+  const bindings = new Map();
+  let namespace;
+  for (const binding of links) {
+    const match = /^([^=]+)=(([a-z][a-z0-9]*)\.[a-z][a-z0-9]*)$/.exec(binding);
+    if (!match) rejectDraft("Use --link '<Target DocType>=<namespace.object>'");
+    const [, docType, ref, scope] = match;
+    if (bindings.has(docType)) rejectDraft(`Duplicate --link binding for ${docType}`);
+    if (namespace && namespace !== scope) rejectDraft("All --link targets must use one namespace");
+    namespace = scope;
+    bindings.set(docType, ref);
+  }
+  writeFileSync(1, JSON.stringify(objectDraft(appDir, draft, bindings, namespace), null, 2) + "\n");
   process.exit(0);
 }
+if (links.length) rejectDraft("--link requires --draft");
 
 function behaviourLines(path) {
   if (!existsSync(path)) return 0;

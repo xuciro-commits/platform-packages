@@ -86,8 +86,10 @@ view:                         # 列表的默认样子：table、board（按 lane
 
 ### ERPNext 与 HRMS 的本地结构草稿
 
-`node scripts/frappe-read.mjs <应用检出目录> --draft <DocType 名>` 从固定 Git 提交取来源，只为用必填唯一文本命名的平面字典生成草稿。
+`node scripts/frappe-read.mjs <应用检出目录> --draft <DocType 名>` 从固定 Git 提交取来源，为用必填唯一文本命名的平面对象生成草稿。
 草稿保留文本字段、必填和唯一性。它按 Platform 字段规则去掉下划线，返回 `fieldNames` 对照，规范化后重名会报错。
+`Text Editor` 的字段定义落为 `longtext`。用 `--link '目标 DocType=namespace.object'` 显式绑定 `Link` 的目标对象。每个目标必须有绑定。
+各绑定使用同一个命名空间，该命名空间也写入草稿。把目标对象和引用对象放进同一包，`pkg check` 会在试装时核对目标定义。
 `source` 记录提交和许可，`path` 记录来源定义位置。把它们与原许可留在独立的包目录，用 `object` 补包的对象名、角色和应用入口，再用 `pkg check` 安装试跑。
 Frappe 的记录命名、权限和行为由包作者另行处理。转换内容沿用来源许可，在官方包库之外保存。参见[来源应用](sources.md)。
 
