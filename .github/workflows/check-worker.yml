@@ -1,0 +1,108 @@
+name: check worker
+run-name: check ${{ inputs.target }} ${{ inputs.request || inputs.sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        required: true
+        type: choice
+        options: [local, cloud]
+      sha:
+        required: true
+        type: string
+      request:
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+      sha:
+        required: true
+        type: string
+      request:
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  packages:
+    if: ${{ inputs.target == 'cloud' || (inputs.target == 'local' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+    runs-on: ${{ fromJSON(inputs.target == 'local' && '["self-hosted","macOS","ARM64","platform-packages"]' || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.target == 'local' && 'main' || inputs.sha }}
+          persist-credentials: false
+
+      - name: Verify exact source and trusted local history
+        env:
+          EXPECTED_SHA: ${{ inputs.sha }}
+          TARGET: ${{ inputs.target }}
+        shell: bash
+        run: |
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [ "$TARGET" = local ]; then
+            git merge-base --is-ancestor "$EXPECTED_SHA" HEAD
+            git checkout --detach "$EXPECTED_SHA"
+          fi
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+
+      - name: Read platform.lock
+        id: lock
+        run: |
+          pin=$(tr -d '[:space:]' < platform.lock)
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          if [[ $pin =~ ^[0-9a-f]{40}$ ]]; then echo "commit=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check out the pinned platform commit
+        if: steps.lock.outputs.commit == '1'
+        uses: actions/checkout@v4
+        with:
+          repository: xuciro-commits/platform
+          ref: ${{ steps.lock.outputs.pin }}
+          path: .platform
+
+      - name: Set up Go for the pinned platform commit
+        if: steps.lock.outputs.commit == '1'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: .platform/capabilities/server/go.mod
+          cache: ${{ runner.environment != 'self-hosted' }}
+          cache-dependency-path: .platform/capabilities/server/go.sum
+
+      - name: Get pkg from the pinned platform release or commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/install-pkg.sh "$RUNNER_TEMP/pkg"
+
+      - name: Test runner routing
+        run: node --test scripts/runner-routing.test.mjs
+
+      - name: Layout, CHANGELOG and version order
+        run: node scripts/packages.mjs layout
+
+      - name: Download the latest release of every package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/packages.mjs download
+
+      - name: Validate, check the lock and compare with the released version
+        run: |
+          if compgen -G "packages/*/package.yaml" > /dev/null; then "$RUNNER_TEMP/pkg" check -packages packages; fi
+          "$RUNNER_TEMP/pkg" check templates/app
+
+      - name: Review the upgrade from the released version and the version bump
+        run: if compgen -G "packages/*/package.yaml" > /dev/null; then "$RUNNER_TEMP/pkg" diff -packages packages; fi
+
+      - name: catalog.json matches the sources
+        run: node scripts/packages.mjs catalog --check --pkg="$RUNNER_TEMP/pkg"
+
+      - name: Builds are reproducible
+        run: node scripts/packages.mjs reproducible --pkg="$RUNNER_TEMP/pkg"
