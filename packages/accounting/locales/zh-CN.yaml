@@ -267,5 +267,7 @@
   "quantity": "数量",
   "warehouse": "仓库",
   "Journal balance": "凭证发生额汇总",
-  "General ledger entry requires one non-zero debit or credit matching its signed net amount.": "总账分录须填写单边非零借方或贷方且与带符号净额一致。"
+  "General ledger entry requires one non-zero debit or credit matching its signed net amount.": "总账分录须填写单边非零借方或贷方且与带符号净额一致。",
+  "Getting started with accounting": "财务管理入门",
+  "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book).": "**仅限演示工作区。** 先检查[会计科目表](/accounting/accounting.account)、[会计期间](/accounting/accounting.period)及[过账规则](/accounting/accounting.postingrule)。再打开[记账凭证](/accounting/accounting.journal)，创建虚构草稿和[凭证明细](/accounting/accounting.entryline)。不要在正式工作区过账演示凭证。查看[总账分录](/accounting/accounting.journalline)和[账簿对账](/accounting/accounting.book)。"
 }

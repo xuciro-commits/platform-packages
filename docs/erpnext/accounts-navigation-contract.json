@@ -559,11 +559,7 @@
     {
       "title": "Overview",
       "pages": [
-        "accounting.home",
         "accounting.account",
-        "accounting.sales_invoice",
-        "accounting.purchase_invoice",
-        "accounting.payment_entry",
         "accounting.journal"
       ]
     },
@@ -571,70 +567,50 @@
       "title": "Reports",
       "pages": [
         "accounting.journalline",
-        "accounting.book",
-        "accounting.trial_balance_for_party",
-        "accounting.profit_and_loss",
-        "accounting.balance_sheet",
-        "accounting.cash_flow",
-        "accounting.consolidated_report",
-        "accounting.profitability_analysis",
-        "accounting.accounts_receivable",
-        "accounting.accounts_payable"
-      ]
-    },
-    {
-      "title": "Banking",
-      "pages": [
-        "accounting.banking",
-        "accounting.bank_account",
-        "accounting.bank_clearance"
-      ]
-    },
-    {
-      "title": "Taxes",
-      "pages": [
-        "accounting.sales_tax_template",
-        "accounting.purchase_tax_template",
-        "accounting.item_tax_template",
-        "accounting.tax_rule",
-        "accounting.tax_withholding_category"
-      ]
-    },
-    {
-      "title": "Budgeting",
-      "pages": [
-        "accounting.budget",
-        "accounting.cost_center_allocation",
-        "accounting.monthly_distribution",
-        "accounting.budget_variance"
+        "accounting.book"
       ]
     },
     {
       "title": "Setup",
       "pages": [
         "accounting.postingrule",
-        "accounting.period",
-        "accounting.company",
-        "accounting.fiscal_year",
-        "accounting.chart_of_cost_centers",
-        "accounting.accounting_dimension",
-        "accounting.account_category",
-        "accounting.financial_report_template",
-        "accounting.mode_of_payment",
-        "accounting.payment_terms_template",
-        "accounting.currency_exchange",
-        "accounting.settings"
+        "accounting.period"
       ]
     },
     {
       "title": "Additional operations",
       "pages": [
         "accounting.entryline"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "getting-started",
+          "title": "Getting started with accounting",
+          "body": "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book)."
+        }
       ]
     }
   ],
   "limitations": [
-    "Flat group projection only; no browser verification.",
-    "Placeholders contain no business operations."
+    "Source coverage retains all pending entries; user navigation exposes only implemented routes.",
+    "Business and browser acceptance remain independent of navigation coverage."
+  ],
+  "navigationMode": "implemented-only",
+  "additionalGroups": [
+    {
+      "title": "Additional operations",
+      "pages": [
+        "accounting.entryline"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "getting-started",
+          "title": "Getting started with accounting",
+          "body": "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book)."
+        }
+      ]
+    }
   ]
 }

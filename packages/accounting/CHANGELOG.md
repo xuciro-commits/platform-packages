@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- Keep unfinished ERP source coverage in the research contract, not in the finance sidebar. Only existing journal, ledger, book, account, period and posting-rule entries are exposed.
+- Add a native getting-started note with links to the real accounting workflow. Dependent demo records are deferred until the pinned host initializes reference data before demo records.
+
 ## 0.2.1
 
 - Remove the duplicate dashboard placeholder. Journal metrics remain available on the accounting dashboard, and the general ledger and trial balance are backed by posted ledger entries.
