@@ -58,10 +58,12 @@ function rejectDraft(message) {
   process.exit(1);
 }
 
-function fieldNeedsReview(field, literalDefault) {
+function fieldNeedsReview(field, literalDefault, precisionDigits) {
   const unsupportedDefault = literalDefault === undefined && field.default != null && field.default !== "";
-  return field.length || unsupportedDefault || field.fetch_from || field.read_only || field.hidden || field.permlevel ||
-    field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key]);
+  const unsupportedPrecision = precisionDigits === undefined && field.precision != null && field.precision !== "";
+  return field.length || unsupportedDefault || unsupportedPrecision || field.non_negative || field.fetch_from ||
+    field.read_only || field.hidden || field.permlevel || field.set_only_once || field.is_virtual ||
+    conditionKeys.some((key) => field[key]);
 }
 
 function draftFields(name, declarations, bindings, display, tableField) {
@@ -71,16 +73,35 @@ function draftFields(name, declarations, bindings, display, tableField) {
     rejectDraft(`${name} has invalid or overlapping Platform field names after removing underscores`);
   }
   const data = declarations.filter((field) => field !== tableField);
+  const precisionConstraints = [];
   const fields = data.map((field) => {
     const isLink = field.fieldtype === "Link";
     let literalDefault;
+    let precisionDigits;
     if (field.fieldtype === "Check") {
       if (field.default !== "0" && field.default !== "1") {
         rejectDraft(`${name}.${field.fieldname} needs a literal Check default of 0 or 1`);
       }
       literalDefault = field.default === "1" ? "true" : "false";
     }
-    if (!["Data", "Text Editor", "Link", "Check"].includes(field.fieldtype) || (!isLink && field.options) || fieldNeedsReview(field, literalDefault)) {
+    if (field.fieldtype === "Float" && field.precision != null && field.precision !== "") {
+      if (!/^[0-9]$/.test(String(field.precision))) {
+        rejectDraft(`${name}.${field.fieldname} needs a literal Float precision from 0 to 9`);
+      }
+      precisionDigits = Number(field.precision);
+      const key = fieldNames[field.fieldname];
+      const valueExpr = field.reqd ? key : `coalesce(${key}, 0.0)`;
+      const message = precisionDigits === 0
+        ? `${field.label} must be a whole number.`
+        : precisionDigits === 1
+          ? `${field.label} allows at most 1 decimal place.`
+          : `${field.label} allows at most ${precisionDigits} decimal places.`;
+      precisionConstraints.push({
+        name: `precision_${key}`, kind: "expression", fields: [key],
+        expr: `round(${valueExpr}, ${precisionDigits}) = ${valueExpr}`, message,
+      });
+    }
+    if (!["Data", "Text Editor", "Link", "Check", "Float"].includes(field.fieldtype) || (!isLink && field.options) || fieldNeedsReview(field, literalDefault, precisionDigits)) {
       rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported draft fields`);
     }
     const ref = isLink ? bindings.get(field.options) : undefined;
@@ -90,9 +111,12 @@ function draftFields(name, declarations, bindings, display, tableField) {
       search: field.fieldname === display, ref, default: literalDefault,
     };
   });
-  const constraints = data.filter((field) => field.unique).map(({ fieldname, label }) => ({
-    name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
-  }));
+  const constraints = [
+    ...data.filter((field) => field.unique).map(({ fieldname, label }) => ({
+      name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
+    })),
+    ...precisionConstraints,
+  ];
   return { fieldNames, fields, constraints };
 }
 
