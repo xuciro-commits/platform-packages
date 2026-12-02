@@ -36,3 +36,19 @@ jobs:
     with:
       target: cloud
       sha: ${{ github.sha }}
+  packages:
+    if: always()
+    needs: [route, untrusted]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require successful package validation
+        env:
+          ROUTE: ${{ needs.route.result }}
+          UNTRUSTED: ${{ needs.untrusted.result }}
+        run: |
+          if [[ "$ROUTE" = success && "$UNTRUSTED" = skipped ]] || [[ "$ROUTE" = skipped && "$UNTRUSTED" = success ]]; then
+            exit 0
+          fi
+          echo "Package validation did not pass: route=$ROUTE cloud=$UNTRUSTED" >&2
+          exit 1
