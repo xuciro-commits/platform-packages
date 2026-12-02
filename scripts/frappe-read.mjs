@@ -1,11 +1,15 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, relative, sep } from "node:path";
+import { parseArgs } from "node:util";
 
-const args = process.argv.slice(2);
-const listTypes = args.includes("--types");
-const [appDir, ...knownDirs] = args.filter((arg) => !arg.startsWith("--"));
+const { positionals: [appDir, ...knownDirs], values: { types: listTypes, draft } } = parseArgs({
+  allowPositionals: true,
+  options: { types: { type: "boolean" }, draft: { type: "string" } },
+});
 if (!appDir) {
   console.error("usage: node scripts/frappe-read.mjs <app checkout> [other checkouts whose DocTypes links may point to] [--types]");
+  console.error("       node scripts/frappe-read.mjs <ERPNext or HRMS checkout> --draft <DocType>");
   process.exit(2);
 }
 
@@ -44,6 +48,66 @@ function docTypes(dir) {
     .filter((path) => path.endsWith(".json") && basename(dirname(dirname(path))) === "doctype" && basename(path, ".json") === basename(dirname(path)))
     .map((path) => ({ path, body: JSON.parse(readFileSync(path, "utf8")) }))
     .filter(({ body }) => body.doctype === "DocType");
+}
+
+function rejectDraft(message) {
+  console.error(`frappe-read: ${message}`);
+  process.exit(1);
+}
+
+function objectDraft(dir, name) {
+  const get = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", timeout: 5000 });
+  const version = get("rev-parse", "HEAD").trim();
+  const project = get("show", `${version}:pyproject.toml`);
+  const app = /^\[project\]\r?\nname\s*=\s*"(erpnext|hrms)"\s*$/m.exec(project)?.[1];
+  if (!app) rejectDraft("Object drafts are available only for ERPNext and HRMS checkouts");
+  if (!get("show", `${version}:license.txt`).includes("Version 3, 29 June 2007")) {
+    rejectDraft("The selected revision does not declare the expected GPL version");
+  }
+  const matches = docTypes(join(dir, app)).filter(({ body }) => body.name === name);
+  if (matches.length !== 1) rejectDraft(`Expected one DocType named ${JSON.stringify(name)}, found ${matches.length}`);
+  const { path, body } = matches[0];
+  const sourcePath = relative(dir, path).split(sep).join("/");
+  if (get("show", `${version}:${sourcePath}`) !== readFileSync(path, "utf8")) {
+    rejectDraft("The DocType has local changes. Select a committed revision for its source record");
+  }
+  const display = /^field:([a-z][a-z0-9_]*)$/.exec(body.autoname ?? "")?.[1];
+  if (!display || body.istable || body.issingle || body.is_submittable || body.is_tree || body.is_virtual ||
+      body.actions?.length || body.states?.length || body.links?.length) {
+    rejectDraft(`${name} must be a plain DocType named from one field`);
+  }
+  const declarations = body.fields.filter((field) => !layout.has(field.fieldtype));
+  if (!declarations.some((field) => field.fieldname === display && field.reqd && field.unique)) {
+    rejectDraft(`${name}.${display} must be required and unique`);
+  }
+  const fieldNames = Object.fromEntries(declarations.map(({ fieldname }) => [fieldname, fieldname.replaceAll("_", "")]));
+  const platformNames = Object.values(fieldNames);
+  if (new Set(platformNames).size !== declarations.length || platformNames.some((key) => !/^[a-z][a-z0-9]*$/.test(key))) {
+    rejectDraft(`${name} has invalid or overlapping Platform field names after removing underscores`);
+  }
+  const fields = declarations.map((field) => {
+    const hasDefault = field.default != null && field.default !== "";
+    if (field.fieldtype !== "Data" || field.options || field.length || hasDefault || field.fetch_from || field.read_only ||
+        field.hidden || field.permlevel || field.set_only_once || field.is_virtual || conditionKeys.some((key) => field[key])) {
+      rejectDraft(`${name}.${field.fieldname} uses ${field.fieldtype} or attributes outside the supported plain text fields`);
+    }
+    return { name: fieldNames[field.fieldname], title: field.label, type: target[field.fieldtype], required: Boolean(field.reqd), search: field.fieldname === display };
+  });
+  const constraints = declarations.filter((field) => field.unique).map(({ fieldname, label }) => ({
+    name: `unique_${fieldNames[fieldname]}`, kind: "unique", fields: [fieldNames[fieldname]], message: `${label} must be unique.`,
+  }));
+  return {
+    source: { ecosystem: "frappe", app, version, license: "GPL-3.0", relation: "derived" },
+    path: sourcePath,
+    fieldNames,
+    object: { title: name, display: fieldNames[display], fields, constraints },
+  };
+}
+
+if (draft !== undefined) {
+  if (!draft || listTypes || knownDirs.length) rejectDraft("Choose one checkout and one DocType for --draft");
+  writeFileSync(1, JSON.stringify(objectDraft(appDir, draft), null, 2) + "\n");
+  process.exit(0);
 }
 
 function behaviourLines(path) {

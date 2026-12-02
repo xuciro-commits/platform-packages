@@ -84,6 +84,13 @@ view:                         # 列表的默认样子：table、board（按 lane
 - 字典（阶段、来源、原因）是带 `records` 的对象：`records` 列出随包安装的参考记录，每条带自己的 `id`。
 - `sets: {deals: {object: crm.deal, limit: 500}}` 是完整写法；集合名默认就是子对象上 `inverse` 的名字。
 
+### ERPNext 与 HRMS 的本地结构草稿
+
+`node scripts/frappe-read.mjs <应用检出目录> --draft <DocType 名>` 从固定 Git 提交取来源，只为用必填唯一文本命名的平面字典生成草稿。
+草稿保留文本字段、必填和唯一性。它按 Platform 字段规则去掉下划线，返回 `fieldNames` 对照，规范化后重名会报错。
+`source` 记录提交和许可，`path` 记录来源定义位置。把它们与原许可留在独立的包目录，用 `object` 补包的对象名、角色和应用入口，再用 `pkg check` 安装试跑。
+Frappe 的记录命名、权限和行为由包作者另行处理。转换内容沿用来源许可，在官方包库之外保存。参见[来源应用](sources.md)。
+
 ## 动作
 
 `objects/<对象>/actions/<动词>.yaml`，动作名取文件名。
