@@ -1,0 +1,130 @@
+{
+  "name": "downtime_entry",
+  "namespace": "manufacturing",
+  "title": "Downtime entry",
+  "plural": "Downtime entries",
+  "icon": "clock",
+  "display": "title",
+  "naming": "DT-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Downtime reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "workstation",
+      "title": "Workstation",
+      "type": "reference",
+      "ref": "manufacturing.workstation",
+      "required": true
+    },
+    {
+      "name": "reason",
+      "title": "Stop reason",
+      "type": "choice",
+      "required": true,
+      "default": "breakdown",
+      "choices": "breakdown:Equipment breakdown,maintenance:Scheduled maintenance,tooling:Tooling changeover,material:Material shortage"
+    },
+    {
+      "name": "occurredon",
+      "title": "Occurred date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "minutes",
+      "title": "Downtime minutes",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "recorded",
+      "title": "Recorded",
+      "tone": "warning"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "confirm",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "dtminutes",
+      "kind": "expression",
+      "fields": [
+        "minutes"
+      ],
+      "expr": "minutes > 0",
+      "message": "Downtime minutes must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "workstation",
+      "reason",
+      "occurredon",
+      "minutes",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "occurredon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "occurredon"
+  }
+}

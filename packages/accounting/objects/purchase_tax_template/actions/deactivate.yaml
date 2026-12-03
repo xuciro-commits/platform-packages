@@ -1,0 +1,19 @@
+{
+  "title": "Deactivate purchase tax template",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "fiscal_year",
+  "namespace": "accounting",
+  "title": "Fiscal year",
+  "plural": "Fiscal years",
+  "icon": "calendar-days",
+  "display": "title",
+  "naming": "FY-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Fiscal year label",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "startdate",
+      "title": "Year start date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "enddate",
+      "title": "Year end date",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "success"
+    },
+    {
+      "name": "closed",
+      "title": "Closed",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "closeyear",
+    "reopenyear"
+  ],
+  "constraints": [
+    {
+      "name": "fytitle",
+      "kind": "unique",
+      "fields": [
+        "book",
+        "title"
+      ],
+      "message": "Fiscal year label must be unique per book."
+    },
+    {
+      "name": "fydates",
+      "kind": "expression",
+      "fields": [
+        "startdate",
+        "enddate"
+      ],
+      "expr": "enddate > startdate",
+      "message": "Fiscal year end date must be after start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "book",
+      "startdate",
+      "enddate",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "startdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

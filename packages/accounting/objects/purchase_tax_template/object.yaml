@@ -1,0 +1,123 @@
+{
+  "name": "purchase_tax_template",
+  "namespace": "accounting",
+  "title": "Purchase tax template",
+  "plural": "Purchase tax templates",
+  "icon": "receipt-percent",
+  "display": "title",
+  "naming": "PTAX-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Tax template name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "taxrate",
+      "title": "Tax rate %",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "taxaccount",
+      "title": "Input tax account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "taxaccount.book = book and taxaccount.nodekind = 'ledger' and taxaccount.state = 'active'",
+    "message": "Purchase tax template requires an active posting tax account in the same book.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "ptaxtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Purchase tax template name must be unique."
+    },
+    {
+      "name": "ptaxrate",
+      "kind": "expression",
+      "fields": [
+        "taxrate"
+      ],
+      "expr": "taxrate >= 0 and taxrate <= 100",
+      "message": "Tax rate percentage must be between 0 and 100."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "book",
+      "taxrate",
+      "taxaccount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

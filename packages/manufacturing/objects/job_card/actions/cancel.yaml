@@ -1,0 +1,20 @@
+{
+  "title": "Cancel job card",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

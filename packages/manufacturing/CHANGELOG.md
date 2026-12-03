@@ -1,14 +1,18 @@
 # Changelog
 
+## 0.2.2
+
+- Add `workstation`, `operation`, `routing` + `routingstep`, `job_card`, and `downtime_entry` shop-floor execution models and state guards.
+- Add `subcontracting_bom`, `subcontracting_order`, and `subcontracting_receipt` external processing workflow optionally connected to `stock.post/1`.
+- Add six native reports (`production_analytics`, `work_order_summary`, `job_card_summary`, `production_planning_report`, `raw_materials_to_be_received`, `items_to_be_delivered`) and remove fourteen placeholder pages.
+
 ## 0.2.1
 
-- Use the existing manufacturing dashboard and link MRP purchasing proposals in Reports.
+- Connect `plannedrequisition.confirm` to `supply.requisition/1#submit` and subtract open confirmed requisitions and purchase orders (`supply.order/1`) during MRP netting.
 
 ## 0.2.0
 
-- Added multi-level `bom` and `bomline` with component usage and scrap rate.
-- Added `workorder`, `workorderline`, and `costentry` with BOM expansion on release, outbound stock/WIP issue costing, and inbound finished-goods receipt valued at issued component costs.
-- Added idempotent `mrprun.execute` backward-scheduling `plannedworkorder` and `plannedrequisition` proposals with full demand/supply provenance and one-click confirmation into `purchasing.requisition` and `manufacturing.workorder`.
+- Implement multi-level `bom` + `bomline`, production `workorder` + `workorderline` + `costentry` with optional `stock.post/1` and `gl.post/1` valuation, and idempotent `mrprun` backward scheduling.
 
 ## 0.1.0
 

@@ -1,0 +1,45 @@
+{
+  "title": "Reverse payment entry",
+  "from": [
+    "posted"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "on",
+      "title": "Reversal date",
+      "type": "date"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "name": "revdr",
+        "when": "coalesce(debitline.title, '') != ''",
+        "kind": "reverse",
+        "target": "$subject.debitline",
+        "set": {
+          "on": "coalesce(input.on, today())"
+        }
+      },
+      {
+        "name": "revcr",
+        "when": "coalesce(creditline.title, '') != ''",
+        "kind": "reverse",
+        "target": "$subject.creditline",
+        "set": {
+          "on": "coalesce(input.on, today())"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'reversed'"
+        }
+      }
+    ]
+  }
+}

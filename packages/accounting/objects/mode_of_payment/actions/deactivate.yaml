@@ -1,0 +1,19 @@
+{
+  "title": "Deactivate payment mode",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Activate workstation",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

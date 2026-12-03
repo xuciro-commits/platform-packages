@@ -1,0 +1,45 @@
+{
+  "title": "Post subcontracting receipt",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "uses": [
+    "stock.post/1#post"
+  ],
+  "transaction": {
+    "guard": "(suborder.state = 'approved' or suborder.state = 'materialssent') and quantity <= suborder.quantity",
+    "message": "Subcontracting receipt requires an approved or issued subcontracting order within ordered quantity.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'posted'",
+          "postingerror": "''"
+        }
+      },
+      {
+        "name": "stockin",
+        "request": "stock.post/1#post",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('SCR-RCV-', id)",
+        "reply": "postreply",
+        "with": {
+          "title": "concat(title, '-RCV')",
+          "material": "suborder.sbom.finisheditem",
+          "warehouse": "warehouse",
+          "quantity": "quantity",
+          "amount": "amount",
+          "on": "receivedon",
+          "sourcetype": "'manufacturing.subcontracting_receipt'",
+          "sourceid": "id"
+        }
+      }
+    ]
+  }
+}

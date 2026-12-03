@@ -35,3 +35,38 @@ steps:
   - {do: manufacturing.plannedworkorder.confirm, on: manufacturing.plannedworkorder/PWO-00001, as: planner1, with: {bom: BOM-FG1, warehouse: MAIN}, expect: {state: confirmed}}
   - {do: manufacturing.workorder.issue, on: manufacturing.workorder/WO-EXIST, as: op1, with: {on: "2026-10-29"}, expect: {state: inprogress}}
   - {do: manufacturing.workorder.complete, on: manufacturing.workorder/WO-EXIST, as: op1, with: {on: "2026-10-31"}, expect: {state: completed, completedqty: 2}}
+
+  # Phase 5: Workstation, Operation, Routing, Job Card, and Downtime Entry
+  - {do: manufacturing.workstation.create, on: manufacturing.workstation/WS-BAD, as: planner1, with: {title: Zero Rate Cell, code: WS-BAD, hourlyrate: 0, capacity: 1}, refused: true}
+  - {do: manufacturing.workstation.create, on: manufacturing.workstation/WS-CNC1, as: planner1, with: {title: CNC Milling Cell 1, code: WS-CNC1, hourlyrate: 120, capacity: 2, plantfloor: Bay-A}, expect: {state: active}}
+  - {do: manufacturing.operation.create, on: manufacturing.operation/OP-MILL, as: planner1, with: {title: Precision Milling, workstation: WS-CNC1, stdminutes: 15}, expect: {state: active}}
+  - {do: manufacturing.routing.create, on: manufacturing.routing/RT-FG1, as: planner1, with: {title: RT-FG1, product: FG-1}, expect: {state: draft}}
+  - {do: manufacturing.routing.activate, on: manufacturing.routing/RT-FG1, as: planner1, refused: true}
+  - {do: manufacturing.routingstep.create, on: manufacturing.routingstep/RS-1, as: planner1, with: {parent: RT-FG1, idx: 1, operation: OP-MILL, workstation: WS-CNC1, timeminutes: 15, notes: Rough and finish milling}}
+  - {do: manufacturing.routing.activate, on: manufacturing.routing/RT-FG1, as: planner1, expect: {state: active, stepcount: 1, totalminutes: 15}}
+
+  - {do: manufacturing.workorder.create, on: manufacturing.workorder/WO-JC1, as: planner1, with: {title: WO-JC1, bom: BOM-FG1, product: FG-1, quantity: 4, warehouse: MAIN, fgwarehouse: MAIN, plannedstart: "2026-11-01", duedate: "2026-11-03"}}
+  - {do: manufacturing.job_card.create, on: manufacturing.job_card/JC-1, as: planner1, with: {title: JC-1, workorder: WO-JC1, operation: OP-MILL, workstation: WS-CNC1, plannedqty: 4, scheduledon: "2026-11-01"}, expect: {state: draft, openqty: 4}}
+  - {do: manufacturing.job_card.start, on: manufacturing.job_card/JC-1, as: op1, refused: true}
+  - {do: manufacturing.workorder.release, on: manufacturing.workorder/WO-JC1, as: planner1, expect: {state: released}}
+  - {do: manufacturing.job_card.start, on: manufacturing.job_card/JC-1, as: op1, expect: {state: inprogress, openqty: 4}}
+  - {do: manufacturing.job_card.completejob, on: manufacturing.job_card/JC-1, as: op1, with: {completedqty: 5, actualminutes: 60}, refused: true}
+  - {do: manufacturing.job_card.completejob, on: manufacturing.job_card/JC-1, as: op1, with: {completedqty: 4, actualminutes: 58}, expect: {state: completed, completedqty: 4, actualminutes: 58, openqty: 0}}
+
+  - {do: manufacturing.downtime_entry.create, on: manufacturing.downtime_entry/DT-1, as: op1, with: {title: DT-1, workstation: WS-CNC1, reason: tooling, occurredon: "2026-11-01", minutes: 25}, expect: {state: draft}}
+  - {do: manufacturing.downtime_entry.confirm, on: manufacturing.downtime_entry/DT-1, as: op1, expect: {state: recorded}}
+
+  # Subcontracting BOM, Order, Material Send, and Receipt Completion
+  - {do: manufacturing.subcontracting_bom.create, on: manufacturing.subcontracting_bom/SBOM-BAD, as: planner1, with: {title: SBOM-BAD, finisheditem: FG-1, rawitem: FG-1, rawqtyperunit: 1, servicecharge: 10}, refused: true}
+  - {do: manufacturing.subcontracting_bom.create, on: manufacturing.subcontracting_bom/SBOM-1, as: planner1, with: {title: SBOM-COAT-1, finisheditem: FG-1, rawitem: SUB-1, rawqtyperunit: 2, servicecharge: 35}, expect: {state: draft}}
+  - {do: manufacturing.subcontracting_bom.activate, on: manufacturing.subcontracting_bom/SBOM-1, as: planner1, expect: {state: active}}
+  - {do: manufacturing.subcontracting_order.create, on: manufacturing.subcontracting_order/SCO-1, as: planner1, with: {title: SCO-1, suppliername: Precision Anodizing Co, sbom: SBOM-1, quantity: 10, warehouse: MAIN, orderedon: "2026-11-01", duedate: "2026-11-05"}, expect: {state: draft, rawrequiredqty: 20, serviceamount: 350}}
+  - {do: manufacturing.subcontracting_order.approve, on: manufacturing.subcontracting_order/SCO-1, as: planner1, refused: true}
+  - {do: manufacturing.subcontracting_order.approve, on: manufacturing.subcontracting_order/SCO-1, expect: {state: approved}}
+  - {do: manufacturing.subcontracting_order.sendmaterials, on: manufacturing.subcontracting_order/SCO-1, as: op1, expect: {state: materialssent}}
+  - {do: manufacturing.subcontracting_receipt.create, on: manufacturing.subcontracting_receipt/SCR-OVER, as: op1, with: {title: SCR-OVER, suborder: SCO-1, quantity: 12, warehouse: MAIN, receivedon: "2026-11-04"}}
+  - {do: manufacturing.subcontracting_receipt.post, on: manufacturing.subcontracting_receipt/SCR-OVER, as: op1, refused: true}
+  - {do: manufacturing.subcontracting_receipt.cancel, on: manufacturing.subcontracting_receipt/SCR-OVER, as: planner1, expect: {state: cancelled}}
+  - {do: manufacturing.subcontracting_receipt.create, on: manufacturing.subcontracting_receipt/SCR-1, as: op1, with: {title: SCR-1, suborder: SCO-1, quantity: 10, warehouse: MAIN, receivedon: "2026-11-04"}, expect: {state: draft, amount: 350}}
+  - {do: manufacturing.subcontracting_receipt.post, on: manufacturing.subcontracting_receipt/SCR-1, as: op1, expect: {state: posted}}
+  - {do: manufacturing.subcontracting_order.completeorder, on: manufacturing.subcontracting_order/SCO-1, as: op1, expect: {state: completed, receivedqty: 10}}

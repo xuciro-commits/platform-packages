@@ -46,3 +46,41 @@ steps:
       expectRows:
         - {account: ACC-1002, "opening:net": 1000, "debit:net": 0, "credit:net": 1000, "closing:net": 0}
         - {account: ACC-3001, "opening:net": -1000, "debit:net": 1000, "credit:net": 0, "closing:net": 0}
+
+  # 5. Phase 6: Seeded PURCHASE_INVOICE rule, Payment Entry, Bank Clearance, Tax, Cost Center & Budget
+  - {do: accounting.journal.create, on: accounting.journal/JV-PINV-1, as: mgr, with: {book: DEFAULT, title: PINV-2026-00001, on: "2026-11-06", rule: PURCHASE_INVOICE, amount: 800, taxamount: 0, inventorydelta: 0, sourcetype: purchasing.purchase_invoice, sourceid: PINV-1}, expect: {state: posted, posteddebit: 800, postedcredit: 800}}
+  - {read: accounting.account/ACC-2201, as: reader1, expect: {creditbalance: 800, netbalance: -800}}
+
+  - {do: accounting.mode_of_payment.create, on: accounting.mode_of_payment/MOP-BANK, as: mgr, with: {title: Corporate Wire, kind: bank, book: DEFAULT, defaultaccount: ACC-1002}, expect: {state: active}}
+  - {do: accounting.payment_terms_template.create, on: accounting.payment_terms_template/PTT-NET30, as: mgr, with: {title: Net 30 Days, duedays: 30, discountpct: 2, discountdays: 10}, expect: {state: active}}
+  - {do: accounting.bank_account.create, on: accounting.bank_account/BA-MAIN, as: mgr, with: {title: ICBC Operating CNY, bankname: ICBC, accountno: "622200019988", book: DEFAULT, glaccount: ACC-1002}, expect: {state: active, currency: CNY}}
+
+  # Closed-period payment entry posting is blocked by closedBeforeRecord on journalline
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-CLOSED, as: clerk1, with: {book: DEFAULT, title: PAY-CLOSED, direction: receive, partyname: Acme Corp, bankaccount: BA-MAIN, counteraccount: ACC-1122, amount: 500, paidon: "2026-10-25"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-CLOSED, as: clerk1, refused: true}
+  - {do: accounting.payment_entry.cancel, on: accounting.payment_entry/PAY-CLOSED, as: clerk1, expect: {state: cancelled}}
+
+  # Open-period customer receipt + bank statement clearance
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-RCV-1, as: clerk1, with: {book: DEFAULT, title: PAY-RCV-1, direction: receive, partyname: Acme Corp, mode: MOP-BANK, bankaccount: BA-MAIN, counteraccount: ACC-1122, amount: 600, paidon: "2026-11-08"}, expect: {state: draft, unreconciledamount: 0}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-RCV-1, as: clerk1, expect: {state: posted, unreconciledamount: 600}}
+  - {do: accounting.bank_clearance.create, on: accounting.bank_clearance/BCL-1, as: clerk1, with: {title: BCL-1, bankaccount: BA-MAIN, payment: PAY-RCV-1, statementdate: "2026-11-09", statementref: STMT-20261109-01}, expect: {state: draft}}
+  - {do: accounting.bank_clearance.reconcile, on: accounting.bank_clearance/BCL-1, as: clerk1, expect: {state: cleared}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-RCV-1, as: clerk1, expect: {state: reconciled, unreconciledamount: 0, clearedcount: 1}}
+
+  # Open-period supplier payment settling ACC-2201 + reversal
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-SUP-1, as: clerk1, with: {book: DEFAULT, title: PAY-SUP-1, direction: pay, partyname: Precision Metals, mode: MOP-BANK, bankaccount: BA-MAIN, counteraccount: ACC-2201, amount: 800, paidon: "2026-11-10"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-SUP-1, as: clerk1, expect: {state: posted}}
+  - {read: accounting.account/ACC-2201, as: reader1, expect: {netbalance: 0}}
+  - {do: accounting.payment_entry.voidpayment, on: accounting.payment_entry/PAY-SUP-1, as: clerk1, with: {on: "2026-11-12"}, expect: {state: reversed}}
+  - {read: accounting.book/DEFAULT, as: reader1, expect: {trialbalancediff: 0, reconciliationdiff: 0}}
+
+  # Tax templates, currency exchange, fiscal year, cost center & budget approval
+  - {do: accounting.sales_tax_template.create, on: accounting.sales_tax_template/STAX-13, as: mgr, with: {title: VAT Output 13%, book: DEFAULT, taxrate: 13, taxaccount: ACC-2221}, expect: {state: active}}
+  - {do: accounting.purchase_tax_template.create, on: accounting.purchase_tax_template/PTAX-13, as: mgr, with: {title: VAT Input 13%, book: DEFAULT, taxrate: 13, taxaccount: ACC-2222}, expect: {state: active}}
+  - {do: accounting.currency_exchange.create, on: accounting.currency_exchange/FX-BAD, as: mgr, with: {title: FX-BAD, fromcurrency: CNY, tocurrency: CNY, effectiveon: "2026-11-01", rate: 1}, refused: true}
+  - {do: accounting.currency_exchange.create, on: accounting.currency_exchange/FX-USD-CNY, as: mgr, with: {title: USD-CNY-202611, fromcurrency: USD, tocurrency: CNY, effectiveon: "2026-11-01", rate: 7.18}}
+  - {do: accounting.fiscal_year.create, on: accounting.fiscal_year/FY-2026, as: mgr, with: {title: "2026", book: DEFAULT, startdate: "2026-01-01", enddate: "2026-12-31"}, expect: {state: open}}
+  - {do: accounting.chart_of_cost_centers.create, on: accounting.chart_of_cost_centers/CC-MFG, as: mgr, with: {title: Manufacturing Operations, code: CC-100, book: DEFAULT, nodekind: ledger}, expect: {state: active}}
+  - {do: accounting.budget.create, on: accounting.budget/BDG-1, as: clerk1, with: {title: BDG-2026-MFG, book: DEFAULT, fiscalyear: FY-2026, costcenter: CC-MFG, expenseaccount: ACC-6601, budgetamount: 50000}, expect: {state: draft, variance: 50000}}
+  - {do: accounting.budget.approve, on: accounting.budget/BDG-1, as: clerk1, refused: true}
+  - {do: accounting.budget.approve, on: accounting.budget/BDG-1, as: mgr, expect: {state: approved}}

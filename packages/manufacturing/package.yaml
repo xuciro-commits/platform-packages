@@ -1,5 +1,5 @@
 id: manufacturing
-version: 0.2.1
+version: 0.2.2
 title: Manufacturing
 namespace: manufacturing
 description: Multi-level bills of materials, production work orders with component issue costing and finished-goods receipt valuation, and idempotent MRP backward scheduling with demand/supply provenance.

@@ -1,0 +1,176 @@
+{
+  "name": "job_card",
+  "namespace": "manufacturing",
+  "title": "Job card",
+  "plural": "Job cards",
+  "icon": "clipboard-document-check",
+  "display": "title",
+  "naming": "JC-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Job card number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "workorder",
+      "title": "Work order",
+      "type": "reference",
+      "ref": "manufacturing.workorder",
+      "required": true
+    },
+    {
+      "name": "operation",
+      "title": "Operation",
+      "type": "reference",
+      "ref": "manufacturing.operation",
+      "required": true
+    },
+    {
+      "name": "workstation",
+      "title": "Workstation",
+      "type": "reference",
+      "ref": "manufacturing.workstation",
+      "required": true
+    },
+    {
+      "name": "plannedqty",
+      "title": "Planned quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "completedqty",
+      "title": "Completed quantity",
+      "type": "decimal",
+      "readOnly": true,
+      "default": "0"
+    },
+    {
+      "name": "actualminutes",
+      "title": "Actual minutes",
+      "type": "decimal",
+      "readOnly": true,
+      "default": "0"
+    },
+    {
+      "name": "openqty",
+      "title": "Open quantity",
+      "type": "decimal",
+      "live": "if(state != 'completed' and state != 'cancelled', plannedqty - coalesce(completedqty, 0), 0)"
+    },
+    {
+      "name": "scheduledon",
+      "title": "Scheduled date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "inprogress",
+      "title": "In progress",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "start",
+    "completejob",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "jcqty",
+      "kind": "expression",
+      "fields": [
+        "plannedqty"
+      ],
+      "expr": "plannedqty > 0",
+      "message": "Job card planned quantity must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "workorder",
+      "operation",
+      "workstation",
+      "plannedqty",
+      "completedqty",
+      "actualminutes",
+      "openqty",
+      "scheduledon",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "scheduledon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "scheduledon",
+    "reports": [
+      {
+        "name": "job_card_summary",
+        "title": "Job card summary",
+        "group": "workstation",
+        "subGroup": "state",
+        "measure": "sum:plannedqty",
+        "dates": "scheduledon"
+      }
+    ]
+  }
+}

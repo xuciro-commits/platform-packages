@@ -14,3 +14,5 @@ records:
   - {id: ACC-6301, book: DEFAULT, code: "6301", title: Inventory Adjustment Gain, rootkind: income, nodekind: ledger, parent: GRP-INC, inventorycontrol: false}
   - {id: ACC-6401, book: DEFAULT, code: "6401", title: Cost of Goods Sold, rootkind: expense, nodekind: ledger, parent: GRP-EXP, inventorycontrol: false}
   - {id: ACC-6601, book: DEFAULT, code: "6601", title: Inventory Variance Expense, rootkind: expense, nodekind: ledger, parent: GRP-EXP, inventorycontrol: false}
+  - {id: ACC-2201, book: DEFAULT, code: "2201", title: Accounts Payable, rootkind: liability, nodekind: ledger, parent: GRP-LIAB, inventorycontrol: false}
+  - {id: ACC-2222, book: DEFAULT, code: "2222", title: Input Tax Receivable, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: false}

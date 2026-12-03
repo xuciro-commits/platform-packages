@@ -1,0 +1,44 @@
+{
+  "title": "Send subcontracting materials",
+  "from": [
+    "approved"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "uses": [
+    "stock.post/1#post"
+  ],
+  "transaction": {
+    "guard": "rawrequiredqty > 0",
+    "message": "Required raw material quantity must be positive.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'materialssent'",
+          "postingerror": "''"
+        }
+      },
+      {
+        "name": "stockout",
+        "request": "stock.post/1#post",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('SCO-ISS-', id)",
+        "reply": "sendreply",
+        "with": {
+          "title": "concat(title, '-ISS')",
+          "material": "sbom.rawitem",
+          "warehouse": "warehouse",
+          "quantity": "0 - rawrequiredqty",
+          "on": "orderedon",
+          "sourcetype": "'manufacturing.subcontracting_order'",
+          "sourceid": "id"
+        }
+      }
+    ]
+  }
+}

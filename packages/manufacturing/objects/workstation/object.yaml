@@ -1,0 +1,135 @@
+{
+  "name": "workstation",
+  "namespace": "manufacturing",
+  "title": "Workstation",
+  "plural": "Workstations",
+  "icon": "cpu-chip",
+  "display": "title",
+  "naming": "WS-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Workstation name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "code",
+      "title": "Workstation code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "hourlyrate",
+      "title": "Hourly rate",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "capacity",
+      "title": "Parallel capacity",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "plantfloor",
+      "title": "Shop floor zone",
+      "type": "text"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "wscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Workstation code must be unique."
+    },
+    {
+      "name": "wsrate",
+      "kind": "expression",
+      "fields": [
+        "hourlyrate"
+      ],
+      "expr": "hourlyrate > 0",
+      "message": "Workstation hourly rate must be positive."
+    },
+    {
+      "name": "wscapacity",
+      "kind": "expression",
+      "fields": [
+        "capacity"
+      ],
+      "expr": "capacity > 0",
+      "message": "Workstation parallel capacity must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "code",
+      "title",
+      "hourlyrate",
+      "capacity",
+      "plantfloor",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

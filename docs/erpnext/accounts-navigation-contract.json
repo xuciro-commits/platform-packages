@@ -75,10 +75,10 @@
       "sourceTarget": "Payment Entry",
       "target": "accounting.payment_entry",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer receipts and supplier disbursements post balanced general ledger entries and track unreconciled cash."
     },
     {
       "reference": "Journal Entry",
@@ -141,24 +141,24 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Profit and Loss Statement",
-      "target": "accounting.profit_and_loss",
+      "target": "accounting.account--profit_and_loss",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes account net balances by account class and parent group."
     },
     {
       "reference": "Balance Sheet",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Balance Sheet",
-      "target": "accounting.balance_sheet",
+      "target": "accounting.account--balance_sheet",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes asset, liability and equity balances by account class and parent group."
     },
     {
       "reference": "Cash Flow",
@@ -247,10 +247,10 @@
       "sourceTarget": "Bank Account",
       "target": "accounting.bank_account",
       "group": "Banking",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains bank accounts linked to active asset general-ledger posting accounts."
     },
     {
       "reference": "Bank Clearance",
@@ -259,10 +259,10 @@
       "sourceTarget": "Bank Clearance",
       "target": "accounting.bank_clearance",
       "group": "Banking",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Reconciles posted payment entries against bank statement dates and references."
     },
     {
       "reference": "Taxes",
@@ -279,10 +279,10 @@
       "sourceTarget": "Sales Taxes and Charges Template",
       "target": "accounting.sales_tax_template",
       "group": "Taxes",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains output tax rate templates linked to ledger accounts."
     },
     {
       "reference": "Purchase Tax Template",
@@ -291,10 +291,10 @@
       "sourceTarget": "Purchase Taxes and Charges Template",
       "target": "accounting.purchase_tax_template",
       "group": "Taxes",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains input tax rate templates linked to ledger accounts."
     },
     {
       "reference": "Item Tax Template",
@@ -347,10 +347,10 @@
       "sourceTarget": "Budget",
       "target": "accounting.budget",
       "group": "Budgeting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Controls expense budgets per open fiscal year, leaf cost center and expense account."
     },
     {
       "reference": "Cost Center Allocation",
@@ -381,12 +381,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Budget Variance Report",
-      "target": "accounting.budget_variance",
+      "target": "accounting.budget--budget_variance",
       "group": "Budgeting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes remaining budget variance by cost center and expense account."
     },
     {
       "reference": "Setup",
@@ -415,10 +415,10 @@
       "sourceTarget": "Fiscal Year",
       "target": "accounting.fiscal_year",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains annual fiscal year boundaries and open/closed state."
     },
     {
       "reference": "Chart of Cost Centers",
@@ -427,10 +427,10 @@
       "sourceTarget": "Cost Center",
       "target": "accounting.chart_of_cost_centers",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains group and leaf cost centers per accounting book."
     },
     {
       "reference": "Accounting Dimension",
@@ -475,10 +475,10 @@
       "sourceTarget": "Mode of Payment",
       "target": "accounting.mode_of_payment",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains settlement channels and default GL accounts."
     },
     {
       "reference": "Payment Terms Template",
@@ -487,10 +487,10 @@
       "sourceTarget": "Payment Terms Template",
       "target": "accounting.payment_terms_template",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains net due days and early payment discount windows."
     },
     {
       "reference": "Currency Exchange",
@@ -499,10 +499,10 @@
       "sourceTarget": "Currency Exchange",
       "target": "accounting.currency_exchange",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains dated foreign currency exchange rates."
     },
     {
       "reference": "Settings",
@@ -559,10 +559,7 @@
     {
       "title": "Overview",
       "pages": [
-        "accounting.home",
         "accounting.account",
-        "accounting.sales_invoice",
-        "accounting.purchase_invoice",
         "accounting.payment_entry",
         "accounting.journal"
       ]
@@ -571,21 +568,12 @@
       "title": "Reports",
       "pages": [
         "accounting.journalline",
-        "accounting.book",
-        "accounting.trial_balance_for_party",
-        "accounting.profit_and_loss",
-        "accounting.balance_sheet",
-        "accounting.cash_flow",
-        "accounting.consolidated_report",
-        "accounting.profitability_analysis",
-        "accounting.accounts_receivable",
-        "accounting.accounts_payable"
+        "accounting.book"
       ]
     },
     {
       "title": "Banking",
       "pages": [
-        "accounting.banking",
         "accounting.bank_account",
         "accounting.bank_clearance"
       ]
@@ -594,19 +582,13 @@
       "title": "Taxes",
       "pages": [
         "accounting.sales_tax_template",
-        "accounting.purchase_tax_template",
-        "accounting.item_tax_template",
-        "accounting.tax_rule",
-        "accounting.tax_withholding_category"
+        "accounting.purchase_tax_template"
       ]
     },
     {
       "title": "Budgeting",
       "pages": [
-        "accounting.budget",
-        "accounting.cost_center_allocation",
-        "accounting.monthly_distribution",
-        "accounting.budget_variance"
+        "accounting.budget"
       ]
     },
     {
@@ -614,16 +596,11 @@
       "pages": [
         "accounting.postingrule",
         "accounting.period",
-        "accounting.company",
         "accounting.fiscal_year",
         "accounting.chart_of_cost_centers",
-        "accounting.accounting_dimension",
-        "accounting.account_category",
-        "accounting.financial_report_template",
         "accounting.mode_of_payment",
         "accounting.payment_terms_template",
-        "accounting.currency_exchange",
-        "accounting.settings"
+        "accounting.currency_exchange"
       ]
     },
     {
@@ -636,5 +613,6 @@
   "limitations": [
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

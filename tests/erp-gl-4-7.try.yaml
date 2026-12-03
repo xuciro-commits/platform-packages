@@ -58,7 +58,7 @@ steps:
   - {do: purchasing.receiptline.create, on: purchasing.receiptline/RL-102, as: buyer, with: {receipt: RCV-102, material: IMA, warehouse: MAIN, quantity: 4, unitprice: 50}}
   - {do: purchasing.receipt.post, on: purchasing.receipt/RCV-102, as: buyer, expect: {state: posted, total: 200}}
   - {read: accounting.book/DEFAULT, as: reader, expect: {subledgervalue: 400, glinventorybalance: 200, reconciliationdiff: 200, inflightdelta: 200, inflightcount: 1}}
-  - {read: accounting.journal.inflight/chg-3783-gl.post-1#post-GL-RCV-RCV-102, as: reader, expect: {state: held, rule: PURCHASE_RECEIPT, amount: 200, inventorydelta: 200, sourcetype: purchasing.receipt, sourceid: RCV-102}}
+  - {read: accounting.journal.inflight/chg-3769-gl.post-1#post-GL-RCV-RCV-102, as: reader, expect: {state: held, rule: PURCHASE_RECEIPT, amount: 200, inventorydelta: 200, sourcetype: purchasing.receipt, sourceid: RCV-102}}
   - {do: accounting.period.closeperiod, on: accounting.period/2026-10, as: mgr, refused: true, reason: "Cannot close period 2026-10: Subledger inventory reconciliation difference or undelivered vouchers remain (drafts=0, reconciliation=200, inflight=1, trial_balance=0)."}
   - {do: platform.protocol.bind, on: platform.protocol/gl.post/1, with: {provider: build, paused: false}}
   - {read: accounting.journal/GL-RCV-RCV-102, as: reader, expect: {state: posted, posteddebit: 200, postedcredit: 200}}
@@ -93,4 +93,13 @@ steps:
   # Reversal in open period 2026-11 succeeds while preserving 2026-10 facts
   - {do: purchasing.receipt.void, on: purchasing.receipt/RCV-102, as: mgr, with: {on: "2026-11-05"}, expect: {state: reversed}}
   - {read: accounting.journal/GL-RCV-RCV-102, as: reader, expect: {state: reversed}}
+  - {read: accounting.book/DEFAULT, as: reader, expect: {subledgervalue: 200, glinventorybalance: 200, reconciliationdiff: 0, trialbalancediff: 0}}
+
+  # 5. Purchase Invoice against RCV-101 clears ACC-2202 (GRNI) into ACC-2201 (Accounts Payable) via PURCHASE_INVOICE rule
+  - {do: purchasing.purchase_invoice.create, on: purchasing.purchase_invoice/PINV-101, as: buyer, with: {title: PINV-101, supplier: SUP1, receipt: RCV-101, postedon: "2026-11-10", duedate: "2026-12-10", currency: CNY}}
+  - {do: purchasing.invoiceline.create, on: purchasing.invoiceline/PIL-101, as: buyer, with: {invoice: PINV-101, material: IMA, quantity: 10, unitprice: 50, taxrate: 0}}
+  - {do: purchasing.purchase_invoice.post, on: purchasing.purchase_invoice/PINV-101, as: buyer, expect: {state: posted, payableamount: 500, openpayable: 500}}
+  - {read: accounting.journal/GL-PINV-PINV-101, as: reader, expect: {state: posted, rule: PURCHASE_INVOICE, posteddebit: 500, postedcredit: 500, sourcetype: purchasing.purchase_invoice, sourceid: PINV-101}}
+  - {read: accounting.account/ACC-2202, as: reader, expect: {netbalance: 0}}
+  - {read: accounting.account/ACC-2201, as: reader, expect: {netbalance: -500}}
   - {read: accounting.book/DEFAULT, as: reader, expect: {subledgervalue: 200, glinventorybalance: 200, reconciliationdiff: 0, trialbalancediff: 0}}

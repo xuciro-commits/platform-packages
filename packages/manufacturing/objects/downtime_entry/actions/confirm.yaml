@@ -1,0 +1,23 @@
+{
+  "title": "Confirm downtime",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "workstation.state = 'active'",
+    "message": "Recording downtime requires an active workstation.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'recorded'"
+        }
+      }
+    ]
+  }
+}

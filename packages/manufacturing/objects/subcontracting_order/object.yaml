@@ -1,0 +1,249 @@
+{
+  "name": "subcontracting_order",
+  "namespace": "manufacturing",
+  "title": "Subcontracting order",
+  "plural": "Subcontracting orders",
+  "icon": "truck",
+  "display": "title",
+  "naming": "SCO-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Subcontracting order number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "suppliername",
+      "title": "Subcontractor",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "sbom",
+      "title": "Subcontracting BOM",
+      "type": "reference",
+      "ref": "manufacturing.subcontracting_bom",
+      "required": true
+    },
+    {
+      "name": "finisheditem",
+      "title": "Finished item",
+      "type": "reference",
+      "ref": "item.master",
+      "readOnly": true,
+      "from": "sbom.finisheditem"
+    },
+    {
+      "name": "rawitem",
+      "title": "Supplied raw material",
+      "type": "reference",
+      "ref": "item.master",
+      "readOnly": true,
+      "from": "sbom.rawitem"
+    },
+    {
+      "name": "rawqtyperunit",
+      "title": "Raw material per finished unit",
+      "type": "decimal",
+      "readOnly": true,
+      "from": "sbom.rawqtyperunit"
+    },
+    {
+      "name": "servicecharge",
+      "title": "Service charge per unit",
+      "type": "decimal",
+      "readOnly": true,
+      "from": "sbom.servicecharge"
+    },
+    {
+      "name": "quantity",
+      "title": "Ordered quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "receivedqty",
+      "title": "Received quantity",
+      "type": "decimal",
+      "live": "round(sum(receipts, if(item.state = 'posted', coalesce(item.quantity, 0), 0)), 4)"
+    },
+    {
+      "name": "rawrequiredqty",
+      "title": "Required raw quantity",
+      "type": "decimal",
+      "formula": "round(quantity * coalesce(rawqtyperunit, 0), 4)"
+    },
+    {
+      "name": "serviceamount",
+      "title": "Total service fee",
+      "type": "decimal",
+      "formula": "round(quantity * coalesce(servicecharge, 0), 2)"
+    },
+    {
+      "name": "warehouse",
+      "title": "Material warehouse",
+      "type": "text",
+      "required": true,
+      "default": "MAIN"
+    },
+    {
+      "name": "orderedon",
+      "title": "Order date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "duedate",
+      "title": "Due date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "postingerror",
+      "title": "Posting refusal",
+      "type": "text",
+      "readOnly": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "approved",
+      "title": "Approved",
+      "tone": "info"
+    },
+    {
+      "name": "materialssent",
+      "title": "Materials sent",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "approve",
+    "sendmaterials",
+    "sendreply",
+    "cancel",
+    "completeorder"
+  ],
+  "constraints": [
+    {
+      "name": "scoqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "Subcontracting ordered quantity must be positive."
+    },
+    {
+      "name": "scodates",
+      "kind": "expression",
+      "fields": [
+        "orderedon",
+        "duedate"
+      ],
+      "expr": "duedate >= orderedon",
+      "message": "Subcontracting due date cannot precede order date."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "suppliername",
+      "sbom",
+      "finisheditem",
+      "rawitem",
+      "quantity",
+      "rawrequiredqty",
+      "serviceamount",
+      "warehouse",
+      "duedate",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "duedate",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "duedate",
+    "reports": [
+      {
+        "name": "raw_materials_to_be_received",
+        "title": "Raw materials to be received",
+        "group": "rawitem",
+        "subGroup": "state",
+        "measure": "sum:rawrequiredqty",
+        "dates": "duedate"
+      },
+      {
+        "name": "items_to_be_delivered",
+        "title": "Items to be delivered",
+        "group": "finisheditem",
+        "subGroup": "state",
+        "measure": "sum:quantity",
+        "dates": "duedate"
+      }
+    ]
+  },
+  "sets": {
+    "receipts": {
+      "object": "manufacturing.subcontracting_receipt",
+      "limit": 200
+    }
+  }
+}

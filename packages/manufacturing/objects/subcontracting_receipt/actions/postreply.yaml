@@ -1,0 +1,36 @@
+{
+  "title": "Subcontracting receipt reply",
+  "confirmationOnly": true,
+  "from": [
+    "posted"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "outcome",
+      "title": "Outcome",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "reason",
+      "title": "Refusal reason",
+      "type": "text"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "when": "input.outcome != 'accepted'",
+        "target": "$subject",
+        "set": {
+          "postingerror": "coalesce(input.reason, 'Subcontracting receipt refused')"
+        }
+      }
+    ]
+  }
+}

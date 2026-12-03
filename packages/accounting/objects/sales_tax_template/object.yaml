@@ -1,0 +1,123 @@
+{
+  "name": "sales_tax_template",
+  "namespace": "accounting",
+  "title": "Sales tax template",
+  "plural": "Sales tax templates",
+  "icon": "receipt-percent",
+  "display": "title",
+  "naming": "STAX-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Tax template name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "taxrate",
+      "title": "Tax rate %",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "taxaccount",
+      "title": "Output tax account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "taxaccount.book = book and taxaccount.nodekind = 'ledger' and taxaccount.state = 'active'",
+    "message": "Sales tax template requires an active posting tax account in the same book.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "staxtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Sales tax template name must be unique."
+    },
+    {
+      "name": "staxrate",
+      "kind": "expression",
+      "fields": [
+        "taxrate"
+      ],
+      "expr": "taxrate >= 0 and taxrate <= 100",
+      "message": "Tax rate percentage must be between 0 and 100."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "book",
+      "taxrate",
+      "taxaccount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Deactivate bank account",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

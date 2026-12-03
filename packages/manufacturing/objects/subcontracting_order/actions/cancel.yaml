@@ -1,0 +1,20 @@
+{
+  "title": "Cancel subcontracting order",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

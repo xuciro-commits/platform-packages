@@ -1,0 +1,21 @@
+{
+  "title": "Activate bank account",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "glaccount.state = 'active'",
+    "message": "Activating a bank account requires an active linked GL account.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

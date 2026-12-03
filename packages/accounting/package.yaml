@@ -1,5 +1,5 @@
 id: accounting
-version: 0.2.1
+version: 0.2.2
 title: Accounting
 namespace: accounting
 description: General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.

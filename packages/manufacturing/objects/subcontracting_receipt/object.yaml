@@ -1,0 +1,168 @@
+{
+  "name": "subcontracting_receipt",
+  "namespace": "manufacturing",
+  "title": "Subcontracting receipt",
+  "plural": "Subcontracting receipts",
+  "icon": "clipboard-document-list",
+  "display": "title",
+  "naming": "SCR-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Subcontracting receipt number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "suborder",
+      "title": "Subcontracting order",
+      "type": "reference",
+      "ref": "manufacturing.subcontracting_order",
+      "required": true,
+      "inverse": "receipts"
+    },
+    {
+      "name": "suppliername",
+      "title": "Subcontractor",
+      "type": "text",
+      "readOnly": true,
+      "from": "suborder.suppliername"
+    },
+    {
+      "name": "finisheditem",
+      "title": "Finished item",
+      "type": "reference",
+      "ref": "item.master",
+      "readOnly": true,
+      "from": "suborder.sbom.finisheditem"
+    },
+    {
+      "name": "servicecharge",
+      "title": "Service charge per unit",
+      "type": "decimal",
+      "readOnly": true,
+      "from": "suborder.servicecharge"
+    },
+    {
+      "name": "quantity",
+      "title": "Received quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "amount",
+      "title": "Service valuation",
+      "type": "decimal",
+      "formula": "round(quantity * coalesce(servicecharge, 0), 2)"
+    },
+    {
+      "name": "warehouse",
+      "title": "Receipt warehouse",
+      "type": "text",
+      "required": true,
+      "default": "MAIN"
+    },
+    {
+      "name": "receivedon",
+      "title": "Receipt date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "postingerror",
+      "title": "Posting refusal",
+      "type": "text",
+      "readOnly": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "post",
+    "postreply",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "scrqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "Subcontracting receipt quantity must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "suborder",
+      "suppliername",
+      "finisheditem",
+      "quantity",
+      "amount",
+      "warehouse",
+      "receivedon",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "receivedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "receivedon"
+  }
+}

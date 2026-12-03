@@ -1,0 +1,114 @@
+{
+  "name": "bank_clearance",
+  "namespace": "accounting",
+  "title": "Bank clearance",
+  "plural": "Bank clearances",
+  "icon": "shield-check",
+  "display": "title",
+  "naming": "BCL-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Clearance reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "bankaccount",
+      "title": "Bank account",
+      "type": "reference",
+      "ref": "accounting.bank_account",
+      "required": true
+    },
+    {
+      "name": "payment",
+      "title": "Payment entry",
+      "type": "reference",
+      "ref": "accounting.payment_entry",
+      "required": true,
+      "inverse": "clearances"
+    },
+    {
+      "name": "statementdate",
+      "title": "Statement date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "statementref",
+      "title": "Bank statement reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "cleared",
+      "title": "Cleared",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "reconcile",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "statementdate",
+      "title",
+      "bankaccount",
+      "payment",
+      "statementref",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "statementdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "statementdate"
+  }
+}

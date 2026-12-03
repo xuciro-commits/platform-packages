@@ -1,0 +1,132 @@
+{
+  "name": "payment_terms_template",
+  "namespace": "accounting",
+  "title": "Payment terms template",
+  "plural": "Payment terms templates",
+  "icon": "document-text",
+  "display": "title",
+  "naming": "PTT-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Terms template name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "duedays",
+      "title": "Net due days",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "discountpct",
+      "title": "Early payment discount %",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "discountdays",
+      "title": "Discount window days",
+      "type": "integer",
+      "default": "0"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "ptttitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Payment terms template name must be unique."
+    },
+    {
+      "name": "pttduedays",
+      "kind": "expression",
+      "fields": [
+        "duedays"
+      ],
+      "expr": "duedays >= 0",
+      "message": "Net due days cannot be negative."
+    },
+    {
+      "name": "pttdiscpct",
+      "kind": "expression",
+      "fields": [
+        "discountpct"
+      ],
+      "expr": "coalesce(discountpct, 0) >= 0 and coalesce(discountpct, 0) <= 100",
+      "message": "Early payment discount percentage must be between 0 and 100."
+    },
+    {
+      "name": "pttdiscdays",
+      "kind": "expression",
+      "fields": [
+        "discountdays",
+        "duedays"
+      ],
+      "expr": "coalesce(discountdays, 0) >= 0 and coalesce(discountdays, 0) <= duedays",
+      "message": "Discount window days must be within net due days."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "duedays",
+      "discountpct",
+      "discountdays",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

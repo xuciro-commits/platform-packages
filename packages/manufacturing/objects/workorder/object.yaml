@@ -54,4 +54,8 @@ view:
   lanes: ""
   filters: []
   search: ""
+  dates: duedate
+  reports:
+    - {name: production_analytics, title: Production analytics, group: product, subGroup: state, measure: "sum:completedqty", dates: duedate}
+    - {name: work_order_summary, title: Work order summary, group: state, subGroup: warehouse, measure: "sum:quantity", dates: plannedstart}
   print: {title: Work order, fields: [title, product, unit, quantity, completedqty, warehouse, fgwarehouse, plannedstart, duedate, totalcost, state]}

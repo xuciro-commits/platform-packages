@@ -1,0 +1,131 @@
+{
+  "name": "bank_account",
+  "namespace": "accounting",
+  "title": "Bank account",
+  "plural": "Bank accounts",
+  "icon": "building-library",
+  "display": "title",
+  "naming": "BA-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Bank account title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "bankname",
+      "title": "Bank institution",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "accountno",
+      "title": "Bank account number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "glaccount",
+      "title": "Linked GL asset account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    },
+    {
+      "name": "currency",
+      "title": "Currency",
+      "type": "choice",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR",
+      "readOnly": true,
+      "from": "book.currency"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "glaccount.book = book and glaccount.rootkind = 'asset' and glaccount.nodekind = 'ledger' and glaccount.state = 'active'",
+    "message": "Bank account must link to an active asset posting account in the same book.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "bankaccno",
+      "kind": "unique",
+      "fields": [
+        "accountno"
+      ],
+      "message": "Bank account number must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "bankname",
+      "accountno",
+      "book",
+      "glaccount",
+      "currency",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "Post payment entry",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "bankaccount.state = 'active' and bankaccount.book = book and bankaccount.glaccount.state = 'active' and counteraccount.state = 'active' and counteraccount.nodekind = 'ledger' and counteraccount.book = book and bankaccount.glaccount != counteraccount",
+    "message": "Payment posting requires an active bank account and distinct active counterparty ledger account in the same book.",
+    "steps": [
+      {
+        "name": "jv",
+        "target": "accounting.journal",
+        "set": {
+          "book": "book",
+          "title": "title",
+          "on": "paidon",
+          "amount": "amount",
+          "sourcetype": "'accounting.payment_entry'",
+          "sourceid": "id",
+          "state": "'posted'"
+        }
+      },
+      {
+        "name": "rcvdr",
+        "when": "direction = 'receive'",
+        "target": "accounting.journalline",
+        "set": {
+          "title": "title",
+          "book": "book",
+          "journal": "step.jv",
+          "account": "bankaccount.glaccount",
+          "debit": "round(amount, 2)",
+          "credit": 0,
+          "net": "round(amount, 2)",
+          "on": "paidon",
+          "sourcetype": "'accounting.payment_entry'",
+          "sourceid": "id"
+        }
+      },
+      {
+        "name": "rcvcr",
+        "when": "direction = 'receive'",
+        "target": "accounting.journalline",
+        "set": {
+          "title": "title",
+          "book": "book",
+          "journal": "step.jv",
+          "account": "counteraccount",
+          "debit": 0,
+          "credit": "round(amount, 2)",
+          "net": "0 - round(amount, 2)",
+          "on": "paidon",
+          "sourcetype": "'accounting.payment_entry'",
+          "sourceid": "id"
+        }
+      },
+      {
+        "name": "paydr",
+        "when": "direction = 'pay'",
+        "target": "accounting.journalline",
+        "set": {
+          "title": "title",
+          "book": "book",
+          "journal": "step.jv",
+          "account": "counteraccount",
+          "debit": "round(amount, 2)",
+          "credit": 0,
+          "net": "round(amount, 2)",
+          "on": "paidon",
+          "sourcetype": "'accounting.payment_entry'",
+          "sourceid": "id"
+        }
+      },
+      {
+        "name": "paycr",
+        "when": "direction = 'pay'",
+        "target": "accounting.journalline",
+        "set": {
+          "title": "title",
+          "book": "book",
+          "journal": "step.jv",
+          "account": "bankaccount.glaccount",
+          "debit": 0,
+          "credit": "round(amount, 2)",
+          "net": "0 - round(amount, 2)",
+          "on": "paidon",
+          "sourcetype": "'accounting.payment_entry'",
+          "sourceid": "id"
+        }
+      },
+      {
+        "when": "direction = 'receive'",
+        "target": "$subject",
+        "set": {
+          "state": "'posted'",
+          "voucher": "step.jv",
+          "debitline": "step.rcvdr",
+          "creditline": "step.rcvcr"
+        }
+      },
+      {
+        "when": "direction = 'pay'",
+        "target": "$subject",
+        "set": {
+          "state": "'posted'",
+          "voucher": "step.jv",
+          "debitline": "step.paydr",
+          "creditline": "step.paycr"
+        }
+      }
+    ]
+  }
+}

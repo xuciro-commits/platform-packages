@@ -1,0 +1,116 @@
+{
+  "name": "mode_of_payment",
+  "namespace": "accounting",
+  "title": "Mode of payment",
+  "plural": "Modes of payment",
+  "icon": "credit-card",
+  "display": "title",
+  "naming": "MOP-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Payment mode name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "kind",
+      "title": "Channel type",
+      "type": "choice",
+      "required": true,
+      "default": "bank",
+      "choices": "bank:Bank transfer,cash:Cash,wire:Wire settlement"
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "defaultaccount",
+      "title": "Default GL account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "defaultaccount.book = book and defaultaccount.nodekind = 'ledger' and defaultaccount.state = 'active'",
+    "message": "Mode of payment requires an active posting account in the same book.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "moptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Payment mode name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "kind",
+      "book",
+      "defaultaccount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

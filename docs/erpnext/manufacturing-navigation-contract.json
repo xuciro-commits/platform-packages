@@ -75,10 +75,10 @@
       "sourceTarget": "Job Card",
       "target": "manufacturing.job_card",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Shop-floor job cards track planned, completed and open quantities per workstation and operation."
     },
     {
       "reference": "Stock Entry",
@@ -105,48 +105,48 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Production Analytics",
-      "target": "manufacturing.production_analytics",
+      "target": "manufacturing.workorder--production_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Groups completed quantities by product and work-order state."
     },
     {
       "reference": "Work Order Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Work Order Summary",
-      "target": "manufacturing.work_order_summary",
+      "target": "manufacturing.workorder--work_order_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes planned work-order quantities by state and warehouse."
     },
     {
       "reference": "Job Card Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Job Card Summary",
-      "target": "manufacturing.job_card_summary",
+      "target": "manufacturing.job_card--job_card_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes scheduled job-card quantities by workstation and state."
     },
     {
       "reference": "Production Planning Report",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Production Planning Report",
-      "target": "manufacturing.production_planning_report",
+      "target": "manufacturing.plannedworkorder--production_planning_report",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes MRP planned work-order quantities by manufactured item and state."
     },
     {
       "reference": "Material Requirements Planning Report",
@@ -175,10 +175,10 @@
       "sourceTarget": "Subcontracting Order",
       "target": "manufacturing.subcontracting_order",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Tracks external subcontracting orders, raw material dispatch and service fees."
     },
     {
       "reference": "Subcontracting Receipt",
@@ -187,10 +187,10 @@
       "sourceTarget": "Subcontracting Receipt",
       "target": "manufacturing.subcontracting_receipt",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Posts subcontracted finished-goods receipts and optional inbound stock valuation."
     },
     {
       "reference": "Subcontracting BOM",
@@ -199,10 +199,10 @@
       "sourceTarget": "Subcontracting BOM",
       "target": "manufacturing.subcontracting_bom",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maps finished subcontracted items to supplied raw materials and service charges."
     },
     {
       "reference": "Subcontracting Inward Order",
@@ -233,24 +233,24 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Subcontracted Raw Materials To Be Received",
-      "target": "manufacturing.raw_materials_to_be_received",
+      "target": "manufacturing.subcontracting_order--raw_materials_to_be_received",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes required raw materials on subcontracting orders by item and state."
     },
     {
       "reference": "Items To Be Delivered",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Subcontracted Items To Be Delivered",
-      "target": "manufacturing.items_to_be_delivered",
+      "target": "manufacturing.subcontracting_order--items_to_be_delivered",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes subcontracted finished items by item and order state."
     },
     {
       "reference": "Tools",
@@ -303,10 +303,10 @@
       "sourceTarget": "Downtime Entry",
       "target": "manufacturing.downtime_entry",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Records confirmed shop-floor equipment downtime reasons and minutes."
     },
     {
       "reference": "Setup",
@@ -323,10 +323,10 @@
       "sourceTarget": "Workstation",
       "target": "manufacturing.workstation",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains shop-floor workstations, hourly rates and parallel capacity."
     },
     {
       "reference": "Operation",
@@ -335,10 +335,10 @@
       "sourceTarget": "Operation",
       "target": "manufacturing.operation",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains standard shop-floor operations and cycle minutes."
     },
     {
       "reference": "Routing",
@@ -347,10 +347,10 @@
       "sourceTarget": "Routing",
       "target": "manufacturing.routing",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains multi-step manufacturing routings and total cycle minutes."
     },
     {
       "reference": "Plant Floor",
@@ -380,28 +380,23 @@
   "additional": [
     "manufacturing.bomline",
     "manufacturing.workorderline",
-    "manufacturing.costentry"
+    "manufacturing.costentry",
+    "manufacturing.routingstep"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "manufacturing.home",
         "manufacturing.bom",
         "manufacturing.mrprun",
         "manufacturing.workorder",
         "manufacturing.job_card",
-        "manufacturing.stock_entry",
         "manufacturing.plannedworkorder"
       ]
     },
     {
       "title": "Reports",
       "pages": [
-        "manufacturing.production_analytics",
-        "manufacturing.work_order_summary",
-        "manufacturing.job_card_summary",
-        "manufacturing.production_planning_report",
         "manufacturing.plannedrequisition"
       ]
     },
@@ -410,19 +405,12 @@
       "pages": [
         "manufacturing.subcontracting_order",
         "manufacturing.subcontracting_receipt",
-        "manufacturing.subcontracting_bom",
-        "manufacturing.subcontracting_inward_order",
-        "manufacturing.inward_order_summary",
-        "manufacturing.raw_materials_to_be_received",
-        "manufacturing.items_to_be_delivered"
+        "manufacturing.subcontracting_bom"
       ]
     },
     {
       "title": "Tools",
       "pages": [
-        "manufacturing.bom_creator",
-        "manufacturing.bom_update_tool",
-        "manufacturing.bom_comparison_tool",
         "manufacturing.downtime_entry"
       ]
     },
@@ -431,9 +419,7 @@
       "pages": [
         "manufacturing.workstation",
         "manufacturing.operation",
-        "manufacturing.routing",
-        "manufacturing.plant_floor",
-        "manufacturing.settings"
+        "manufacturing.routing"
       ]
     },
     {
@@ -441,7 +427,8 @@
       "pages": [
         "manufacturing.bomline",
         "manufacturing.workorderline",
-        "manufacturing.costentry"
+        "manufacturing.costentry",
+        "manufacturing.routingstep"
       ]
     }
   ],
@@ -460,5 +447,6 @@
       "browserVerified": false,
       "note": "The existing list shows MRP work-order proposals and their demand provenance."
     }
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }
