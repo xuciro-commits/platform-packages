@@ -59,3 +59,8 @@ PL-017：源侧栏与真实制品逐项导航验收，保留来源顺序、组�
 ## PL-024 十条编译期防呆铁律与上游结构防失真锚定
 
 扩展 scripts/package-scaffold.mjs：补齐状态与字段纯小写字母数字约束、89 个平台图标白名单与保留动作名（含 reverse）、存储公式跨引用拦截（须经 from 快照或 live 计算）、跨对象写 state/readOnly 拦截（须经 inverse 集合与 live 汇总驱动）共 10 条编译期门禁；新增 inspect 命令与 sourceAnchor 对账器，从固定上游提交秒级提取 DocType 结构指纹（可提交单据生命周期、树形层级自引用、明细子表显式映射或延期声明、控制器方法与权限角色），在不复制上游代码的前提下防止业务建模失真。49/49 单测通过。
+
+### PL-025 — 导航契约分级确权（workspace / platform-native）与视图版本默认守卫
+- **问题**：上游 ERPNext 侧边栏包含模块工作区首页（`[Workspace] Home`）及平台内核级管理入口（`Users`、`Role Permissions`、`Data Import` 等），旧契约将其混入业务 `pending` 占位计数；同时批量对象生成在省略 `view.version` 时会触发运行时安装冲突。
+- **修正**：在 `scripts/package-navigation.mjs` 与 `scripts/package-scaffold.mjs` 中新增 `workspace`（校验存在应用原生 `dashboard`）和 `platform-native`（强制记录架构边界原因且禁止暴露占位页）两类契约边界模式，并在 `package-scaffold.mjs` 中为 `view` 自动补齐 `version: 1` 默认结构。
+- **验证**：`scripts/package-navigation.test.mjs` 新增边界单测通过，全仓 50 项脚本单测与 11 份导航契约全部通过，留档 `pending` 条目从 103 项收敛至 48 项。

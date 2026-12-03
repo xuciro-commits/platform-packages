@@ -184,36 +184,57 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Maintenance Schedule",
-      "target": "crm.erp_maintenance_schedule",
+      "target": "maintenance_schedules",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Post-sale maintenance schedules live in the helpdesk package.",
+      "title": "Maintenance schedules",
+      "body": "[Open Helpdesk maintenance schedules](/helpdesk/helpdesk.erp_maintenance_schedule)",
+      "destination": {
+        "package": "helpdesk",
+        "app": "helpdesk",
+        "page": "helpdesk.erp_maintenance_schedule"
+      }
     },
     {
       "reference": "Maintenance Visit",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Maintenance Visit",
-      "target": "crm.erp_maintenance_visit",
+      "target": "maintenance_visits",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Post-sale maintenance visits live in the helpdesk package.",
+      "title": "Maintenance visits",
+      "body": "[Open Helpdesk maintenance visits](/helpdesk/helpdesk.erp_maintenance_visit)",
+      "destination": {
+        "package": "helpdesk",
+        "app": "helpdesk",
+        "page": "helpdesk.erp_maintenance_visit"
+      }
     },
     {
       "reference": "Warranty Claim",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Warranty Claim",
-      "target": "crm.erp_warranty_claim",
+      "target": "warranty_claims",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer warranty claims live in the helpdesk package.",
+      "title": "Warranty claims",
+      "body": "[Open Helpdesk warranty claims](/helpdesk/helpdesk.erp_warranty_claim)",
+      "destination": {
+        "package": "helpdesk",
+        "app": "helpdesk",
+        "page": "helpdesk.erp_warranty_claim"
+      }
     },
     {
       "reference": "Sales Pipeline",
@@ -352,12 +373,19 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Customer Group",
-      "target": "crm.erp_customer_group",
+      "target": "customer_groups",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer group master data lives in the sales package.",
+      "title": "Customer groups",
+      "body": "[Open Sales customer groups](/sales/sales.customer_group)",
+      "destination": {
+        "package": "sales",
+        "app": "sales",
+        "page": "sales.customer_group"
+      }
     },
     {
       "reference": "Contact",
@@ -388,12 +416,19 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Sales Person",
-      "target": "crm.erp_sales_person",
+      "target": "sales_persons",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Sales person hierarchy lives in the sales package.",
+      "title": "Sales persons",
+      "body": "[Open Sales persons](/sales/sales.sales_person)",
+      "destination": {
+        "package": "sales",
+        "app": "sales",
+        "page": "sales.sales_person"
+      }
     },
     {
       "reference": "Sales Stage",
@@ -525,6 +560,30 @@
       ]
     },
     {
+      "title": "Maintenance",
+      "pages": [],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "maintenance_schedules",
+          "title": "Maintenance schedules",
+          "body": "[Open Helpdesk maintenance schedules](/helpdesk/helpdesk.erp_maintenance_schedule)"
+        },
+        {
+          "kind": "note",
+          "id": "maintenance_visits",
+          "title": "Maintenance visits",
+          "body": "[Open Helpdesk maintenance visits](/helpdesk/helpdesk.erp_maintenance_visit)"
+        },
+        {
+          "kind": "note",
+          "id": "warranty_claims",
+          "title": "Warranty claims",
+          "body": "[Open Helpdesk warranty claims](/helpdesk/helpdesk.erp_warranty_claim)"
+        }
+      ]
+    },
+    {
       "title": "Sales Pipeline",
       "pages": [
         "crm.erp_contract",
@@ -545,6 +604,20 @@
         "crm.erp_prospect",
         "crm.erp_sales_stage",
         "crm.erp_lead_source"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "customer_groups",
+          "title": "Customer groups",
+          "body": "[Open Sales customer groups](/sales/sales.customer_group)"
+        },
+        {
+          "kind": "note",
+          "id": "sales_persons",
+          "title": "Sales persons",
+          "body": "[Open Sales persons](/sales/sales.sales_person)"
+        }
       ],
       "roles": [
         "salesmanager"

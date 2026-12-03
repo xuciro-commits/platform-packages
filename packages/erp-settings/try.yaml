@@ -1,0 +1,65 @@
+{
+  "roles": {
+    "erpsettings": "admin"
+  },
+  "members": {
+    "admin1": {
+      "roles": {
+        "erpsettings": "admin"
+      }
+    },
+    "reader1": {
+      "roles": {
+        "erpsettings": "reader"
+      }
+    }
+  },
+  "steps": [
+    {
+      "do": "erpsettings.global_defaults.create",
+      "on": "erpsettings.global_defaults/GDEF-MAIN",
+      "as": "reader1",
+      "with": {
+        "code": "MAIN",
+        "title": "Primary Tenant Defaults"
+      },
+      "refused": true
+    },
+    {
+      "do": "erpsettings.global_defaults.create",
+      "on": "erpsettings.global_defaults/GDEF-MAIN",
+      "as": "admin1",
+      "with": {
+        "code": "MAIN",
+        "title": "Primary Tenant Defaults",
+        "defaultcurrency": "CNY",
+        "defaultcountry": "CN",
+        "currentfiscalyear": "2026",
+        "distanceunit": "km"
+      },
+      "expect": {
+        "state": "active",
+        "defaultcurrency": "CNY",
+        "currentfiscalyear": "2026"
+      }
+    },
+    {
+      "do": "erpsettings.global_defaults.create",
+      "on": "erpsettings.global_defaults/GDEF-DUP",
+      "as": "admin1",
+      "with": {
+        "code": "MAIN",
+        "title": "Duplicate Profile"
+      },
+      "refused": true
+    },
+    {
+      "read": "erpsettings.global_defaults/GDEF-MAIN",
+      "as": "reader1",
+      "expect": {
+        "title": "Primary Tenant Defaults",
+        "distanceunit": "km"
+      }
+    }
+  ]
+}

@@ -304,7 +304,7 @@ export function buildContractGroups(contract) {
   const supplemental = contract.supplemental ?? [];
   const groups = [{ title: 'Overview', pages: [] }];
   let group = groups[0];
-  const virtualEntry = (e) => e.implementation === 'dashboard' || e.implementation === 'report';
+  const virtualEntry = (e) => e.implementation === 'dashboard' || e.implementation === 'report' || e.implementation === 'workspace' || e.implementation === 'platform-native';
   const noteEntry = (e) => ({ kind: 'note', id: e.target, title: e.title, body: e.body });
 
   for (const e of entries) {

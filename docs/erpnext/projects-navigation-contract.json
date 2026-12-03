@@ -14,10 +14,10 @@
       "sourceTarget": "Projects",
       "target": "projects.erp_home",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "workspace",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Mapped to native application dashboard."
     },
     {
       "reference": "Dashboard",

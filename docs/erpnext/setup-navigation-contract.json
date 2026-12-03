@@ -15,22 +15,29 @@
       "sourceTarget": "Home",
       "target": "erpsettings.home",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "workspace",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Mapped to native ERP configuration dashboard."
     },
     {
       "reference": "Company",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Company",
-      "target": "erpsettings.company",
+      "target": "companies",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Legal entity hierarchy lives in the accounting package.",
+      "title": "Companies",
+      "body": "[Open Accounting companies](/accounting/accounting.company)",
+      "destination": {
+        "package": "accounting",
+        "app": "accounting",
+        "page": "accounting.company"
+      }
     },
     {
       "reference": "Users",
@@ -39,10 +46,11 @@
       "sourceTarget": "User",
       "target": "erpsettings.users",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform tenant identity and member directory.",
+      "reason": "Managed by Platform tenant identity and member directory."
     },
     {
       "reference": "Organization",
@@ -69,24 +77,38 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Department",
-      "target": "erpsettings.department",
+      "target": "departments",
       "group": "Organization",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Department tree lives in the hr-core package.",
+      "title": "Departments",
+      "body": "[Open HR departments](/hr/hr.department)",
+      "destination": {
+        "package": "hr-core",
+        "app": "hr",
+        "page": "hr.department"
+      }
     },
     {
       "reference": "Designation",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Designation",
-      "target": "erpsettings.designation",
+      "target": "designations",
       "group": "Organization",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Job designations live in the hr-core package.",
+      "title": "Designations",
+      "body": "[Open HR designations](/hr/hr.designation)",
+      "destination": {
+        "package": "hr-core",
+        "app": "hr",
+        "page": "hr.designation"
+      }
     },
     {
       "reference": "Holiday List",
@@ -115,10 +137,11 @@
       "sourceTarget": "Role",
       "target": "erpsettings.role",
       "group": "Access",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform application role declarations.",
+      "reason": "Managed by Platform application role declarations."
     },
     {
       "reference": "Role Permissions",
@@ -127,10 +150,11 @@
       "sourceTarget": "permission-manager",
       "target": "erpsettings.role_permissions",
       "group": "Access",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform declarative role access policies.",
+      "reason": "Managed by Platform declarative role access policies."
     },
     {
       "reference": "User Permissions",
@@ -139,10 +163,11 @@
       "sourceTarget": "User Permission",
       "target": "erpsettings.user_permissions",
       "group": "Access",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform record-level policy scopes.",
+      "reason": "Managed by Platform record-level policy scopes."
     },
     {
       "reference": "Authorization Rule",
@@ -171,10 +196,11 @@
       "sourceTarget": "Letter Head",
       "target": "erpsettings.letter_head",
       "group": "Printing",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform document export branding.",
+      "reason": "Managed by Platform document export branding."
     },
     {
       "reference": "Print Format",
@@ -183,10 +209,11 @@
       "sourceTarget": "Print Format",
       "target": "erpsettings.print_format",
       "group": "Printing",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform document rendering templates.",
+      "reason": "Managed by Platform document rendering templates."
     },
     {
       "reference": "Print Settings",
@@ -195,10 +222,11 @@
       "sourceTarget": "Print Settings",
       "target": "erpsettings.print_settings",
       "group": "Printing",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform print and PDF runtime.",
+      "reason": "Managed by Platform print and PDF runtime."
     },
     {
       "reference": "Email",
@@ -215,10 +243,11 @@
       "sourceTarget": "Email Account",
       "target": "erpsettings.email_account",
       "group": "Email",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform outbound/inbound mail connector.",
+      "reason": "Managed by Platform outbound/inbound mail connector."
     },
     {
       "reference": "Email Template",
@@ -227,10 +256,11 @@
       "sourceTarget": "Email Template",
       "target": "erpsettings.email_template",
       "group": "Email",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform notification templates.",
+      "reason": "Managed by Platform notification templates."
     },
     {
       "reference": "Email Digest",
@@ -239,10 +269,11 @@
       "sourceTarget": "Email Digest",
       "target": "erpsettings.email_digest",
       "group": "Email",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform scheduled digest jobs.",
+      "reason": "Managed by Platform scheduled digest jobs."
     },
     {
       "reference": "Data",
@@ -259,10 +290,11 @@
       "sourceTarget": "Data Import",
       "target": "erpsettings.data_import",
       "group": "Data",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform batch CSV/JSON import pipeline.",
+      "reason": "Managed by Platform batch CSV/JSON import pipeline."
     },
     {
       "reference": "Rename Tool",
@@ -271,10 +303,11 @@
       "sourceTarget": "Rename Tool",
       "target": "erpsettings.rename_tool",
       "group": "Data",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform immutable ID and display-title architecture.",
+      "reason": "Managed by Platform immutable ID and display-title architecture."
     },
     {
       "reference": "Bulk Transaction Log",
@@ -283,10 +316,11 @@
       "sourceTarget": "Bulk Transaction Log",
       "target": "erpsettings.bulk_transaction_log",
       "group": "Data",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform transaction audit stream.",
+      "reason": "Managed by Platform transaction audit stream."
     },
     {
       "reference": "Transaction Deletion Record",
@@ -295,10 +329,11 @@
       "sourceTarget": "Transaction Deletion Record",
       "target": "erpsettings.transaction_deletion_record",
       "group": "Data",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform tenant lifecycle and ledger immutability.",
+      "reason": "Managed by Platform tenant lifecycle and ledger immutability."
     },
     {
       "reference": "Integrations",
@@ -315,10 +350,11 @@
       "sourceTarget": "Incoming Call Settings",
       "target": "erpsettings.incoming_call_settings",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by telephony capability provider (phone).",
+      "reason": "Managed by telephony capability provider (phone)."
     },
     {
       "reference": "Voice Call Settings",
@@ -327,22 +363,30 @@
       "sourceTarget": "Voice Call Settings",
       "target": "erpsettings.voice_call_settings",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by telephony capability provider (phone).",
+      "reason": "Managed by telephony capability provider (phone)."
     },
     {
       "reference": "Call Log",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Call Log",
-      "target": "erpsettings.call_log",
+      "target": "call_logs",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Call logs live in the phone package.",
+      "title": "Call logs",
+      "body": "[Open Phone call logs](/phone/phone.call)",
+      "destination": {
+        "package": "phone",
+        "app": "phone",
+        "page": "phone.call"
+      }
     },
     {
       "reference": "Telephony Call Type",
@@ -351,10 +395,11 @@
       "sourceTarget": "Telephony Call Type",
       "target": "erpsettings.telephony_call_type",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by telephony capability provider (phone).",
+      "reason": "Managed by telephony capability provider (phone)."
     },
     {
       "reference": "Communication Medium",
@@ -363,10 +408,11 @@
       "sourceTarget": "Communication Medium",
       "target": "erpsettings.communication_medium",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform connector channel registry.",
+      "reason": "Managed by Platform connector channel registry."
     },
     {
       "reference": "Code List",
@@ -407,10 +453,11 @@
       "sourceTarget": "System Settings",
       "target": "erpsettings.system",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Managed by Platform workspace runtime configuration.",
+      "reason": "Managed by Platform workspace runtime configuration."
     },
     {
       "reference": "Global Defaults",
@@ -419,10 +466,10 @@
       "sourceTarget": "Global Defaults",
       "target": "erpsettings.global_defaults",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Tenant-wide default currency, country, fiscal year label, and distance unit."
     },
     {
       "reference": "Accounts",
@@ -609,96 +656,56 @@
   "groups": [
     {
       "title": "Overview",
-      "pages": [
-        "erpsettings.home",
-        "erpsettings.company",
-        "erpsettings.users"
+      "pages": [],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "companies",
+          "title": "Companies",
+          "body": "[Open Accounting companies](/accounting/accounting.company)"
+        }
       ]
     },
     {
       "title": "Organization",
-      "pages": [
-        "erpsettings.branch",
-        "erpsettings.department",
-        "erpsettings.designation",
-        "erpsettings.holiday_list"
-      ]
-    },
-    {
-      "title": "Access",
-      "pages": [
-        "erpsettings.role",
-        "erpsettings.role_permissions",
-        "erpsettings.user_permissions",
-        "erpsettings.authorization_rule"
-      ]
-    },
-    {
-      "title": "Printing",
-      "pages": [
-        "erpsettings.letter_head",
-        "erpsettings.print_format",
-        "erpsettings.print_settings"
-      ]
-    },
-    {
-      "title": "Email",
-      "pages": [
-        "erpsettings.email_account",
-        "erpsettings.email_template",
-        "erpsettings.email_digest"
-      ]
-    },
-    {
-      "title": "Data",
-      "pages": [
-        "erpsettings.data_import",
-        "erpsettings.rename_tool",
-        "erpsettings.bulk_transaction_log",
-        "erpsettings.transaction_deletion_record"
+      "pages": [],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "departments",
+          "title": "Departments",
+          "body": "[Open HR departments](/hr/hr.department)"
+        },
+        {
+          "kind": "note",
+          "id": "designations",
+          "title": "Designations",
+          "body": "[Open HR designations](/hr/hr.designation)"
+        }
       ]
     },
     {
       "title": "Integrations",
-      "pages": [
-        "erpsettings.incoming_call_settings",
-        "erpsettings.voice_call_settings",
-        "erpsettings.call_log",
-        "erpsettings.telephony_call_type",
-        "erpsettings.communication_medium",
-        "erpsettings.code_list",
-        "erpsettings.common_code"
+      "pages": [],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "call_logs",
+          "title": "Call logs",
+          "body": "[Open Phone call logs](/phone/phone.call)"
+        }
       ]
     },
     {
       "title": "Settings",
       "pages": [
-        "erpsettings.system",
-        "erpsettings.global_defaults",
-        "erpsettings.accounts",
-        "erpsettings.selling",
-        "erpsettings.buying",
-        "erpsettings.stock",
-        "erpsettings.manufacturing",
-        "erpsettings.projects",
-        "erpsettings.crm",
-        "erpsettings.support",
-        "erpsettings.pos",
-        "erpsettings.subscription",
-        "erpsettings.item_variant",
-        "erpsettings.delivery",
-        "erpsettings.currency_exchange",
-        "erpsettings.appointment_booking",
-        "erpsettings.stock_reposting"
+        "erpsettings.global_defaults"
       ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": []
     }
   ],
   "limitations": [
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }
