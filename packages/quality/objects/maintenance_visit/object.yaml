@@ -1,0 +1,32 @@
+name: maintenance_visit
+namespace: quality
+title: Maintenance visit
+plural: Maintenance visits
+icon: clipboard-document-check
+naming: MV-{year}-{n:5}
+fields:
+  - {name: schedule, title: Maintenance schedule, type: reference, ref: quality.maintenance_schedule, inverse: visits, required: true}
+  - {name: technician, title: Attending technician, type: member, readOnly: true}
+  - {name: visitedon, title: Visit date, type: date, required: true}
+  - {name: plannedon, title: Scheduled date at visit, type: date, readOnly: true}
+  - {name: outcome, title: Visit outcome, type: choice, choices: "partial:Partially completed,complete:Fully completed", required: true}
+  - {name: work, title: Work performed, type: longtext, required: true}
+createTransaction:
+  guard: "schedule.technician = caller.id and schedule.state = 'open' and schedule.progress != 'done' and visitedon <= today() and schedule.visitcount < 50"
+  message: The assigned technician may record up to 50 past visits for an open schedule.
+  steps:
+    - target: $subject
+      set: {technician: "me()", plannedon: schedule.scheduledon}
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view:
+  version: 1
+  layout: table
+  columns: [id, schedule, technician, visitedon, plannedon, outcome]
+  sort: [{sortKey: visitedon, direction: descending}]
+  group: none
+  lanes: ""
+  filters: []
+  search: ""

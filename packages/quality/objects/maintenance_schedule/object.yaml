@@ -1,0 +1,44 @@
+name: maintenance_schedule
+namespace: quality
+title: Maintenance schedule
+plural: Maintenance schedules
+icon: calendar-days
+display: title
+naming: MS-{year}-{n:5}
+sets:
+  visits: {object: quality.maintenance_visit, limit: 50}
+fields:
+  - {name: title, title: Service reference, type: text, required: true, search: true}
+  - {name: customer, title: Customer organization, type: reference, ref: party.organization, required: true}
+  - {name: material, title: Material, type: reference, ref: item.master, required: true}
+  - {name: serial, title: Equipment serial number, type: text}
+  - {name: site, title: Service site, type: text, required: true}
+  - {name: scheduledon, title: Scheduled date, type: date, required: true}
+  - {name: technician, title: Assigned technician, type: member, required: true}
+  - {name: work, title: Scheduled work, type: longtext, required: true}
+  - {name: visitcount, title: Recorded visits, type: integer, formula: "sum(visits, if(empty(item.technician), 0, 1))"}
+  - {name: cancelledreason, title: Cancellation reason, type: longtext, readOnly: true}
+  - name: progress
+    title: Visit progress
+    type: choice
+    choices: "planned:Planned,inprogress:Partially completed,done:Fully completed"
+    formula: "if(sum(visits, if(not empty(item.technician) and item.outcome = 'complete', 1, 0)) > 0, 'done', if(visitcount > 0, 'inprogress', 'planned'))"
+states:
+  - {name: open, title: Scheduled, tone: neutral}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [reschedule, cancel]
+access:
+  - {role: reader, read: all}
+  - {role: inspector, read: all}
+  - {role: manager, read: all, create: true}
+view:
+  version: 1
+  layout: table
+  columns: [title, customer, material, serial, site, scheduledon, technician, visitcount, progress, state]
+  sort: [{sortKey: scheduledon, direction: ascending}]
+  group: none
+  lanes: ""
+  filters: []
+  search: ""
+  reports:
+    - {name: maintenance_schedule_summary, title: Maintenance schedule summary, group: "scheduledon:day", subGroup: state, measure: count, dates: scheduledon}

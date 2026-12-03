@@ -1,5 +1,5 @@
 id: inventory
-version: 0.3.3
+version: 0.3.4
 title: Inventory
 namespace: inventory
 description: Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.

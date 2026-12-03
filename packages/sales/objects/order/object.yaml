@@ -18,6 +18,8 @@ fields:
   - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR", group: Order}
   - {name: warehouse, title: Default warehouse, type: text, required: true, default: MAIN, group: Order}
   - {name: customerpo, title: Customer PO, type: text, search: true, group: Commercial}
+  - {name: quotation, title: Source sales quotation, type: reference, ref: sales.quotation, readOnly: true, group: Commercial}
+  - {name: salesperson, title: Sales person, type: reference, ref: sales.sales_person, group: Commercial}
   - {name: remarks, title: Remarks, type: longtext, group: Commercial}
   - {name: linecount, title: Line count, type: integer, formula: count(lines), group: Totals}
   - {name: totalquantity, title: Total quantity, type: decimal, formula: sum(lines.quantity), group: Totals}
@@ -48,4 +50,7 @@ view:
   lanes: ""
   filters: []
   search: ""
+  dates: orderedon
+  reports:
+    - {name: sales_analytics, title: Sales analytics, group: customer, subGroup: state, measure: "sum:total", dates: orderedon}
   print: {title: Sales order, fields: [title, customer, orderedon, deliverydate, warehouse, currency, linecount, totalquantity, total]}

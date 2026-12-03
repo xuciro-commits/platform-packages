@@ -1,0 +1,12 @@
+title: Commit bundle
+from: [draft]
+roles: [keeper]
+transaction:
+  reads:
+    collections:
+      lines: {app: build, object: inventory.bundleline, policy: complete, query: "", set: lines, version: 0}
+  guard: "warehouse.nodekind = 'storage' and material.state = 'active' and count(lines) > 0"
+  message: "Commit bundle only for an active item, storage warehouse, and at least one lot or serial entry."
+  steps:
+    - target: $subject
+      set: {state: "'committed'"}

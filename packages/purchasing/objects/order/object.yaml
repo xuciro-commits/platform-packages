@@ -8,6 +8,7 @@ naming: PO-{year}-{n:5}
 sets:
   lines: {object: purchasing.orderline, limit: 500}
   receipts: {object: purchasing.receipt, limit: 200}
+  invoices: {object: purchasing.purchase_invoice, limit: 200}
 fields:
   - {name: title, title: Reference, type: text, required: true, search: true, group: Order}
   - {name: supplier, title: Supplier, type: reference, ref: purchasing.supplier, required: true, group: Order}
@@ -52,4 +53,7 @@ view:
   lanes: ""
   filters: []
   search: ""
+  dates: orderedon
+  reports:
+    - {name: purchase_analytics, title: Purchase analytics, group: supplier, subGroup: state, measure: "sum:total", dates: orderedon}
   print: {title: Purchase order, fields: [title, supplier, orderedon, expectedon, currency, linecount, total]}

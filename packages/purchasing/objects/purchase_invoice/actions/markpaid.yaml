@@ -1,0 +1,7 @@
+title: Mark invoice paid
+from: [posted]
+roles: [buyer, manager]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'paid'"}

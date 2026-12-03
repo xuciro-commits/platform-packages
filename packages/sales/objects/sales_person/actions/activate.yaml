@@ -1,0 +1,7 @@
+title: Activate sales person
+from: [inactive]
+roles: [manager]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'active'"}

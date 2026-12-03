@@ -22,6 +22,14 @@
         "item": "user",
         "uom": "user"
       }
+    },
+    "reader": {
+      "roles": {
+        "purchasing": "reader",
+        "party": "user",
+        "item": "user",
+        "uom": "user"
+      }
     }
   },
   "steps": [
@@ -695,6 +703,212 @@
       },
       "expect": {
         "state": "reversed"
+      }
+    },
+    {
+      "do": "purchasing.price_list.create",
+      "on": "purchasing.price_list/PL-DENIED",
+      "as": "buyer",
+      "with": {
+        "title": "Denied",
+        "code": "PL-BUY",
+        "currency": "CNY"
+      },
+      "refused": true
+    },
+    {
+      "do": "purchasing.price_list.create",
+      "on": "purchasing.price_list/PL-BUY",
+      "as": "mgr",
+      "with": {
+        "title": "Standard Buying CNY",
+        "code": "PL-BUY",
+        "currency": "CNY"
+      },
+      "expect": {
+        "state": "active",
+        "itemcount": 0
+      }
+    },
+    {
+      "do": "purchasing.supplierprice.create",
+      "on": "purchasing.supplierprice/SP-BAD",
+      "as": "mgr",
+      "with": {
+        "pricelist": "PL-BUY",
+        "supplier": "S1",
+        "material": "I1",
+        "minqty": 0,
+        "unitprice": 5
+      },
+      "refused": true
+    },
+    {
+      "do": "purchasing.supplierprice.create",
+      "on": "purchasing.supplierprice/SP-1",
+      "as": "mgr",
+      "with": {
+        "pricelist": "PL-BUY",
+        "supplier": "S1",
+        "material": "I1",
+        "minqty": 10,
+        "unitprice": 4.8,
+        "leadtimedays": 5,
+        "validfrom": "2026-11-01",
+        "validuntil": "2026-12-31"
+      },
+      "expect": {
+        "unit": "pcs",
+        "unitprice": 4.8
+      }
+    },
+    {
+      "read": "purchasing.price_list/PL-BUY",
+      "as": "reader",
+      "expect": {
+        "itemcount": 1
+      }
+    },
+    {
+      "do": "purchasing.supplier_scorecard.create",
+      "on": "purchasing.supplier_scorecard/SSC-BAD",
+      "as": "buyer",
+      "with": {
+        "title": "Q4 Bad Score",
+        "supplier": "S1",
+        "periodstart": "2026-10-01",
+        "periodend": "2026-12-31",
+        "deliveryscore": 105,
+        "qualityscore": 90,
+        "responsivenessscore": 90
+      },
+      "refused": true
+    },
+    {
+      "do": "purchasing.supplier_scorecard.create",
+      "on": "purchasing.supplier_scorecard/SSC-1",
+      "as": "buyer",
+      "with": {
+        "title": "Q4 Evaluation",
+        "supplier": "S1",
+        "periodstart": "2026-10-01",
+        "periodend": "2026-12-31",
+        "evaluatedon": "2026-11-20",
+        "deliveryscore": 90,
+        "qualityscore": 92,
+        "responsivenessscore": 88
+      },
+      "expect": {
+        "state": "draft",
+        "overallscore": 90,
+        "standing": "preferred"
+      }
+    },
+    {
+      "do": "purchasing.supplier_scorecard.finalize",
+      "on": "purchasing.supplier_scorecard/SSC-1",
+      "as": "buyer",
+      "refused": true
+    },
+    {
+      "do": "purchasing.supplier_scorecard.finalize",
+      "on": "purchasing.supplier_scorecard/SSC-1",
+      "as": "mgr",
+      "expect": {
+        "state": "finalized"
+      }
+    },
+    {
+      "do": "purchasing.receipt.create",
+      "on": "purchasing.receipt/RCV-2",
+      "as": "buyer",
+      "with": {
+        "title": "RCV-FOR-INV",
+        "order": "PO1",
+        "supplier": "S1",
+        "warehouse": "MAIN",
+        "receivedon": "2026-11-12"
+      }
+    },
+    {
+      "do": "purchasing.receiptline.create",
+      "on": "purchasing.receiptline/PRL-2",
+      "as": "buyer",
+      "with": {
+        "receipt": "RCV-2",
+        "orderline": "POL-01",
+        "material": "I1",
+        "quantity": 10,
+        "unitprice": 5
+      }
+    },
+    {
+      "do": "purchasing.receipt.post",
+      "on": "purchasing.receipt/RCV-2",
+      "as": "buyer",
+      "expect": {
+        "state": "posted",
+        "total": 50
+      }
+    },
+    {
+      "do": "purchasing.purchase_invoice.create",
+      "on": "purchasing.purchase_invoice/PINV-1",
+      "as": "buyer",
+      "with": {
+        "title": "PINV-001",
+        "supplier": "S1",
+        "order": "PO1",
+        "receipt": "RCV-2",
+        "supplierinvoice": "VAT-8801",
+        "postedon": "2026-11-15",
+        "duedate": "2026-12-15",
+        "currency": "CNY"
+      }
+    },
+    {
+      "do": "purchasing.purchase_invoice.post",
+      "on": "purchasing.purchase_invoice/PINV-1",
+      "as": "buyer",
+      "refused": true
+    },
+    {
+      "do": "purchasing.invoiceline.create",
+      "on": "purchasing.invoiceline/PINVL-1",
+      "as": "buyer",
+      "with": {
+        "invoice": "PINV-1",
+        "orderline": "POL-01",
+        "receiptline": "PRL-2",
+        "material": "I1",
+        "quantity": 10,
+        "unitprice": 5,
+        "taxrate": 13
+      },
+      "expect": {
+        "amount": 50,
+        "taxamount": 6.5
+      }
+    },
+    {
+      "do": "purchasing.purchase_invoice.post",
+      "on": "purchasing.purchase_invoice/PINV-1",
+      "as": "buyer",
+      "expect": {
+        "state": "posted",
+        "expenseamount": 50,
+        "taxamount": 6.5,
+        "payableamount": 56.5,
+        "openpayable": 56.5
+      }
+    },
+    {
+      "do": "purchasing.purchase_invoice.markpaid",
+      "on": "purchasing.purchase_invoice/PINV-1",
+      "as": "buyer",
+      "expect": {
+        "state": "paid",
+        "openpayable": 0
       }
     }
   ]

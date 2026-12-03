@@ -129,12 +129,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Maintenance Schedules",
-      "target": "quality.maintenance_schedules",
+      "target": "quality.maintenance_schedule--maintenance_schedule_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Counts recorded customer maintenance appointments by date."
     },
     {
       "reference": "Meetings & Feedback",
@@ -183,10 +183,10 @@
       "sourceTarget": "Maintenance Schedule",
       "target": "quality.maintenance_schedule",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Tracks manually scheduled customer equipment service and follow-up. Contract recurrence and warranty remain open."
     },
     {
       "reference": "Maintenance Visit",
@@ -195,10 +195,10 @@
       "sourceTarget": "Maintenance Visit",
       "target": "quality.maintenance_visit",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Keeps partial and complete visits recorded by the assigned technician against a schedule."
     },
     {
       "reference": "Setup",
@@ -257,9 +257,7 @@
     },
     {
       "title": "Reports",
-      "pages": [
-        "quality.maintenance_schedules"
-      ]
+      "pages": []
     },
     {
       "title": "Meetings & Feedback",

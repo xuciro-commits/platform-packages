@@ -1,0 +1,12 @@
+title: Reschedule maintenance
+from: [open]
+roles: [manager]
+inputs:
+  - {name: scheduledon, title: Scheduled date, type: date, required: true}
+  - {name: technician, title: Assigned technician, type: member, required: true}
+transaction:
+  guard: "progress != 'done' and input.scheduledon >= today()"
+  message: Select today or a later date for the next visit of an open schedule.
+  steps:
+    - target: $subject
+      set: {scheduledon: input.scheduledon, technician: input.technician}

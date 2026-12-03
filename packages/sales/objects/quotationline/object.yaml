@@ -1,0 +1,29 @@
+name: quotationline
+namespace: sales
+title: Sales quotation line
+plural: Sales quotation lines
+icon: cube
+display: material
+fields:
+  - {name: quotation, title: Sales quotation, type: reference, ref: sales.quotation, inverse: lines, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: quantity, title: Quantity, type: decimal, required: true}
+  - {name: unitprice, title: Unit price, type: decimal}
+  - {name: amount, title: Line amount, type: decimal, formula: "quantity * unitprice"}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: linecommercial, kind: expression, fields: [quantity, unitprice], expr: "quantity > 0 and not empty(unitprice) and unitprice >= 0", message: Quantity must be positive and a nonnegative unit price is required.}
+createTransaction:
+  guard: "quotation.state = 'draft' and quotation.linecount <= 50 and material.state = 'active'"
+  message: Add an active item to a draft quotation with up to 50 lines.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: rep, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [quotation, material, unit, quantity, unitprice, amount], sort: [], group: none, lanes: "", filters: [], search: ""}

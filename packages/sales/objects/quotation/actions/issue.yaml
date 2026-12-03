@@ -1,0 +1,9 @@
+title: Issue sales quotation
+from: [draft]
+roles: [rep, manager]
+transaction:
+  guard: "customer.state = 'active' and quotedon <= today() and validuntil >= today() and linecount > 0 and inactiveitems = 0"
+  message: Issue a valid quotation for an active customer with at least one active item.
+  steps:
+    - target: $subject
+      set: {state: "'issued'", issuedat: "now()"}

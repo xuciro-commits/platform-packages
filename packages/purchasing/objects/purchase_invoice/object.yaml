@@ -1,0 +1,54 @@
+name: purchase_invoice
+namespace: purchasing
+title: Purchase invoice
+plural: Purchase invoices
+icon: banknotes
+display: title
+naming: PINV-{year}-{n:5}
+sets:
+  lines: {object: purchasing.invoiceline, limit: 500}
+fields:
+  - {name: title, title: Invoice reference, type: text, required: true, search: true, group: Invoice}
+  - {name: supplier, title: Supplier, type: reference, ref: purchasing.supplier, required: true, group: Invoice}
+  - {name: order, title: Purchase order, type: reference, ref: purchasing.order, inverse: invoices, group: Invoice}
+  - {name: receipt, title: Purchase receipt, type: reference, ref: purchasing.receipt, inverse: invoices, group: Invoice}
+  - {name: supplierinvoice, title: Supplier invoice number, type: text, search: true, group: Invoice}
+  - {name: postedon, title: Posting date, type: date, required: true, default: today, group: Invoice}
+  - {name: duedate, title: Due date, type: date, required: true, default: today, group: Invoice}
+  - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR", group: Invoice}
+  - {name: remarks, title: Remarks, type: longtext, group: Invoice}
+  - {name: linecount, title: Line count, type: integer, formula: count(lines), group: Totals}
+  - {name: totalquantity, title: Total quantity, type: decimal, formula: sum(lines.quantity), group: Totals}
+  - {name: expenseamount, title: Net amount, type: decimal, formula: sum(lines.amount), group: Totals}
+  - {name: taxamount, title: Input tax amount, type: decimal, formula: sum(lines.taxamount), group: Totals}
+  - {name: payableamount, title: Payable amount, type: decimal, formula: "sum(lines.amount) + sum(lines.taxamount)", group: Totals}
+  - {name: openpayable, title: Open payable, type: decimal, live: "if(state = 'posted', payableamount, 0)", group: Totals}
+  - {name: postingerror, title: Ledger refusal reason, type: text, readOnly: true, group: Totals}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: posted, title: Posted, tone: success}
+  - {name: paid, title: Paid, tone: info}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+  - {name: rejected, title: Rejected, tone: danger}
+actions: [post, postreply, markpaid, void]
+constraints:
+  - {name: invoicedates, kind: expression, fields: [postedon, duedate], expr: "duedate >= postedon", message: Due date cannot precede posting date.}
+access:
+  - {role: reader, read: all}
+  - {role: buyer, read: all, create: true, edit: true}
+  - {role: manager, read: all, create: true, edit: true}
+view:
+  version: 1
+  layout: table
+  columns: [title, supplier, order, receipt, supplierinvoice, postedon, duedate, currency, expenseamount, taxamount, payableamount, openpayable, state]
+  sort: [{sortKey: postedon, direction: descending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""
+  dates: postedon
+  reports:
+    - {name: purchase_register, title: Purchase register, group: supplier, subGroup: state, measure: "sum:expenseamount", dates: postedon}
+    - {name: accounts_payable, title: Accounts payable, group: supplier, subGroup: currency, measure: "sum:openpayable", dates: duedate}
+    - {name: payable_summary, title: Accounts payable summary, group: supplier, subGroup: state, measure: "sum:openpayable"}
+  print: {title: Purchase invoice, fields: [title, supplier, order, receipt, supplierinvoice, postedon, duedate, currency, linecount, expenseamount, taxamount, payableamount]}

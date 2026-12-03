@@ -1,0 +1,14 @@
+title: Revise supplier item price
+from: [active]
+roles: [manager]
+inputs:
+  - {name: minqty, title: Minimum order quantity, type: decimal, required: true}
+  - {name: unitprice, title: Unit price, type: decimal, required: true}
+  - {name: leadtimedays, title: Lead time days, type: integer}
+  - {name: validuntil, title: Valid until, type: date}
+transaction:
+  guard: "pricelist.state = 'active' and material.state = 'active' and (empty(supplier) or supplier.state = 'qualified')"
+  message: Revise supplier item prices only while price list, item, and linked supplier remain active and qualified.
+  steps:
+    - target: $subject
+      set: {minqty: input.minqty, unitprice: input.unitprice, leadtimedays: "coalesce(input.leadtimedays, 0)", validuntil: input.validuntil}

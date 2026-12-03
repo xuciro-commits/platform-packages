@@ -50,3 +50,5 @@ view:
   filters: []
   search: ""
   dates: on
+  reports:
+    - {name: stock_ageing, title: Stock ageing, group: material, subGroup: warehouse, measure: "sum:quantity", dates: on}

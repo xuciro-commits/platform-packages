@@ -1,0 +1,10 @@
+title: Revise sales quotation
+from: [draft]
+roles: [rep, manager]
+inputs:
+  - {name: validuntil, title: Valid until, type: date, required: true}
+  - {name: remarks, title: Remarks, type: longtext}
+transaction:
+  steps:
+    - target: $subject
+      set: {validuntil: input.validuntil, remarks: input.remarks}

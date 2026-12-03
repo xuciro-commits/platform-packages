@@ -1,0 +1,32 @@
+name: supplier_scorecard
+namespace: purchasing
+title: Supplier scorecard
+plural: Supplier scorecards
+icon: clipboard-document-check
+display: title
+naming: SSC-{year}-{n:5}
+fields:
+  - {name: title, title: Evaluation reference, type: text, required: true, search: true}
+  - {name: supplier, title: Supplier, type: reference, ref: purchasing.supplier, required: true}
+  - {name: periodstart, title: Period start, type: date, required: true}
+  - {name: periodend, title: Period end, type: date, required: true}
+  - {name: evaluatedon, title: Evaluated on, type: date, required: true, default: today}
+  - {name: deliveryscore, title: Delivery score, type: decimal, required: true}
+  - {name: qualityscore, title: Quality score, type: decimal, required: true}
+  - {name: responsivenessscore, title: Responsiveness score, type: decimal, required: true}
+  - {name: overallscore, title: Overall score, type: decimal, formula: "round((deliveryscore + qualityscore + responsivenessscore) / 3, 2)"}
+  - {name: standing, title: Supplier standing, type: choice, choices: "preferred:Preferred,approved:Approved,watch:Watchlist", formula: "if((deliveryscore + qualityscore + responsivenessscore) / 3 >= 85, 'preferred', if((deliveryscore + qualityscore + responsivenessscore) / 3 >= 60, 'approved', 'watch'))"}
+  - {name: notes, title: Evaluation notes, type: longtext}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: finalized, title: Finalized, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [finalize, cancel]
+constraints:
+  - {name: scoreperiod, kind: expression, fields: [periodstart, periodend], expr: "periodend >= periodstart", message: Evaluation period end cannot precede period start.}
+  - {name: scorebounds, kind: expression, fields: [deliveryscore, qualityscore, responsivenessscore], expr: "deliveryscore >= 0 and deliveryscore <= 100 and qualityscore >= 0 and qualityscore <= 100 and responsivenessscore >= 0 and responsivenessscore <= 100", message: Each supplier score must be between 0 and 100.}
+access:
+  - {role: reader, read: all}
+  - {role: buyer, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, supplier, periodstart, periodend, deliveryscore, qualityscore, responsivenessscore, overallscore, standing, state], sort: [{sortKey: evaluatedon, direction: descending}], group: standing, lanes: "", filters: [], search: ""}

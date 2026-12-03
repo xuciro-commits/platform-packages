@@ -110,10 +110,10 @@
       "sourceTarget": "Purchase Invoice",
       "target": "purchasing.purchase_invoice",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Invoice matching, tax and accounting posting are not implemented."
+      "note": "Records supplier invoices linked to approved orders or posted receipts, computes input tax and open payables, and optionally emits general ledger vouchers."
     },
     {
       "reference": "Reports",
@@ -128,36 +128,36 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Purchase Analytics",
-      "target": "purchasing.purchase_analytics",
+      "target": "purchasing.order--purchase_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Authorized period reports are not implemented (IB-ERP-0005)."
+      "note": "Aggregates purchase order net amounts by supplier, state and order date."
     },
     {
       "reference": "Purchase Order Analysis",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Purchase Order Analysis",
-      "target": "purchasing.order_analysis",
+      "target": "purchasing.orderline--order_analysis",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Order fulfillment analysis is not implemented."
+      "note": "Summarizes open unreceived order quantities by item and purchase order."
     },
     {
       "reference": "Purchase Register",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Purchase Register",
-      "target": "purchasing.purchase_register",
+      "target": "purchasing.purchase_invoice--purchase_register",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Purchase and accounting register is not implemented."
+      "note": "Aggregates purchase invoice net amounts by supplier, state and posting date."
     },
     {
       "reference": "Supplier Quotation Comparison",
@@ -176,24 +176,24 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Accounts Payable",
-      "target": "purchasing.accounts_payable",
+      "target": "purchasing.purchase_invoice--accounts_payable",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Accounting payable ledger is not implemented."
+      "note": "Aggregates unpaid posted purchase invoice balances by supplier, currency and due date."
     },
     {
       "reference": "Accounts Payable Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Accounts Payable Summary",
-      "target": "purchasing.payable_summary",
+      "target": "purchasing.purchase_invoice--payable_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Accounting payable summary is not implemented."
+      "note": "Summarizes unpaid payable balances by supplier and invoice state."
     },
     {
       "reference": "Items",
@@ -234,10 +234,10 @@
       "sourceTarget": "Price List",
       "target": "purchasing.price_list",
       "group": "Items",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Shared price policy and effective-date pricing are not implemented."
+      "note": "Maintains currency-scoped buying price lists and supplier item price schedules with minimum order quantity, lead time and validity dates."
     },
     {
       "reference": "Setup",
@@ -266,10 +266,10 @@
       "sourceTarget": "Supplier Scorecard",
       "target": "purchasing.supplier_scorecard",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Supplier performance assessment is not implemented."
+      "note": "Evaluates qualified suppliers on delivery, quality and responsiveness scores and derives standing."
     },
     {
       "reference": "Settings",
@@ -289,13 +289,14 @@
     "purchasing.receiptline",
     "purchasing.requisitionline",
     "purchasing.rfqline",
-    "purchasing.quotationline"
+    "purchasing.quotationline",
+    "purchasing.invoiceline",
+    "purchasing.supplierprice"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "purchasing.home",
         "purchasing.supplier",
         "purchasing.requisition",
         "purchasing.rfq",
@@ -308,12 +309,7 @@
     {
       "title": "Reports",
       "pages": [
-        "purchasing.purchase_analytics",
-        "purchasing.order_analysis",
-        "purchasing.purchase_register",
-        "purchasing.quotecomparison",
-        "purchasing.accounts_payable",
-        "purchasing.payable_summary"
+        "purchasing.quotecomparison"
       ]
     },
     {
@@ -328,8 +324,7 @@
       "title": "Setup",
       "pages": [
         "purchasing.suppliergroup",
-        "purchasing.supplier_scorecard",
-        "purchasing.buying_settings"
+        "purchasing.supplier_scorecard"
       ]
     },
     {
@@ -339,12 +334,15 @@
         "purchasing.receiptline",
         "purchasing.requisitionline",
         "purchasing.rfqline",
-        "purchasing.quotationline"
+        "purchasing.quotationline",
+        "purchasing.invoiceline",
+        "purchasing.supplierprice"
       ]
     }
   ],
   "limitations": [
     "The current package declares flat sidebar groups.",
     "All pages require actual browser verification. Placeholder pages expose only read-only empty technical marker object, no fake business records or create actions."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

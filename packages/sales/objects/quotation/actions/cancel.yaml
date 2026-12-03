@@ -1,0 +1,7 @@
+title: Cancel sales quotation
+from: [draft, issued]
+roles: [rep, manager]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}

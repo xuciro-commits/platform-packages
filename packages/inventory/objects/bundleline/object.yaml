@@ -1,0 +1,23 @@
+name: bundleline
+namespace: inventory
+title: Bundle entry
+plural: Bundle entries
+icon: cube
+naming: SBBL-{n:6}
+fields:
+  - {name: bundle, title: Serial and batch bundle, type: reference, ref: inventory.serial_batch_bundle, inverse: lines, required: true}
+  - {name: batch, title: Batch register, type: reference, ref: inventory.batch}
+  - {name: serial, title: Serial register, type: reference, ref: inventory.serial}
+  - {name: quantity, title: Quantity in base unit, type: decimal, required: true}
+constraints:
+  - {name: bundletrace, kind: expression, fields: [batch, serial, quantity], expr: "(not empty(batch) or not empty(serial)) and quantity > 0 and (empty(serial) or quantity = 1)", message: "Specify a batch or serial number with positive quantity, and use quantity 1 when a serial number is set."}
+createTransaction:
+  guard: "bundle.state = 'draft' and (empty(batch) or batch.material = bundle.material) and (empty(serial) or serial.material = bundle.material)"
+  message: Add matching item batch or serial records only while the bundle is a draft.
+  steps:
+    - target: $subject
+      set: {quantity: quantity}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [id, bundle, batch, serial, quantity], sort: [], group: none, lanes: "", filters: [], search: ""}

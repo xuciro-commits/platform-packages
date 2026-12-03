@@ -173,36 +173,36 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Stock Projected Qty",
-      "target": "inventory.stock_projected_qty",
+      "target": "inventory.request--stock_projected_qty",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Supply and demand projection is not implemented."
+      "note": "Aggregates requested material demand quantities by item, warehouse and need date."
     },
     {
       "reference": "Stock Ageing",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Stock Ageing",
-      "target": "inventory.stock_ageing",
+      "target": "inventory.layer--stock_ageing",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Historical lot age and valuation are not implemented."
+      "note": "Aggregates FIFO valuation layer quantities by item, warehouse and receipt date."
     },
     {
       "reference": "Stock Analytics",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Stock Analytics",
-      "target": "inventory.stock_analytics",
+      "target": "inventory.movement--stock_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Authorized period inventory analysis is not implemented."
+      "note": "Aggregates stock valuation movements by warehouse, source document type and business date."
     },
     {
       "reference": "Tools",
@@ -219,10 +219,10 @@
       "sourceTarget": "Pick List",
       "target": "inventory.pick_list",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Picking allocation and fulfillment are not implemented."
+      "note": "Plans warehouse picking lines with bin locations and verifies picked quantities upon completion."
     },
     {
       "reference": "Landed Cost Voucher",
@@ -231,10 +231,10 @@
       "sourceTarget": "Landed Cost Voucher",
       "target": "inventory.landed_cost",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Landed cost allocation and accounting are not implemented."
+      "note": "Allocates freight and customs charges across receipt items and verifies total charge balance."
     },
     {
       "reference": "Quality Inspection",
@@ -262,10 +262,10 @@
       "sourceTarget": "Packing Slip",
       "target": "inventory.packing_slip",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Packing and delivery details are not implemented."
+      "note": "Records dispatch packages, case ranges, packed item lines, and net/gross weight checks."
     },
     {
       "reference": "Serial & Batch",
@@ -306,10 +306,10 @@
       "sourceTarget": "Serial and Batch Bundle",
       "target": "inventory.serial_batch_bundle",
       "group": "Serial & Batch",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Atomic serial and lot allocation is not implemented."
+      "note": "Groups matching item batch and serial records for inbound or outbound stock operations."
     },
     {
       "reference": "Setup",
@@ -392,12 +392,17 @@
       "note": "Organization inventory policy is not implemented."
     }
   ],
-  "additional": [],
+  "additional": [
+    "inventory.layer",
+    "inventory.pickline",
+    "inventory.packingline",
+    "inventory.landedcostline",
+    "inventory.bundleline"
+  ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "inventory.home",
         "inventory.item",
         "inventory.warehouse",
         "inventory.reservation",
@@ -407,38 +412,34 @@
       ],
       "entries": [
         {
-          "title": "Purchase receipts",
-          "body": "[Open Purchasing receipts](/purchasing/purchasing.receipt)",
           "kind": "note",
-          "id": "purchase_receipts"
+          "id": "purchase_receipts",
+          "title": "Purchase receipts",
+          "body": "[Open Purchasing receipts](/purchasing/purchasing.receipt)"
         },
         {
-          "title": "Sales deliveries",
-          "body": "[Open Sales delivery notes](/sales/sales.delivery_note)",
           "kind": "note",
-          "id": "sales_deliveries"
+          "id": "sales_deliveries",
+          "title": "Sales deliveries",
+          "body": "[Open Sales delivery notes](/sales/sales.delivery_note)"
         }
       ]
     },
     {
       "title": "Reports",
-      "pages": [
-        "inventory.stock_projected_qty",
-        "inventory.stock_ageing",
-        "inventory.stock_analytics"
-      ],
+      "pages": [],
       "entries": [
         {
-          "title": "Stock ledger",
-          "body": "[Open posted stock movements](/inventory/inventory.movement)",
           "kind": "note",
-          "id": "stock_ledger"
+          "id": "stock_ledger",
+          "title": "Stock ledger",
+          "body": "[Open posted stock movements](/inventory/inventory.movement)"
         },
         {
-          "title": "Available quantity at reservation",
-          "body": "[Open reservation quantities](/inventory/inventory.reservation)",
           "kind": "note",
-          "id": "reservation_availability"
+          "id": "reservation_availability",
+          "title": "Available quantity at reservation",
+          "body": "[Open reservation quantities](/inventory/inventory.reservation)"
         }
       ]
     },
@@ -451,10 +452,10 @@
       ],
       "entries": [
         {
-          "title": "Quality inspections",
-          "body": "[Open Quality inspections](/quality/quality.inspection)",
           "kind": "note",
-          "id": "quality_inspections"
+          "id": "quality_inspections",
+          "title": "Quality inspections",
+          "body": "[Open Quality inspections](/quality/quality.inspection)"
         }
       ]
     },
@@ -473,12 +474,17 @@
         "inventory.item_attribute",
         "inventory.brand",
         "inventory.uom",
-        "inventory.inventory_dimension",
-        "inventory.stock_settings",
-        "inventory.variant_settings",
-        "inventory.delivery_settings",
-        "inventory.stock_reposting_settings",
         "inventory.stockbook"
+      ]
+    },
+    {
+      "title": "Additional operations",
+      "pages": [
+        "inventory.layer",
+        "inventory.pickline",
+        "inventory.packingline",
+        "inventory.landedcostline",
+        "inventory.bundleline"
       ]
     }
   ],
@@ -557,5 +563,5 @@
       "note": "Controls the earliest posting date for inventory movements."
     }
   ],
-  "additionalGroups": []
+  "navigationMode": "implemented-only"
 }

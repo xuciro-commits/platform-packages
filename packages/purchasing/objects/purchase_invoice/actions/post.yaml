@@ -1,0 +1,31 @@
+title: Post purchase invoice
+description: Post the purchase invoice to record supplier payable facts and emit a general ledger voucher when connected.
+from: [draft]
+roles: [buyer, manager]
+uses: [gl.post/1#post]
+transaction:
+  reads:
+    collections:
+      lines: {app: build, object: purchasing.invoiceline, policy: complete, query: "", set: lines, version: 0}
+  guard: "count(lines) > 0 and supplier.state = 'qualified' and (empty(order) or (order.state = 'approved' and order.supplier = supplier and order.currency = currency)) and (empty(receipt) or (receipt.state = 'posted' and receipt.supplier = supplier)) and sum(lines, if(item.material.state = 'active', 0, 1)) = 0"
+  message: Purchase invoice requires a qualified supplier, active items, and matching approved order or posted receipt when linked.
+  steps:
+    - target: $subject
+      set: {state: "'posted'", postingerror: "''"}
+    - name: postgl
+      when: "sum(lines.amount) > 0"
+      request: gl.post/1#post
+      deferred: true
+      optional: true
+      key: "concat('GL-PINV-', id)"
+      reply: postreply
+      with:
+        book: "'DEFAULT'"
+        title: title
+        rule: "'PURCHASE_INVOICE'"
+        amount: "sum(lines.amount)"
+        taxamount: 0
+        inventorydelta: 0
+        on: postedon
+        sourcetype: "'purchasing.purchase_invoice'"
+        sourceid: id

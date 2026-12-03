@@ -1,6 +1,8 @@
 ## 0.2.3
 
 - Use the existing sales dashboard and remove its duplicate placeholder.
+- Draft and issue customer quotations with item prices, then convert an accepted quote into one draft sales order.
+- Add `sales_person` hierarchy, `price_list` and `itemprice` schedules, `delivery.grossprofit` and `invoice.openreceivable` derived metrics, and five native reports (`sales_analytics`, `sales_register`, `accounts_receivable`, `accounts_receivable_summary`, `gross_profit`).
 
 ## 0.2.2
 

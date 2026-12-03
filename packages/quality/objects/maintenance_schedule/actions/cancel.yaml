@@ -1,0 +1,11 @@
+title: Cancel maintenance schedule
+from: [open]
+roles: [manager]
+inputs:
+  - {name: reason, title: Cancellation reason, type: longtext, required: true}
+transaction:
+  guard: "progress != 'done'"
+  message: A completed schedule cannot be cancelled.
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'", cancelledreason: input.reason}

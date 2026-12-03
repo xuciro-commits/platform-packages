@@ -66,3 +66,28 @@ steps:
 
   - {do: inventory.movement.edit, on: inventory.movement/M1, as: keeper1, with: {quantity: 999}, refused: true}
   - {do: inventory.movement.create, on: inventory.movement/FORBIDDEN, as: reader, with: {title: Denied, material: I1, warehouse: MAIN, quantity: 1, amount: 1, on: "2026-11-20"}, refused: true}
+
+  - {do: inventory.pick_list.create, on: inventory.pick_list/PICK-1, as: keeper1, with: {title: PICK-SO-01, warehouse: MAIN, purpose: delivery, sourcedocument: SO-101, scheduledon: "2026-11-20"}, expect: {state: draft, linecount: 0}}
+  - {do: inventory.pick_list.complete, on: inventory.pick_list/PICK-1, as: keeper1, refused: true}
+  - {do: inventory.pickline.create, on: inventory.pickline/PICKL-1, as: keeper1, with: {picklist: PICK-1, material: IMA, binlocation: A-01-02, requestedqty: 5}, expect: {pickedqty: 0}}
+  - {do: inventory.pickline.recordpick, on: inventory.pickline/PICKL-1, as: keeper1, with: {pickedqty: 6}, refused: true}
+  - {do: inventory.pickline.recordpick, on: inventory.pickline/PICKL-1, as: keeper1, with: {pickedqty: 5, binlocation: A-01-03}, expect: {pickedqty: 5, binlocation: A-01-03}}
+  - {do: inventory.pick_list.complete, on: inventory.pick_list/PICK-1, as: keeper1, expect: {state: completed, requestedqty: 5, pickedqty: 5}}
+
+  - {do: inventory.packing_slip.create, on: inventory.packing_slip/PACK-1, as: keeper1, with: {title: PACK-DN-01, deliveryreference: DN-101, warehouse: MAIN, fromcase: 1, tocase: 2, packedon: "2026-11-20", grossweight: 12.5}, expect: {state: draft}}
+  - {do: inventory.packingline.create, on: inventory.packingline/PACKL-BAD, as: keeper1, with: {packingslip: PACK-1, material: IMA, caseno: 3, quantity: 2, netweight: 4}, refused: true}
+  - {do: inventory.packingline.create, on: inventory.packingline/PACKL-1, as: keeper1, with: {packingslip: PACK-1, material: IMA, caseno: 1, quantity: 5, netweight: 10.5}}
+  - {do: inventory.packing_slip.seal, on: inventory.packing_slip/PACK-1, as: keeper1, expect: {state: sealed, totalquantity: 5, netweight: 10.5, grossweight: 12.5}}
+
+  - {do: inventory.landed_cost.create, on: inventory.landed_cost/LCV-1, as: keeper1, with: {title: LCV-RCV-01, warehouse: MAIN, receiptreference: RCV-101, basis: amount, freightamount: 30, postedon: "2026-11-20"}, expect: {state: draft}}
+  - {do: inventory.landedcostline.create, on: inventory.landedcostline/LCVL-1, as: keeper1, with: {voucher: LCV-1, material: IMA, basequantity: 10, baseamount: 50, allocatedcharge: 20}}
+  - {do: inventory.landed_cost.apply, on: inventory.landed_cost/LCV-1, as: keeper1, refused: true}
+  - {do: inventory.landedcostline.create, on: inventory.landedcostline/LCVL-2, as: keeper1, with: {voucher: LCV-1, material: IFIFO, basequantity: 5, baseamount: 25, allocatedcharge: 10}}
+  - {do: inventory.landed_cost.apply, on: inventory.landed_cost/LCV-1, as: keeper1, expect: {state: applied, allocatedtotal: 30}}
+
+  - {do: inventory.batch.create, on: inventory.batch/LOT-01, as: keeper1, with: {title: LOT-202611, material: IMA, manufacturedon: "2026-11-01", expireson: "2027-11-01"}}
+  - {do: inventory.serial.create, on: inventory.serial/SN-01, as: keeper1, with: {title: SN-IMA-0001, material: IMA, batch: LOT-01}}
+  - {do: inventory.serial_batch_bundle.create, on: inventory.serial_batch_bundle/SBB-1, as: keeper1, with: {title: SBB-OUT-01, material: IMA, warehouse: MAIN, direction: outbound, sourcedocument: DN-101}}
+  - {do: inventory.bundleline.create, on: inventory.bundleline/SBBL-BAD, as: keeper1, with: {bundle: SBB-1, serial: SN-01, quantity: 2}, refused: true}
+  - {do: inventory.bundleline.create, on: inventory.bundleline/SBBL-1, as: keeper1, with: {bundle: SBB-1, batch: LOT-01, serial: SN-01, quantity: 1}}
+  - {do: inventory.serial_batch_bundle.commit, on: inventory.serial_batch_bundle/SBB-1, as: keeper1, expect: {state: committed, linecount: 1, totalquantity: 1}}

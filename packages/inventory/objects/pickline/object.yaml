@@ -1,0 +1,29 @@
+name: pickline
+namespace: inventory
+title: Pick list line
+plural: Pick list lines
+icon: cube
+display: material
+naming: PICKL-{n:6}
+fields:
+  - {name: picklist, title: Pick list, type: reference, ref: inventory.pick_list, inverse: lines, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: binlocation, title: Bin location, type: text}
+  - {name: requestedqty, title: Requested quantity, type: decimal, required: true}
+  - {name: pickedqty, title: Picked quantity, type: decimal, default: "0"}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [recordpick]
+constraints:
+  - {name: pickbounds, kind: expression, fields: [requestedqty, pickedqty], expr: "requestedqty > 0 and coalesce(pickedqty, 0) >= 0 and coalesce(pickedqty, 0) <= requestedqty", message: Requested quantity must be positive and picked quantity cannot exceed requested quantity.}
+createTransaction:
+  guard: "picklist.state = 'draft' and material.state = 'active'"
+  message: Add active items only to a draft pick list.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [picklist, material, unit, binlocation, requestedqty, pickedqty], sort: [], group: none, lanes: "", filters: [], search: ""}

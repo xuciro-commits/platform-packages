@@ -1,0 +1,13 @@
+title: Revise item price
+from: [active]
+roles: [manager]
+inputs:
+  - {name: minqty, title: Minimum quantity, type: decimal, required: true}
+  - {name: unitprice, title: Unit price, type: decimal, required: true}
+  - {name: validuntil, title: Valid until, type: date}
+transaction:
+  guard: "pricelist.state = 'active' and material.state = 'active'"
+  message: Revise prices only while both price list and item are active.
+  steps:
+    - target: $subject
+      set: {minqty: input.minqty, unitprice: input.unitprice, validuntil: input.validuntil}

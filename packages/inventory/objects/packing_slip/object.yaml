@@ -1,0 +1,33 @@
+name: packing_slip
+namespace: inventory
+title: Packing slip
+plural: Packing slips
+icon: archive-box
+display: title
+naming: PACK-{year}-{n:5}
+sets:
+  lines: {object: inventory.packingline, limit: 200}
+fields:
+  - {name: title, title: Packing slip reference, type: text, required: true, search: true}
+  - {name: deliveryreference, title: Delivery reference, type: text, required: true, search: true}
+  - {name: warehouse, title: Dispatch warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: fromcase, title: From package no, type: integer, required: true}
+  - {name: tocase, title: To package no, type: integer, required: true}
+  - {name: packedon, title: Packed date, type: date, required: true, default: today}
+  - {name: grossweight, title: Gross weight, type: decimal, required: true}
+  - {name: netweight, title: Total net weight, type: decimal, formula: sum(lines.netweight)}
+  - {name: linecount, title: Packed lines, type: integer, live: "count(lines)"}
+  - {name: totalquantity, title: Packed quantity, type: decimal, formula: sum(lines.quantity)}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: sealed, title: Sealed, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [seal, cancel]
+constraints:
+  - {name: caserange, kind: expression, fields: [fromcase, tocase], expr: "fromcase >= 1 and tocase >= fromcase", message: Package numbers must start at 1 and end on or after the starting package.}
+  - {name: nonnegweight, kind: expression, fields: [grossweight], expr: "grossweight >= 0", message: Gross weight cannot be negative.}
+  - {name: storageonly, kind: expression, fields: [warehouse], expr: "warehouse = empty or coalesce(warehouse.nodekind, 'storage') = 'storage'", message: "Select a storage warehouse, not a group."}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, deliveryreference, warehouse, fromcase, tocase, packedon, totalquantity, netweight, grossweight, state], sort: [{sortKey: packedon, direction: descending}], group: state, lanes: "", filters: [], search: ""}

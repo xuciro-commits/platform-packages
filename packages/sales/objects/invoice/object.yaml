@@ -21,6 +21,7 @@ fields:
   - {name: revenueamount, title: Revenue amount, type: decimal, formula: sum(lines.amount), group: Totals}
   - {name: taxamount, title: Tax amount, type: decimal, formula: sum(lines.taxamount), group: Totals}
   - {name: receivableamount, title: Receivable amount, type: decimal, formula: "sum(lines.amount) + sum(lines.taxamount)", group: Totals}
+  - {name: openreceivable, title: Open receivable, type: decimal, live: "if(state = 'posted', receivableamount, 0)", group: Totals}
   - {name: total, title: Total amount, type: decimal, formula: "sum(lines.amount) + sum(lines.taxamount)", group: Totals}
 states:
   - {name: draft, title: Draft, tone: neutral}
@@ -37,10 +38,15 @@ access:
 view:
   version: 1
   layout: table
-  columns: [title, order, delivery, customer, postedon, duedate, currency, revenueamount, taxamount, receivableamount, state]
+  columns: [title, order, delivery, customer, postedon, duedate, currency, revenueamount, taxamount, receivableamount, openreceivable, state]
   sort: [{sortKey: postedon, direction: descending}]
   group: state
   lanes: ""
   filters: []
   search: ""
+  dates: postedon
+  reports:
+    - {name: sales_register, title: Sales register, group: customer, subGroup: state, measure: "sum:revenueamount", dates: postedon}
+    - {name: accounts_receivable, title: Accounts receivable, group: customer, subGroup: currency, measure: "sum:openreceivable", dates: duedate}
+    - {name: accounts_receivable_summary, title: Accounts receivable summary, group: customer, subGroup: state, measure: "sum:openreceivable"}
   print: {title: Sales invoice, fields: [title, order, delivery, customer, postedon, duedate, currency, linecount, revenueamount, taxamount, receivableamount]}
