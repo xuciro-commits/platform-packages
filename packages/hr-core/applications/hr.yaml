@@ -1,14 +1,15 @@
 name: hr
 title: HR
 icon: users
-pages: [hr.leave, hr.claim, hr.allocation, hr.employee, hr.leavetype, hr.expensetype, hr.designation, hr.employmenttype]
+pages: [hr.leave, hr.attendance, hr.claim, hr.employee, hr.department, hr.allocation, hr.onboarding, hr.onboardingtask, hr.separation, hr.separationtask, hr.leavetype, hr.shifttype, hr.expensetype, hr.designation, hr.employmenttype]
 groups:
-  - {title: Requests, pages: [hr.leave, hr.claim]}
-  - {title: People, pages: [hr.employee, hr.allocation]}
+  - {title: Requests, pages: [hr.leave, hr.attendance, hr.claim]}
+  - {title: People, pages: [hr.employee, hr.department, hr.allocation]}
+  - {title: Lifecycle, pages: [hr.onboarding, hr.onboardingtask, hr.separation, hr.separationtask]}
   - title: Settings
     layout: settings
     roles: [hradmin]
-    pages: [hr.leavetype, hr.expensetype, hr.designation, hr.employmenttype]
+    pages: [hr.leavetype, hr.shifttype, hr.expensetype, hr.designation, hr.employmenttype]
 dashboard:
   - {title: Leave waiting for approval, kind: metric, object: hr.leave, domain: [[state, "=", pending]]}
   - {title: Claims waiting for approval, kind: metric, object: hr.claim, domain: [[state, "=", pending]]}

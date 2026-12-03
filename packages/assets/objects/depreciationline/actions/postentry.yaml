@@ -1,0 +1,22 @@
+{
+  "title": "Post depreciation entry",
+  "from": [
+    "planned"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "guard": "parent.state = 'active'",
+    "message": "Posting a depreciation entry requires an active depreciation schedule.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'posted'",
+          "posted": true
+        }
+      }
+    ]
+  }
+}

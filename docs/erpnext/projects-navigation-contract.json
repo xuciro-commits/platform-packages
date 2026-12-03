@@ -116,12 +116,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Delayed Tasks Summary",
-      "target": "projects.erp_delayed_tasks_summary",
+      "target": "projects.task--erp_delayed_tasks_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes task estimated hours by project, priority and finish date."
     },
     {
       "reference": "Project wise Stock Tracking",
@@ -130,10 +130,10 @@
       "sourceTarget": "Project wise Stock Tracking",
       "target": "projects.erp_project_wise_stock_tracking",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Tracks allocated and consumed project materials and total material cost per project."
     },
     {
       "reference": "Setup",
@@ -162,10 +162,10 @@
       "sourceTarget": "Activity Cost",
       "target": "projects.erp_activity_cost",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains hourly billing and internal costing rate cards by activity type."
     },
     {
       "reference": "Project Type",
@@ -186,10 +186,10 @@
       "sourceTarget": "Task Type",
       "target": "projects.erp_task_type",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains reusable task classifications and default weights."
     },
     {
       "reference": "Project Template",
@@ -198,10 +198,10 @@
       "sourceTarget": "Project Template",
       "target": "projects.erp_project_template",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains multi-step project templates with task offsets and estimated hours."
     },
     {
       "reference": "Project Update",
@@ -231,7 +231,8 @@
   "additional": [
     "projects.stage",
     "projects.projecttype",
-    "projects.activity"
+    "projects.activity",
+    "projects.templatetask"
   ],
   "additionalGroups": [
     {
@@ -243,7 +244,8 @@
       "pages": [
         "projects.stage",
         "projects.projecttype",
-        "projects.activity"
+        "projects.activity",
+        "projects.templatetask"
       ]
     }
   ],
@@ -257,7 +259,6 @@
     {
       "title": "Overview",
       "pages": [
-        "projects.erp_home",
         "projects.project",
         "projects.task",
         "projects.timelog"
@@ -266,7 +267,6 @@
     {
       "title": "Reports",
       "pages": [
-        "projects.erp_delayed_tasks_summary",
         "projects.erp_project_wise_stock_tracking"
       ]
     },
@@ -278,8 +278,7 @@
         "projects.erp_project_type",
         "projects.erp_task_type",
         "projects.erp_project_template",
-        "projects.projectupdate",
-        "projects.erp_settings"
+        "projects.projectupdate"
       ],
       "roles": [
         "manager"
@@ -294,12 +293,14 @@
       "pages": [
         "projects.stage",
         "projects.projecttype",
-        "projects.activity"
+        "projects.activity",
+        "projects.templatetask"
       ]
     }
   ],
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
     "The project, billing and daily hours reports and the published update in the project detail were checked with installed package data."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

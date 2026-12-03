@@ -1,0 +1,22 @@
+{
+  "title": "Mark prospect converted",
+  "from": [
+    "engaged"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "guard": "not empty(primarydeal)",
+    "message": "Converting a prospect requires a linked opportunity.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'converted'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "name": "separation",
+  "namespace": "hr",
+  "title": "Employee separation",
+  "plural": "Employee separations",
+  "icon": "user-circle",
+  "display": "title",
+  "naming": "SEP-{year}-{n:4}",
+  "sets": {
+    "tasks": {
+      "object": "hr.separationtask",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Separation reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "employee",
+      "title": "Employee",
+      "type": "reference",
+      "ref": "hr.employee",
+      "required": true
+    },
+    {
+      "name": "beginson",
+      "title": "Handover start",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "lastworkingday",
+      "title": "Last working day",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "taskcount",
+      "title": "Clearance tasks",
+      "type": "integer",
+      "formula": "count(tasks)"
+    },
+    {
+      "name": "donecount",
+      "title": "Cleared tasks",
+      "type": "integer",
+      "live": "sum(tasks, if(coalesce(item.completed, false), 1, 0))"
+    },
+    {
+      "name": "exitreason",
+      "title": "Separation reason",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "inprogress",
+      "title": "In progress",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "beginseparation",
+    "completeseparation",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "sepdates",
+      "kind": "expression",
+      "fields": [
+        "beginson",
+        "lastworkingday"
+      ],
+      "expr": "lastworkingday >= beginson",
+      "message": "Last working day cannot precede handover start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "manager",
+      "read": "all"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    },
+    {
+      "role": "finance",
+      "read": "all"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "employee",
+      "beginson",
+      "lastworkingday",
+      "taskcount",
+      "donecount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "lastworkingday",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "lastworkingday",
+    "lines": {
+      "field": "tasks",
+      "columns": [
+        "idx",
+        "activityname",
+        "clearanceunit",
+        "completed"
+      ]
+    }
+  }
+}

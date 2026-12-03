@@ -1,0 +1,20 @@
+{
+  "title": "Disqualify prospect",
+  "from": [
+    "engaged"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'disqualified'"
+        }
+      }
+    ]
+  }
+}

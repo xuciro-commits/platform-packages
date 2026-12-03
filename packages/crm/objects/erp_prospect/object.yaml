@@ -1,0 +1,140 @@
+{
+  "name": "erp_prospect",
+  "namespace": "crm",
+  "title": "Prospect",
+  "plural": "Prospects",
+  "icon": "building-storefront",
+  "display": "title",
+  "naming": "PROS-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Prospect company",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "industry",
+      "title": "Industry",
+      "type": "reference",
+      "ref": "party.industry"
+    },
+    {
+      "name": "territory",
+      "title": "Territory",
+      "type": "reference",
+      "ref": "crm.territory"
+    },
+    {
+      "name": "primarylead",
+      "title": "Primary lead",
+      "type": "reference",
+      "ref": "crm.lead"
+    },
+    {
+      "name": "primarydeal",
+      "title": "Active opportunity",
+      "type": "reference",
+      "ref": "crm.deal"
+    },
+    {
+      "name": "estimatedemployees",
+      "title": "Estimated headcount",
+      "type": "integer",
+      "default": "0"
+    },
+    {
+      "name": "notes",
+      "title": "Engagement summary",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "engaged",
+      "title": "Engaged",
+      "tone": "info"
+    },
+    {
+      "name": "converted",
+      "title": "Converted",
+      "tone": "success"
+    },
+    {
+      "name": "disqualified",
+      "title": "Disqualified",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "markconverted",
+    "disqualifyprospect"
+  ],
+  "constraints": [
+    {
+      "name": "prostitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Prospect company name must be unique."
+    },
+    {
+      "name": "prosemp",
+      "kind": "expression",
+      "fields": [
+        "estimatedemployees"
+      ],
+      "expr": "coalesce(estimatedemployees, 0) >= 0",
+      "message": "Estimated headcount cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "industry",
+      "territory",
+      "primarylead",
+      "primarydeal",
+      "estimatedemployees",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "reports": [
+      {
+        "name": "erp_prospects_engaged_but_not_converted",
+        "title": "Prospects engaged",
+        "group": "territory",
+        "subGroup": "state",
+        "measure": "count"
+      }
+    ]
+  }
+}

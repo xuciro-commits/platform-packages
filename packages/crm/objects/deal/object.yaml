@@ -15,6 +15,7 @@ fields:
   - {name: amount, title: Amount, type: money, default: "setting:currency", required: true, group: Deal}
   - {name: expectedclose, title: Expected close, type: date, required: true, group: Deal}
   - {name: source, title: Source, type: reference, ref: crm.source, group: Deal}
+  - {name: campaign, title: Marketing campaign, type: reference, ref: crm.erp_campaign, inverse: deals, group: Deal}
   - {name: competitor, title: Main competitor, type: reference, ref: crm.competitor, inverse: deals, group: Deal}
   - {name: lead, title: Source lead, type: reference, ref: crm.lead, readOnly: true, group: Deal}
   - {name: nextstep, title: Next step, type: text, required: true, group: Next step, help: The single next thing that moves this deal forward.}
@@ -53,3 +54,8 @@ view:
   filters: []
   search: ""
   inbox: {member: owner, due: nextstepdue, open: {state: [open]}}
+  reports:
+    - {name: erp_sales_analytics, title: Sales analytics, group: account, subGroup: state, measure: "sum:amount", dates: expectedclose}
+    - {name: erp_sales_pipeline_analytics, title: Sales pipeline analytics, group: stage, subGroup: forecast, measure: "sum:weighted", dates: expectedclose}
+    - {name: erp_opportunity_summary_by_sales_stage, title: Opportunity summary by stage, group: stage, subGroup: state, measure: "sum:amount", dates: expectedclose}
+    - {name: erp_sales_funnel, title: Sales funnel, group: stage, subGroup: lostreason, measure: "sum:amount", dates: expectedclose}

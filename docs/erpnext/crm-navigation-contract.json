@@ -68,108 +68,108 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Sales Analytics",
-      "target": "crm.erp_sales_analytics",
+      "target": "crm.deal--erp_sales_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes deal amounts by customer account and deal state."
     },
     {
       "reference": "Lead Details",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Lead Details",
-      "target": "crm.erp_lead_details",
+      "target": "crm.lead--erp_lead_details",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes leads by follow-up stage and acquisition source."
     },
     {
       "reference": "Sales Pipeline Analytics",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Sales Pipeline Analytics",
-      "target": "crm.erp_sales_pipeline_analytics",
+      "target": "crm.deal--erp_sales_pipeline_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes weighted pipeline value by sales stage and forecast category."
     },
     {
       "reference": "Opportunity Summary by Sales Stage",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Opportunity Summary by Sales Stage",
-      "target": "crm.erp_opportunity_summary_by_sales_stage",
+      "target": "crm.deal--erp_opportunity_summary_by_sales_stage",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes opportunity value by sales stage and open/won/lost outcome."
     },
     {
       "reference": "Sales Funnel",
       "kind": "page",
       "sourceType": "Page",
       "sourceTarget": "sales-funnel",
-      "target": "crm.erp_sales_funnel",
+      "target": "crm.deal--erp_sales_funnel",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes funnel progression and lost-reason value distribution across stages."
     },
     {
       "reference": "Prospects Engaged But Not Converted",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Prospects Engaged But Not Converted",
-      "target": "crm.erp_prospects_engaged_but_not_converted",
+      "target": "crm.erp_prospect--erp_prospects_engaged_but_not_converted",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Groups engaged vs converted prospects by territory."
     },
     {
       "reference": "First Response Time for Opportunity",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "First Response Time for Opportunity",
-      "target": "crm.erp_first_response_time_for_opportunity",
+      "target": "crm.lead--erp_first_response_time_for_opportunity",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes lead response SLA compliance across stages."
     },
     {
       "reference": "Campaign Efficiency",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Campaign Efficiency",
-      "target": "crm.erp_campaign_efficiency",
+      "target": "crm.erp_campaign--erp_campaign_efficiency",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes attributed lead volume by campaign channel and state."
     },
     {
       "reference": "Lead Owner Efficiency",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Lead Owner Efficiency",
-      "target": "crm.erp_lead_owner_efficiency",
+      "target": "crm.lead--erp_lead_owner_efficiency",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes lead conversion states by assigned owner."
     },
     {
       "reference": "Maintenance",
@@ -230,10 +230,10 @@
       "sourceTarget": "Contract",
       "target": "crm.erp_contract",
       "group": "Sales Pipeline",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer contracts with signatory control and fulfilment checklist tracking."
     },
     {
       "reference": "Appointment",
@@ -242,10 +242,10 @@
       "sourceTarget": "Appointment",
       "target": "crm.erp_appointment",
       "group": "Sales Pipeline",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Scheduled customer appointments linked to leads and deals with outcome capture."
     },
     {
       "reference": "Communication",
@@ -274,10 +274,10 @@
       "sourceTarget": "Campaign",
       "target": "crm.erp_campaign",
       "group": "Campaign",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Marketing campaigns with multi-step outreach schedules and lead/deal attribution."
     },
     {
       "reference": "Email Campaign",
@@ -378,10 +378,10 @@
       "sourceTarget": "Prospect",
       "target": "crm.erp_prospect",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Engaged target accounts tracked prior to opportunity conversion."
     },
     {
       "reference": "Sales Person",
@@ -456,6 +456,8 @@
     "crm.contact",
     "crm.activity",
     "crm.note",
+    "crm.campaignschedule",
+    "crm.contractterm",
     "crm.product",
     "crm.competitor",
     "crm.stage",
@@ -475,7 +477,9 @@
       "title": "Follow-up",
       "pages": [
         "crm.activity",
-        "crm.note"
+        "crm.note",
+        "crm.campaignschedule",
+        "crm.contractterm"
       ]
     },
     {
@@ -521,65 +525,26 @@
       ]
     },
     {
-      "title": "Reports",
-      "pages": [
-        "crm.erp_sales_analytics",
-        "crm.erp_lead_details",
-        "crm.erp_sales_pipeline_analytics",
-        "crm.erp_opportunity_summary_by_sales_stage",
-        "crm.erp_sales_funnel",
-        "crm.erp_prospects_engaged_but_not_converted",
-        "crm.erp_first_response_time_for_opportunity",
-        "crm.erp_campaign_efficiency",
-        "crm.erp_lead_owner_efficiency"
-      ]
-    },
-    {
-      "title": "Maintenance",
-      "pages": [
-        "crm.erp_maintenance_schedule",
-        "crm.erp_maintenance_visit",
-        "crm.erp_warranty_claim"
-      ]
-    },
-    {
       "title": "Sales Pipeline",
       "pages": [
         "crm.erp_contract",
-        "crm.erp_appointment",
-        "crm.erp_communication"
+        "crm.erp_appointment"
       ]
     },
     {
       "title": "Campaign",
       "pages": [
-        "crm.erp_campaign",
-        "crm.erp_email_campaign",
-        "crm.erp_sms_center",
-        "crm.erp_sms_log",
-        "crm.erp_email_group"
+        "crm.erp_campaign"
       ]
     },
     {
       "title": "Setup",
       "pages": [
         "crm.erp_territory",
-        "crm.erp_customer_group",
         "crm.erp_contact",
         "crm.erp_prospect",
-        "crm.erp_sales_person",
         "crm.erp_sales_stage",
         "crm.erp_lead_source"
-      ],
-      "roles": [
-        "salesmanager"
-      ]
-    },
-    {
-      "title": "ERP Settings",
-      "pages": [
-        "crm.erp_crm_settings",
-        "crm.erp_sms_settings"
       ],
       "roles": [
         "salesmanager"
@@ -595,7 +560,9 @@
       "title": "Follow-up",
       "pages": [
         "crm.activity",
-        "crm.note"
+        "crm.note",
+        "crm.campaignschedule",
+        "crm.contractterm"
       ]
     },
     {
@@ -623,5 +590,6 @@
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
     "Flat groups, browser unverified. Existing route/menu order changes require regression."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

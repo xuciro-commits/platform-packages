@@ -1,0 +1,124 @@
+{
+  "name": "campaignschedule",
+  "namespace": "crm",
+  "title": "Campaign schedule step",
+  "plural": "Campaign schedule steps",
+  "icon": "envelope",
+  "display": "subjectline",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Campaign",
+      "type": "reference",
+      "ref": "crm.erp_campaign",
+      "inverse": "schedules",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "subjectline",
+      "title": "Outreach subject",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "sendafterdays",
+      "title": "Send offset days",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "recipientsegment",
+      "title": "Target audience",
+      "type": "text"
+    },
+    {
+      "name": "bodysummary",
+      "title": "Message summary",
+      "type": "longtext"
+    }
+  ],
+  "createTransaction": {
+    "guard": "parent.state = 'draft'",
+    "message": "Outreach schedule steps can only be added while the campaign is in draft.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "subjectline": "subjectline"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "nonnegoffset",
+      "kind": "expression",
+      "fields": [
+        "sendafterdays"
+      ],
+      "expr": "sendafterdays >= 0",
+      "message": "Send offset days cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "subjectline",
+      "sendafterdays",
+      "recipientsegment"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

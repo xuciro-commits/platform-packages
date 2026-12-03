@@ -1,0 +1,20 @@
+{
+  "title": "Cancel attendance",
+  "from": [
+    "submitted"
+  ],
+  "roles": [
+    "manager",
+    "hradmin"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

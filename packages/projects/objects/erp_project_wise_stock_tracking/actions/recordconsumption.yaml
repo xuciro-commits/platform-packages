@@ -1,0 +1,22 @@
+{
+  "title": "Confirm material consumption",
+  "from": [
+    "planned"
+  ],
+  "roles": [
+    "member",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "project.state = 'active'",
+    "message": "Confirming project material consumption requires an active project.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'consumed'"
+        }
+      }
+    ]
+  }
+}

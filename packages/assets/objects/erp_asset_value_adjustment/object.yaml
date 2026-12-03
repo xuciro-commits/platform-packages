@@ -1,0 +1,126 @@
+{
+  "name": "erp_asset_value_adjustment",
+  "namespace": "assets",
+  "title": "Asset value adjustment",
+  "plural": "Asset value adjustments",
+  "icon": "adjustments-horizontal",
+  "display": "title",
+  "naming": "AVA-{year}-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Adjustment reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "asset",
+      "title": "Asset",
+      "type": "reference",
+      "ref": "assets.asset",
+      "required": true
+    },
+    {
+      "name": "adjustedon",
+      "title": "Adjustment date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "currentvalue",
+      "title": "Current value",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "newvalue",
+      "title": "Revalued amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "difference",
+      "title": "Valuation delta",
+      "type": "decimal",
+      "formula": "round(newvalue - currentvalue, 2)"
+    },
+    {
+      "name": "reason",
+      "title": "Adjustment reason",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "approveadjustment",
+    "voidadjustment"
+  ],
+  "constraints": [
+    {
+      "name": "avavalues",
+      "kind": "expression",
+      "fields": [
+        "currentvalue",
+        "newvalue"
+      ],
+      "expr": "currentvalue >= 0 and newvalue >= 0 and currentvalue != newvalue",
+      "message": "Current and new asset values must be nonnegative and distinct."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "adjustedon",
+      "title",
+      "asset",
+      "currentvalue",
+      "newvalue",
+      "difference",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "adjustedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "adjustedon"
+  }
+}

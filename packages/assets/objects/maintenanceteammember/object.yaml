@@ -1,0 +1,90 @@
+{
+  "name": "maintenanceteammember",
+  "namespace": "assets",
+  "title": "Maintenance team member",
+  "plural": "Maintenance team members",
+  "icon": "user",
+  "display": "technicianname",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Maintenance team",
+      "type": "reference",
+      "ref": "assets.erp_asset_maintenance_team",
+      "inverse": "members",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "technicianname",
+      "title": "Technician name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "specialty",
+      "title": "Specialty",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "technicianname",
+      "specialty"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

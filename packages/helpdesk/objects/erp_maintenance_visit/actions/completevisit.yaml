@@ -1,0 +1,22 @@
+{
+  "title": "Complete field visit",
+  "from": [
+    "scheduled"
+  ],
+  "roles": [
+    "agent",
+    "supervisor"
+  ],
+  "transaction": {
+    "guard": "schedule.state = 'active'",
+    "message": "Completing a field visit requires an active maintenance schedule.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

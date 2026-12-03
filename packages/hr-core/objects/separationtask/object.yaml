@@ -1,0 +1,117 @@
+{
+  "name": "separationtask",
+  "namespace": "hr",
+  "title": "Separation clearance task",
+  "plural": "Separation clearance tasks",
+  "icon": "list-bullet",
+  "display": "activityname",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Separation",
+      "type": "reference",
+      "ref": "hr.separation",
+      "inverse": "tasks",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "activityname",
+      "title": "Clearance item",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "clearanceunit",
+      "title": "Clearance owner",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "warning"
+    },
+    {
+      "name": "done",
+      "title": "Done",
+      "tone": "success"
+    }
+  ],
+  "actions": [
+    "finishclearance"
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "manager",
+      "read": "all"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    },
+    {
+      "role": "finance",
+      "read": "all"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "activityname",
+      "clearanceunit",
+      "completed",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

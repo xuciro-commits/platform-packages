@@ -1,0 +1,114 @@
+{
+  "name": "contractterm",
+  "namespace": "crm",
+  "title": "Contract fulfilment item",
+  "plural": "Contract fulfilment items",
+  "icon": "clipboard-document-check",
+  "display": "requirement",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Contract",
+      "type": "reference",
+      "ref": "crm.erp_contract",
+      "inverse": "terms",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "requirement",
+      "title": "Deliverable requirement",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "fulfilled",
+      "title": "Fulfilled",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "notes",
+      "title": "Verification notes",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "pending",
+      "title": "Pending",
+      "tone": "warning"
+    },
+    {
+      "name": "done",
+      "title": "Done",
+      "tone": "success"
+    }
+  ],
+  "actions": [
+    "completecheck"
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "requirement",
+      "fulfilled",
+      "notes",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

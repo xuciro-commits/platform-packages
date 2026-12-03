@@ -49,3 +49,5 @@ view:
   filters: []
   search: ""
   inbox: {member: assignee, due: enddate, open: {state: [open]}}
+  reports:
+    - {name: erp_delayed_tasks_summary, title: Delayed tasks summary, group: project, subGroup: priority, measure: "sum:estimate", dates: enddate}

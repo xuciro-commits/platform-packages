@@ -130,3 +130,73 @@ steps:
   - do: crm.contact.dial
     on: crm.contact/CON-00001
     refused: true
+  # CRM 0.3.8: Campaign + Schedule, Prospect, Appointment, Contract + Checklist, and Funnel attribution
+  - do: crm.erp_campaign.create
+    on: crm.erp_campaign/CMP-1
+    with: {title: CMP-2026-Q4, channel: event, startdate: "2026-11-01", enddate: "2026-12-31", budgetamount: 50000, actualcost: 12000}
+    expect: {state: draft, schedulecount: 0}
+  - do: crm.erp_campaign.launch
+    on: crm.erp_campaign/CMP-1
+    refused: true
+  - do: crm.campaignschedule.create
+    on: crm.campaignschedule/CS-1
+    with: {parent: CMP-1, idx: 1, subjectline: Industry Summit Invite, sendafterdays: 0, recipientsegment: Manufacturing VP}
+  - do: crm.erp_campaign.launch
+    on: crm.erp_campaign/CMP-1
+    expect: {state: active, schedulecount: 1}
+  - do: crm.lead.edit
+    on: crm.lead/L1
+    with: {campaign: CMP-1}
+  - do: crm.deal.edit
+    on: crm.deal/{crm.lead/L1.deal}
+    with: {campaign: CMP-1}
+  - read: crm.erp_campaign/CMP-1
+    expect: {leadcount: 1, dealcount: 1, wondealcount: 1}
+
+  - do: crm.erp_prospect.create
+    on: crm.erp_prospect/PROS-1
+    with: {title: Stellar Automation Ltd, primarylead: L1, estimatedemployees: 180}
+    expect: {state: engaged}
+  - do: crm.erp_prospect.markconverted
+    on: crm.erp_prospect/PROS-1
+    refused: true
+  - do: crm.erp_prospect.edit
+    on: crm.erp_prospect/PROS-1
+    with: {primarydeal: "{crm.lead/L1.deal}"}
+  - do: crm.erp_prospect.markconverted
+    on: crm.erp_prospect/PROS-1
+    expect: {state: converted}
+
+  - do: crm.erp_appointment.create
+    on: crm.erp_appointment/APMT-1
+    with: {title: Executive Architecture Review, customername: Zhou Ning, customeremail: zhou@xihe.example, scheduledat: "2026-11-24T14:00:00Z", durationminutes: 45, lead: L1, deal: "{crm.lead/L1.deal}"}
+    expect: {state: unverified}
+  - do: crm.erp_appointment.verify
+    on: crm.erp_appointment/APMT-1
+    expect: {state: open}
+  - do: crm.erp_appointment.completeappointment
+    on: crm.erp_appointment/APMT-1
+    with: {outcome: Approved technical pilot scope}
+    expect: {state: closed, outcome: Approved technical pilot scope}
+
+  - do: crm.erp_contract.create
+    on: crm.erp_contract/CON-1
+    with: {title: CON-2026-XIHE, account: ACC-00001, deal: "{crm.lead/L1.deal}", startdate: "2026-12-01", enddate: "2027-11-30", contractterms: Annual subscription and enterprise SLA}
+    expect: {state: draft, termcount: 0}
+  - do: crm.contractterm.create
+    on: crm.contractterm/CT-1
+    with: {parent: CON-1, idx: 1, requirement: Production tenant provisioned}
+    expect: {state: pending, fulfilled: false}
+  - do: crm.erp_contract.sign
+    on: crm.erp_contract/CON-1
+    with: {signedby: Zhou Ning}
+    expect: {state: active, signedby: Zhou Ning, termcount: 1, fulfilledcount: 0}
+  - do: crm.erp_contract.markfulfilled
+    on: crm.erp_contract/CON-1
+    refused: true
+  - do: crm.contractterm.completecheck
+    on: crm.contractterm/CT-1
+    expect: {state: done, fulfilled: true}
+  - do: crm.erp_contract.markfulfilled
+    on: crm.erp_contract/CON-1
+    expect: {state: fulfilled, fulfilledcount: 1}

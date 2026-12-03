@@ -1,0 +1,127 @@
+{
+  "name": "erp_asset_repair",
+  "namespace": "assets",
+  "title": "Asset repair",
+  "plural": "Asset repairs",
+  "icon": "wrench-screwdriver",
+  "display": "title",
+  "naming": "ASR-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Repair reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "asset",
+      "title": "Asset",
+      "type": "reference",
+      "ref": "assets.asset",
+      "required": true
+    },
+    {
+      "name": "failuredate",
+      "title": "Failure date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "downtimehours",
+      "title": "Downtime hours",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "repaircost",
+      "title": "Repair cost",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "failuredescription",
+      "title": "Failure symptoms",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "actionsperformed",
+      "title": "Repair summary",
+      "type": "longtext",
+      "readOnly": true
+    }
+  ],
+  "states": [
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "completerepair",
+    "cancelrepair"
+  ],
+  "constraints": [
+    {
+      "name": "asrcost",
+      "kind": "expression",
+      "fields": [
+        "repaircost",
+        "downtimehours"
+      ],
+      "expr": "repaircost >= 0 and coalesce(downtimehours, 0) >= 0",
+      "message": "Repair cost and downtime hours cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "failuredate",
+      "title",
+      "asset",
+      "downtimehours",
+      "repaircost",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "failuredate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "failuredate"
+  }
+}

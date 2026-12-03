@@ -1,0 +1,164 @@
+{
+  "name": "onboarding",
+  "namespace": "hr",
+  "title": "Employee onboarding",
+  "plural": "Employee onboardings",
+  "icon": "rocket-launch",
+  "display": "title",
+  "naming": "ONB-{year}-{n:4}",
+  "sets": {
+    "tasks": {
+      "object": "hr.onboardingtask",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Candidate name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "employee",
+      "title": "Employee record",
+      "type": "reference",
+      "ref": "hr.employee"
+    },
+    {
+      "name": "hrdepartment",
+      "title": "Target department",
+      "type": "reference",
+      "ref": "hr.department",
+      "required": true
+    },
+    {
+      "name": "designation",
+      "title": "Designation",
+      "type": "reference",
+      "ref": "hr.designation",
+      "required": true
+    },
+    {
+      "name": "beginson",
+      "title": "Onboarding start",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "joiningdate",
+      "title": "Date of joining",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "taskcount",
+      "title": "Boarding tasks",
+      "type": "integer",
+      "formula": "count(tasks)"
+    },
+    {
+      "name": "donecount",
+      "title": "Completed tasks",
+      "type": "integer",
+      "live": "sum(tasks, if(coalesce(item.completed, false), 1, 0))"
+    },
+    {
+      "name": "notes",
+      "title": "Onboarding notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "inprogress",
+      "title": "In progress",
+      "tone": "info"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "beginonboarding",
+    "completeonboarding",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "onbdates",
+      "kind": "expression",
+      "fields": [
+        "beginson",
+        "joiningdate"
+      ],
+      "expr": "joiningdate >= beginson",
+      "message": "Date of joining cannot precede onboarding start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "manager",
+      "read": "all"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    },
+    {
+      "role": "finance",
+      "read": "all"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "employee",
+      "hrdepartment",
+      "designation",
+      "beginson",
+      "joiningdate",
+      "taskcount",
+      "donecount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "joiningdate",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "joiningdate",
+    "lines": {
+      "field": "tasks",
+      "columns": [
+        "idx",
+        "activityname",
+        "ownerrole",
+        "completed"
+      ]
+    }
+  }
+}

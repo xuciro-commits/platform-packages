@@ -1,0 +1,19 @@
+{
+  "title": "Cancel maintenance schedule",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

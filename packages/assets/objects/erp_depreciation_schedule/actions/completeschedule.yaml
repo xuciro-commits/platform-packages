@@ -1,0 +1,21 @@
+{
+  "title": "Mark fully depreciated",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "guard": "round(posteddepreciation + coalesce(salvagevalue, 0), 2) >= round(grossvalue, 2)",
+    "message": "Completing the schedule requires posted depreciation plus residual value to cover depreciable cost.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

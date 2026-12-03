@@ -1,0 +1,21 @@
+{
+  "title": "Start onboarding",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "guard": "taskcount > 0 and hrdepartment.state = 'active'",
+    "message": "Starting onboarding requires an active target department and at least one boarding task.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inprogress'"
+        }
+      }
+    ]
+  }
+}

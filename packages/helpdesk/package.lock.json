@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "helpdesk",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:bf13c5181e8c0f9e2da52165a609e5ad6794f093d0c67f451ed2769e9adb1514",
+  "artifact": "sha256:ec3f033b5a705ab4b61639c0ac0b1326889f6b075a4383d06bb86becda286a77",
   "assets": {
     "app/helpdesk": {
-      "digest": "sha256:a4a13a15d71eca2bf1a28146485359ab54176a547454abd5c9090bb2a2e4074d",
+      "digest": "sha256:8e3fb7b6ba21a5ac7802d254fc078588565acc51ea3a72ac22a8c8351e087f24",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -91,13 +91,46 @@
         }
       ]
     },
-    "object/helpdesk.navpending": {
-      "digest": "sha256:6e2e5b9dc0144009e78ced33fef94dc96b7b02cdfc981c5d179bd47733609e2c",
+    "object/helpdesk.erp_maintenance_schedule": {
+      "digest": "sha256:68fa973283633aa0c65c7f475e69fe7bbecfd43bda883ba286e9ccb7426da789",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.ef74d8d0d014dbe98a30def0be4daadd6505184c3f1820f383a6231650d7b77a",
+          "version": "schema.sha256.b842b2c205b3ab628b35e9ec3af7ab94f975f2a6d3646e89d6acfc560ed319a0",
+          "family": 1
+        }
+      ]
+    },
+    "object/helpdesk.erp_maintenance_visit": {
+      "digest": "sha256:ab05b15a111ac92c5936636ab054e1538b100f6dc0fa70e1959e2025c1386448",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.dad1ff0203de1bf13150b827e194db963eb4deafff0547dfd2cd347c82558be9",
+          "family": 1
+        }
+      ]
+    },
+    "object/helpdesk.erp_service_level_agreement": {
+      "digest": "sha256:6cc1be2b440c930fa4bf3915fe0f88451097b4bb81061e0c73ac42168a9195aa",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.2834228bb29ab615217d25ade08324bc195940237ad23d15f54315f59a84f420",
+          "family": 1
+        }
+      ]
+    },
+    "object/helpdesk.erp_warranty_claim": {
+      "digest": "sha256:4ee00d33923dafc654160ea95022e7f6a9eebe56573c58adae1a45a94f7a9879",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.1337b8ca6260d77265e307dd090edd52dbf9f31ed35dba6a5edcbd72a0e046a2",
           "family": 1
         }
       ]
@@ -146,8 +179,19 @@
         }
       ]
     },
+    "object/helpdesk.slatarget": {
+      "digest": "sha256:3f401f644a532656ce26b6722313d2b03a929577ca0cd7828b79e822ce780768",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.cbef859202366240f06d9f6473bb70a2ff6ad7cbaf5b5f45efd3ff37729c0f01",
+          "family": 1
+        }
+      ]
+    },
     "object/helpdesk.ticket": {
-      "digest": "sha256:6e399fa57c5e1e95a75cdffe9d203bb7d57d5311f4b81806682a38a4ed041299",
+      "digest": "sha256:41f993d76113e4ec6b7d2acbeb8325f1136f0cbe86c28dbb4990c4e2b2ec4ae3",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -197,16 +241,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/helpdesk.erp_first_response_time_for_issues": {
-      "digest": "sha256:aaf57907bd0579689c442aa353547518b8c9f9f5816b85813b3827692c7c5da7",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/helpdesk.erp_home": {
-      "digest": "sha256:4265d9b64dac7fadade4d88d7af98ed885ec3d6a246b7a3e4155dcafad7ac420",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/helpdesk.erp_issue_priority": {
       "digest": "sha256:123d8eafa18b0100c72aaa1e38598a25ac7bef43eb66d18e6f7984873a48fb04",
       "contractVersion": 1,
@@ -218,27 +252,22 @@
       "sourceVersion": "1"
     },
     "page/helpdesk.erp_maintenance_schedule": {
-      "digest": "sha256:abc137dd476624a1ab87ec42e773577ec7f8cf4708d258790ee9ecf181d5ecd4",
+      "digest": "sha256:4922513c0a9ae27a8e2221866677f003c8d28f5b33475dfb0cc9d4fec16bbe4f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/helpdesk.erp_maintenance_visit": {
-      "digest": "sha256:ee7097340cb4dbcb937f4256ece390c528e132712b92bc0367ef51ba727643e6",
+      "digest": "sha256:ed818105ea5a75ec1752b8c2a792205f690a4f21c6684d1761ebd241e4471b8e",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/helpdesk.erp_service_level_agreement": {
-      "digest": "sha256:2b82c0304766bf54faefc2103cd8870628859567c624df240ccb856677daa601",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/helpdesk.erp_settings": {
-      "digest": "sha256:b6b7ba5613168913775eb2f200c328808dffc7a51365cdefb3cc3c57c315af1e",
+      "digest": "sha256:2fafa9ae3f222ddc840205a583ab7978a62480d6cb1faa9f4c6c9a7674c83e2d",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/helpdesk.erp_warranty_claim": {
-      "digest": "sha256:a8fd7de77ea1d1912a5bfb5636d4545dd48e753810826f0ad1d0acd0eea0cb4d",
+      "digest": "sha256:a099a65ab69fe191324b094a06b2b6d2ce32a244604264ff1d6772f4d9fc1c42",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -259,6 +288,11 @@
     },
     "page/helpdesk.resolution": {
       "digest": "sha256:fff286719714f4663e4fa535197490fd3ec317110af456eaf8f961d399940873",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/helpdesk.slatarget": {
+      "digest": "sha256:919432b1af22e4f860a5ddc6a4a012e1140e25e7ec5a14a2f79083aa2324f671",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

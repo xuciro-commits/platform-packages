@@ -1,0 +1,20 @@
+{
+  "title": "Confirm appointment",
+  "from": [
+    "unverified"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'open'"
+        }
+      }
+    ]
+  }
+}

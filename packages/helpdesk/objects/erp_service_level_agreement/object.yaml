@@ -1,0 +1,124 @@
+{
+  "name": "erp_service_level_agreement",
+  "namespace": "helpdesk",
+  "title": "Service level agreement",
+  "plural": "Service level agreements",
+  "icon": "shield-check",
+  "display": "title",
+  "naming": "SLA-{n:4}",
+  "sets": {
+    "targets": {
+      "object": "helpdesk.slatarget",
+      "limit": 20
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "SLA policy name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customertier",
+      "title": "Customer tier",
+      "type": "choice",
+      "required": true,
+      "default": "standard",
+      "choices": "standard:Standard,enterprise:Enterprise,vip:Strategic VIP"
+    },
+    {
+      "name": "supportwindow",
+      "title": "Coverage window",
+      "type": "text",
+      "required": true,
+      "default": "Mon-Fri 09:00-18:00"
+    },
+    {
+      "name": "targetcount",
+      "title": "Priority rules",
+      "type": "integer",
+      "formula": "count(targets)"
+    },
+    {
+      "name": "notes",
+      "title": "Policy notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "slatitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "SLA policy name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all"
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "customertier",
+      "supportwindow",
+      "targetcount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "lines": {
+      "field": "targets",
+      "columns": [
+        "idx",
+        "priority",
+        "firstresponsehours",
+        "resolutionhours"
+      ]
+    }
+  }
+}

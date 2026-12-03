@@ -1,0 +1,21 @@
+{
+  "title": "Complete contract fulfilment",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "salesmanager"
+  ],
+  "transaction": {
+    "guard": "termcount > 0 and fulfilledcount = termcount",
+    "message": "Completing contract fulfilment requires all checklist items to be fulfilled.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'fulfilled'"
+        }
+      }
+    ]
+  }
+}

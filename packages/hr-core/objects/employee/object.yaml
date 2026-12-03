@@ -13,6 +13,7 @@ fields:
   - {name: base, title: Person, type: reference, ref: enterprise.element, stereotype: ActualPerson, required: true, group: Employee}
   - {name: fullname, title: Full name, type: text, from: base.name, search: true, group: Employee}
   - {name: department, title: Department, type: reference, ref: enterprise.element, stereotype: ActualOrganization, group: Employee}
+  - {name: hrdepartment, title: HR department node, type: reference, ref: hr.department, inverse: employees, group: Employee}
   - {name: designation, title: Designation, type: reference, ref: hr.designation, group: Employee}
   - {name: employmenttype, title: Employment type, type: reference, ref: hr.employmenttype, group: Employee}
   - {name: reportsto, title: Reports to, type: reference, ref: hr.employee, group: Employee}
@@ -43,3 +44,5 @@ view:
   group: department
   filters: []
   search: ""
+  reports:
+    - {name: headcount_by_department, title: Headcount by department, group: department, subGroup: state, measure: count}

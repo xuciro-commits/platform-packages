@@ -1,0 +1,21 @@
+{
+  "title": "Post value adjustment",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "guard": "asset.state != 'retired'",
+    "message": "Retired assets cannot be revalued.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'posted'"
+        }
+      }
+    ]
+  }
+}

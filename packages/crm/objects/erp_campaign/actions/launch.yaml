@@ -1,0 +1,22 @@
+{
+  "title": "Launch campaign",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "guard": "schedulecount > 0",
+    "message": "Launching a campaign requires at least one outreach schedule step.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

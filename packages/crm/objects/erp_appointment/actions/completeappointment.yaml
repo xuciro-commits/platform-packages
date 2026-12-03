@@ -1,0 +1,29 @@
+{
+  "title": "Record appointment outcome",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "inputs": [
+    {
+      "name": "outcome",
+      "title": "Appointment outcome",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'closed'",
+          "outcome": "input.outcome"
+        }
+      }
+    ]
+  }
+}

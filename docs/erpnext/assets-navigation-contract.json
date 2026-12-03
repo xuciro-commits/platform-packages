@@ -50,10 +50,10 @@
       "sourceTarget": "Asset Depreciation Schedule",
       "target": "assets.erp_depreciation_schedule",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains multi-period depreciation schedules with accumulated depreciation and net book value."
     },
     {
       "reference": "Asset Movement",
@@ -72,12 +72,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Fixed Asset Register",
-      "target": "assets.erp_fixed_asset_register",
+      "target": "assets.asset--erp_fixed_asset_register",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes active, in-use and retired fixed assets by category."
     },
     {
       "reference": "Reports",
@@ -92,36 +92,36 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Asset Depreciation Ledger",
-      "target": "assets.erp_asset_depreciation_ledger",
+      "target": "assets.erp_depreciation_schedule--erp_asset_depreciation_ledger",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes posted accumulated depreciation by asset and method."
     },
     {
       "reference": "Asset Depreciations and Balances",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Asset Depreciations and Balances",
-      "target": "assets.erp_asset_depreciations_and_balances",
+      "target": "assets.erp_depreciation_schedule--erp_asset_depreciations_and_balances",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes net book values across depreciation schedules."
     },
     {
       "reference": "Asset Activity",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Asset Activity",
-      "target": "assets.erp_asset_activity",
+      "target": "assets.movement--erp_asset_activity",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes checkout and checkin movement activity by location."
     },
     {
       "reference": "Value Changes",
@@ -138,10 +138,10 @@
       "sourceTarget": "Asset Capitalization",
       "target": "assets.erp_asset_capitalization",
       "group": "Value Changes",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Capitalizes component and installation service lines onto target assets."
     },
     {
       "reference": "Asset Value Adjustment",
@@ -150,10 +150,10 @@
       "sourceTarget": "Asset Value Adjustment",
       "target": "assets.erp_asset_value_adjustment",
       "group": "Value Changes",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Posts audited asset revaluations with automatic valuation delta."
     },
     {
       "reference": "Maintenance",
@@ -182,10 +182,10 @@
       "sourceTarget": "Asset Maintenance Log",
       "target": "assets.erp_asset_maintenance_log",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Records completed preventive and corrective maintenance execution logs."
     },
     {
       "reference": "Asset Repair",
@@ -194,10 +194,10 @@
       "sourceTarget": "Asset Repair",
       "target": "assets.erp_asset_repair",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Tracks failure symptoms, downtime hours, repair costs and completion outcomes."
     },
     {
       "reference": "Asset Maintenance Team",
@@ -206,10 +206,10 @@
       "sourceTarget": "Asset Maintenance Team",
       "target": "assets.erp_asset_maintenance_team",
       "group": "Maintenance",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains specialized maintenance teams and technician rosters."
     },
     {
       "reference": "Setup",
@@ -258,7 +258,10 @@
   ],
   "additional": [
     "assets.category",
-    "assets.location"
+    "assets.location",
+    "assets.depreciationline",
+    "assets.capitalizationline",
+    "assets.maintenanceteammember"
   ],
   "additionalGroups": [
     {
@@ -269,7 +272,10 @@
       ],
       "pages": [
         "assets.category",
-        "assets.location"
+        "assets.location",
+        "assets.depreciationline",
+        "assets.capitalizationline",
+        "assets.maintenanceteammember"
       ]
     }
   ],
@@ -283,19 +289,9 @@
     {
       "title": "Overview",
       "pages": [
-        "assets.erp_home",
         "assets.asset",
         "assets.erp_depreciation_schedule",
-        "assets.movement",
-        "assets.erp_fixed_asset_register"
-      ]
-    },
-    {
-      "title": "Reports",
-      "pages": [
-        "assets.erp_asset_depreciation_ledger",
-        "assets.erp_asset_depreciations_and_balances",
-        "assets.erp_asset_activity"
+        "assets.movement"
       ]
     },
     {
@@ -318,8 +314,7 @@
       "title": "Setup",
       "pages": [
         "assets.erp_asset_category",
-        "assets.erp_location",
-        "assets.erp_settings"
+        "assets.erp_location"
       ],
       "roles": [
         "custodian"
@@ -333,12 +328,16 @@
       ],
       "pages": [
         "assets.category",
-        "assets.location"
+        "assets.location",
+        "assets.depreciationline",
+        "assets.capitalizationline",
+        "assets.maintenanceteammember"
       ]
     }
   ],
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
     "Flat groups, browser unverified. Existing route/menu order changes require regression."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

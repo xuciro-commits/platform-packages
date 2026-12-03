@@ -1,0 +1,22 @@
+{
+  "title": "Sign off clearance",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "manager",
+    "hradmin",
+    "finance"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'done'",
+          "completed": true
+        }
+      }
+    ]
+  }
+}

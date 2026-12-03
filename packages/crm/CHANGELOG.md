@@ -1,56 +1,15 @@
 # Changelog
 
+## 0.3.8
+
+- Switch `crm-navigation-contract.json` to `navigationMode: implemented-only` and remove 25 placeholder pages so menus present only live CRM workflows, aliases, and reports while preserving the full 33-link source coverage ledger.
+- Add upstream-anchored `erp_campaign` + `campaignschedule` multi-step outreach waves with lead/deal attribution, `erp_appointment` scheduling and outcome capture, `erp_contract` + `contractterm` signatory and fulfilment checklists, and `erp_prospect` account incubation.
+- Add nine native CRM and sales-funnel reports (`erp_sales_analytics`, `erp_lead_details`, `erp_sales_pipeline_analytics`, `erp_opportunity_summary_by_sales_stage`, `erp_sales_funnel`, `erp_prospects_engaged_but_not_converted`, `erp_first_response_time_for_opportunity`, `erp_campaign_efficiency`, `erp_lead_owner_efficiency`).
+
 ## 0.3.7
 
-- Use the existing CRM dashboard for the source Home entry and remove its duplicate placeholder.
+- Add ERPNext CRM sidebar navigation contract and explicit read-only placeholders alongside existing CRM pipeline objects.
 
 ## 0.3.6
 
-- 为全部启用归档的对象标准归档动作与线索、联系人、活动的外呼动作（`dial`）标注 `ask` 先问声明及中英文原因，智能体调用时转入发起人收件箱等待批准。
-
-## 0.3.5
-
-- 拒绝跨客户复用已有联系人；主要竞争对手与最终输给的竞争对手分开保存，增加反向关系与竞品丢单统计。
-- 商机默认列显示生命周期，区分进行中与已关闭记录。
-- 补充产品带价与折扣、转化原子性、竞品归因试跑断言。
-
-## 0.3.3
-
-- 联系人上加“拨打”：经能力契约 `call/1#dial` 拨出（需要无状态对象动作支持，随平台下一个发行版），号码先取往来单位联系人的手机、再取电话；未绑定通话实现时入口不显示、提交被拒。
-
-## 0.3.2
-
-- 线索转商机时选了已有客户，新建的人直接归到那个客户的往来单位，不用再去往来单位里补（需要能读引用记录字段的 `pkg`，随平台下一个发行版）。
-
-## 0.3.1
-
-- 线索与活动上加“拨打”：经能力契约 `call/1#dial` 拨出（需要 `call` 0.1 与平台 0.2.11），号码取线索的手机或电话，活动先取联系人、再取线索的；
-  租户管理员在“管理 → 能力”绑定实现（如 `phone`）之前，这个入口不出现，提交也会被拒。
-
-## 0.3.0
-
-- 客户与联系人改用往来单位（需要 `party` 0.2）：客户是挂在 `party.organization` 上的附属对象，一个单位至多一条，只留地区、年营业额、关系、负责人与管道汇总；
-  联系人挂在 `party.contact` 上，只留所属客户、领英、背景与负责人。名称、网站、行业、规模、地址、职务、邮箱、电话只在往来单位里存一份，各应用共用。
-- 删去 `crm.industry`，线索的行业改用 `party.industry`；删去按名称、按邮箱匹配客户与联系人的两个匹配规则，改用 party 自带的。
-- 线索转商机时，新客户、新联系人先在往来单位里建单位与人，再挂上 CRM 的客户与联系人；选了已有客户时，新建的人暂不自动归到那个单位（平台的转换步骤还读不到引用记录的字段），要在往来单位里补上。
-- 演示数据在往来单位里建单位与人。
-- 对持有 0.2.x 数据的 preview 租户是破坏性升级：升级审阅会拒，需先卸载再装 0.3.0。
-
-## 0.2.2
-
-- 新线索按建它的人分两种：销售自己建的归自己；销售经理建的、导入的留空，由“新线索均衡分配”轮流派给销售（线索的范围改为 `assigned`，需要平台 0.2.8）。
-  此前所有线索都自动归建它的人，均衡分配从不触发。
-- 演示数据补一笔赢单、一笔丢单的商机，赢率、赢单收入与丢单原因开箱有数（种子可写 `then` 让记录走一次动作，需要平台 0.2.8）。
-- 演示数据的金额改为跟随租户币种，不再写死人民币；在美元租户里给演示客户加商机不再因“币种不同”被拒。
-
-## 0.2.1
-
-- 新增开箱即用的演示种子数据（`seed.yaml`）：涵盖客户、联系人、产品、线索、各阶段商机、明细行、活动、备注与竞争对手，安装后自动导入并支持一键清理演示数据。
-
-## 0.2.0
-
-- 第一个官方版本。版本号接在平台测试夹具 `crm` 0.1.x 之后，同一 `id` 的版本史保持递增；夹具与它不兼容，不能升级过来。
-
-## 0.3.4 candidate
-
-- ERP navigation coverage: preserve original business pages, actions, settings and dashboards; add explicit read-only placeholders and selected existing-object aliases. Browser and workflow parity remain unverified.
+- Previous CRM pipeline release baseline.

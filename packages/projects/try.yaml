@@ -108,3 +108,46 @@ steps:
   - read: projects.project/demo-project-1
     show: [archived]
     expect: {archived: true}
+
+  # Projects 0.1.4: Activity Cost, Task Type, Project Template + Tasks, and Project Material Allocation
+  - do: projects.erp_activity_cost.create
+    on: projects.erp_activity_cost/ACST-1
+    with: {title: Senior Engineering Rate, activity: development, rolename: Senior Engineer, billingrate: 900, costingrate: 420}
+    expect: {state: active}
+  - do: projects.erp_task_type.create
+    on: projects.erp_task_type/TTYP-DEV
+    with: {title: Architecture & Build, defaultweight: 2}
+    expect: {state: active}
+  - do: projects.erp_project_template.create
+    on: projects.erp_project_template/PTPL-WEB
+    with: {title: Enterprise Web Delivery}
+    expect: {state: draft, taskcount: 0}
+  - do: projects.erp_project_template.activate
+    on: projects.erp_project_template/PTPL-WEB
+    refused: true
+  - do: projects.templatetask.create
+    on: projects.templatetask/PTPL-T1
+    with: {parent: PTPL-WEB, idx: 1, tasksubject: Technical Discovery, tasktype: TTYP-DEV, startoffsetdays: 0, durationdays: 5, estimatedhours: 32}
+  - do: projects.erp_project_template.activate
+    on: projects.erp_project_template/PTPL-WEB
+    expect: {state: active, taskcount: 1, totalestimatedhours: 32}
+
+  - do: projects.project.create
+    on: projects.project/P2
+    with: {title: Edge Gateway Rollout, customer: O1, startdate: "2026-11-24", enddate: "2026-12-31", estimate: 60}
+  - do: projects.erp_project_wise_stock_tracking.create
+    on: projects.erp_project_wise_stock_tracking/PMAT-1
+    as: mei
+    with: {title: PMAT-2026-01, project: P2, itemcode: GW-NODE-A1, quantity: 4, unitcost: 1250, usedon: "2026-11-24"}
+    expect: {state: planned, totalcost: 5000}
+  - do: projects.erp_project_wise_stock_tracking.recordconsumption
+    on: projects.erp_project_wise_stock_tracking/PMAT-1
+    as: mei
+    refused: true
+  - do: projects.project.start
+    on: projects.project/P2
+    expect: {state: active}
+  - do: projects.erp_project_wise_stock_tracking.recordconsumption
+    on: projects.erp_project_wise_stock_tracking/PMAT-1
+    as: mei
+    expect: {state: consumed, totalcost: 5000}

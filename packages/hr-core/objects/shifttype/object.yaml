@@ -1,0 +1,123 @@
+{
+  "name": "shifttype",
+  "namespace": "hr",
+  "title": "Shift type",
+  "plural": "Shift types",
+  "icon": "clock",
+  "display": "title",
+  "naming": "SHF-{n:3}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Shift name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "starttime",
+      "title": "Shift start",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "endtime",
+      "title": "Shift end",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "standardhours",
+      "title": "Standard hours",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "shifttitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Shift name must be unique."
+    },
+    {
+      "name": "shifthours",
+      "kind": "expression",
+      "fields": [
+        "standardhours"
+      ],
+      "expr": "standardhours > 0 and standardhours <= 24",
+      "message": "Standard shift hours must be positive and at most 24."
+    },
+    {
+      "name": "shiftwindow",
+      "kind": "expression",
+      "fields": [
+        "starttime",
+        "endtime"
+      ],
+      "expr": "starttime != endtime",
+      "message": "Shift start and end times cannot be identical."
+    }
+  ],
+  "access": [
+    {
+      "role": "staff",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    },
+    {
+      "role": "finance",
+      "read": "all"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "starttime",
+      "endtime",
+      "standardhours",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

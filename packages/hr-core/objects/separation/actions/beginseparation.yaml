@@ -1,0 +1,21 @@
+{
+  "title": "Start separation clearance",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "guard": "employee.state = 'active' and taskcount > 0",
+    "message": "Starting separation clearance requires an active employee and at least one clearance task.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inprogress'"
+        }
+      }
+    ]
+  }
+}

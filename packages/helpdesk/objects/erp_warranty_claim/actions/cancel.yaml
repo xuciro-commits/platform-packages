@@ -1,0 +1,19 @@
+{
+  "title": "Cancel warranty claim",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

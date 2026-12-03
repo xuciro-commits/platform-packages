@@ -1,0 +1,121 @@
+{
+  "name": "depreciationline",
+  "namespace": "assets",
+  "title": "Depreciation entry",
+  "plural": "Depreciation entries",
+  "icon": "calendar-days",
+  "display": "scheduledate",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Depreciation schedule",
+      "type": "reference",
+      "ref": "assets.erp_depreciation_schedule",
+      "inverse": "lines",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "scheduledate",
+      "title": "Schedule date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "amount",
+      "title": "Depreciation amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "planned",
+      "title": "Planned",
+      "tone": "neutral"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    }
+  ],
+  "actions": [
+    "postentry"
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "depamt",
+      "kind": "expression",
+      "fields": [
+        "amount"
+      ],
+      "expr": "amount > 0",
+      "message": "Depreciation amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "scheduledate",
+      "amount",
+      "posted",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

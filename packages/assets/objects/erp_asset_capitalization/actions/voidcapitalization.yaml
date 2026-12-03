@@ -1,0 +1,20 @@
+{
+  "title": "Cancel capitalization",
+  "from": [
+    "draft",
+    "posted"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

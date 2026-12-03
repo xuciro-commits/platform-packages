@@ -1,0 +1,21 @@
+{
+  "title": "Verify deliverable",
+  "from": [
+    "pending"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'done'",
+          "fulfilled": true
+        }
+      }
+    ]
+  }
+}

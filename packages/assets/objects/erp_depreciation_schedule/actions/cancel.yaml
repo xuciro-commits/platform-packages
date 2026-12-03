@@ -1,0 +1,19 @@
+{
+  "title": "Cancel schedule",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

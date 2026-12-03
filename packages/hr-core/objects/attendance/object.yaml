@@ -1,0 +1,162 @@
+{
+  "name": "attendance",
+  "namespace": "hr",
+  "title": "Attendance record",
+  "plural": "Attendance",
+  "icon": "check-circle",
+  "display": "attendancedate",
+  "naming": "ATT-{year}-{n:5}",
+  "scope": {
+    "owner": "owner"
+  },
+  "fields": [
+    {
+      "name": "employee",
+      "title": "Employee",
+      "type": "reference",
+      "ref": "hr.employee",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "attendancedate",
+      "title": "Attendance date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "shift",
+      "title": "Shift type",
+      "type": "reference",
+      "ref": "hr.shifttype"
+    },
+    {
+      "name": "attendancekind",
+      "title": "Attendance status",
+      "type": "choice",
+      "required": true,
+      "default": "present",
+      "choices": "present:Present,absent:Absent,onleave:On leave,halfday:Half day,wfh:Work from home"
+    },
+    {
+      "name": "workinghours",
+      "title": "Working hours",
+      "type": "decimal",
+      "default": "8"
+    },
+    {
+      "name": "leave",
+      "title": "Linked leave request",
+      "type": "reference",
+      "ref": "hr.leave"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    },
+    {
+      "name": "owner",
+      "title": "Person",
+      "type": "reference",
+      "ref": "enterprise.element",
+      "stereotype": "ActualPerson",
+      "from": "employee.base",
+      "aside": true
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "submitted",
+      "title": "Submitted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "confirmattendance",
+    "voidattendance"
+  ],
+  "constraints": [
+    {
+      "name": "empdate",
+      "kind": "unique",
+      "fields": [
+        "employee",
+        "attendancedate"
+      ],
+      "message": "An attendance record already exists for this employee on this date."
+    },
+    {
+      "name": "atthours",
+      "kind": "expression",
+      "fields": [
+        "workinghours"
+      ],
+      "expr": "coalesce(workinghours, 0) >= 0 and coalesce(workinghours, 0) <= 24",
+      "message": "Working hours must be between 0 and 24."
+    }
+  ],
+  "access": [
+    {
+      "role": "staff",
+      "read": "own",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "team"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "attendancedate",
+      "employee",
+      "shift",
+      "attendancekind",
+      "workinghours",
+      "leave",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "attendancedate",
+        "direction": "descending"
+      }
+    ],
+    "group": "attendancekind",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "attendancedate",
+    "reports": [
+      {
+        "name": "attendance_summary",
+        "title": "Attendance summary",
+        "group": "employee",
+        "subGroup": "attendancekind",
+        "measure": "sum:workinghours",
+        "dates": "attendancedate"
+      }
+    ]
+  }
+}

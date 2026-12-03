@@ -1,0 +1,29 @@
+{
+  "title": "Close warranty claim",
+  "from": [
+    "inprogress"
+  ],
+  "roles": [
+    "agent",
+    "supervisor"
+  ],
+  "inputs": [
+    {
+      "name": "resolutiondetails",
+      "title": "Warranty resolution",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'closed'",
+          "resolutiondetails": "input.resolutiondetails"
+        }
+      }
+    ]
+  }
+}

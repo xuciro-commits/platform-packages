@@ -1,0 +1,120 @@
+{
+  "name": "capitalizationline",
+  "namespace": "assets",
+  "title": "Capitalization component",
+  "plural": "Capitalization components",
+  "icon": "list-bullet",
+  "display": "componentdesc",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Asset capitalization",
+      "type": "reference",
+      "ref": "assets.erp_asset_capitalization",
+      "inverse": "lines",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "componentdesc",
+      "title": "Component or service",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "costkind",
+      "title": "Cost type",
+      "type": "choice",
+      "required": true,
+      "default": "component",
+      "choices": "component:Component item,service:Service charge"
+    },
+    {
+      "name": "amount",
+      "title": "Capitalized amount",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "createTransaction": {
+    "guard": "parent.state = 'draft'",
+    "message": "Components can only be added while capitalization is in draft.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "componentdesc": "componentdesc"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "capamt",
+      "kind": "expression",
+      "fields": [
+        "amount"
+      ],
+      "expr": "amount > 0",
+      "message": "Capitalized amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "componentdesc",
+      "costkind",
+      "amount"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

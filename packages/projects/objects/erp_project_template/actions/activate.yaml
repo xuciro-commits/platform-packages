@@ -1,0 +1,22 @@
+{
+  "title": "Activate project template",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "taskcount > 0",
+    "message": "Activating a project template requires at least one blueprint task.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}
