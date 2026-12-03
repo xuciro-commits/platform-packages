@@ -1,0 +1,37 @@
+{
+  "title": "Dispatch campaign email",
+  "from": [
+    "scheduled"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "uses": [
+    "message.send/1#send"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inprogress'"
+        }
+      },
+      {
+        "name": "sendcamp",
+        "request": "message.send/1#send",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('MSG-ECAMP-', id)",
+        "with": {
+          "channel": "'email'",
+          "recipient": "recipientaddress",
+          "subject": "title",
+          "body": "title",
+          "reference": "id"
+        }
+      }
+    ]
+  }
+}

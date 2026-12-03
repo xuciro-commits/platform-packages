@@ -1,0 +1,111 @@
+{
+  "name": "pos_payment_method",
+  "namespace": "sales",
+  "title": "POS payment method",
+  "plural": "POS payment methods",
+  "icon": "credit-card",
+  "display": "methodtitle",
+  "naming": "POSM-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "POS profile",
+      "type": "reference",
+      "ref": "sales.pos_profile",
+      "inverse": "payments",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "methodcode",
+      "title": "Payment method code",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "methodtitle",
+      "title": "Payment method label",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "isdefault",
+      "title": "Default tender",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "allowreturns",
+      "title": "Allow cash/card refunds",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "posmuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "methodcode"
+      ],
+      "message": "Payment method code can appear only once per POS profile."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "methodcode",
+      "methodtitle",
+      "isdefault",
+      "allowreturns"
+    ]
+  }
+}

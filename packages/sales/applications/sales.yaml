@@ -10,6 +10,10 @@
     "sales.sales_invoice",
     "sales.item",
     "sales.price_list",
+    "sales.pricing_rule",
+    "sales.pos",
+    "sales.pos_profile",
+    "sales.pos_invoice",
     "sales.customer_group",
     "sales.territory",
     "sales.sales_person",
@@ -22,7 +26,10 @@
     "sales.invoiceline",
     "sales.customergroup",
     "sales.quotationline",
-    "sales.itemprice"
+    "sales.itemprice",
+    "sales.pricing_rule_item",
+    "sales.pos_payment_method",
+    "sales.pos_invoice_line"
   ],
   "groups": [
     {
@@ -39,7 +46,16 @@
       "title": "Items",
       "pages": [
         "sales.item",
-        "sales.price_list"
+        "sales.price_list",
+        "sales.pricing_rule"
+      ]
+    },
+    {
+      "title": "POS",
+      "pages": [
+        "sales.pos",
+        "sales.pos_profile",
+        "sales.pos_invoice"
       ]
     },
     {
@@ -62,7 +78,10 @@
         "sales.invoiceline",
         "sales.customergroup",
         "sales.quotationline",
-        "sales.itemprice"
+        "sales.itemprice",
+        "sales.pricing_rule_item",
+        "sales.pos_payment_method",
+        "sales.pos_invoice_line"
       ]
     }
   ],

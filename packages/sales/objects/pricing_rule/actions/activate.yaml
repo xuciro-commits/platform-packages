@@ -1,0 +1,28 @@
+{
+  "title": "Activate pricing rule",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "items": {
+        "object": "sales.pricing_rule_item",
+        "set": "items"
+      }
+    },
+    "guard": "(applyon = 'transaction' or count(items) > 0) and ((discountkind = 'discountpct' and discountpct > 0) or (discountkind = 'rateoverride' and overrideprice > 0)) and (empty(validto) or validto >= validfrom)",
+    "message": "Pricing rule requires valid dates, a positive discount or promotional price, and at least one item line when applied on item codes.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

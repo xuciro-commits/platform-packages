@@ -1,5 +1,5 @@
 id: inventory
-version: 0.3.4
+version: 0.3.5
 title: Inventory
 namespace: inventory
 description: Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.
@@ -16,7 +16,7 @@ requires:
   - item-master@^0.1.2
   - uom@^0.1.3
   - stock-contract@^0.1.3
-  - gl-contract@^0.1.0
+  - gl-contract@^0.1.1
 contracts:
   optional:
     - gl.post/1

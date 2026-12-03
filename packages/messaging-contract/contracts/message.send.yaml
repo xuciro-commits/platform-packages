@@ -1,0 +1,19 @@
+name: message.send
+major: 1
+title: Outbound messaging
+description: Dispatch outbound email or SMS messages across tenant gateway providers.
+actions:
+  - name: send
+    title: Send message
+    description: Enqueue or deliver an outbound message on the specified channel.
+    payload:
+      - {name: channel, label: Channel, type: text, required: true}
+      - {name: recipient, label: Recipient address, type: text, required: true}
+      - {name: subject, label: Subject, type: text}
+      - {name: body, label: Message body, type: text, required: true}
+      - {name: reference, label: Source reference, type: text}
+tests:
+  - name: sends
+    title: Dispatches an outbound SMS message
+    action: send
+    payload: {channel: sms, recipient: "+8613800138000", subject: Alert, body: Appointment confirmed, reference: SMS-001}

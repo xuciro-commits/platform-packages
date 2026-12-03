@@ -1,0 +1,116 @@
+{
+  "name": "bom_comparison_tool",
+  "namespace": "manufacturing",
+  "title": "BOM comparison",
+  "plural": "BOM comparison tool",
+  "icon": "scale",
+  "display": "title",
+  "naming": "BOMCMP-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Comparison title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "leftbom",
+      "title": "Baseline BOM",
+      "type": "reference",
+      "ref": "manufacturing.bom",
+      "required": true
+    },
+    {
+      "name": "rightbom",
+      "title": "Candidate BOM",
+      "type": "reference",
+      "ref": "manufacturing.bom",
+      "required": true
+    },
+    {
+      "name": "leftcost",
+      "title": "Baseline unit cost",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "rightcost",
+      "title": "Candidate unit cost",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "costdelta",
+      "title": "Cost variance",
+      "type": "decimal",
+      "formula": "round(rightcost - leftcost, 2)"
+    },
+    {
+      "name": "findings",
+      "title": "Component delta notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "recorded",
+      "title": "Recorded",
+      "tone": "success"
+    }
+  ],
+  "createTransaction": {
+    "guard": "leftbom != rightbom and leftbom.product = rightbom.product",
+    "message": "BOM comparison requires two distinct BOM versions for the same parent item.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "title",
+      "leftbom",
+      "rightbom",
+      "leftcost",
+      "rightcost",
+      "costdelta",
+      "state"
+    ]
+  }
+}

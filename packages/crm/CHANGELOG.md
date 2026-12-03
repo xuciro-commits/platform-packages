@@ -1,3 +1,7 @@
+## 0.4.0
+
+- Implement `erp_communication`, `erp_email_group`, `erp_email_campaign`, `erp_sms_center`, and `erp_sms_log` decoupled via `messaging-contract` (`message.send/1`).
+
 ## 0.3.9
 
 - Link shared customer group, sales person, warranty claim, and maintenance pages to their authoritative packages (`sales` and `helpdesk`).

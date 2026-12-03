@@ -1,0 +1,19 @@
+{
+  "title": "Activate email group",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

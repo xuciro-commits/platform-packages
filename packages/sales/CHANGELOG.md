@@ -1,3 +1,7 @@
+## 0.3.0
+
+- Implement `pricing_rule`, `pos_profile`, `pos` register shifts, and `pos_invoice` immediate checkout emitting `stock.post/1` and `gl.post/1`.
+
 ## 0.2.4
 
 - Emit customer organization counterparty code on `gl.post/1` sales invoice vouchers and map workspace home to application dashboard.

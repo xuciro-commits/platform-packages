@@ -1,0 +1,118 @@
+{
+  "name": "erp_sms_log",
+  "namespace": "crm",
+  "title": "SMS log",
+  "plural": "SMS logs",
+  "icon": "phone",
+  "display": "title",
+  "naming": "SMSL-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Dispatch reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "recipientmobile",
+      "title": "Recipient mobile",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "messagebody",
+      "title": "SMS content",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "senton",
+      "title": "Sent date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "recipientcount",
+      "title": "Recipients count",
+      "type": "integer"
+    },
+    {
+      "name": "gatewayreceipt",
+      "title": "Gateway receipt ID",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "queued",
+      "title": "Queued",
+      "tone": "warning"
+    },
+    {
+      "name": "delivered",
+      "title": "Delivered",
+      "tone": "success"
+    },
+    {
+      "name": "failed",
+      "title": "Failed",
+      "tone": "danger"
+    }
+  ],
+  "actions": [
+    "markdelivered",
+    "markfailed"
+  ],
+  "constraints": [
+    {
+      "name": "smslcnt",
+      "kind": "expression",
+      "fields": [
+        "recipientcount"
+      ],
+      "expr": "recipientcount > 0",
+      "message": "Recipients count must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "senton",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "senton",
+      "title",
+      "recipientmobile",
+      "recipientcount",
+      "gatewayreceipt",
+      "state"
+    ],
+    "dates": "senton"
+  }
+}

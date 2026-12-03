@@ -1,0 +1,20 @@
+{
+  "title": "Cancel POS draft",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "rep",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

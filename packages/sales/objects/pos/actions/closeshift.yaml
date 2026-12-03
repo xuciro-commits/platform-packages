@@ -1,0 +1,31 @@
+{
+  "title": "Close POS shift",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "rep",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "countedcash",
+      "title": "Counted closing cash",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "guard": "input.countedcash >= 0",
+    "message": "Counted closing cash cannot be negative.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'closed'",
+          "closingcash": "input.countedcash"
+        }
+      }
+    ]
+  }
+}

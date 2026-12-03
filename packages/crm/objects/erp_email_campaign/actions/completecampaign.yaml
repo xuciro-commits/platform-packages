@@ -1,0 +1,20 @@
+{
+  "title": "Complete email campaign",
+  "from": [
+    "inprogress"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

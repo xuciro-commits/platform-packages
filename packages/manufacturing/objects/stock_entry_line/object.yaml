@@ -1,0 +1,130 @@
+{
+  "name": "stock_entry_line",
+  "namespace": "manufacturing",
+  "title": "Stock entry item",
+  "plural": "Stock entry items",
+  "icon": "list-bullet",
+  "display": "material",
+  "naming": "STEL-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Stock entry",
+      "type": "reference",
+      "ref": "manufacturing.stock_entry",
+      "inverse": "items",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "material",
+      "title": "Item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "title": "Quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "unitcost",
+      "title": "Unit valuation rate",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "amount",
+      "title": "Line valuation",
+      "type": "decimal",
+      "formula": "round(quantity * unitcost, 2)"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "stelqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "Stock entry line quantity must be positive."
+    },
+    {
+      "name": "stelcost",
+      "kind": "expression",
+      "fields": [
+        "unitcost"
+      ],
+      "expr": "unitcost >= 0",
+      "message": "Unit valuation rate cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "material",
+      "quantity",
+      "unitcost",
+      "amount"
+    ]
+  }
+}

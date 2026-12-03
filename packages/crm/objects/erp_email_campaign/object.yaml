@@ -1,0 +1,154 @@
+{
+  "name": "erp_email_campaign",
+  "namespace": "crm",
+  "title": "Email campaign",
+  "plural": "Email campaigns",
+  "icon": "megaphone",
+  "display": "title",
+  "naming": "MCAMP-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Email campaign title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "campaign",
+      "title": "Parent campaign",
+      "type": "reference",
+      "ref": "crm.erp_campaign",
+      "required": true
+    },
+    {
+      "name": "targetkind",
+      "title": "Recipient type",
+      "type": "choice",
+      "required": true,
+      "default": "lead",
+      "choices": "lead:Lead,contact:Contact,emailgroup:Email group"
+    },
+    {
+      "name": "lead",
+      "title": "Target lead",
+      "type": "reference",
+      "ref": "crm.lead"
+    },
+    {
+      "name": "contact",
+      "title": "Target contact",
+      "type": "reference",
+      "ref": "crm.contact"
+    },
+    {
+      "name": "emailgroup",
+      "title": "Target email group",
+      "type": "reference",
+      "ref": "crm.erp_email_group"
+    },
+    {
+      "name": "recipientaddress",
+      "title": "Target email address",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "startdate",
+      "title": "Start date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "enddate",
+      "title": "End date",
+      "type": "date"
+    }
+  ],
+  "states": [
+    {
+      "name": "scheduled",
+      "title": "Scheduled",
+      "tone": "warning"
+    },
+    {
+      "name": "inprogress",
+      "title": "In progress",
+      "tone": "info"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "unsubscribed",
+      "title": "Unsubscribed",
+      "tone": "neutral"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "launchdispatch",
+    "completecampaign",
+    "unsubscribe",
+    "cancel"
+  ],
+  "createTransaction": {
+    "guard": "((targetkind = 'lead' and not empty(lead)) or (targetkind = 'contact' and not empty(contact)) or (targetkind = 'emailgroup' and not empty(emailgroup) and emailgroup.state = 'active')) and (empty(enddate) or enddate >= startdate)",
+    "message": "Email campaign requires a matching lead, contact, or active email group and valid start/end dates.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "startdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "startdate",
+      "title",
+      "campaign",
+      "targetkind",
+      "recipientaddress",
+      "enddate",
+      "state"
+    ],
+    "dates": "startdate"
+  }
+}

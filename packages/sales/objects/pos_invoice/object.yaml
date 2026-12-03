@@ -1,0 +1,194 @@
+{
+  "name": "pos_invoice",
+  "namespace": "sales",
+  "title": "POS invoice",
+  "plural": "POS invoices",
+  "icon": "shopping-bag",
+  "display": "title",
+  "naming": "PSINV-{year}-{n:5}",
+  "sets": {
+    "items": {
+      "object": "sales.pos_invoice_line",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "POS receipt number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "profile",
+      "title": "POS profile",
+      "type": "reference",
+      "ref": "sales.pos_profile",
+      "required": true
+    },
+    {
+      "name": "session",
+      "title": "POS shift",
+      "type": "reference",
+      "ref": "sales.pos",
+      "inverse": "receipts"
+    },
+    {
+      "name": "customer",
+      "title": "Customer",
+      "type": "reference",
+      "ref": "sales.customer",
+      "required": true
+    },
+    {
+      "name": "warehouse",
+      "title": "Store warehouse code",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "postedon",
+      "title": "Receipt date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "currency",
+      "title": "Currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "paymentmode",
+      "title": "Tender method",
+      "type": "text",
+      "required": true,
+      "default": "CASH"
+    },
+    {
+      "name": "paidamount",
+      "title": "Tendered amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "netamount",
+      "title": "Net total",
+      "type": "decimal",
+      "formula": "round(sum(items.netamount), 2)"
+    },
+    {
+      "name": "taxamount",
+      "title": "Tax total",
+      "type": "decimal",
+      "formula": "round(sum(items.taxamount), 2)"
+    },
+    {
+      "name": "grandtotal",
+      "title": "Grand total",
+      "type": "decimal",
+      "formula": "round(sum(items.linetotal), 2)"
+    },
+    {
+      "name": "changeamount",
+      "title": "Change returned",
+      "type": "decimal",
+      "formula": "round(paidamount - sum(items.linetotal), 2)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "paid",
+      "title": "Paid",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "completepos",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "psinvpaid",
+      "kind": "expression",
+      "fields": [
+        "paidamount"
+      ],
+      "expr": "paidamount > 0",
+      "message": "Tendered amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "postedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "postedon",
+      "title",
+      "profile",
+      "session",
+      "customer",
+      "warehouse",
+      "netamount",
+      "taxamount",
+      "grandtotal",
+      "paidamount",
+      "changeamount",
+      "state"
+    ],
+    "dates": "postedon",
+    "lines": {
+      "field": "items",
+      "columns": [
+        "idx",
+        "material",
+        "quantity",
+        "unitprice",
+        "discountpct",
+        "taxrate",
+        "linetotal"
+      ]
+    }
+  }
+}

@@ -199,10 +199,10 @@
       "sourceTarget": "Pricing Rule",
       "target": "sales.pricing_rule",
       "group": "Items",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Promotional discount and unit price override rules by item, customer group, quantity tier, and date window."
     },
     {
       "reference": "POS",
@@ -219,10 +219,10 @@
       "sourceTarget": "point-of-sale",
       "target": "sales.pos",
       "group": "POS",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Store cashier register shift tracking paid receipts and live register revenue."
     },
     {
       "reference": "POS Profile",
@@ -231,10 +231,10 @@
       "sourceTarget": "POS Profile",
       "target": "sales.pos_profile",
       "group": "POS",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Point-of-sale terminal profile with store warehouse and allowed payment methods."
     },
     {
       "reference": "POS Invoice",
@@ -243,10 +243,10 @@
       "sourceTarget": "POS Invoice",
       "target": "sales.pos_invoice",
       "group": "POS",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Immediate retail checkout receipt emitting stock.post/1 outbound movements and gl.post/1 revenue vouchers."
     },
     {
       "reference": "Setup",
@@ -315,7 +315,10 @@
     "sales.invoiceline",
     "sales.customergroup",
     "sales.quotationline",
-    "sales.itemprice"
+    "sales.itemprice",
+    "sales.pricing_rule_item",
+    "sales.pos_payment_method",
+    "sales.pos_invoice_line"
   ],
   "groups": [
     {
@@ -332,7 +335,16 @@
       "title": "Items",
       "pages": [
         "sales.item",
-        "sales.price_list"
+        "sales.price_list",
+        "sales.pricing_rule"
+      ]
+    },
+    {
+      "title": "POS",
+      "pages": [
+        "sales.pos",
+        "sales.pos_profile",
+        "sales.pos_invoice"
       ]
     },
     {
@@ -355,7 +367,10 @@
         "sales.invoiceline",
         "sales.customergroup",
         "sales.quotationline",
-        "sales.itemprice"
+        "sales.itemprice",
+        "sales.pricing_rule_item",
+        "sales.pos_payment_method",
+        "sales.pos_invoice_line"
       ]
     }
   ],

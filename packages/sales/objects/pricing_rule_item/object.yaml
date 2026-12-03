@@ -1,0 +1,98 @@
+{
+  "name": "pricing_rule_item",
+  "namespace": "sales",
+  "title": "Pricing rule item",
+  "plural": "Pricing rule items",
+  "icon": "list-bullet",
+  "display": "material",
+  "naming": "PRI-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Pricing rule",
+      "type": "reference",
+      "ref": "sales.pricing_rule",
+      "inverse": "items",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "material",
+      "title": "Item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "uom",
+      "title": "Unit of measure",
+      "type": "reference",
+      "ref": "uom.unit"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "priuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "material"
+      ],
+      "message": "Each item can appear only once per pricing rule."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "material",
+      "uom"
+    ]
+  }
+}

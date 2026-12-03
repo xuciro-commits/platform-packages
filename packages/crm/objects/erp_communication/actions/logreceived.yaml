@@ -1,0 +1,22 @@
+{
+  "title": "Record inbound communication",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "guard": "direction = 'inbound'",
+    "message": "Only inbound communications can be marked received.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'received'"
+        }
+      }
+    ]
+  }
+}

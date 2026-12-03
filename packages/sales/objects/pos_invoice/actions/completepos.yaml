@@ -1,0 +1,75 @@
+{
+  "title": "Complete POS checkout",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "rep",
+    "manager"
+  ],
+  "uses": [
+    "stock.post/1#post",
+    "gl.post/1#post"
+  ],
+  "transaction": {
+    "collections": {
+      "items": {
+        "object": "sales.pos_invoice_line",
+        "set": "items"
+      }
+    },
+    "guard": "count(items) > 0 and profile.state = 'active' and customer.state = 'active' and paidamount >= grandtotal and grandtotal > 0 and (empty(session) or session.state = 'open')",
+    "message": "POS checkout requires an active POS profile, active customer, open shift when linked, at least one item, and tendered amount covering grand total.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'paid'"
+        }
+      },
+      {
+        "name": "deductstock",
+        "forEach": {
+          "set": "items",
+          "steps": [
+            {
+              "name": "posstockout",
+              "request": "stock.post/1#post",
+              "deferred": true,
+              "optional": true,
+              "key": "concat('POS-OUT-', row.id)",
+              "with": {
+                "title": "concat(title, '-', row.id)",
+                "material": "row.material",
+                "warehouse": "warehouse",
+                "quantity": "0 - row.quantity",
+                "on": "postedon",
+                "sourcetype": "'sales.pos_invoice'",
+                "sourceid": "id"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "postposgl",
+        "request": "gl.post/1#post",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('GL-POS-', id)",
+        "with": {
+          "book": "'DEFAULT'",
+          "title": "title",
+          "rule": "'SALES_REVENUE'",
+          "party": "customer.base",
+          "amount": "netamount",
+          "taxamount": "taxamount",
+          "inventorydelta": 0,
+          "on": "postedon",
+          "sourcetype": "'sales.pos_invoice'",
+          "sourceid": "id"
+        }
+      }
+    ]
+  }
+}

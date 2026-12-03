@@ -65,3 +65,25 @@ steps:
   - {do: sales.quotationline.create, on: sales.quotationline/EXPIRED-LINE, as: rep1, with: {quotation: EXPIRED, material: I1, quantity: 1, unitprice: 120}}
   - {do: sales.quotation.issue, on: sales.quotation/EXPIRED, as: rep1, refused: true}
   - {do: sales.quotation.cancel, on: sales.quotation/EXPIRED, as: rep1, expect: {state: cancelled}}
+
+  # Step 4 Deep-Water: Pricing Rule, POS Profile, POS Register Shift & POS Invoice
+  - {do: sales.pricing_rule.create, on: sales.pricing_rule/PR-1, as: mgr, with: {code: PROMO-Q4, title: Q4 Volume 10% Off, applyon: itemcode, discountkind: discountpct, minqty: 2, discountpct: 10, priority: 1, validfrom: "2026-11-01", validto: "2026-12-31"}, expect: {state: draft}}
+  - {do: sales.pricing_rule.activate, on: sales.pricing_rule/PR-1, as: mgr, refused: true}
+  - {do: sales.pricing_rule_item.create, on: sales.pricing_rule_item/PRI-1, as: mgr, with: {parent: PR-1, idx: 1, material: I1}}
+  - {do: sales.pricing_rule.activate, on: sales.pricing_rule/PR-1, as: mgr, expect: {state: active, itemcount: 1}}
+
+  - {do: sales.pos_profile.create, on: sales.pos_profile/POSP-1, as: mgr, with: {code: STORE-SH, title: Shanghai Flagship POS, warehouse: STORE-SH, defaultcustomer: C1, currency: CNY, writeofflimit: 1}, expect: {state: draft}}
+  - {do: sales.pos_profile.activate, on: sales.pos_profile/POSP-1, as: mgr, refused: true}
+  - {do: sales.pos_payment_method.create, on: sales.pos_payment_method/POSM-1, as: mgr, with: {parent: POSP-1, idx: 1, methodcode: CASH, methodtitle: Cash RMB, isdefault: true}}
+  - {do: sales.pos_profile.activate, on: sales.pos_profile/POSP-1, as: mgr, expect: {state: active, methodcount: 1}}
+
+  - {do: sales.pos.create, on: sales.pos/POSS-1, as: rep1, with: {title: SHIFT-20261126-AM, profile: POSP-1, cashier: Chen Jie, shiftdate: "2026-11-26", openingcash: 200}, expect: {state: open, receiptcount: 0, shiftrevenue: 0}}
+  - {do: sales.pos_invoice.create, on: sales.pos_invoice/PSINV-1, as: rep1, with: {title: PSINV-1, profile: POSP-1, session: POSS-1, customer: C1, warehouse: STORE-SH, postedon: "2026-11-26", currency: CNY, paymentmode: CASH, paidamount: 200}}
+  - {do: sales.pos_invoice_line.create, on: sales.pos_invoice_line/PSIL-1, as: rep1, with: {parent: PSINV-1, idx: 1, material: I1, quantity: 2, unitprice: 100, discountpct: 0, taxrate: 13}, expect: {netamount: 200, taxamount: 26, linetotal: 226}}
+  # Refused because paidamount (200) < grandtotal (226)
+  - {do: sales.pos_invoice.completepos, on: sales.pos_invoice/PSINV-1, as: rep1, refused: true}
+  - {do: sales.pos_invoice.edit, on: sales.pos_invoice/PSINV-1, as: rep1, with: {paidamount: 300}, expect: {changeamount: 74}}
+  - {do: sales.pos_invoice.completepos, on: sales.pos_invoice/PSINV-1, as: rep1, expect: {state: paid, grandtotal: 226, changeamount: 74}}
+  - {read: sales.pos/POSS-1, as: reader, expect: {receiptcount: 1, shiftrevenue: 226}}
+  - {do: sales.pos.cancel, on: sales.pos/POSS-1, as: mgr, refused: true}
+  - {do: sales.pos.closeshift, on: sales.pos/POSS-1, as: rep1, with: {countedcash: 426}, expect: {state: closed, closingcash: 426}}

@@ -1,0 +1,232 @@
+{
+  "name": "pricing_rule",
+  "namespace": "sales",
+  "title": "Pricing rule",
+  "plural": "Pricing rules",
+  "icon": "receipt-percent",
+  "display": "title",
+  "naming": "PRULE-{n:4}",
+  "sets": {
+    "items": {
+      "object": "sales.pricing_rule_item",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Rule code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Rule title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "applyon",
+      "title": "Apply on",
+      "type": "choice",
+      "required": true,
+      "default": "itemcode",
+      "choices": "itemcode:Item code,transaction:Order total"
+    },
+    {
+      "name": "discountkind",
+      "title": "Benefit type",
+      "type": "choice",
+      "required": true,
+      "default": "discountpct",
+      "choices": "discountpct:Percentage discount,rateoverride:Fixed unit price"
+    },
+    {
+      "name": "customergroup",
+      "title": "Customer group",
+      "type": "reference",
+      "ref": "sales.customergroup"
+    },
+    {
+      "name": "territory",
+      "title": "Territory",
+      "type": "reference",
+      "ref": "sales.territory"
+    },
+    {
+      "name": "pricelist",
+      "title": "Price list",
+      "type": "reference",
+      "ref": "sales.price_list"
+    },
+    {
+      "name": "currency",
+      "title": "Currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "minqty",
+      "title": "Minimum quantity",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "maxqty",
+      "title": "Maximum quantity",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "discountpct",
+      "title": "Discount (%)",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "overrideprice",
+      "title": "Promotional unit price",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "priority",
+      "title": "Priority",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "validfrom",
+      "title": "Valid from",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "validto",
+      "title": "Valid until",
+      "type": "date"
+    },
+    {
+      "name": "itemcount",
+      "title": "Targeted items",
+      "type": "integer",
+      "formula": "count(items)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "prcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Pricing rule code must be unique."
+    },
+    {
+      "name": "prprio",
+      "kind": "expression",
+      "fields": [
+        "priority"
+      ],
+      "expr": "priority > 0",
+      "message": "Pricing rule priority must be positive."
+    },
+    {
+      "name": "prqty",
+      "kind": "expression",
+      "fields": [
+        "minqty",
+        "maxqty"
+      ],
+      "expr": "minqty >= 0 and maxqty >= 0 and (maxqty = 0 or maxqty >= minqty)",
+      "message": "Maximum quantity must be zero (unlimited) or at least minimum quantity."
+    },
+    {
+      "name": "prdisc",
+      "kind": "expression",
+      "fields": [
+        "discountpct",
+        "overrideprice"
+      ],
+      "expr": "discountpct >= 0 and discountpct <= 100 and overrideprice >= 0",
+      "message": "Discount percentage must be 0..100 and promotional price cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "priority",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "priority",
+      "code",
+      "title",
+      "applyon",
+      "discountkind",
+      "discountpct",
+      "overrideprice",
+      "minqty",
+      "validfrom",
+      "validto",
+      "state"
+    ],
+    "lines": {
+      "field": "items",
+      "columns": [
+        "idx",
+        "material",
+        "uom"
+      ]
+    }
+  }
+}

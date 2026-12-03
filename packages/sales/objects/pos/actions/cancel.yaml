@@ -1,0 +1,21 @@
+{
+  "title": "Cancel shift",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "receiptcount = 0",
+    "message": "Cannot cancel a POS shift that already has paid receipts.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "name": "pos_profile",
+  "namespace": "sales",
+  "title": "POS profile",
+  "plural": "POS profiles",
+  "icon": "building-storefront",
+  "display": "title",
+  "naming": "POSP-{n:4}",
+  "sets": {
+    "payments": {
+      "object": "sales.pos_payment_method",
+      "limit": 20
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Terminal profile name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "warehouse",
+      "title": "Store warehouse code",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "pricelist",
+      "title": "Selling price list",
+      "type": "reference",
+      "ref": "sales.price_list"
+    },
+    {
+      "name": "defaultcustomer",
+      "title": "Walk-in customer",
+      "type": "reference",
+      "ref": "sales.customer"
+    },
+    {
+      "name": "currency",
+      "title": "Currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "writeofflimit",
+      "title": "Rounding write-off limit",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "methodcount",
+      "title": "Payment methods",
+      "type": "integer",
+      "formula": "count(payments)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "pospcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "POS profile code must be unique."
+    },
+    {
+      "name": "posptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "POS terminal profile name must be unique."
+    },
+    {
+      "name": "posplim",
+      "kind": "expression",
+      "fields": [
+        "writeofflimit"
+      ],
+      "expr": "writeofflimit >= 0",
+      "message": "Rounding write-off limit cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "warehouse",
+      "pricelist",
+      "defaultcustomer",
+      "currency",
+      "methodcount",
+      "state"
+    ],
+    "lines": {
+      "field": "payments",
+      "columns": [
+        "idx",
+        "methodcode",
+        "methodtitle",
+        "isdefault",
+        "allowreturns"
+      ]
+    }
+  }
+}

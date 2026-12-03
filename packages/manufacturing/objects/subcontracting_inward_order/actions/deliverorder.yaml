@@ -1,0 +1,23 @@
+{
+  "title": "Complete customer delivery",
+  "from": [
+    "produced"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "deliveredqty >= totalfgqty and totalfgqty > 0",
+    "message": "All ordered finished goods must be delivered before closing inward order.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'delivered'"
+        }
+      }
+    ]
+  }
+}

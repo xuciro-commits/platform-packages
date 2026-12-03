@@ -131,6 +131,24 @@
         "sales",
         "accounting"
       ]
+    },
+    {
+      "id": "pos-shopfloor",
+      "script": "tests/erp-pos-shopfloor.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting",
+        "manufacturing"
+      ]
     }
   ]
 }

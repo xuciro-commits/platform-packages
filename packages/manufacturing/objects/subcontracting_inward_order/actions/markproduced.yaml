@@ -1,0 +1,23 @@
+{
+  "title": "Record production complete",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "totalrmqty > 0",
+    "message": "Customer-supplied raw materials must be received before marking inward production complete.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'produced'"
+        }
+      }
+    ]
+  }
+}
