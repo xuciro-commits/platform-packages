@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const fail=m=>{throw Error(m)};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const virtualEntry=e=>e.implementation==='dashboard'||e.implementation==='report';
+const virtualEntry=e=>e.implementation==='dashboard'||e.implementation==='report'||e.implementation==='workspace'||e.implementation==='platform-native';
 const noteEntry=e=>({kind:'note',id:e.target,title:e.title,body:e.body});
 export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
  const entries=contract.entries;
@@ -56,6 +56,8 @@ export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
  for(const e of [...entries,...supplemental]){
   if(e.kind!=='page')continue;if(!supplemental.includes(e))links++;
   if(e.implementation==='dashboard'){if(e.target!=='dashboard'||!app.dashboard?.length)fail('dashboard absent');continue}
+  if(e.implementation==='workspace'){if(e.sourceType!=='Workspace'||!app.dashboard?.length)fail('workspace dashboard absent: '+e.reference);continue}
+  if(e.implementation==='platform-native'){if(typeof e.reason!=='string'||!e.reason.trim()||assets.some(a=>a.ref.kind==='page'&&a.ref.name===e.target))fail('invalid platform-native boundary: '+e.reference);continue}
   if(e.implementation==='shared'){
    const destination=e.destination;
    const targetAssets=(destination?.package===contract.package?artifact:sharedArtifacts.get(destination?.package))?.blueprint.assets;

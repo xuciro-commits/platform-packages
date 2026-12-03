@@ -1,3 +1,7 @@
+## 0.3.9
+
+- Link shared customer group, sales person, warranty claim, and maintenance pages to their authoritative packages (`sales` and `helpdesk`).
+
 # Changelog
 
 ## 0.3.8

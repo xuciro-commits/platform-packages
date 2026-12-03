@@ -65,3 +65,24 @@ test('product navigation excludes pending links without erasing source coverage'
  c.entries.pop();
  assert.throws(()=>verify(c,raw,a),/source navigation omitted/);
 });
+
+test('workspace and platform-native boundaries validate dashboard and kernel isolation',()=>{
+ const {c,raw,a}=fixture();
+ c.navigationMode='implemented-only';
+ c.entries=[
+  {reference:'Home',kind:'page',sourceType:'Workspace',implementation:'workspace',target:'demo.home'},
+  {reference:'Users',kind:'page',sourceType:'DocType',implementation:'platform-native',target:'demo.users',reason:'Managed by Platform tenant IAM.'}
+ ];
+ raw.length=0;
+ raw.push({label:'Home',type:'Link',link_type:'Workspace'},{label:'Users',type:'Link',link_type:'DocType'});
+ c.groups=[];
+ const app=a.blueprint.assets[0].body;
+ app.pages=[];app.groups=[];
+ a.blueprint.assets.length=1;
+ assert.deepEqual(verify(c,raw,a),{module:'demo',links:2,groups:0,placeholders:0,additional:0,browserVerified:false});
+ delete c.entries[1].reason;
+ assert.throws(()=>verify(c,raw,a),/invalid platform-native boundary/);
+ c.entries[1].reason='Managed by Platform tenant IAM.';
+ app.dashboard=[];
+ assert.throws(()=>verify(c,raw,a),/workspace dashboard absent/);
+});

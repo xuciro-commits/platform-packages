@@ -1,0 +1,107 @@
+{
+  "name": "global_defaults",
+  "namespace": "erpsettings",
+  "title": "Global default",
+  "plural": "Global defaults",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "GDEF-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Configuration title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "defaultcurrency",
+      "title": "Default currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "defaultcountry",
+      "title": "Default country",
+      "type": "text",
+      "required": true,
+      "default": "CN"
+    },
+    {
+      "name": "currentfiscalyear",
+      "title": "Current fiscal year",
+      "type": "text",
+      "required": true,
+      "default": "2026"
+    },
+    {
+      "name": "distanceunit",
+      "title": "Default distance unit",
+      "type": "choice",
+      "required": true,
+      "default": "km",
+      "choices": "km:Kilometer,mi:Mile"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "gdefcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Global defaults profile code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "code",
+      "title",
+      "defaultcurrency",
+      "defaultcountry",
+      "currentfiscalyear",
+      "distanceunit",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}
