@@ -1,5 +1,5 @@
 id: crm
-version: 0.3.9
+version: 0.4.0
 title: CRM
 namespace: crm
 description: Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal,
@@ -32,3 +32,7 @@ artifact: crm.json
 requires:
 - party@^0.2.0
 - call@^0.1.0
+- messaging-contract@^0.1.0
+contracts:
+  optional:
+  - message.send/1

@@ -1,0 +1,65 @@
+roles: {accounting: manager, sales: manager, purchasing: manager, inventory: keeper, manufacturing: manager, party: user, item: steward, uom: user, geo: user}
+at: 2026-11-26T09:00:00Z
+members:
+  mgr: {roles: {accounting: manager, sales: manager, purchasing: manager, inventory: keeper, manufacturing: manager, party: user, item: user, uom: user, geo: user}}
+  rep1: {roles: {sales: rep, inventory: keeper, accounting: clerk, party: user, item: user, uom: user, geo: user}}
+  op1: {roles: {manufacturing: operator, inventory: keeper, item: user, uom: user}}
+  buyer: {roles: {purchasing: buyer, inventory: keeper, accounting: clerk, party: user, item: user, uom: user, geo: user}}
+  reader: {roles: {accounting: reader, sales: reader, purchasing: reader, inventory: reader, manufacturing: reader, party: user, item: user, uom: user, geo: user}}
+steps:
+  - {do: platform.protocol.bind, on: platform.protocol/stock.post/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.reserve/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.close/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.balance/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/gl.post/1, with: {provider: build}}
+
+  # 1. Master Data & Initial Stock Receipt (10 @ 50 = 500 into MAIN)
+  - {do: party.organization.create, on: party.organization/ORG-SUP, with: {name: Shenzhen Optics}}
+  - {do: purchasing.supplier.create, on: purchasing.supplier/SUP1, as: mgr, with: {base: ORG-SUP, supplierkind: company}}
+  - {do: purchasing.supplier.qualify, on: purchasing.supplier/SUP1, as: mgr}
+
+  - {do: party.organization.create, on: party.organization/ORG-WALKIN, with: {name: Flagship Walk-in Customer}}
+  - {do: sales.customergroup.create, on: sales.customergroup/CG-RET, as: mgr, with: {title: Retail, code: RET}}
+  - {do: sales.territory.create, on: sales.territory/TER-SH, as: mgr, with: {title: Shanghai, code: CN-SH}}
+  - {do: sales.customer.create, on: sales.customer/C-POS, as: rep1, with: {base: ORG-WALKIN, customerkind: company, group: CG-RET, territory: TER-SH, creditlimit: 100000}}
+  - {do: sales.customer.activate, on: sales.customer/C-POS, as: rep1}
+
+  - {do: item.category.create, on: item.category/CAT-MA, with: {title: Smart hardware, code: CAT-MA, valuation: moving_average}}
+  - {do: item.master.create, on: item.master/IMA, with: {title: Smart Glasses, code: SG-01, kind: goods, unit: pcs, category: CAT-MA}}
+  - {do: inventory.warehouse.create, on: inventory.warehouse/MAIN, as: mgr, with: {title: Central Warehouse, code: MAIN}}
+  - {do: inventory.warehouse.create, on: inventory.warehouse/STORE, as: mgr, with: {title: Flagship Store Warehouse, code: STORE}}
+
+  - {do: purchasing.receipt.create, on: purchasing.receipt/RCV-POS-1, as: buyer, with: {title: RCV-POS-1, supplier: SUP1, warehouse: MAIN, receivedon: "2026-11-20"}}
+  - {do: purchasing.receiptline.create, on: purchasing.receiptline/RL-POS-1, as: buyer, with: {receipt: RCV-POS-1, material: IMA, warehouse: MAIN, quantity: 10, unitprice: 50}}
+  - {do: purchasing.receipt.post, on: purchasing.receipt/RCV-POS-1, as: buyer, expect: {state: posted, total: 500}}
+
+  # 2. Manufacturing Stock Entry Transfer: transfer 4 units @ 50 (= 200) from MAIN -> STORE
+  - {do: manufacturing.stock_entry.create, on: manufacturing.stock_entry/STE-101, as: op1, with: {title: STE-101, entrykind: materialtransfer, sourcewarehouse: MAIN, targetwarehouse: STORE, postedon: "2026-11-21"}}
+  - {do: manufacturing.stock_entry_line.create, on: manufacturing.stock_entry_line/STEL-101, as: op1, with: {parent: STE-101, idx: 1, material: IMA, quantity: 4, unitcost: 50}}
+  - {do: manufacturing.stock_entry.post, on: manufacturing.stock_entry/STE-101, as: op1, expect: {state: posted, totalqty: 4, totalamount: 200}}
+  - {read: inventory.movement/STE-OUT-STEL-101, as: reader, expect: {warehouse: MAIN, quantity: -4, amount: -200, sourcetype: manufacturing.stock_entry, sourceid: STE-101}}
+  - {read: inventory.movement/STE-IN-STEL-101, as: reader, expect: {warehouse: STORE, quantity: 4, amount: 200, sourcetype: manufacturing.stock_entry, sourceid: STE-101}}
+
+  # 3. Retail POS Checkout (2 units @ 120 + 13% VAT = 271.2) -> Atomic STORE Stock Outbound (-2 -> remaining 2) + GL Revenue Voucher (271.2)
+  - {do: sales.pos_profile.create, on: sales.pos_profile/POSP-SH, as: mgr, with: {code: POS-SH1, title: Shanghai Counter 1, warehouse: STORE, defaultcustomer: C-POS, currency: CNY}}
+  - {do: sales.pos_payment_method.create, on: sales.pos_payment_method/POSM-SH, as: mgr, with: {parent: POSP-SH, idx: 1, methodcode: CASH, methodtitle: Cash, isdefault: true}}
+  - {do: sales.pos_profile.activate, on: sales.pos_profile/POSP-SH, as: mgr, expect: {state: active}}
+
+  - {do: sales.pos.create, on: sales.pos/SHIFT-1, as: rep1, with: {title: SHIFT-SH-01, profile: POSP-SH, cashier: Wang Fang, shiftdate: "2026-11-22", openingcash: 500}, expect: {state: open}}
+  - {do: sales.pos_invoice.create, on: sales.pos_invoice/PSINV-101, as: rep1, with: {title: PSINV-101, profile: POSP-SH, session: SHIFT-1, customer: C-POS, warehouse: STORE, postedon: "2026-11-22", currency: CNY, paymentmode: CASH, paidamount: 300}}
+  - {do: sales.pos_invoice_line.create, on: sales.pos_invoice_line/PSIL-101, as: rep1, with: {parent: PSINV-101, idx: 1, material: IMA, quantity: 2, unitprice: 120, discountpct: 0, taxrate: 13}, expect: {netamount: 240, taxamount: 31.2, linetotal: 271.2}}
+  - {do: sales.pos_invoice.completepos, on: sales.pos_invoice/PSINV-101, as: rep1, expect: {state: paid, grandtotal: 271.2, changeamount: 28.8}}
+
+  - {read: inventory.movement/POS-OUT-PSIL-101, as: reader, expect: {warehouse: STORE, quantity: -2, amount: -100, sourcetype: sales.pos_invoice, sourceid: PSINV-101}}
+  - period:
+      object: inventory.movement.stock
+      groups: [material, warehouse]
+      measures: ["sum:quantity", "sum:amount"]
+      from: "2026-11-01"
+      to: "2026-11-30"
+      expectRows:
+        - {material: IMA, warehouse: MAIN, "closing:quantity": 6, "closing:amount": 300}
+        - {material: IMA, warehouse: STORE, "closing:quantity": 2, "closing:amount": 100}
+  - {read: accounting.journal/GL-POS-PSINV-101, as: reader, expect: {state: posted, rule: SALES_REVENUE, party: ORG-WALKIN, posteddebit: 271.2, postedcredit: 271.2, sourcetype: sales.pos_invoice, sourceid: PSINV-101}}
+  - {read: sales.pos/SHIFT-1, as: reader, expect: {receiptcount: 1, shiftrevenue: 271.2}}
+  - {read: accounting.book/DEFAULT, as: reader, expect: {trialbalancediff: 0}}

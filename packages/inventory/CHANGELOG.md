@@ -1,3 +1,7 @@
+## 0.3.5
+
+- Implement `inventory_dimension` custom stock dimension registry.
+
 # Changelog
 
 ## 0.3.4

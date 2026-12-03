@@ -91,3 +91,10 @@ steps:
   - {do: inventory.bundleline.create, on: inventory.bundleline/SBBL-BAD, as: keeper1, with: {bundle: SBB-1, serial: SN-01, quantity: 2}, refused: true}
   - {do: inventory.bundleline.create, on: inventory.bundleline/SBBL-1, as: keeper1, with: {bundle: SBB-1, batch: LOT-01, serial: SN-01, quantity: 1}}
   - {do: inventory.serial_batch_bundle.commit, on: inventory.serial_batch_bundle/SBB-1, as: keeper1, expect: {state: committed, linecount: 1, totalquantity: 1}}
+
+  # Inventory Dimension
+  - {do: inventory.inventory_dimension.create, on: inventory.inventory_dimension/IDIM-PROJ, as: reader, with: {code: project, title: Project Stock Dimension, referencedoctype: projects.project}, refused: true}
+  - {do: inventory.inventory_dimension.create, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, with: {code: project, title: Project Stock Dimension, referencedoctype: projects.project, applyto: all, mandatory: true}, expect: {state: active}}
+  - {do: inventory.inventory_dimension.create, on: inventory.inventory_dimension/IDIM-DUP, as: keeper1, with: {code: project, title: Duplicate Dimension, referencedoctype: projects.project}, refused: true}
+  - {do: inventory.inventory_dimension.disable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: disabled}}
+  - {do: inventory.inventory_dimension.enable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: active}}

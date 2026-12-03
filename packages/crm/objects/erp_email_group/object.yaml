@@ -1,0 +1,108 @@
+{
+  "name": "erp_email_group",
+  "namespace": "crm",
+  "title": "Email group",
+  "plural": "Email groups",
+  "icon": "envelope",
+  "display": "title",
+  "naming": "EGRP-{n:4}",
+  "sets": {
+    "members": {
+      "object": "crm.email_group_member",
+      "limit": 500
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Group code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Audience group title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "subscribercount",
+      "title": "Active subscribers",
+      "type": "integer",
+      "live": "sum(members, if(item.unsubscribed, 0, 1))"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "egrpcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Email group code must be unique."
+    },
+    {
+      "name": "egrptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Email group title must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all"
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "subscribercount",
+      "state"
+    ],
+    "lines": {
+      "field": "members",
+      "columns": [
+        "idx",
+        "email",
+        "contact",
+        "unsubscribed"
+      ]
+    }
+  }
+}

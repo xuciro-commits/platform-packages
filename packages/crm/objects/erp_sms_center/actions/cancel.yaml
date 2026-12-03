@@ -1,0 +1,19 @@
+{
+  "title": "Cancel SMS broadcast",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

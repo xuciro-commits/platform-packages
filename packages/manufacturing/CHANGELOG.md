@@ -1,3 +1,7 @@
+## 0.3.0
+
+- Implement `stock_entry`, `subcontracting_inward_order` (with `inward_order_summary` report), `bom_creator`, `bom_update_tool`, `bom_comparison_tool`, and `plant_floor`.
+
 # Changelog
 
 ## 0.2.2

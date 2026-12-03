@@ -1,0 +1,21 @@
+{
+  "title": "Execute BOM update",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "jobkind = 'updatecost' or (not empty(currentbom) and not empty(newbom) and currentbom != newbom and currentbom.product = newbom.product and newbom.state = 'active')",
+    "message": "Replacing a BOM requires two distinct BOMs for the same parent product with an active replacement BOM.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

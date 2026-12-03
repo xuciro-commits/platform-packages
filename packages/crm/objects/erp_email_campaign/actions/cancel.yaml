@@ -1,0 +1,19 @@
+{
+  "title": "Cancel email campaign",
+  "from": [
+    "scheduled"
+  ],
+  "roles": [
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

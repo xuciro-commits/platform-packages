@@ -1,0 +1,143 @@
+{
+  "name": "bom_creator_line",
+  "namespace": "manufacturing",
+  "title": "BOM creator component",
+  "plural": "BOM creator components",
+  "icon": "list-bullet",
+  "display": "component",
+  "naming": "BOMCL-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "BOM creator",
+      "type": "reference",
+      "ref": "manufacturing.bom_creator",
+      "inverse": "items",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "parentrow",
+      "title": "Parent assembly row",
+      "type": "integer",
+      "default": "0"
+    },
+    {
+      "name": "component",
+      "title": "Component item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "title": "Quantity per batch",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "unitrate",
+      "title": "Estimated unit cost",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "linecost",
+      "title": "Estimated line cost",
+      "type": "decimal",
+      "formula": "round(quantity * unitrate, 2)"
+    },
+    {
+      "name": "isexpandable",
+      "title": "Sub-assembly node",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "bomclqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "Component quantity must be positive."
+    },
+    {
+      "name": "bomclrate",
+      "kind": "expression",
+      "fields": [
+        "unitrate",
+        "parentrow"
+      ],
+      "expr": "unitrate >= 0 and parentrow >= 0",
+      "message": "Estimated unit cost and parent row cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "parentrow",
+      "component",
+      "quantity",
+      "unitrate",
+      "linecost",
+      "isexpandable"
+    ]
+  }
+}

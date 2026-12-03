@@ -1,0 +1,190 @@
+{
+  "name": "subcontracting_inward_order",
+  "namespace": "manufacturing",
+  "title": "Subcontracting inward order",
+  "plural": "Subcontracting inward orders",
+  "icon": "inbox",
+  "display": "title",
+  "naming": "SCIO-{year}-{n:5}",
+  "sets": {
+    "items": {
+      "object": "manufacturing.inward_order_line",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Inward order reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customername",
+      "title": "Customer name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customerwarehouse",
+      "title": "Customer material warehouse",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "deliverywarehouse",
+      "title": "Dispatch warehouse",
+      "type": "text"
+    },
+    {
+      "name": "orderdate",
+      "title": "Order date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "servicefee",
+      "title": "Processing service fee",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "totalfgqty",
+      "title": "Ordered finished qty",
+      "type": "decimal",
+      "formula": "round(sum(items.fgquantity), 4)"
+    },
+    {
+      "name": "totalrmqty",
+      "title": "Received customer material qty",
+      "type": "decimal",
+      "formula": "round(sum(items.rmreceivedqty), 4)"
+    },
+    {
+      "name": "deliveredqty",
+      "title": "Delivered finished qty",
+      "type": "decimal",
+      "formula": "round(sum(items.deliveredqty), 4)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "info"
+    },
+    {
+      "name": "produced",
+      "title": "Produced",
+      "tone": "info"
+    },
+    {
+      "name": "delivered",
+      "title": "Delivered",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "confirmorder",
+    "markproduced",
+    "deliverorder",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "sciofee",
+      "kind": "expression",
+      "fields": [
+        "servicefee"
+      ],
+      "expr": "servicefee >= 0",
+      "message": "Processing service fee cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "orderdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "orderdate",
+      "title",
+      "customername",
+      "customerwarehouse",
+      "totalfgqty",
+      "totalrmqty",
+      "deliveredqty",
+      "servicefee",
+      "state"
+    ],
+    "dates": "orderdate",
+    "lines": {
+      "field": "items",
+      "columns": [
+        "idx",
+        "finisheditem",
+        "rawmaterial",
+        "fgquantity",
+        "rmrequiredqty",
+        "rmreceivedqty",
+        "deliveredqty"
+      ]
+    },
+    "reports": [
+      {
+        "name": "inward_order_summary",
+        "title": "Subcontracting inward order summary",
+        "group": "state",
+        "subGroup": "customername",
+        "measure": "sum:totalfgqty",
+        "dates": "orderdate"
+      }
+    ]
+  }
+}

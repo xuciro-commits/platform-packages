@@ -200,3 +200,45 @@ steps:
   - do: crm.erp_contract.markfulfilled
     on: crm.erp_contract/CON-1
     expect: {state: fulfilled, fulfilledcount: 1}
+
+  # Step 4 Deep-Water: Email Group, Communication, Email Campaign & SMS Center -> SMS Log via message.send/1
+  - do: crm.erp_email_group.create
+    on: crm.erp_email_group/EGRP-VIP
+    with: {code: VIP-CN, title: China VIP Decision Makers}
+    expect: {state: active, subscribercount: 0}
+  - do: crm.email_group_member.create
+    on: crm.email_group_member/EGM-1
+    with: {parent: EGRP-VIP, idx: 1, email: zhou@xihe.example, unsubscribed: false}
+  - read: crm.erp_email_group/EGRP-VIP
+    expect: {subscribercount: 1}
+
+  - do: crm.erp_communication.create
+    on: crm.erp_communication/COMM-1
+    with: {title: Technical proposal follow-up, channel: email, direction: outbound, lead: L1, recipient: zhou@xihe.example, content: Attached architecture review deck., senton: "2026-11-23"}
+    expect: {state: draft}
+  - do: crm.erp_communication.dispatchmessage
+    on: crm.erp_communication/COMM-1
+    expect: {state: sent}
+
+  - do: crm.erp_email_campaign.create
+    on: crm.erp_email_campaign/ECAMP-1
+    with: {title: Q4 Industrial Summit Nurture, campaign: CMP-1, targetkind: emailgroup, emailgroup: EGRP-VIP, recipientaddress: vip@xihe.example, startdate: "2026-11-23", enddate: "2026-12-10"}
+    expect: {state: scheduled}
+  - do: crm.erp_email_campaign.launchdispatch
+    on: crm.erp_email_campaign/ECAMP-1
+    expect: {state: inprogress}
+  - do: crm.erp_email_campaign.completecampaign
+    on: crm.erp_email_campaign/ECAMP-1
+    expect: {state: completed}
+
+  - do: crm.erp_sms_center.create
+    on: crm.erp_sms_center/SMSB-1
+    with: {title: Keynote Reminder SMS, audience: emailgroup, emailgroup: EGRP-VIP, recipientmobile: "+8613800138000", recipientcount: 1, messagebody: Industrial Summit starts at 09:00 tomorrow., senton: "2026-11-23"}
+    expect: {state: draft}
+  - do: crm.erp_sms_center.sendbroadcast
+    on: crm.erp_sms_center/SMSB-1
+    expect: {state: dispatched, logentry: SMSL-2026-00001}
+  - do: crm.erp_sms_log.markdelivered
+    on: crm.erp_sms_log/SMSL-2026-00001
+    with: {receiptid: GW-ACK-9901}
+    expect: {state: delivered, gatewayreceipt: GW-ACK-9901}

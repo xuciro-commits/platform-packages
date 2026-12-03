@@ -1,0 +1,52 @@
+{
+  "title": "Send SMS broadcast",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "uses": [
+    "message.send/1#send"
+  ],
+  "transaction": {
+    "guard": "coalesce(recipientmobile, '') != '' and coalesce(messagebody, '') != ''",
+    "message": "SMS broadcast requires a recipient mobile number and non-empty message text.",
+    "steps": [
+      {
+        "name": "smslog",
+        "target": "crm.erp_sms_log",
+        "set": {
+          "title": "title",
+          "recipientmobile": "recipientmobile",
+          "messagebody": "messagebody",
+          "senton": "senton",
+          "recipientcount": "recipientcount",
+          "state": "'queued'"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'dispatched'",
+          "logentry": "step.smslog"
+        }
+      },
+      {
+        "name": "emitsms",
+        "request": "message.send/1#send",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('MSG-SMS-', id)",
+        "with": {
+          "channel": "'sms'",
+          "recipient": "recipientmobile",
+          "subject": "title",
+          "body": "messagebody",
+          "reference": "id"
+        }
+      }
+    ]
+  }
+}

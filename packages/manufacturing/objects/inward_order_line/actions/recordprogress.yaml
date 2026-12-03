@@ -1,0 +1,35 @@
+{
+  "title": "Record material and delivery progress",
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "rmreceived",
+      "title": "Received raw material qty",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "fgdelivered",
+      "title": "Delivered finished qty",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "guard": "input.rmreceived >= 0 and input.fgdelivered >= 0",
+    "message": "Progress quantities cannot be negative.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "rmreceivedqty": "input.rmreceived",
+          "deliveredqty": "input.fgdelivered"
+        }
+      }
+    ]
+  }
+}

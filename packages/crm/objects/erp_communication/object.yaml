@@ -1,0 +1,133 @@
+{
+  "name": "erp_communication",
+  "namespace": "crm",
+  "title": "Communication",
+  "plural": "Communications",
+  "icon": "chat-bubble-left-right",
+  "display": "title",
+  "naming": "COMM-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Subject",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "channel",
+      "title": "Channel",
+      "type": "choice",
+      "required": true,
+      "default": "email",
+      "choices": "email:Email,sms:SMS,call:Phone call,meeting:Meeting note"
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "type": "choice",
+      "required": true,
+      "default": "outbound",
+      "choices": "outbound:Outbound,inbound:Inbound"
+    },
+    {
+      "name": "lead",
+      "title": "Lead",
+      "type": "reference",
+      "ref": "crm.lead"
+    },
+    {
+      "name": "contact",
+      "title": "Contact",
+      "type": "reference",
+      "ref": "crm.contact"
+    },
+    {
+      "name": "recipient",
+      "title": "Counterparty address",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "content",
+      "title": "Message content",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "senton",
+      "title": "Communication date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "sent",
+      "title": "Sent",
+      "tone": "success"
+    },
+    {
+      "name": "received",
+      "title": "Received",
+      "tone": "info"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "dispatchmessage",
+    "logreceived",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "senton",
+        "direction": "descending"
+      }
+    ],
+    "group": "channel",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "senton",
+      "title",
+      "channel",
+      "direction",
+      "lead",
+      "contact",
+      "recipient",
+      "state"
+    ],
+    "dates": "senton"
+  }
+}

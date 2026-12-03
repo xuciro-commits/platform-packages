@@ -1,0 +1,19 @@
+{
+  "title": "Cancel update job",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

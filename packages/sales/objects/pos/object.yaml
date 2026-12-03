@@ -1,0 +1,158 @@
+{
+  "name": "pos",
+  "namespace": "sales",
+  "title": "POS register shift",
+  "plural": "Point of sale",
+  "icon": "calculator",
+  "display": "title",
+  "naming": "POSS-{year}-{n:5}",
+  "sets": {
+    "receipts": {
+      "object": "sales.pos_invoice",
+      "limit": 500
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Shift reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "profile",
+      "title": "POS profile",
+      "type": "reference",
+      "ref": "sales.pos_profile",
+      "required": true
+    },
+    {
+      "name": "cashier",
+      "title": "Cashier name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "shiftdate",
+      "title": "Shift date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "openingcash",
+      "title": "Opening float",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "closingcash",
+      "title": "Counted closing cash",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "receiptcount",
+      "title": "Paid receipts",
+      "type": "integer",
+      "live": "sum(receipts, if(item.state = 'paid', 1, 0))"
+    },
+    {
+      "name": "shiftrevenue",
+      "title": "Shift sales total",
+      "type": "decimal",
+      "live": "round(sum(receipts, if(item.state = 'paid', item.grandtotal, 0)), 2)"
+    }
+  ],
+  "states": [
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "success"
+    },
+    {
+      "name": "closed",
+      "title": "Closed",
+      "tone": "neutral"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "closeshift",
+    "cancel"
+  ],
+  "createTransaction": {
+    "guard": "profile.state = 'active'",
+    "message": "Opening a POS shift requires an active POS profile.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "poscashnonneg",
+      "kind": "expression",
+      "fields": [
+        "openingcash",
+        "closingcash"
+      ],
+      "expr": "openingcash >= 0 and closingcash >= 0",
+      "message": "Opening and closing register cash cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "shiftdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "shiftdate",
+      "title",
+      "profile",
+      "cashier",
+      "openingcash",
+      "receiptcount",
+      "shiftrevenue",
+      "closingcash",
+      "state"
+    ],
+    "dates": "shiftdate"
+  }
+}

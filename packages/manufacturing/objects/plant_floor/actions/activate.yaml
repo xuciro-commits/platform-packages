@@ -1,0 +1,19 @@
+{
+  "title": "Activate plant floor",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

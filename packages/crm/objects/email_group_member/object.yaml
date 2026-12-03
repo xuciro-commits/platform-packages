@@ -1,0 +1,104 @@
+{
+  "name": "email_group_member",
+  "namespace": "crm",
+  "title": "Email group subscriber",
+  "plural": "Email group subscribers",
+  "icon": "user",
+  "display": "email",
+  "naming": "EGM-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Email group",
+      "type": "reference",
+      "ref": "crm.erp_email_group",
+      "inverse": "members",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "email",
+      "title": "Subscriber email",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "contact",
+      "title": "Linked contact",
+      "type": "reference",
+      "ref": "crm.contact"
+    },
+    {
+      "name": "unsubscribed",
+      "title": "Unsubscribed",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "egmemailuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "email"
+      ],
+      "message": "Subscriber email already exists in this email group."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "email",
+      "contact",
+      "unsubscribed"
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "name": "stock_entry",
+  "namespace": "manufacturing",
+  "title": "Stock entry",
+  "plural": "Stock entries",
+  "icon": "truck",
+  "display": "title",
+  "naming": "STE-{year}-{n:5}",
+  "sets": {
+    "items": {
+      "object": "manufacturing.stock_entry_line",
+      "limit": 200
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Entry reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "entrykind",
+      "title": "Stock entry purpose",
+      "type": "choice",
+      "required": true,
+      "default": "materialissue",
+      "choices": "materialissue:Material issue,materialtransfer:Shopfloor transfer,manufacture:Manufacture receipt,materialreturn:Material return"
+    },
+    {
+      "name": "workorder",
+      "title": "Work order",
+      "type": "reference",
+      "ref": "manufacturing.workorder"
+    },
+    {
+      "name": "sourcewarehouse",
+      "title": "Source warehouse code",
+      "type": "text",
+      "search": true
+    },
+    {
+      "name": "targetwarehouse",
+      "title": "Target warehouse code",
+      "type": "text",
+      "search": true
+    },
+    {
+      "name": "postedon",
+      "title": "Posting date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "linecount",
+      "title": "Item lines",
+      "type": "integer",
+      "formula": "count(items)"
+    },
+    {
+      "name": "totalqty",
+      "title": "Total quantity",
+      "type": "decimal",
+      "formula": "round(sum(items.quantity), 4)"
+    },
+    {
+      "name": "totalamount",
+      "title": "Total valuation",
+      "type": "decimal",
+      "formula": "round(sum(items.amount), 2)"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "post",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "postedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "entrykind",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "postedon",
+      "title",
+      "entrykind",
+      "workorder",
+      "sourcewarehouse",
+      "targetwarehouse",
+      "linecount",
+      "totalqty",
+      "totalamount",
+      "state"
+    ],
+    "dates": "postedon",
+    "lines": {
+      "field": "items",
+      "columns": [
+        "idx",
+        "material",
+        "quantity",
+        "unitcost",
+        "amount"
+      ]
+    }
+  }
+}

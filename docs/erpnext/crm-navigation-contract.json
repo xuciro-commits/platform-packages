@@ -275,10 +275,10 @@
       "sourceTarget": "Communication",
       "target": "crm.erp_communication",
       "group": "Sales Pipeline",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Unified inbound/outbound customer communication timeline invoking message.send/1."
     },
     {
       "reference": "Campaign",
@@ -307,10 +307,10 @@
       "sourceTarget": "Email Campaign",
       "target": "crm.erp_email_campaign",
       "group": "Campaign",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Automated email campaign targeting leads, contacts, or email groups via message.send/1."
     },
     {
       "reference": "SMS Center",
@@ -319,10 +319,10 @@
       "sourceTarget": "SMS Center",
       "target": "crm.erp_sms_center",
       "group": "Campaign",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Outbound SMS broadcast workbench creating SMS delivery logs and emitting message.send/1."
     },
     {
       "reference": "SMS Log",
@@ -331,10 +331,10 @@
       "sourceTarget": "SMS Log",
       "target": "crm.erp_sms_log",
       "group": "Campaign",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Auditable SMS delivery status and gateway receipt log."
     },
     {
       "reference": "Email Group",
@@ -343,10 +343,10 @@
       "sourceTarget": "Email Group",
       "target": "crm.erp_email_group",
       "group": "Campaign",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Subscriber mailing list with active opt-in rollup."
     },
     {
       "reference": "Setup",
@@ -493,6 +493,7 @@
     "crm.note",
     "crm.campaignschedule",
     "crm.contractterm",
+    "crm.email_group_member",
     "crm.product",
     "crm.competitor",
     "crm.stage",
@@ -514,7 +515,8 @@
         "crm.activity",
         "crm.note",
         "crm.campaignschedule",
-        "crm.contractterm"
+        "crm.contractterm",
+        "crm.email_group_member"
       ]
     },
     {
@@ -587,13 +589,18 @@
       "title": "Sales Pipeline",
       "pages": [
         "crm.erp_contract",
-        "crm.erp_appointment"
+        "crm.erp_appointment",
+        "crm.erp_communication"
       ]
     },
     {
       "title": "Campaign",
       "pages": [
-        "crm.erp_campaign"
+        "crm.erp_campaign",
+        "crm.erp_email_campaign",
+        "crm.erp_sms_center",
+        "crm.erp_sms_log",
+        "crm.erp_email_group"
       ]
     },
     {
@@ -635,7 +642,8 @@
         "crm.activity",
         "crm.note",
         "crm.campaignschedule",
-        "crm.contractterm"
+        "crm.contractterm",
+        "crm.email_group_member"
       ]
     },
     {

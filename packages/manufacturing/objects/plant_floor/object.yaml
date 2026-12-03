@@ -1,0 +1,113 @@
+{
+  "name": "plant_floor",
+  "namespace": "manufacturing",
+  "title": "Plant floor",
+  "plural": "Plant floors",
+  "icon": "building-office",
+  "display": "title",
+  "naming": "FLR-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Floor code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Floor name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "warehousecode",
+      "title": "Default shopfloor warehouse",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "supervisor",
+      "title": "Floor supervisor",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "flrcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Plant floor code must be unique."
+    },
+    {
+      "name": "flrtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Plant floor name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "warehousecode",
+      "supervisor",
+      "state"
+    ]
+  }
+}

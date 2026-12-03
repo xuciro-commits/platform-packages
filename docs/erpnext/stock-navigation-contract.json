@@ -374,10 +374,10 @@
       "sourceTarget": "Inventory Dimension",
       "target": "inventory.inventory_dimension",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Configurable inventory dimensions are not implemented."
+      "note": "Custom stock tracking dimension registry with direction and negative-stock policies."
     },
     {
       "reference": "Settings",
@@ -474,6 +474,7 @@
         "inventory.item_attribute",
         "inventory.brand",
         "inventory.uom",
+        "inventory.inventory_dimension",
         "inventory.stockbook"
       ]
     },

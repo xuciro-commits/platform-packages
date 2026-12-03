@@ -1,0 +1,21 @@
+{
+  "title": "Mark recipient unsubscribed",
+  "from": [
+    "scheduled",
+    "inprogress"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'unsubscribed'"
+        }
+      }
+    ]
+  }
+}

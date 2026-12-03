@@ -1,0 +1,120 @@
+{
+  "name": "inventory_dimension",
+  "namespace": "inventory",
+  "title": "Inventory dimension",
+  "plural": "Inventory dimensions",
+  "icon": "adjustments-horizontal",
+  "display": "title",
+  "naming": "IDIM-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Dimension key",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Dimension name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "referencedoctype",
+      "title": "Reference object type",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "applyto",
+      "title": "Applicable movement direction",
+      "type": "choice",
+      "required": true,
+      "default": "all",
+      "choices": "all:All movements,inward:Inward receipts,outward:Outward issues"
+    },
+    {
+      "name": "mandatory",
+      "title": "Mandatory on stock movements",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "allownegative",
+      "title": "Allow negative dimension balance",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "disabled",
+      "title": "Disabled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "disable",
+    "enable"
+  ],
+  "constraints": [
+    {
+      "name": "idimcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Inventory dimension key must be unique."
+    },
+    {
+      "name": "idimtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Inventory dimension name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "referencedoctype",
+      "applyto",
+      "mandatory",
+      "allownegative",
+      "state"
+    ]
+  }
+}

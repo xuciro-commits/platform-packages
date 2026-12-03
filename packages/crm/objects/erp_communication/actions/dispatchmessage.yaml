@@ -1,0 +1,39 @@
+{
+  "title": "Send outbound message",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "uses": [
+    "message.send/1#send"
+  ],
+  "transaction": {
+    "guard": "direction = 'outbound' and coalesce(recipient, '') != ''",
+    "message": "Outbound dispatch requires an outbound communication with a recipient address.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'sent'"
+        }
+      },
+      {
+        "name": "emitmsg",
+        "request": "message.send/1#send",
+        "deferred": true,
+        "optional": true,
+        "key": "concat('MSG-COMM-', id)",
+        "with": {
+          "channel": "if(channel = 'sms', 'sms', 'email')",
+          "recipient": "recipient",
+          "subject": "title",
+          "body": "content",
+          "reference": "id"
+        }
+      }
+    ]
+  }
+}

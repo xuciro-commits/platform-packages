@@ -1,0 +1,28 @@
+{
+  "title": "Activate POS profile",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "payments": {
+        "object": "sales.pos_payment_method",
+        "set": "payments"
+      }
+    },
+    "guard": "count(payments) > 0 and coalesce(warehouse, '') != ''",
+    "message": "POS profile requires a store warehouse code and at least one configured payment method.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "name": "inward_order_line",
+  "namespace": "manufacturing",
+  "title": "Inward order item",
+  "plural": "Inward order items",
+  "icon": "list-bullet",
+  "display": "finisheditem",
+  "naming": "SCIOL-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Inward order",
+      "type": "reference",
+      "ref": "manufacturing.subcontracting_inward_order",
+      "inverse": "items",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "finisheditem",
+      "title": "Finished item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "rawmaterial",
+      "title": "Customer raw material",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "fgquantity",
+      "title": "Finished quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "rmrequiredqty",
+      "title": "Required raw material qty",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "rmreceivedqty",
+      "title": "Received raw material qty",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "deliveredqty",
+      "title": "Delivered finished qty",
+      "type": "decimal",
+      "default": "0"
+    }
+  ],
+  "actions": [
+    "recordprogress"
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "sciolqty",
+      "kind": "expression",
+      "fields": [
+        "fgquantity",
+        "rmrequiredqty"
+      ],
+      "expr": "fgquantity > 0 and rmrequiredqty > 0",
+      "message": "Finished and required raw material quantities must be positive."
+    },
+    {
+      "name": "sciolnonneg",
+      "kind": "expression",
+      "fields": [
+        "rmreceivedqty",
+        "deliveredqty"
+      ],
+      "expr": "rmreceivedqty >= 0 and deliveredqty >= 0",
+      "message": "Received and delivered quantities cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "finisheditem",
+      "rawmaterial",
+      "fgquantity",
+      "rmrequiredqty",
+      "rmreceivedqty",
+      "deliveredqty"
+    ]
+  }
+}

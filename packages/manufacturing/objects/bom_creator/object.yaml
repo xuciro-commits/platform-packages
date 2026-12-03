@@ -1,0 +1,163 @@
+{
+  "name": "bom_creator",
+  "namespace": "manufacturing",
+  "title": "BOM creator",
+  "plural": "BOM creators",
+  "icon": "cpu-chip",
+  "display": "title",
+  "naming": "BOMC-{year}-{n:4}",
+  "sets": {
+    "items": {
+      "object": "manufacturing.bom_creator_line",
+      "limit": 200
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Design title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "product",
+      "title": "Finished item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "versioncode",
+      "title": "Target BOM version",
+      "type": "text",
+      "required": true,
+      "default": "1.0"
+    },
+    {
+      "name": "quantity",
+      "title": "Batch quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "costbasis",
+      "title": "Raw material cost basis",
+      "type": "choice",
+      "required": true,
+      "default": "valuationrate",
+      "choices": "valuationrate:Valuation rate,lastpurchase:Last purchase rate,pricelist:Price list"
+    },
+    {
+      "name": "currency",
+      "title": "Currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "routing",
+      "title": "Routing",
+      "type": "reference",
+      "ref": "manufacturing.routing"
+    },
+    {
+      "name": "estimatedcost",
+      "title": "Estimated material cost",
+      "type": "decimal",
+      "formula": "round(sum(items.linecost), 2)"
+    },
+    {
+      "name": "publishedbom",
+      "title": "Generated BOM",
+      "type": "reference",
+      "ref": "manufacturing.bom"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "submitted",
+      "title": "Submitted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "submittree",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "bomcqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "BOM creator batch quantity must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "title",
+      "product",
+      "versioncode",
+      "quantity",
+      "costbasis",
+      "estimatedcost",
+      "publishedbom",
+      "state"
+    ],
+    "lines": {
+      "field": "items",
+      "columns": [
+        "idx",
+        "parentrow",
+        "component",
+        "quantity",
+        "unitrate",
+        "linecost",
+        "isexpandable"
+      ]
+    }
+  }
+}

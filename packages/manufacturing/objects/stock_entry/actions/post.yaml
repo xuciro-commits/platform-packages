@@ -1,0 +1,75 @@
+{
+  "title": "Post stock entry",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "uses": [
+    "stock.post/1#post"
+  ],
+  "transaction": {
+    "collections": {
+      "items": {
+        "object": "manufacturing.stock_entry_line",
+        "set": "items"
+      }
+    },
+    "guard": "count(items) > 0 and ((entrykind = 'materialissue' and coalesce(sourcewarehouse, '') != '') or (entrykind = 'manufacture' and coalesce(targetwarehouse, '') != '') or ((entrykind = 'materialtransfer' or entrykind = 'materialreturn') and coalesce(sourcewarehouse, '') != '' and coalesce(targetwarehouse, '') != '' and sourcewarehouse != targetwarehouse))",
+    "message": "Stock entry requires at least one item line and valid distinct source/target warehouse codes for the selected purpose.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'posted'"
+        }
+      },
+      {
+        "name": "emitstock",
+        "forEach": {
+          "set": "items",
+          "steps": [
+            {
+              "name": "issueleg",
+              "when": "entrykind = 'materialissue' or entrykind = 'materialtransfer' or entrykind = 'materialreturn'",
+              "request": "stock.post/1#post",
+              "deferred": true,
+              "optional": true,
+              "key": "concat('STE-OUT-', row.id)",
+              "with": {
+                "title": "concat(title, '-OUT-', row.id)",
+                "material": "row.material",
+                "warehouse": "sourcewarehouse",
+                "quantity": "0 - row.quantity",
+                "on": "postedon",
+                "sourcetype": "'manufacturing.stock_entry'",
+                "sourceid": "id"
+              }
+            },
+            {
+              "name": "receiptleg",
+              "when": "entrykind = 'manufacture' or entrykind = 'materialtransfer' or entrykind = 'materialreturn'",
+              "request": "stock.post/1#post",
+              "deferred": true,
+              "optional": true,
+              "key": "concat('STE-IN-', row.id)",
+              "with": {
+                "title": "concat(title, '-IN-', row.id)",
+                "material": "row.material",
+                "warehouse": "targetwarehouse",
+                "quantity": "row.quantity",
+                "amount": "row.amount",
+                "on": "postedon",
+                "sourcetype": "'manufacturing.stock_entry'",
+                "sourceid": "id"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

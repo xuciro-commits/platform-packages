@@ -70,3 +70,32 @@ steps:
   - {do: manufacturing.subcontracting_receipt.create, on: manufacturing.subcontracting_receipt/SCR-1, as: op1, with: {title: SCR-1, suborder: SCO-1, quantity: 10, warehouse: MAIN, receivedon: "2026-11-04"}, expect: {state: draft, amount: 350}}
   - {do: manufacturing.subcontracting_receipt.post, on: manufacturing.subcontracting_receipt/SCR-1, as: op1, expect: {state: posted}}
   - {do: manufacturing.subcontracting_order.completeorder, on: manufacturing.subcontracting_order/SCO-1, as: op1, expect: {state: completed, receivedqty: 10}}
+
+  # Step 4 Deep-Water: Plant Floor, BOM Creator -> BOM v2.0, BOM Comparison, BOM Update Tool, Subcontracting Inward Order, and Stock Entry
+  - {do: manufacturing.plant_floor.create, on: manufacturing.plant_floor/FLR-1, as: planner1, with: {code: FLR-CNC, title: Precision Machining Floor, warehousecode: WIP-CNC, supervisor: Lin Wei}, expect: {state: active}}
+  - {do: manufacturing.bom_creator.create, on: manufacturing.bom_creator/BOMC-1, as: planner1, with: {title: Servo Actuator v2 Design, product: FG-1, versioncode: "2.0", quantity: 1, costbasis: valuationrate, currency: CNY}, expect: {state: draft, estimatedcost: 0}}
+  - {do: manufacturing.bom_creator.submittree, on: manufacturing.bom_creator/BOMC-1, as: planner1, refused: true}
+  - {do: manufacturing.bom_creator_line.create, on: manufacturing.bom_creator_line/BOMCL-1, as: planner1, with: {parent: BOMC-1, idx: 1, component: SUB-1, quantity: 1, unitrate: 180}}
+  - {do: manufacturing.bom_creator.submittree, on: manufacturing.bom_creator/BOMC-1, as: planner1, expect: {state: submitted, estimatedcost: 180}}
+
+  - {do: manufacturing.bom.create, on: manufacturing.bom/BOM-V2-EXPLICIT, as: planner1, with: {title: Servo Actuator v2.1, product: FG-1, versioncode: "2.1"}}
+  - {do: manufacturing.bomline.create, on: manufacturing.bomline/BOML-V21, as: planner1, with: {bom: BOM-V2-EXPLICIT, component: SUB-1, quantity: 1}}
+  - {do: manufacturing.bom.activate, on: manufacturing.bom/BOM-V2-EXPLICIT, as: planner1, expect: {state: active}}
+  - {do: manufacturing.bom_comparison_tool.create, on: manufacturing.bom_comparison_tool/BCMP-BAD, as: planner1, with: {title: Self Compare, leftbom: BOM-FG1, rightbom: BOM-FG1, leftcost: 200, rightcost: 200}, refused: true}
+  - {do: manufacturing.bom_comparison_tool.create, on: manufacturing.bom_comparison_tool/BCMP-1, as: planner1, with: {title: FG-1 v1 vs v2.1, leftbom: BOM-FG1, rightbom: BOM-V2-EXPLICIT, leftcost: 200, rightcost: 180}, expect: {state: recorded, costdelta: -20}}
+  - {do: manufacturing.bom_update_tool.create, on: manufacturing.bom_update_tool/BUPD-1, with: {title: Upgrade FG-1 to v2.1, jobkind: replacebom, currentbom: BOM-FG1, newbom: BOM-V2-EXPLICIT}, expect: {state: draft}}
+  - {do: manufacturing.bom_update_tool.executejob, on: manufacturing.bom_update_tool/BUPD-1, expect: {state: completed}}
+
+  - {do: manufacturing.subcontracting_inward_order.create, on: manufacturing.subcontracting_inward_order/SCIO-1, as: planner1, with: {title: SCIO-1, customername: Robotics OEM, customerwarehouse: CUST-RM, deliverywarehouse: MAIN, orderdate: "2026-11-05", servicefee: 500}, expect: {state: draft}}
+  - {do: manufacturing.inward_order_line.create, on: manufacturing.inward_order_line/SCIOL-1, as: planner1, with: {parent: SCIO-1, idx: 1, finisheditem: FG-1, rawmaterial: RAW-1, fgquantity: 5, rmrequiredqty: 10}}
+  - {do: manufacturing.subcontracting_inward_order.confirmorder, on: manufacturing.subcontracting_inward_order/SCIO-1, as: planner1, expect: {state: open, totalfgqty: 5, totalrmqty: 0}}
+  - {do: manufacturing.subcontracting_inward_order.markproduced, on: manufacturing.subcontracting_inward_order/SCIO-1, as: op1, refused: true}
+  - {do: manufacturing.inward_order_line.recordprogress, on: manufacturing.inward_order_line/SCIOL-1, as: op1, with: {rmreceived: 10, fgdelivered: 5}}
+  - {do: manufacturing.subcontracting_inward_order.markproduced, on: manufacturing.subcontracting_inward_order/SCIO-1, as: op1, expect: {state: produced, totalrmqty: 10, deliveredqty: 5}}
+  - {do: manufacturing.subcontracting_inward_order.deliverorder, on: manufacturing.subcontracting_inward_order/SCIO-1, as: op1, expect: {state: delivered}}
+
+  - {do: manufacturing.stock_entry.create, on: manufacturing.stock_entry/STE-1, as: op1, with: {title: STE-XFER-01, entrykind: materialtransfer, sourcewarehouse: MAIN, targetwarehouse: MAIN, postedon: "2026-11-06"}}
+  - {do: manufacturing.stock_entry_line.create, on: manufacturing.stock_entry_line/STEL-1, as: op1, with: {parent: STE-1, idx: 1, material: RAW-1, quantity: 4, unitcost: 15}, expect: {amount: 60}}
+  - {do: manufacturing.stock_entry.post, on: manufacturing.stock_entry/STE-1, as: op1, refused: true}
+  - {do: manufacturing.stock_entry.edit, on: manufacturing.stock_entry/STE-1, as: op1, with: {targetwarehouse: WIP-CNC}}
+  - {do: manufacturing.stock_entry.post, on: manufacturing.stock_entry/STE-1, as: op1, expect: {state: posted, linecount: 1, totalqty: 4, totalamount: 60}}

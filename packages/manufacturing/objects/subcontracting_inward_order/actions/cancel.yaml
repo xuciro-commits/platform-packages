@@ -1,0 +1,20 @@
+{
+  "title": "Cancel inward order",
+  "from": [
+    "draft",
+    "open"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

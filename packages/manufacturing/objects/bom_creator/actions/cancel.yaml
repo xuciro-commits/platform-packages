@@ -1,0 +1,20 @@
+{
+  "title": "Cancel BOM design",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

@@ -87,10 +87,10 @@
       "sourceTarget": "Stock Entry",
       "target": "manufacturing.stock_entry",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Shopfloor material issue, transfer, return, and manufacture receipt document emitting stock.post/1."
     },
     {
       "reference": "Reports",
@@ -211,22 +211,22 @@
       "sourceTarget": "Subcontracting Inward Order",
       "target": "manufacturing.subcontracting_inward_order",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Customer-supplied material inward processing order with receipt and delivery tracking."
     },
     {
       "reference": "Inward Order Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Subcontracting Inward Order Summary",
-      "target": "manufacturing.inward_order_summary",
+      "target": "manufacturing.subcontracting_inward_order--inward_order_summary",
       "group": "Subcontracting",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Native summary report of subcontracting inward orders by state and customer."
     },
     {
       "reference": "Raw Materials To Be Received",
@@ -267,10 +267,10 @@
       "sourceTarget": "BOM Creator",
       "target": "manufacturing.bom_creator",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Multi-level BOM tree builder generating active BOM masters."
     },
     {
       "reference": "BOM Update Tool",
@@ -279,10 +279,10 @@
       "sourceTarget": "BOM Update Tool",
       "target": "manufacturing.bom_update_tool",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Controlled BOM version replacement and standard cost refresh job."
     },
     {
       "reference": "BOM Comparison Tool",
@@ -291,10 +291,10 @@
       "sourceTarget": "bom-comparison-tool",
       "target": "manufacturing.bom_comparison_tool",
       "group": "Tools",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Side-by-side BOM version cost and component variance comparison."
     },
     {
       "reference": "Downtime Entry",
@@ -359,10 +359,10 @@
       "sourceTarget": "Plant Floor",
       "target": "manufacturing.plant_floor",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Shopfloor zone master linked to staging warehouse."
     },
     {
       "reference": "Settings",
@@ -381,7 +381,10 @@
     "manufacturing.bomline",
     "manufacturing.workorderline",
     "manufacturing.costentry",
-    "manufacturing.routingstep"
+    "manufacturing.routingstep",
+    "manufacturing.stock_entry_line",
+    "manufacturing.inward_order_line",
+    "manufacturing.bom_creator_line"
   ],
   "groups": [
     {
@@ -391,6 +394,7 @@
         "manufacturing.mrprun",
         "manufacturing.workorder",
         "manufacturing.job_card",
+        "manufacturing.stock_entry",
         "manufacturing.plannedworkorder"
       ]
     },
@@ -405,12 +409,16 @@
       "pages": [
         "manufacturing.subcontracting_order",
         "manufacturing.subcontracting_receipt",
-        "manufacturing.subcontracting_bom"
+        "manufacturing.subcontracting_bom",
+        "manufacturing.subcontracting_inward_order"
       ]
     },
     {
       "title": "Tools",
       "pages": [
+        "manufacturing.bom_creator",
+        "manufacturing.bom_update_tool",
+        "manufacturing.bom_comparison_tool",
         "manufacturing.downtime_entry"
       ]
     },
@@ -419,7 +427,8 @@
       "pages": [
         "manufacturing.workstation",
         "manufacturing.operation",
-        "manufacturing.routing"
+        "manufacturing.routing",
+        "manufacturing.plant_floor"
       ]
     },
     {
@@ -428,7 +437,10 @@
         "manufacturing.bomline",
         "manufacturing.workorderline",
         "manufacturing.costentry",
-        "manufacturing.routingstep"
+        "manufacturing.routingstep",
+        "manufacturing.stock_entry_line",
+        "manufacturing.inward_order_line",
+        "manufacturing.bom_creator_line"
       ]
     }
   ],

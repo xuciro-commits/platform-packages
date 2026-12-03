@@ -1,0 +1,135 @@
+{
+  "name": "erp_sms_center",
+  "namespace": "crm",
+  "title": "SMS broadcast",
+  "plural": "SMS center",
+  "icon": "chat-bubble-bottom-center-text",
+  "display": "title",
+  "naming": "SMSB-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Broadcast title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "audience",
+      "title": "Target audience",
+      "type": "choice",
+      "required": true,
+      "default": "single",
+      "choices": "single:Single mobile,openleads:Open leads,allcontacts:Active contacts,emailgroup:Subscriber group"
+    },
+    {
+      "name": "emailgroup",
+      "title": "Subscriber group",
+      "type": "reference",
+      "ref": "crm.erp_email_group"
+    },
+    {
+      "name": "recipientmobile",
+      "title": "Primary mobile number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "recipientcount",
+      "title": "Target recipients",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "messagebody",
+      "title": "SMS message text",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "senton",
+      "title": "Broadcast date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "logentry",
+      "title": "SMS log record",
+      "type": "reference",
+      "ref": "crm.erp_sms_log"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "dispatched",
+      "title": "Dispatched",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "sendbroadcast",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "smsbcnt",
+      "kind": "expression",
+      "fields": [
+        "recipientcount"
+      ],
+      "expr": "recipientcount > 0",
+      "message": "Target recipients count must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "senton",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "senton",
+      "title",
+      "audience",
+      "recipientmobile",
+      "recipientcount",
+      "logentry",
+      "state"
+    ],
+    "dates": "senton"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "name": "pos_invoice_line",
+  "namespace": "sales",
+  "title": "POS invoice item",
+  "plural": "POS invoice items",
+  "icon": "list-bullet",
+  "display": "material",
+  "naming": "PSIL-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "POS invoice",
+      "type": "reference",
+      "ref": "sales.pos_invoice",
+      "inverse": "items",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "material",
+      "title": "Item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "title": "Quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "unitprice",
+      "title": "Unit price",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "discountpct",
+      "title": "Discount (%)",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "taxrate",
+      "title": "Tax rate (%)",
+      "type": "decimal",
+      "default": "13"
+    },
+    {
+      "name": "netamount",
+      "title": "Net amount",
+      "type": "decimal",
+      "formula": "round(quantity * unitprice * (100 - discountpct) / 100, 2)"
+    },
+    {
+      "name": "taxamount",
+      "title": "Tax amount",
+      "type": "decimal",
+      "formula": "round(quantity * unitprice * (100 - discountpct) / 100 * taxrate / 100, 2)"
+    },
+    {
+      "name": "linetotal",
+      "title": "Line total",
+      "type": "decimal",
+      "formula": "round(quantity * unitprice * (100 - discountpct) / 100 * (100 + taxrate) / 100, 2)"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "psilqty",
+      "kind": "expression",
+      "fields": [
+        "quantity"
+      ],
+      "expr": "quantity > 0",
+      "message": "POS item quantity must be positive."
+    },
+    {
+      "name": "psilrates",
+      "kind": "expression",
+      "fields": [
+        "unitprice",
+        "discountpct",
+        "taxrate"
+      ],
+      "expr": "unitprice >= 0 and discountpct >= 0 and discountpct < 100 and taxrate >= 0 and taxrate <= 100",
+      "message": "POS item price, discount, and tax rate must be within valid ranges."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "material",
+      "quantity",
+      "unitprice",
+      "discountpct",
+      "taxrate",
+      "netamount",
+      "taxamount",
+      "linetotal"
+    ]
+  }
+}

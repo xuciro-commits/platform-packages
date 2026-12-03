@@ -1,0 +1,39 @@
+{
+  "title": "Generate BOM from design",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "items": {
+        "object": "manufacturing.bom_creator_line",
+        "set": "items"
+      }
+    },
+    "guard": "count(items) > 0",
+    "message": "BOM creator requires at least one component design line before generating a BOM.",
+    "steps": [
+      {
+        "name": "newbom",
+        "target": "manufacturing.bom",
+        "set": {
+          "title": "title",
+          "product": "product",
+          "versioncode": "versioncode",
+          "state": "'active'"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'submitted'",
+          "publishedbom": "step.newbom"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+id: messaging-contract
+version: 0.1.0
+title: Outbound messaging contract
+namespace: messagingcontract
+description: Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.
+listing:
+  industries:
+  - general
+  domains:
+  - operations
+  keywords:
+  - messaging
+  - email
+  - sms
+  - notification
+  - contract
+  stage: preview
+  source:
+    ecosystem: platform
+    app: messaging
+    relation: original
+roots:
+- app: build
+  kind: contract
+  name: message.send
+artifact: messaging-contract.json

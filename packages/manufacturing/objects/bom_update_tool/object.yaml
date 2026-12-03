@@ -1,0 +1,110 @@
+{
+  "name": "bom_update_tool",
+  "namespace": "manufacturing",
+  "title": "BOM update job",
+  "plural": "BOM update tool",
+  "icon": "wrench-screwdriver",
+  "display": "title",
+  "naming": "BOMU-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Update batch title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "jobkind",
+      "title": "Operation mode",
+      "type": "choice",
+      "required": true,
+      "default": "replacebom",
+      "choices": "replacebom:Replace BOM version,updatecost:Refresh standard costs"
+    },
+    {
+      "name": "currentbom",
+      "title": "Current BOM",
+      "type": "reference",
+      "ref": "manufacturing.bom"
+    },
+    {
+      "name": "newbom",
+      "title": "Replacement BOM",
+      "type": "reference",
+      "ref": "manufacturing.bom"
+    },
+    {
+      "name": "executedon",
+      "title": "Executed date",
+      "type": "date",
+      "default": "today"
+    },
+    {
+      "name": "notes",
+      "title": "Execution summary",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Pending",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "executejob",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "jobkind",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "executedon",
+      "title",
+      "jobkind",
+      "currentbom",
+      "newbom",
+      "state"
+    ],
+    "dates": "executedon"
+  }
+}

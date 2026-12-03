@@ -1,0 +1,20 @@
+{
+  "title": "Mark SMS failed",
+  "from": [
+    "queued"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'failed'"
+        }
+      }
+    ]
+  }
+}

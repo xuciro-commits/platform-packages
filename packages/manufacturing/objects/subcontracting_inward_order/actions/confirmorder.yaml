@@ -1,0 +1,28 @@
+{
+  "title": "Confirm inward order",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "items": {
+        "object": "manufacturing.inward_order_line",
+        "set": "items"
+      }
+    },
+    "guard": "count(items) > 0 and coalesce(customerwarehouse, '') != ''",
+    "message": "Inward order requires customer material warehouse and at least one deliverable line.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'open'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Confirm SMS delivered",
+  "from": [
+    "queued"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "inputs": [
+    {
+      "name": "receiptid",
+      "title": "Gateway receipt ID",
+      "type": "text"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'delivered'",
+          "gatewayreceipt": "coalesce(input.receiptid, '')"
+        }
+      }
+    ]
+  }
+}

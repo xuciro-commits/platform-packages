@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "package": "messaging-contract",
+  "version": "0.1.0",
+  "requires": [],
+  "artifact": "sha256:52327b3b1f74e0530f546a7182678aa0e87ebb15c54359b1a88ce56a97fbe669",
+  "assets": {
+    "contract/message.send": {
+      "digest": "sha256:8ea0bbbb5c180615e0d6a3589e517bd4e3f694d99b811501d8995fc8424a715f",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    }
+  }
+}
