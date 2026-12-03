@@ -6,10 +6,10 @@
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:a8215726302ad2c5fe1b969561612db89fb85583c2bf1c6ae7988958d1bc3055",
+  "artifact": "sha256:48257e7e0bf3288e71d23fd504accf54ca806e9e4bd91303ed3edafaa7f0057a",
   "assets": {
     "app/accounting": {
-      "digest": "sha256:cdf7247017046186d7622c564de967e201cbd0a0b1c252eafa2c1febf8e1378c",
+      "digest": "sha256:d6d0461115c4103349453f5dc39306d24a9c59daa61b27f23ea103c0b3901f17",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -128,12 +128,12 @@
       ]
     },
     "object/accounting.chart_of_cost_centers": {
-      "digest": "sha256:18a19682b5051f16d6401206faabf5653b72270249a1f027cde20cbc30229ba9",
+      "digest": "sha256:93f9f9a999ceeff9f20c7a4cece423bcefe10bb8024ab2e8f11893e49e941e49",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.0684fd675377f671747ee74d6f9002686823aa3035aec276eb32d7473309cf38",
+          "version": "schema.sha256.cd8a849637a65a9e9c1c2177733aa005cd97401dc32a25487a4a72995d33b6b6",
           "family": 1
         }
       ]
@@ -194,7 +194,7 @@
       ]
     },
     "object/accounting.entryline": {
-      "digest": "sha256:20af695a1c5bfcbe29979113c82b8e05de838a42f649cd7e39e01aa1455a308d",
+      "digest": "sha256:1dd8d1e469c77a26451b3ae6a9ed915db6bfe1ec37539f673f97e60ccecef084",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -203,7 +203,7 @@
           "family": 1
         },
         {
-          "version": "schema.sha256.1a8f42aa6595ffea59dd65d9b4f08d51e13991ef65942eb73c8368c7fc46edae",
+          "version": "schema.sha256.65215724855fe39b10a52e507ab8200e5477ea0fb2be2ddd6ec8e6ca588d4dfa",
           "family": 2
         }
       ]
@@ -253,7 +253,7 @@
       ]
     },
     "object/accounting.journal": {
-      "digest": "sha256:cd11baa2142098d667230df06431c561b82eaa4a9d493759110f8fe71d59c96b",
+      "digest": "sha256:1bb43b673bd0bd8f2538b8190039b2d223f0c999d36d1d6ddcbc29cb93a4a6a7",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -262,13 +262,13 @@
           "family": 1
         },
         {
-          "version": "schema.sha256.94060b8e7541aba388482d3c9555d1584379d0489d169d21a7bd2e6cd4f79a12",
+          "version": "schema.sha256.d4b6a3007fa15821b72c20f2f6e28c7823b537c1e79e1bcd807c928533b9a4bb",
           "family": 2
         }
       ]
     },
     "object/accounting.journalline": {
-      "digest": "sha256:7c1012a42c83009f15022168245a0b44c8e2c03699179bbd985d0e0412ab8956",
+      "digest": "sha256:6119a110ecd5b3a3dc2095050a41e276a0884bf7ad5c9e481167cc39e1a8529f",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -277,7 +277,7 @@
           "family": 1
         },
         {
-          "version": "schema.sha256.f86e98f886cd17868e90b8abfdf0e8651b9d7b3c844b2c00c977a6bc9c3a81b8",
+          "version": "schema.sha256.269b6a227364bc42487424115846405ef539301a7029cd6bd852cd7119c71973",
           "family": 2
         }
       ]
@@ -305,12 +305,12 @@
       ]
     },
     "object/accounting.payment_entry": {
-      "digest": "sha256:38af92e7245becae2130a3b522c421c30122942dce8f943ad078bda3e12b9753",
+      "digest": "sha256:0c436324155b658c40f032246f04281b62accaa759cc20e5a355bb9a1c59b0c1",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.e113e5bd5cc5cf76b623023fec7cc14737a153c1ffb181cf25f8c06682ee36c0",
+          "version": "schema.sha256.35d2cf74e228470d98008546ca98bb3440ee14a92c43c6589a070a807f082b1d",
           "family": 1
         }
       ]
@@ -392,6 +392,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.f9767834c39d2411c9edd896f31acd73424e48aaa23924e266031e83887f9d6e",
+          "family": 1
+        }
+      ]
+    },
+    "object/accounting.subledger_entry": {
+      "digest": "sha256:db0f5563abbff36497eedfaeb321fced88ad4d1fe72f550b19c1c58564193cd9",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.1d0ab1ffcec29ee35852cc108802e60171b08a06988e798dddbf65c09dc82463",
           "family": 1
         }
       ]
@@ -510,7 +521,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.entryline": {
-      "digest": "sha256:e2b52122ff679bda4d4f66dfcd7d6f79cdb29f556b979fd22d2278564f3c79ae",
+      "digest": "sha256:9d66ee6053c6f3263c3c3b20f1439d450d14457d14e5319970cba774e60c7b1a",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -535,7 +546,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.journal": {
-      "digest": "sha256:9679ca29914ba01d56d5ad6e694e08e84be72006aa9265808c4f773c477956e1",
+      "digest": "sha256:7ddaa3327b853edae76d567ec45b378f125b8d18af2cb1d7b4351f8b8d843210",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -555,7 +566,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.payment_entry": {
-      "digest": "sha256:3439d8d5c1981d68da62898298f49fc513e7c2e85a1e96e658aae49c7be09c47",
+      "digest": "sha256:4ea3c4f3099ba55530afc12561b00099bdc8a0e8f33440d9262d944591fabc70",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

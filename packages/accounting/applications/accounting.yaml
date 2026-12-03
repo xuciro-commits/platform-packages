@@ -124,6 +124,14 @@
         "accounting.allocation_percentage",
         "accounting.distribution_percentage",
         "accounting.dimension_default"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "getting-started",
+          "title": "Getting started with accounting",
+          "body": "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book)."
+        }
       ]
     }
   ],

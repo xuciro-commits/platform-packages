@@ -1,6 +1,9 @@
+# Changelog
+
 ## 0.3.1
 
 - Add `accounting.settings` policy profile covering book lock date, credit limit policy, stale exchange rate threshold, and auto-reconciliation, completing 39/39 `accounts-navigation-contract.json` entries.
+- Add native `getting-started` onboarding guide note under **Additional operations** and document first-use setup boundaries (`IB-ERP-0010`).
 
 ## 0.3.0
 
@@ -8,8 +11,6 @@
 - Add `banking` statement transactions and `bank_allocation` multi-payment matching rules for automated bank reconciliation.
 - Add `account_category`, `financial_report_template`, `item_tax_template`, `tax_rule`, `tax_withholding_category`, `cost_center_allocation` (100% guard), `monthly_distribution` (100% guard), hierarchical `company`, and `accounting_dimension`.
 - Support input VAT debit side (`taxside: debit`) on `postingrule`.
-
-# Changelog
 
 ## 0.2.2
 

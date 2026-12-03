@@ -1,0 +1,22 @@
+records:
+  - type: accounting.journal
+    id: demo-accounting-journal-1
+    values:
+      book: DEFAULT
+      title: "Demo: inventory variance preparation"
+      on: "2026-12-02"
+      remarks: "Fictional training draft. Review the account mapping before posting; do not post in a production workspace."
+  - type: accounting.entryline
+    id: demo-accounting-line-1
+    values:
+      journal: demo-accounting-journal-1
+      account: ACC-6601
+      debit: 125
+      credit: 0
+  - type: accounting.entryline
+    id: demo-accounting-line-2
+    values:
+      journal: demo-accounting-journal-1
+      account: ACC-1405
+      debit: 0
+      credit: 125

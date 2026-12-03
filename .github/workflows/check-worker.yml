@@ -83,7 +83,7 @@ jobs:
         run: scripts/install-pkg.sh "$RUNNER_TEMP/pkg"
 
       - name: Test runner routing
-        run: node --test scripts/runner-routing.test.mjs scripts/baseline-cache.test.mjs
+        run: node --test scripts/runner-routing.test.mjs scripts/baseline-cache.test.mjs scripts/package-navigation.test.mjs scripts/package-scaffold.test.mjs
 
       - name: Layout, CHANGELOG and version order
         run: node scripts/packages.mjs layout

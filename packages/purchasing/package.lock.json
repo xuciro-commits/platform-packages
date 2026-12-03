@@ -10,7 +10,7 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:ddbddfe41f926feaaabd3a0c7a3f566917fad760f313a93d5dfcefb185382822",
+  "artifact": "sha256:1146c1a6c9e398e5f6ffee30e520d2bd596f07a177b2ac155fc875599f744fa1",
   "assets": {
     "app/purchasing": {
       "digest": "sha256:96b1a80a468258b56195357795141c9f72543c387de6ee872b8f5601ced1296c",
@@ -51,7 +51,7 @@
       ]
     },
     "object/purchasing.order": {
-      "digest": "sha256:f1f6a1eb85415788caf00691c9ffbcc5d2b87d527f4ee43805eeeefb85a6fd21",
+      "digest": "sha256:6eee5eb01aed9303ac924212a1e5d2c4bff52fe2734366cd546f4c6d7d37dcf7",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -61,6 +61,10 @@
         },
         {
           "version": "schema.sha256.a6afc8812751e5f172e55cd66621758d737f911fec391a0f12355759db7f133b",
+          "family": 2
+        },
+        {
+          "version": "schema.sha256.3c3fce14dd8de84bf86f65b624f5eb32b4bb196d27025968c57ed7f2a668ea1e",
           "family": 2
         },
         {

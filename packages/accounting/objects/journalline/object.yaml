@@ -12,9 +12,9 @@ fields:
   - {name: book, title: Accounting book, type: reference, ref: accounting.book, inverse: bookbalances, required: true, default: DEFAULT}
   - {name: journal, title: Journal voucher, type: reference, ref: accounting.journal, inverse: journalbalances, required: true}
   - {name: account, title: Account, type: reference, ref: accounting.account, inverse: accountbalances, required: true}
-  - {name: party, title: Counterparty code, type: text, required: true, default: "NONE", search: true}
-  - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, inverse: costcenterbalances, required: true, default: CC-DEFAULT}
-  - {name: cashflowsection, title: Cash flow activity, type: text, required: true, default: "none"}
+  - {name: party, title: Counterparty code, type: text, default: "NONE", search: true}
+  - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, default: CC-DEFAULT}
+  - {name: cashflowsection, title: Cash flow activity, type: text, default: "none"}
   - {name: fiscalyear, title: Fiscal year, type: integer, required: true, from: "date_part(on, 'year')"}
   - {name: fiscalmonth, title: Fiscal month, type: integer, required: true, from: "date_part(on, 'month')"}
   - {name: debit, title: Debit, type: decimal, required: true, default: "0"}
@@ -53,30 +53,6 @@ balances:
   - name: bookbalance
     title: Book account balance
     keys: [book, account]
-    measures: [debit, credit, net]
-    access:
-      - {role: reader, read: all}
-      - {role: clerk, read: all}
-      - {role: manager, read: all}
-  - name: partybalance
-    title: Counterparty balance
-    keys: [book, account, party]
-    measures: [debit, credit, net]
-    access:
-      - {role: reader, read: all}
-      - {role: clerk, read: all}
-      - {role: manager, read: all}
-  - name: costcenterbalance
-    title: Cost center balance
-    keys: [book, costcenter, account]
-    measures: [debit, credit, net]
-    access:
-      - {role: reader, read: all}
-      - {role: clerk, read: all}
-      - {role: manager, read: all}
-  - name: cashflowbalance
-    title: Cash flow balance
-    keys: [book, cashflowsection, fiscalyear, fiscalmonth]
     measures: [debit, credit, net]
     access:
       - {role: reader, read: all}

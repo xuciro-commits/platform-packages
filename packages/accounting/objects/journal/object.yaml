@@ -27,6 +27,9 @@ fields:
   - {name: debitline, title: Debit ledger entry, type: reference, ref: accounting.journalline, readOnly: true}
   - {name: creditline, title: Credit ledger entry, type: reference, ref: accounting.journalline, readOnly: true}
   - {name: taxline, title: Tax ledger entry, type: reference, ref: accounting.journalline, readOnly: true}
+  - {name: debitsubline, title: Debit subledger entry, type: reference, ref: accounting.subledger_entry, readOnly: true}
+  - {name: creditsubline, title: Credit subledger entry, type: reference, ref: accounting.subledger_entry, readOnly: true}
+  - {name: taxsubline, title: Tax subledger entry, type: reference, ref: accounting.subledger_entry, readOnly: true}
   - {name: draftdebit, title: Draft debit, type: decimal, formula: "round(sum(entrylines, coalesce(item.debit, 0)), 2)"}
   - {name: draftcredit, title: Draft credit, type: decimal, formula: "round(sum(entrylines, coalesce(item.credit, 0)), 2)"}
   - {name: draftdiff, title: Draft difference, type: decimal, formula: "round(draftdebit - draftcredit, 2)"}
@@ -56,7 +59,7 @@ createTransaction:
         journal: $subject
         account: rule.debitaccount
         party: "if(coalesce(party, '') = '', 'NONE', party)"
-        costcenter: costcenter
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
         cashflowsection: "if(coalesce(cashflowsection, '') = '', 'none', cashflowsection)"
         debit: "if(rule.taxside = 'debit', round(coalesce(amount, 0), 2), round(coalesce(amount, 0) + coalesce(taxamount, 0), 2))"
         credit: 0
@@ -64,6 +67,21 @@ createTransaction:
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
+    - name: drsle
+      when: "coalesce(rule.code, '') != ''"
+      target: accounting.subledger_entry
+      set:
+        title: title
+        book: book
+        journal: $subject
+        account: rule.debitaccount
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
+        cashflowsection: "if(coalesce(cashflowsection, '') = '', 'none', cashflowsection)"
+        debit: "if(rule.taxside = 'debit', round(coalesce(amount, 0), 2), round(coalesce(amount, 0) + coalesce(taxamount, 0), 2))"
+        credit: 0
+        net: "if(rule.taxside = 'debit', round(coalesce(amount, 0), 2), round(coalesce(amount, 0) + coalesce(taxamount, 0), 2))"
+        on: on
     - name: crline
       when: "coalesce(rule.code, '') != ''"
       target: accounting.journalline
@@ -73,7 +91,7 @@ createTransaction:
         journal: $subject
         account: rule.creditaccount
         party: "if(coalesce(party, '') = '', 'NONE', party)"
-        costcenter: costcenter
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
         cashflowsection: "'none'"
         debit: 0
         credit: "if(rule.taxside = 'debit', round(coalesce(amount, 0) + coalesce(taxamount, 0), 2), round(coalesce(amount, 0), 2))"
@@ -81,6 +99,21 @@ createTransaction:
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
+    - name: crsle
+      when: "coalesce(rule.code, '') != ''"
+      target: accounting.subledger_entry
+      set:
+        title: title
+        book: book
+        journal: $subject
+        account: rule.creditaccount
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
+        cashflowsection: "'none'"
+        debit: 0
+        credit: "if(rule.taxside = 'debit', round(coalesce(amount, 0) + coalesce(taxamount, 0), 2), round(coalesce(amount, 0), 2))"
+        net: "0 - if(rule.taxside = 'debit', round(coalesce(amount, 0) + coalesce(taxamount, 0), 2), round(coalesce(amount, 0), 2))"
+        on: on
     - name: txline
       when: "coalesce(rule.code, '') != '' and coalesce(taxamount, 0) > 0"
       target: accounting.journalline
@@ -90,7 +123,7 @@ createTransaction:
         journal: $subject
         account: rule.taxaccount
         party: "if(coalesce(party, '') = '', 'NONE', party)"
-        costcenter: costcenter
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
         cashflowsection: "'none'"
         debit: "if(rule.taxside = 'debit', round(coalesce(taxamount, 0), 2), 0)"
         credit: "if(rule.taxside = 'debit', 0, round(coalesce(taxamount, 0), 2))"
@@ -98,6 +131,21 @@ createTransaction:
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
+    - name: txsle
+      when: "coalesce(rule.code, '') != '' and coalesce(taxamount, 0) > 0"
+      target: accounting.subledger_entry
+      set:
+        title: title
+        book: book
+        journal: $subject
+        account: rule.taxaccount
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: "coalesce(costcenter, 'CC-DEFAULT')"
+        cashflowsection: "'none'"
+        debit: "if(rule.taxside = 'debit', round(coalesce(taxamount, 0), 2), 0)"
+        credit: "if(rule.taxside = 'debit', 0, round(coalesce(taxamount, 0), 2))"
+        net: "if(rule.taxside = 'debit', round(coalesce(taxamount, 0), 2), 0 - round(coalesce(taxamount, 0), 2))"
+        on: on
     - when: "coalesce(rule.code, '') != ''"
       target: $subject
       set:
@@ -105,6 +153,9 @@ createTransaction:
         debitline: step.drline
         creditline: step.crline
         taxline: step.txline
+        debitsubline: step.drsle
+        creditsubline: step.crsle
+        taxsubline: step.txsle
 access:
   - {role: reader, read: all}
   - {role: clerk, read: all, create: true, edit: true}

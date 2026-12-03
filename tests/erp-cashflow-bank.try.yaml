@@ -66,7 +66,7 @@ steps:
 
   # Verify Party Subledger BEFORE settlement
   - period:
-      object: accounting.journalline.partybalance
+      object: accounting.subledger_entry.partybalance
       groups: [party, account]
       measures: ["sum:net"]
       from: "2026-11-01"
@@ -122,7 +122,7 @@ steps:
 
   # 7. Three Financial Statements Articulation: BS Cash (913) == Financing (+1000) + Operating (+113) + Investing (-200), AR = 0, AP = 0, Trial Balance Diff = 0
   - period:
-      object: accounting.journalline.cashflowbalance
+      object: accounting.subledger_entry.cashflowbalance
       groups: [cashflowsection]
       measures: ["sum:net"]
       from: "2026-11-01"

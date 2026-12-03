@@ -131,6 +131,20 @@
       "readOnly": true
     },
     {
+      "name": "debitsubline",
+      "title": "Debit subledger entry",
+      "type": "reference",
+      "ref": "accounting.subledger_entry",
+      "readOnly": true
+    },
+    {
+      "name": "creditsubline",
+      "title": "Credit subledger entry",
+      "type": "reference",
+      "ref": "accounting.subledger_entry",
+      "readOnly": true
+    },
+    {
       "name": "remarks",
       "title": "Remarks",
       "type": "longtext"
