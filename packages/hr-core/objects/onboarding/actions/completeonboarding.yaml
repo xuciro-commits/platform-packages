@@ -1,0 +1,21 @@
+{
+  "title": "Complete onboarding",
+  "from": [
+    "inprogress"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "guard": "taskcount > 0 and donecount = taskcount and not empty(employee)",
+    "message": "Completing onboarding requires all boarding tasks finished and a linked employee record.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

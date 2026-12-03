@@ -46,3 +46,5 @@ view:
   group: none
   filters: []
   search: ""
+  reports:
+    - {name: erp_fixed_asset_register, title: Fixed asset register, group: category, subGroup: state, measure: count}

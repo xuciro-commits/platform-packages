@@ -1,10 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+- Switch `assets-navigation-contract.json` to `navigationMode: implemented-only` and remove 12 placeholder pages while preserving the full 18-link source coverage ledger.
+- Add multi-period `erp_depreciation_schedule` + `depreciationline` entries, `erp_asset_capitalization` + `capitalizationline`, `erp_asset_value_adjustment`, `erp_asset_maintenance_team` + `maintenanceteammember`, `erp_asset_maintenance_log`, and `erp_asset_repair`.
+- Add four native asset reports (`erp_fixed_asset_register`, `erp_asset_depreciation_ledger`, `erp_asset_depreciations_and_balances`, `erp_asset_activity`).
+
+## 0.1.1
+
+- Add ERPNext Assets sidebar navigation contract and explicit read-only placeholders alongside existing asset checkout and maintenance workflows.
+
 ## 0.1.0
 
-- 第一个预览版：资产（类别、位置、供应商、保修，领用、归还、报废），流转记录，维修单（预防与故障、到期提醒、结果与费用），员工自助报修，仪表盘，简体中文。
-  需要 `party` 0.2 与平台 v0.2.10（动作输入可以选成员）。
-
-## 0.1.1 candidate
-
-- ERP navigation coverage: preserve original business pages, actions, settings and dashboards; add explicit read-only placeholders and selected existing-object aliases. Browser and workflow parity remain unverified.
+- Initial asset register, checkout/checkin movements, and maintenance work orders.

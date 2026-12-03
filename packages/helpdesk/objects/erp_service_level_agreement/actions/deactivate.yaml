@@ -1,0 +1,19 @@
+{
+  "title": "Deactivate SLA policy",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

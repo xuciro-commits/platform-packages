@@ -1,0 +1,96 @@
+{
+  "name": "erp_task_type",
+  "namespace": "projects",
+  "title": "Task type",
+  "plural": "Task types",
+  "icon": "tag",
+  "display": "title",
+  "naming": "TTYP-{n:3}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Task type name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "defaultweight",
+      "title": "Default weight",
+      "type": "decimal",
+      "default": "1"
+    },
+    {
+      "name": "description",
+      "title": "Description",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "ttyptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Task type name must be unique."
+    },
+    {
+      "name": "ttypweight",
+      "kind": "expression",
+      "fields": [
+        "defaultweight"
+      ],
+      "expr": "coalesce(defaultweight, 0) >= 0",
+      "message": "Default weight cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "member",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "defaultweight",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

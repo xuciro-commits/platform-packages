@@ -1,0 +1,152 @@
+{
+  "name": "erp_maintenance_schedule",
+  "namespace": "helpdesk",
+  "title": "Support maintenance schedule",
+  "plural": "Support maintenance schedules",
+  "icon": "calendar",
+  "display": "title",
+  "naming": "MSCH-{year}-{n:4}",
+  "sets": {
+    "visits": {
+      "object": "helpdesk.erp_maintenance_visit",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Schedule reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customer",
+      "title": "Customer",
+      "type": "reference",
+      "ref": "helpdesk.customer",
+      "required": true
+    },
+    {
+      "name": "equipment",
+      "title": "Covered equipment",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "startdate",
+      "title": "Contract start",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "enddate",
+      "title": "Contract end",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "plannedvisits",
+      "title": "Planned visits",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "completedvisits",
+      "title": "Completed visits",
+      "type": "integer",
+      "live": "sum(visits, if(item.state = 'completed', 1, 0))"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "info"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "completeschedule",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "mschdates",
+      "kind": "expression",
+      "fields": [
+        "startdate",
+        "enddate"
+      ],
+      "expr": "enddate >= startdate",
+      "message": "Schedule end date cannot precede start date."
+    },
+    {
+      "name": "mschvisits",
+      "kind": "expression",
+      "fields": [
+        "plannedvisits"
+      ],
+      "expr": "plannedvisits > 0",
+      "message": "Planned visits count must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "customer",
+      "equipment",
+      "startdate",
+      "enddate",
+      "plannedvisits",
+      "completedvisits",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "startdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "startdate"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Complete maintenance log",
+  "from": [
+    "planned"
+  ],
+  "roles": [
+    "technician",
+    "custodian"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

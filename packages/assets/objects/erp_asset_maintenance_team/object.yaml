@@ -1,0 +1,101 @@
+{
+  "name": "erp_asset_maintenance_team",
+  "namespace": "assets",
+  "title": "Maintenance team",
+  "plural": "Maintenance teams",
+  "icon": "user-group",
+  "display": "title",
+  "naming": "AMTM-{n:3}",
+  "sets": {
+    "members": {
+      "object": "assets.maintenanceteammember",
+      "limit": 50
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Team name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "membercount",
+      "title": "Team technicians",
+      "type": "integer",
+      "formula": "count(members)"
+    },
+    {
+      "name": "notes",
+      "title": "Notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "amtmtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Maintenance team name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "membercount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "lines": {
+      "field": "members",
+      "columns": [
+        "idx",
+        "technicianname",
+        "specialty"
+      ]
+    }
+  }
+}

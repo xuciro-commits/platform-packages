@@ -1,0 +1,19 @@
+{
+  "title": "Deactivate team",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

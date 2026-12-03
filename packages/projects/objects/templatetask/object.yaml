@@ -1,0 +1,130 @@
+{
+  "name": "templatetask",
+  "namespace": "projects",
+  "title": "Project template task",
+  "plural": "Project template tasks",
+  "icon": "list-bullet",
+  "display": "tasksubject",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Project template",
+      "type": "reference",
+      "ref": "projects.erp_project_template",
+      "inverse": "tasks",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "tasksubject",
+      "title": "Task title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "tasktype",
+      "title": "Task type",
+      "type": "reference",
+      "ref": "projects.erp_task_type"
+    },
+    {
+      "name": "startoffsetdays",
+      "title": "Start offset days",
+      "type": "integer",
+      "default": "0"
+    },
+    {
+      "name": "durationdays",
+      "title": "Duration days",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "estimatedhours",
+      "title": "Estimated hours",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "ttaskoffset",
+      "kind": "expression",
+      "fields": [
+        "startoffsetdays"
+      ],
+      "expr": "coalesce(startoffsetdays, 0) >= 0",
+      "message": "Start offset days cannot be negative."
+    },
+    {
+      "name": "ttaskdur",
+      "kind": "expression",
+      "fields": [
+        "durationdays",
+        "estimatedhours"
+      ],
+      "expr": "durationdays > 0 and estimatedhours > 0",
+      "message": "Template task duration and estimated hours must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "member",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "tasksubject",
+      "tasktype",
+      "startoffsetdays",
+      "durationdays",
+      "estimatedhours"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

@@ -19,4 +19,15 @@ access:
   - {role: technician, read: all}
   - {role: custodian, read: all, create: true}
 
-view: {version: 1, layout: table, columns: [movedon, asset, kind, holder, location, notes], sort: [{sortKey: movedon, direction: descending}], group: none, lanes: "", filters: [], search: ""}
+view:
+  version: 1
+  layout: table
+  columns: [movedon, asset, kind, holder, location, notes]
+  sort: [{sortKey: movedon, direction: descending}]
+  group: none
+  lanes: ""
+  filters: []
+  search: ""
+  dates: movedon
+  reports:
+    - {name: erp_asset_activity, title: Asset activity, group: kind, subGroup: location, measure: count, dates: movedon}

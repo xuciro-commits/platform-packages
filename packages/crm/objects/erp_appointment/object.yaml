@@ -1,0 +1,146 @@
+{
+  "name": "erp_appointment",
+  "namespace": "crm",
+  "title": "Appointment",
+  "plural": "Appointments",
+  "icon": "calendar-days",
+  "display": "title",
+  "naming": "APMT-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Appointment subject",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customername",
+      "title": "Customer contact name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customeremail",
+      "title": "Customer email",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "scheduledat",
+      "title": "Scheduled time",
+      "type": "datetime",
+      "required": true
+    },
+    {
+      "name": "durationminutes",
+      "title": "Duration minutes",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "lead",
+      "title": "Linked lead",
+      "type": "reference",
+      "ref": "crm.lead"
+    },
+    {
+      "name": "deal",
+      "title": "Linked deal",
+      "type": "reference",
+      "ref": "crm.deal"
+    },
+    {
+      "name": "outcome",
+      "title": "Appointment outcome",
+      "type": "text",
+      "readOnly": true
+    },
+    {
+      "name": "meetingnotes",
+      "title": "Meeting notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "unverified",
+      "title": "Unverified",
+      "tone": "warning"
+    },
+    {
+      "name": "open",
+      "title": "Confirmed",
+      "tone": "info"
+    },
+    {
+      "name": "closed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "verify",
+    "completeappointment",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "apmtduration",
+      "kind": "expression",
+      "fields": [
+        "durationminutes"
+      ],
+      "expr": "durationminutes > 0",
+      "message": "Appointment duration minutes must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "scheduledat",
+      "title",
+      "customername",
+      "customeremail",
+      "durationminutes",
+      "lead",
+      "deal",
+      "outcome",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "scheduledat",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "scheduledat"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "erp_activity_cost",
+  "namespace": "projects",
+  "title": "Activity cost rate",
+  "plural": "Activity cost rates",
+  "icon": "currency-dollar",
+  "display": "title",
+  "naming": "ACST-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Rate schedule title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "activity",
+      "title": "Activity type",
+      "type": "reference",
+      "ref": "projects.activity",
+      "required": true
+    },
+    {
+      "name": "rolename",
+      "title": "Role or grade",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "billingrate",
+      "title": "Hourly billing rate",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "costingrate",
+      "title": "Hourly internal cost",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "acstrates",
+      "kind": "expression",
+      "fields": [
+        "billingrate",
+        "costingrate"
+      ],
+      "expr": "billingrate >= 0 and costingrate >= 0",
+      "message": "Billing and internal costing rates cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "member",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "activity",
+      "rolename",
+      "billingrate",
+      "costingrate",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

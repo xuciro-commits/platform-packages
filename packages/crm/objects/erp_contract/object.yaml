@@ -1,0 +1,164 @@
+{
+  "name": "erp_contract",
+  "namespace": "crm",
+  "title": "Contract",
+  "plural": "Contracts",
+  "icon": "document-text",
+  "display": "title",
+  "naming": "CON-{year}-{n:5}",
+  "sets": {
+    "terms": {
+      "object": "crm.contractterm",
+      "limit": 200
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Contract reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "account",
+      "title": "Customer account",
+      "type": "reference",
+      "ref": "crm.account",
+      "required": true
+    },
+    {
+      "name": "deal",
+      "title": "Source deal",
+      "type": "reference",
+      "ref": "crm.deal"
+    },
+    {
+      "name": "startdate",
+      "title": "Effective start date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "enddate",
+      "title": "Expiration date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "contractterms",
+      "title": "Contract terms",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "termcount",
+      "title": "Fulfilment items",
+      "type": "integer",
+      "formula": "count(terms)"
+    },
+    {
+      "name": "fulfilledcount",
+      "title": "Completed items",
+      "type": "integer",
+      "live": "sum(terms, if(coalesce(item.fulfilled, false), 1, 0))"
+    },
+    {
+      "name": "signedby",
+      "title": "Counterparty signatory",
+      "type": "text",
+      "readOnly": true
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Signed",
+      "tone": "info"
+    },
+    {
+      "name": "fulfilled",
+      "title": "Fulfilled",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "sign",
+    "markfulfilled",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "condates",
+      "kind": "expression",
+      "fields": [
+        "startdate",
+        "enddate"
+      ],
+      "expr": "enddate >= startdate",
+      "message": "Contract expiration date cannot precede start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "account",
+      "deal",
+      "startdate",
+      "enddate",
+      "termcount",
+      "fulfilledcount",
+      "signedby",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "startdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "startdate",
+    "lines": {
+      "field": "terms",
+      "columns": [
+        "idx",
+        "requirement",
+        "fulfilled",
+        "notes"
+      ]
+    }
+  }
+}

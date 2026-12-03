@@ -1,0 +1,21 @@
+{
+  "title": "Finalize separation clearance",
+  "from": [
+    "inprogress"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "guard": "taskcount > 0 and donecount = taskcount",
+    "message": "Finalizing separation clearance requires all handover and asset clearance tasks completed.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

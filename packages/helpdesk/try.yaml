@@ -85,3 +85,57 @@ steps:
   - read: helpdesk.ticket/demo-ticket-1
     show: [archived]
     expect: {archived: true}
+
+  # Helpdesk 0.2.3: SLA Policy + Targets, Warranty Claim Expiry Guard, and Preventive Maintenance Visits
+  - do: helpdesk.erp_service_level_agreement.create
+    on: helpdesk.erp_service_level_agreement/SLA-1
+    with: {title: SLA-ENT-24X7, customertier: enterprise, supportwindow: "24x7"}
+    expect: {state: draft, targetcount: 0}
+  - do: helpdesk.erp_service_level_agreement.activate
+    on: helpdesk.erp_service_level_agreement/SLA-1
+    refused: true
+  - do: helpdesk.slatarget.create
+    on: helpdesk.slatarget/SLAT-1
+    with: {parent: SLA-1, idx: 1, priority: high, firstresponsehours: 1, resolutionhours: 4}
+  - do: helpdesk.erp_service_level_agreement.activate
+    on: helpdesk.erp_service_level_agreement/SLA-1
+    expect: {state: active, targetcount: 1}
+
+  - do: helpdesk.erp_warranty_claim.create
+    on: helpdesk.erp_warranty_claim/WRN-EXP
+    with: {title: WRN-EXPIRED, customer: C1, itemname: Edge Router X1, serialno: SN-OLD-99, complaintdate: "2026-11-23", warrantyexpiry: "2025-12-31", complaint: Power supply failed}
+  - do: helpdesk.erp_warranty_claim.startwork
+    on: helpdesk.erp_warranty_claim/WRN-EXP
+    refused: true
+  - do: helpdesk.erp_warranty_claim.create
+    on: helpdesk.erp_warranty_claim/WRN-1
+    with: {title: WRN-2026-01, customer: C1, itemname: Edge Router X2, serialno: SN-NEW-01, complaintdate: "2026-11-23", warrantyexpiry: "2027-11-23", complaint: Optical port link drop}
+    expect: {state: open}
+  - do: helpdesk.erp_warranty_claim.startwork
+    on: helpdesk.erp_warranty_claim/WRN-1
+    expect: {state: inprogress}
+  - do: helpdesk.erp_warranty_claim.resolveclaim
+    on: helpdesk.erp_warranty_claim/WRN-1
+    with: {resolutiondetails: Replaced SFP+ transceiver under warranty}
+    expect: {state: closed, resolutiondetails: Replaced SFP+ transceiver under warranty}
+
+  - do: helpdesk.erp_maintenance_schedule.create
+    on: helpdesk.erp_maintenance_schedule/MSCH-1
+    with: {title: MSCH-2026-C1, customer: C1, equipment: Core Cluster Rack, startdate: "2026-11-01", enddate: "2027-10-31", plannedvisits: 1}
+    expect: {state: draft}
+  - do: helpdesk.erp_maintenance_schedule.activate
+    on: helpdesk.erp_maintenance_schedule/MSCH-1
+    expect: {state: active}
+  - do: helpdesk.erp_maintenance_schedule.completeschedule
+    on: helpdesk.erp_maintenance_schedule/MSCH-1
+    refused: true
+  - do: helpdesk.erp_maintenance_visit.create
+    on: helpdesk.erp_maintenance_visit/MVIS-1
+    with: {title: MVIS-2026-01, schedule: MSCH-1, visitdate: "2026-11-23", worksummary: Firmware health check and fan filter swap}
+    expect: {state: scheduled, customer: C1}
+  - do: helpdesk.erp_maintenance_visit.completevisit
+    on: helpdesk.erp_maintenance_visit/MVIS-1
+    expect: {state: completed}
+  - do: helpdesk.erp_maintenance_schedule.completeschedule
+    on: helpdesk.erp_maintenance_schedule/MSCH-1
+    expect: {state: completed, completedvisits: 1}

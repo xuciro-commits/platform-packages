@@ -1,0 +1,214 @@
+{
+  "name": "erp_campaign",
+  "namespace": "crm",
+  "title": "Campaign",
+  "plural": "Campaigns",
+  "icon": "megaphone",
+  "display": "title",
+  "naming": "CMP-{year}-{n:4}",
+  "sets": {
+    "schedules": {
+      "object": "crm.campaignschedule",
+      "limit": 200
+    },
+    "leads": {
+      "object": "crm.lead",
+      "limit": 500
+    },
+    "deals": {
+      "object": "crm.deal",
+      "limit": 500
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Campaign name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "channel",
+      "title": "Primary channel",
+      "type": "choice",
+      "required": true,
+      "default": "email",
+      "choices": "email:Email outreach,event:Event and webinar,social:Social and content,partner:Partner referral"
+    },
+    {
+      "name": "startdate",
+      "title": "Start date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "enddate",
+      "title": "End date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "budgetamount",
+      "title": "Planned budget",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "actualcost",
+      "title": "Actual spend",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "schedulecount",
+      "title": "Outreach steps",
+      "type": "integer",
+      "formula": "count(schedules)"
+    },
+    {
+      "name": "leadcount",
+      "title": "Attributed leads",
+      "type": "integer",
+      "live": "count(leads)"
+    },
+    {
+      "name": "dealcount",
+      "title": "Attributed deals",
+      "type": "integer",
+      "live": "count(deals)"
+    },
+    {
+      "name": "wondealcount",
+      "title": "Won deals",
+      "type": "integer",
+      "live": "sum(deals, if(item.state = 'won', 1, 0))"
+    },
+    {
+      "name": "description",
+      "title": "Campaign brief",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "info"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "launch",
+    "completecampaign",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "cmptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Campaign name must be unique."
+    },
+    {
+      "name": "cmpdates",
+      "kind": "expression",
+      "fields": [
+        "startdate",
+        "enddate"
+      ],
+      "expr": "enddate >= startdate",
+      "message": "Campaign end date cannot precede start date."
+    },
+    {
+      "name": "cmpbudget",
+      "kind": "expression",
+      "fields": [
+        "budgetamount",
+        "actualcost"
+      ],
+      "expr": "budgetamount >= 0 and coalesce(actualcost, 0) >= 0",
+      "message": "Campaign budget and spend cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "channel",
+      "startdate",
+      "enddate",
+      "budgetamount",
+      "actualcost",
+      "schedulecount",
+      "leadcount",
+      "dealcount",
+      "wondealcount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "startdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "startdate",
+    "lines": {
+      "field": "schedules",
+      "columns": [
+        "idx",
+        "subjectline",
+        "sendafterdays",
+        "recipientsegment"
+      ]
+    },
+    "reports": [
+      {
+        "name": "erp_campaign_efficiency",
+        "title": "Campaign efficiency",
+        "group": "channel",
+        "subGroup": "state",
+        "measure": "sum:leadcount",
+        "dates": "startdate"
+      }
+    ]
+  }
+}

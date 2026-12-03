@@ -1,0 +1,107 @@
+{
+  "name": "slatarget",
+  "namespace": "helpdesk",
+  "title": "SLA priority target",
+  "plural": "SLA priority targets",
+  "icon": "clock",
+  "display": "priority",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Service level agreement",
+      "type": "reference",
+      "ref": "helpdesk.erp_service_level_agreement",
+      "inverse": "targets",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "priority",
+      "title": "Priority",
+      "type": "reference",
+      "ref": "helpdesk.priority",
+      "required": true
+    },
+    {
+      "name": "firstresponsehours",
+      "title": "First response hours",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "resolutionhours",
+      "title": "Resolution hours",
+      "type": "integer",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "slahours",
+      "kind": "expression",
+      "fields": [
+        "firstresponsehours",
+        "resolutionhours"
+      ],
+      "expr": "firstresponsehours > 0 and resolutionhours >= firstresponsehours",
+      "message": "First response hours must be positive and resolution hours at least first response hours."
+    }
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all"
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "parent",
+      "idx",
+      "priority",
+      "firstresponsehours",
+      "resolutionhours"
+    ],
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

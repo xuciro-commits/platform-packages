@@ -1,0 +1,21 @@
+{
+  "title": "Cancel appointment",
+  "from": [
+    "unverified",
+    "open"
+  ],
+  "roles": [
+    "salesrep",
+    "salesmanager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

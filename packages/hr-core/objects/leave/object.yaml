@@ -44,3 +44,5 @@ view:
   group: none
   filters: []
   search: ""
+  reports:
+    - {name: leave_summary, title: Leave summary, group: leavetype, subGroup: state, measure: "sum:days", dates: fromdate}

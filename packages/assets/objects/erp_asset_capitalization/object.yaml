@@ -1,0 +1,121 @@
+{
+  "name": "erp_asset_capitalization",
+  "namespace": "assets",
+  "title": "Asset capitalization",
+  "plural": "Asset capitalizations",
+  "icon": "arrow-trending-up",
+  "display": "title",
+  "naming": "ACAP-{year}-{n:4}",
+  "sets": {
+    "lines": {
+      "object": "assets.capitalizationline",
+      "limit": 100
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Capitalization reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "targetasset",
+      "title": "Target asset",
+      "type": "reference",
+      "ref": "assets.asset",
+      "required": true
+    },
+    {
+      "name": "postedon",
+      "title": "Posting date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "linecount",
+      "title": "Component lines",
+      "type": "integer",
+      "formula": "count(lines)"
+    },
+    {
+      "name": "capitalizedtotal",
+      "title": "Capitalized total",
+      "type": "decimal",
+      "formula": "round(sum(lines.amount), 2)"
+    },
+    {
+      "name": "notes",
+      "title": "Notes",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "postcapitalization",
+    "voidcapitalization"
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "postedon",
+      "title",
+      "targetasset",
+      "linecount",
+      "capitalizedtotal",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "postedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "postedon",
+    "lines": {
+      "field": "lines",
+      "columns": [
+        "idx",
+        "componentdesc",
+        "costkind",
+        "amount"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Cancel field visit",
+  "from": [
+    "scheduled"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

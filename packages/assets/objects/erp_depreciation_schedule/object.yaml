@@ -1,0 +1,194 @@
+{
+  "name": "erp_depreciation_schedule",
+  "namespace": "assets",
+  "title": "Depreciation schedule",
+  "plural": "Depreciation schedules",
+  "icon": "calculator",
+  "display": "title",
+  "naming": "DEP-{year}-{n:4}",
+  "sets": {
+    "lines": {
+      "object": "assets.depreciationline",
+      "limit": 240
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Schedule reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "asset",
+      "title": "Asset",
+      "type": "reference",
+      "ref": "assets.asset",
+      "required": true
+    },
+    {
+      "name": "method",
+      "title": "Depreciation method",
+      "type": "choice",
+      "required": true,
+      "default": "straightline",
+      "choices": "straightline:Straight line,declining:Double declining"
+    },
+    {
+      "name": "grossvalue",
+      "title": "Depreciable cost",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "salvagevalue",
+      "title": "Residual value",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "totalmonths",
+      "title": "Useful life months",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "linecount",
+      "title": "Schedule periods",
+      "type": "integer",
+      "formula": "count(lines)"
+    },
+    {
+      "name": "posteddepreciation",
+      "title": "Accumulated depreciation",
+      "type": "decimal",
+      "live": "round(sum(lines, if(coalesce(item.posted, false), coalesce(item.amount, 0), 0)), 2)"
+    },
+    {
+      "name": "netbookvalue",
+      "title": "Net book value",
+      "type": "decimal",
+      "live": "round(grossvalue - posteddepreciation, 2)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "info"
+    },
+    {
+      "name": "completed",
+      "title": "Fully depreciated",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "completeschedule",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "depgross",
+      "kind": "expression",
+      "fields": [
+        "grossvalue"
+      ],
+      "expr": "grossvalue > 0",
+      "message": "Depreciable cost must be positive."
+    },
+    {
+      "name": "depsalvage",
+      "kind": "expression",
+      "fields": [
+        "grossvalue",
+        "salvagevalue"
+      ],
+      "expr": "coalesce(salvagevalue, 0) >= 0 and coalesce(salvagevalue, 0) < grossvalue",
+      "message": "Residual value must be nonnegative and less than depreciable cost."
+    },
+    {
+      "name": "depmonths",
+      "kind": "expression",
+      "fields": [
+        "totalmonths"
+      ],
+      "expr": "totalmonths > 0",
+      "message": "Useful life months must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all"
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "asset",
+      "method",
+      "grossvalue",
+      "salvagevalue",
+      "posteddepreciation",
+      "netbookvalue",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "lines": {
+      "field": "lines",
+      "columns": [
+        "idx",
+        "scheduledate",
+        "amount",
+        "posted"
+      ]
+    },
+    "reports": [
+      {
+        "name": "erp_asset_depreciation_ledger",
+        "title": "Asset depreciation ledger",
+        "group": "asset",
+        "subGroup": "method",
+        "measure": "sum:posteddepreciation"
+      },
+      {
+        "name": "erp_asset_depreciations_and_balances",
+        "title": "Asset depreciations and balances",
+        "group": "asset",
+        "subGroup": "state",
+        "measure": "sum:netbookvalue"
+      }
+    ]
+  }
+}

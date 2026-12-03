@@ -1,0 +1,21 @@
+{
+  "title": "Activate schedule",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "guard": "linecount > 0 and asset.state != 'retired'",
+    "message": "Activating a depreciation schedule requires schedule lines and an active asset.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

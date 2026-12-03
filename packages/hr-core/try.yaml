@@ -72,3 +72,40 @@ steps:
   - {do: platform.package.clear-demo, on: platform.package/hr-core, with: {id: hr-core}, refused: true}
   - {read: hr.claim/demo-clm-02, expect: {archived: true}}
   - {read: hr.employee/demo-emp-lin, expect: {archived: true}}
+
+  # HR-Core 0.2.2: Department Tree, Shift & Attendance, Onboarding & Separation Lifecycles
+  - {do: hr.designation.create, on: hr.designation/DES-ENG, as: wang, with: {title: Principal Engineer}}
+  - {do: hr.department.create, on: hr.department/DEPT-RND, as: wang, with: {code: RND, title: R&D Center, isgroup: true, headcountquota: 30}, expect: {state: active}}
+  - {do: hr.department.create, on: hr.department/DEPT-PLAT, as: wang, with: {code: RND-PLAT, title: Platform Engineering, isgroup: false, parent: DEPT-RND, orgunit: TEAMA, head: E1, headcountquota: 12}, expect: {state: active}}
+  - {do: hr.department.create, on: hr.department/DEPT-BAD, as: wang, with: {code: RND-SUB, title: Invalid Child Under Leaf, parent: DEPT-PLAT}, refused: true}
+  - {do: hr.department.deactivate, on: hr.department/DEPT-RND, as: wang, refused: true}
+  - {do: hr.employee.edit, on: hr.employee/E1, as: wang, with: {hrdepartment: DEPT-PLAT, designation: DES-ENG}}
+  - {read: hr.department/DEPT-PLAT, as: zhou, expect: {membercount: 1}}
+
+  - {do: hr.shifttype.create, on: hr.shifttype/SHF-DAY, as: wang, with: {title: Standard Day Shift, starttime: "09:00", endtime: "18:00", standardhours: 8}, expect: {state: active}}
+  - {do: hr.attendance.create, on: hr.attendance/ATT-1, as: zhou, with: {employee: E1, attendancedate: "2026-11-23", shift: SHF-DAY, attendancekind: present, workinghours: 8}, expect: {state: draft}}
+  - {do: hr.attendance.confirmattendance, on: hr.attendance/ATT-1, as: zhou, expect: {state: submitted}}
+  - {do: hr.attendance.create, on: hr.attendance/ATT-DUP, as: zhou, with: {employee: E1, attendancedate: "2026-11-23", attendancekind: present}, refused: true}
+  - {read: hr.attendance/ATT-1, as: sun, refused: true}
+  - {read: hr.attendance/ATT-1, as: li, expect: {state: submitted}}
+  - {do: hr.attendance.create, on: hr.attendance/ATT-LEFT, as: wang, with: {employee: E2, attendancedate: "2026-12-01", attendancekind: present}}
+  - {do: hr.attendance.confirmattendance, on: hr.attendance/ATT-LEFT, as: wang, refused: true}
+  - {do: hr.attendance.create, on: hr.attendance/ATT-LV-BAD, as: zhou, with: {employee: E1, attendancedate: "2026-11-25", attendancekind: onleave, workinghours: 0}}
+  - {do: hr.attendance.confirmattendance, on: hr.attendance/ATT-LV-BAD, as: zhou, refused: true}
+  - {do: hr.attendance.create, on: hr.attendance/ATT-LV-OK, as: zhou, with: {employee: E1, attendancedate: "2026-11-24", attendancekind: onleave, leave: L1, workinghours: 0}}
+  - {do: hr.attendance.confirmattendance, on: hr.attendance/ATT-LV-OK, as: zhou, expect: {state: submitted}}
+
+  - {do: hr.onboarding.create, on: hr.onboarding/ONB-1, as: wang, with: {title: Zhou Ning Platform Transfer, employee: E1, hrdepartment: DEPT-PLAT, designation: DES-ENG, beginson: "2026-11-20", joiningdate: "2026-11-23"}, expect: {state: draft, taskcount: 0}}
+  - {do: hr.onboarding.beginonboarding, on: hr.onboarding/ONB-1, as: wang, refused: true}
+  - {do: hr.onboardingtask.create, on: hr.onboardingtask/ONBT-1, as: wang, with: {parent: ONB-1, idx: 1, activityname: Provision workstation and repo access, ownerrole: IT}}
+  - {do: hr.onboarding.beginonboarding, on: hr.onboarding/ONB-1, as: wang, expect: {state: inprogress, taskcount: 1, donecount: 0}}
+  - {do: hr.onboarding.completeonboarding, on: hr.onboarding/ONB-1, as: wang, refused: true}
+  - {do: hr.onboardingtask.finishactivity, on: hr.onboardingtask/ONBT-1, as: li, expect: {state: done, completed: true}}
+  - {do: hr.onboarding.completeonboarding, on: hr.onboarding/ONB-1, as: wang, expect: {state: completed, donecount: 1}}
+
+  - {do: hr.separation.create, on: hr.separation/SEP-1, as: wang, with: {title: SEP-2026-E1, employee: E1, beginson: "2026-12-01", lastworkingday: "2026-12-31"}, expect: {state: draft}}
+  - {do: hr.separationtask.create, on: hr.separationtask/SEPT-1, as: wang, with: {parent: SEP-1, idx: 1, activityname: Return laptop and corporate card, clearanceunit: Finance}}
+  - {do: hr.separation.beginseparation, on: hr.separation/SEP-1, as: wang, expect: {state: inprogress, taskcount: 1, donecount: 0}}
+  - {do: hr.separation.completeseparation, on: hr.separation/SEP-1, as: wang, refused: true}
+  - {do: hr.separationtask.finishclearance, on: hr.separationtask/SEPT-1, as: qian, expect: {state: done, completed: true}}
+  - {do: hr.separation.completeseparation, on: hr.separation/SEP-1, as: wang, expect: {state: completed, donecount: 1}}

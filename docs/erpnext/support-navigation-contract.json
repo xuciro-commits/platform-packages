@@ -38,10 +38,10 @@
       "sourceTarget": "Maintenance Schedule",
       "target": "helpdesk.erp_maintenance_schedule",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Schedules customer preventive support visits and tracks completion against planned count."
     },
     {
       "reference": "Maintenance Visit",
@@ -50,10 +50,10 @@
       "sourceTarget": "Maintenance Visit",
       "target": "helpdesk.erp_maintenance_visit",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Logs completed customer site visits linked to active maintenance schedules."
     },
     {
       "reference": "Warranty Claim",
@@ -62,10 +62,10 @@
       "sourceTarget": "Warranty Claim",
       "target": "helpdesk.erp_warranty_claim",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Validates warranty coverage dates and tracks defect inspection through resolution."
     },
     {
       "reference": "Setup",
@@ -106,10 +106,10 @@
       "sourceTarget": "Service Level Agreement",
       "target": "helpdesk.erp_service_level_agreement",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Defines multi-priority first-response and resolution SLA targets by customer tier."
     },
     {
       "reference": "Reports",
@@ -124,12 +124,12 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "First Response Time for Issues",
-      "target": "helpdesk.erp_first_response_time_for_issues",
+      "target": "helpdesk.ticket--erp_first_response_time_for_issues",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes ticket first-response SLA compliance across priorities."
     },
     {
       "reference": "Settings",
@@ -154,7 +154,8 @@
     "helpdesk.queue",
     "helpdesk.category",
     "helpdesk.channel",
-    "helpdesk.resolution"
+    "helpdesk.resolution",
+    "helpdesk.slatarget"
   ],
   "additionalGroups": [
     {
@@ -188,7 +189,8 @@
         "helpdesk.queue",
         "helpdesk.category",
         "helpdesk.channel",
-        "helpdesk.resolution"
+        "helpdesk.resolution",
+        "helpdesk.slatarget"
       ]
     }
   ],
@@ -202,7 +204,6 @@
     {
       "title": "Overview",
       "pages": [
-        "helpdesk.erp_home",
         "helpdesk.ticket",
         "helpdesk.erp_maintenance_schedule",
         "helpdesk.erp_maintenance_visit",
@@ -218,13 +219,6 @@
       ],
       "roles": [
         "supervisor"
-      ]
-    },
-    {
-      "title": "Reports",
-      "pages": [
-        "helpdesk.erp_first_response_time_for_issues",
-        "helpdesk.erp_settings"
       ]
     },
     {
@@ -258,12 +252,14 @@
         "helpdesk.queue",
         "helpdesk.category",
         "helpdesk.channel",
-        "helpdesk.resolution"
+        "helpdesk.resolution",
+        "helpdesk.slatarget"
       ]
     }
   ],
   "limitations": [
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
     "Flat groups, browser unverified. Existing route/menu order changes require regression."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

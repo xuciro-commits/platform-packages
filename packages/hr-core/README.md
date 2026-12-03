@@ -1,3 +1,9 @@
-# 人事核心
+# HR
 
-员工档案、假期额度与实时余额、请假与报销申请（申请人所在单元的主管审批，人事可代批）、财务付款。设计见 [DESIGN.md](DESIGN.md)。
+HR manages employees and hierarchical organization departments, shift schedules, daily attendance, leave allowances with live balances, manager-approved leave requests, multi-step employee onboarding and separation clearance checklists, and finance-settled expense claims.
+
+## First use
+
+1. Assign `staff`, `manager`, `hradmin` or `finance` roles and organize enterprise units and **HR Departments** (`isgroup` parent departments and leaf teams), **Designations**, **Employment Types**, **Leave Types**, and **Shift Types**.
+2. Onboard new hires through **Employee Onboarding** boarding checklists, link **Employee** records to `enterprise.element` people, and grant annual **Leave Allowances**.
+3. Submit and approve **Leave Requests**, **Attendance** records, and **Expense Claims**, process handovers in **Employee Separation**, and review **Headcount by Department**, **Attendance Summary**, and **Leave Summary** reports.

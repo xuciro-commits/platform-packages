@@ -1,0 +1,22 @@
+{
+  "title": "Begin warranty inspection",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "agent",
+    "supervisor"
+  ],
+  "transaction": {
+    "guard": "warrantyexpiry >= complaintdate",
+    "message": "Warranty coverage has expired prior to the complaint date.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inprogress'"
+        }
+      }
+    ]
+  }
+}

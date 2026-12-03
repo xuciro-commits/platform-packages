@@ -1,5 +1,5 @@
 id: assets
-version: 0.1.1
+version: 0.1.2
 title: Assets
 namespace: assets
 description: Equipment and other physical assets by category and location, checked out to people and checked back in with a movement history,

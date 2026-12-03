@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "hr-core",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "requires": [],
-  "artifact": "sha256:03f0194e9f256e8c77c2b43bbedda187d8f99b2d33643e67e2c9bdb6781c0f98",
+  "artifact": "sha256:12660559cdcbc3b842e88df3786716fca928fd107b39bde50e26154ad4f6a91e",
   "assets": {
     "app/hr": {
-      "digest": "sha256:e80a4df0a0cdb4d667b37f8d9100c603666969382460b89f78420a3ce187cb43",
+      "digest": "sha256:5887e332b3d87a1acac45552c0ddc57736f42ae484e464c6508121f24688cffd",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -22,6 +22,17 @@
         {
           "version": "schema.sha256.a216d2cf3296bc04bb66c6a289720b5f7589e66382ac3647a38a4a5116cbe160",
           "family": 2
+        }
+      ]
+    },
+    "object/hr.attendance": {
+      "digest": "sha256:b2bfa3a0e29b10c89382e44225ad64d4c0e4cc59af3adc0ef6193a00292ca520",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.4b3019d0290936f9fc4fb37620c989b1552be7917f219d44556f44d3658d59ec",
+          "family": 1
         }
       ]
     },
@@ -47,6 +58,17 @@
         }
       ]
     },
+    "object/hr.department": {
+      "digest": "sha256:96e592408f0bf327fa4f983687aafb74770cd5fb57525a8a746983d96b1627e3",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.c38b0081e1fd51152ae5ffc8dec0c8edb898ae6a7b770cf46745ffeefb1b05d5",
+          "family": 1
+        }
+      ]
+    },
     "object/hr.designation": {
       "digest": "sha256:79aea025e20206b2b2d17e88b130683d283a1d5c4a18fc791486ef872c9697a4",
       "contractVersion": 1,
@@ -59,7 +81,7 @@
       ]
     },
     "object/hr.employee": {
-      "digest": "sha256:268326d9eef87b5076acee266b9dc6a6660c8cfaf961db5caedca65330c49bb0",
+      "digest": "sha256:9d4e763a85d1a1cd85b85858a9c2846c3de887f7a1faea7e78ac808ee377360d",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -70,6 +92,10 @@
         {
           "version": "schema.sha256.59b027f942869186b20b4787f8d63fd3cf756dd8504ba56994bf12564c6d8741",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.03defeaed5fce2a42fa509bf7e2b39d5f48404f0ce19e4af98a766e16dce3ba3",
+          "family": 3
         }
       ]
     },
@@ -96,7 +122,7 @@
       ]
     },
     "object/hr.leave": {
-      "digest": "sha256:856d4f34579ee750f5ff7a7b981accd8708284240732f73cef8e6af923d2ff55",
+      "digest": "sha256:88ea2249da2319698d211e21233a1b111138f1e5a1e955602ca670696cd08cd7",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -117,13 +143,78 @@
         }
       ]
     },
+    "object/hr.onboarding": {
+      "digest": "sha256:8292921aedd884b0cd8f0f91db968468e088dd804274706b276ad867a934b690",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.29407acf5982e986d1bece5661b9840385465730abf1af1baf529be7b3ddf8e1",
+          "family": 1
+        }
+      ]
+    },
+    "object/hr.onboardingtask": {
+      "digest": "sha256:65852160e89e0e972900faa9120590e8bfe082a755542646e3d3d1f53331c221",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.b7636921234dacb8fb5d5e614392a29ed9ec53474a40cdfec5ac0740420f8dd2",
+          "family": 1
+        }
+      ]
+    },
+    "object/hr.separation": {
+      "digest": "sha256:983be99c59788bcd04e83658951577aee2304362fb597e75eb03964b0757bbb3",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.dc1ba30cb5ea6ae4daf43813f6ca7271f1088f07a844bf683d4d431980ca44b8",
+          "family": 1
+        }
+      ]
+    },
+    "object/hr.separationtask": {
+      "digest": "sha256:3cfab1d2fca0ecc4b169e4bbe9e9ffaf58a9b2f96810c64963fbef2c6bdc06e5",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.9a75af5d939cd2d87b15f4fe268670ce81976b11f30a6384c0ede0a9eb25c631",
+          "family": 1
+        }
+      ]
+    },
+    "object/hr.shifttype": {
+      "digest": "sha256:9dc19a4b496daee869c6dfa780e6060d975641b918f8e5c2332226a3123a676b",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.b929fd80fe48d54788253f7f105d6f789d85aeac29b6ae87dcf3a439da2bb34e",
+          "family": 1
+        }
+      ]
+    },
     "page/hr.allocation": {
       "digest": "sha256:c1f4969a569c8a3237ab279904a2700fcc2af915970ee7c68309d8bf9cd97527",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/hr.attendance": {
+      "digest": "sha256:2cfe777edd86bf061a3dec952c3013be787e294f26ccd1bbec8e63b46ccb241c",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/hr.claim": {
       "digest": "sha256:43583d40c1d742b439e13f88a110590cae54973d153bf4e167a4d6f0d9170c5b",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.department": {
+      "digest": "sha256:74d741439907d6eaefd25b115aff77b708e5d0ad812c34ef0330e6fc352cf922",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -133,7 +224,7 @@
       "sourceVersion": "1"
     },
     "page/hr.employee": {
-      "digest": "sha256:1b3124bc11d3725dec1f3dbc00ecdddc81ef224e446053edd25b32942a6b8aa3",
+      "digest": "sha256:6aeb3720ca7407978aad24a4e7e3b40d97a986dac17dad60286704ed9841db2d",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -154,6 +245,31 @@
     },
     "page/hr.leavetype": {
       "digest": "sha256:bfc7a21b94d5d38d76704d97387acef98e00afdc34cd502868ad9d3013a450a6",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.onboarding": {
+      "digest": "sha256:8defd69a595ba15d2ed4b0574bc17c3fc9f39f3ec0bfddc06018fdb114cfac7d",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.onboardingtask": {
+      "digest": "sha256:b4b058d4456d56162928b8701f9f59d703f37701d37b77886b3a3d01d5b853f8",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.separation": {
+      "digest": "sha256:dd6504715862d62be6d15b0ff19598b6e8fcb0bb9f1e8b9402a38aa0a3ffbc27",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.separationtask": {
+      "digest": "sha256:5d8fb13e1f956e8ec140c833a79cb6c1bcd4ce84a1b63580332a703348d132dc",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/hr.shifttype": {
+      "digest": "sha256:0e5cf7c8f3570340a9a3a8f3eef74e9f37ae15b69bd054e378ffbda0798687ce",
       "contractVersion": 1,
       "sourceVersion": "1"
     }

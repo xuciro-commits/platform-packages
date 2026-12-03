@@ -1,0 +1,23 @@
+{
+  "title": "Submit attendance",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "staff",
+    "manager",
+    "hradmin"
+  ],
+  "transaction": {
+    "guard": "employee.state = 'active' and (attendancekind != 'onleave' or (not empty(leave) and leave.employee = employee and leave.state = 'approved'))",
+    "message": "Submitting attendance requires an active employee and an approved leave request when marked On leave.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'submitted'"
+        }
+      }
+    ]
+  }
+}

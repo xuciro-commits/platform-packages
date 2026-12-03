@@ -1,0 +1,21 @@
+{
+  "title": "Complete boarding task",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "manager",
+    "hradmin"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'done'",
+          "completed": true
+        }
+      }
+    ]
+  }
+}

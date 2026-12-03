@@ -1,0 +1,19 @@
+{
+  "title": "Cancel separation",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "name": "department",
+  "namespace": "hr",
+  "title": "HR department",
+  "plural": "HR departments",
+  "icon": "building-office-2",
+  "display": "title",
+  "naming": "DEPT-{n:4}",
+  "sets": {
+    "children": {
+      "object": "hr.department",
+      "limit": 100
+    },
+    "employees": {
+      "object": "hr.employee",
+      "limit": 500
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Department name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "code",
+      "title": "Department code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "isgroup",
+      "title": "Group node",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "parent",
+      "title": "Parent department",
+      "type": "reference",
+      "ref": "hr.department",
+      "inverse": "children"
+    },
+    {
+      "name": "orgunit",
+      "title": "Enterprise org unit",
+      "type": "reference",
+      "ref": "enterprise.element",
+      "stereotype": "ActualOrganization"
+    },
+    {
+      "name": "head",
+      "title": "Department head",
+      "type": "reference",
+      "ref": "hr.employee"
+    },
+    {
+      "name": "headcountquota",
+      "title": "Approved headcount",
+      "type": "integer",
+      "default": "0"
+    },
+    {
+      "name": "membercount",
+      "title": "Assigned employees",
+      "type": "integer",
+      "live": "count(employees)"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "empty(parent) or (parent.isgroup = true and parent.state = 'active')",
+    "message": "Parent department must be an active group node.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "deptcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Department code must be unique."
+    },
+    {
+      "name": "deptquota",
+      "kind": "expression",
+      "fields": [
+        "headcountquota"
+      ],
+      "expr": "coalesce(headcountquota, 0) >= 0",
+      "message": "Approved headcount cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "staff",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all"
+    },
+    {
+      "role": "hradmin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    },
+    {
+      "role": "finance",
+      "read": "all"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "code",
+      "title",
+      "isgroup",
+      "parent",
+      "head",
+      "headcountquota",
+      "membercount",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "parent",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

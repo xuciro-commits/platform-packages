@@ -1,0 +1,31 @@
+{
+  "title": "Complete asset repair",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "technician",
+    "custodian"
+  ],
+  "inputs": [
+    {
+      "name": "actionsperformed",
+      "title": "Repair summary",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "guard": "asset.state != 'retired'",
+    "message": "Cannot complete repair on a retired asset.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'",
+          "actionsperformed": "input.actionsperformed"
+        }
+      }
+    ]
+  }
+}

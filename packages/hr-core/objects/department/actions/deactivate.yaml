@@ -1,0 +1,33 @@
+{
+  "title": "Deactivate department",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "reads": {
+      "collections": {
+        "children": {
+          "app": "build",
+          "object": "hr.department",
+          "policy": "complete",
+          "query": "",
+          "set": "children",
+          "version": 0
+        }
+      }
+    },
+    "guard": "count(children) = 0 and membercount = 0",
+    "message": "Cannot deactivate a department that still has sub-departments or assigned employees.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

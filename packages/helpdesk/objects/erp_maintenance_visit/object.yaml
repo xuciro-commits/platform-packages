@@ -1,0 +1,105 @@
+{
+  "name": "erp_maintenance_visit",
+  "namespace": "helpdesk",
+  "title": "Support maintenance visit",
+  "plural": "Support maintenance visits",
+  "icon": "wrench-screwdriver",
+  "display": "title",
+  "naming": "MVIS-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Visit reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "schedule",
+      "title": "Maintenance schedule",
+      "type": "reference",
+      "ref": "helpdesk.erp_maintenance_schedule",
+      "inverse": "visits",
+      "required": true
+    },
+    {
+      "name": "customer",
+      "title": "Customer",
+      "type": "reference",
+      "ref": "helpdesk.customer",
+      "readOnly": true,
+      "from": "schedule.customer"
+    },
+    {
+      "name": "visitdate",
+      "title": "Visit date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "worksummary",
+      "title": "Service report",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "scheduled",
+      "title": "Scheduled",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "completevisit",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "visitdate",
+      "title",
+      "schedule",
+      "customer",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "visitdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "visitdate"
+  }
+}

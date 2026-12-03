@@ -1,0 +1,130 @@
+{
+  "name": "erp_project_wise_stock_tracking",
+  "namespace": "projects",
+  "title": "Project material allocation",
+  "plural": "Project stock tracking",
+  "icon": "cube",
+  "display": "title",
+  "naming": "PMAT-{year}-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Material allocation ref",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "project",
+      "title": "Project",
+      "type": "reference",
+      "ref": "projects.project",
+      "required": true
+    },
+    {
+      "name": "itemcode",
+      "title": "Material item code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "quantity",
+      "title": "Allocated quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "unitcost",
+      "title": "Unit cost",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "totalcost",
+      "title": "Allocated material cost",
+      "type": "decimal",
+      "formula": "round(quantity * unitcost, 2)"
+    },
+    {
+      "name": "usedon",
+      "title": "Allocation date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    }
+  ],
+  "states": [
+    {
+      "name": "planned",
+      "title": "Planned",
+      "tone": "info"
+    },
+    {
+      "name": "consumed",
+      "title": "Consumed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "recordconsumption",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "pmatqty",
+      "kind": "expression",
+      "fields": [
+        "quantity",
+        "unitcost"
+      ],
+      "expr": "quantity > 0 and unitcost >= 0",
+      "message": "Allocated material quantity must be positive and unit cost nonnegative."
+    }
+  ],
+  "access": [
+    {
+      "role": "member",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "usedon",
+      "title",
+      "project",
+      "itemcode",
+      "quantity",
+      "unitcost",
+      "totalcost",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "usedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "project",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "usedon"
+  }
+}

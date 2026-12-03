@@ -1,0 +1,130 @@
+{
+  "name": "erp_warranty_claim",
+  "namespace": "helpdesk",
+  "title": "Warranty claim",
+  "plural": "Warranty claims",
+  "icon": "shield-exclamation",
+  "display": "title",
+  "naming": "WRN-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Claim reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "customer",
+      "title": "Customer",
+      "type": "reference",
+      "ref": "helpdesk.customer",
+      "required": true
+    },
+    {
+      "name": "itemname",
+      "title": "Product or equipment",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "serialno",
+      "title": "Serial number",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "complaintdate",
+      "title": "Complaint date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "warrantyexpiry",
+      "title": "Warranty expiry date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "complaint",
+      "title": "Reported defect",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "name": "resolutiondetails",
+      "title": "Warranty resolution",
+      "type": "longtext",
+      "readOnly": true
+    }
+  ],
+  "states": [
+    {
+      "name": "open",
+      "title": "Open",
+      "tone": "warning"
+    },
+    {
+      "name": "inprogress",
+      "title": "In progress",
+      "tone": "info"
+    },
+    {
+      "name": "closed",
+      "title": "Closed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "startwork",
+    "resolveclaim",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "complaintdate",
+      "title",
+      "customer",
+      "itemname",
+      "serialno",
+      "warrantyexpiry",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "complaintdate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "complaintdate"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Activate team",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "custodian"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

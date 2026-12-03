@@ -1,0 +1,28 @@
+{
+  "title": "Sign contract",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "salesmanager"
+  ],
+  "inputs": [
+    {
+      "name": "signedby",
+      "title": "Counterparty signatory",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'",
+          "signedby": "input.signedby"
+        }
+      }
+    ]
+  }
+}

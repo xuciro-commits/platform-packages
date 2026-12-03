@@ -1,0 +1,19 @@
+{
+  "title": "Activate maintenance schedule",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

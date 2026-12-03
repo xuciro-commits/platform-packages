@@ -1,0 +1,111 @@
+{
+  "name": "erp_asset_maintenance_log",
+  "namespace": "assets",
+  "title": "Asset maintenance log",
+  "plural": "Asset maintenance logs",
+  "icon": "clipboard-document-check",
+  "display": "title",
+  "naming": "AML-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Log reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "workorder",
+      "title": "Maintenance work order",
+      "type": "reference",
+      "ref": "assets.maintenance",
+      "required": true
+    },
+    {
+      "name": "asset",
+      "title": "Asset",
+      "type": "reference",
+      "ref": "assets.asset",
+      "readOnly": true,
+      "from": "workorder.asset"
+    },
+    {
+      "name": "team",
+      "title": "Maintenance team",
+      "type": "reference",
+      "ref": "assets.erp_asset_maintenance_team"
+    },
+    {
+      "name": "performedon",
+      "title": "Performed date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "actionsperformed",
+      "title": "Work performed",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "states": [
+    {
+      "name": "planned",
+      "title": "Planned",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Canceled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "completelog",
+    "cancellog"
+  ],
+  "access": [
+    {
+      "role": "technician",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "custodian",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "performedon",
+      "title",
+      "workorder",
+      "asset",
+      "team",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "performedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "performedon"
+  }
+}

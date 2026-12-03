@@ -1,0 +1,19 @@
+{
+  "title": "Activate shift",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "hradmin"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

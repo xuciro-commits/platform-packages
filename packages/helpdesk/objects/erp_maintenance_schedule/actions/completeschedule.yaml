@@ -1,0 +1,22 @@
+{
+  "title": "Complete maintenance schedule",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "agent",
+    "supervisor"
+  ],
+  "transaction": {
+    "guard": "completedvisits >= plannedvisits",
+    "message": "Completing the maintenance schedule requires all planned visits completed.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

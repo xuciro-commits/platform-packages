@@ -1,15 +1,15 @@
 {
   "format": 2,
   "package": "crm",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "requires": [
     "party@^0.2.0",
     "call@^0.1.0"
   ],
-  "artifact": "sha256:0171f413170fa54e22b8440469eb09c276065c4b8b2f5c2b655769b70a814529",
+  "artifact": "sha256:3b654454187364f1b89633d9fcd1c00fe1c6f62d3b15933ffa4f831b29cd4d30",
   "assets": {
     "app/crm": {
-      "digest": "sha256:be214569ddc47bb9d342afb519e4ab3cf80dbce97f4f855b9454eaad7af551b9",
+      "digest": "sha256:fd6b1b261cf9ef77e516683dcb4152b6f73807b96343916bb3e034102000b3db",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -67,6 +67,17 @@
         }
       ]
     },
+    "object/crm.campaignschedule": {
+      "digest": "sha256:438b1704a6a5d0ea827207ae626312792312b314c736478e9d2f3de4358d2894",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.63d333f916623ea756268dfba5b2cef86e29a62dc78b3f48ad1817ecc09b0559",
+          "family": 1
+        }
+      ]
+    },
     "object/crm.competitor": {
       "digest": "sha256:024ae273d412b1526429d07a0f99a06d1dc9802c0344bbc3aef56cc88cac006a",
       "contractVersion": 1,
@@ -101,8 +112,19 @@
         }
       ]
     },
+    "object/crm.contractterm": {
+      "digest": "sha256:cfdfb00913cfdf3f43681abfead1b8814ead4cc02286060be21f4a3a6c155ce0",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.f54abc78a34c953a8cb6142f53843a334e57cf7add5e0935d73761b87ea5115f",
+          "family": 1
+        }
+      ]
+    },
     "object/crm.deal": {
-      "digest": "sha256:d56560ea9d6ed0f69f5815cef479a39000593c5fe1e117a4e6fe753b1edc6fdf",
+      "digest": "sha256:f0206e7f7f286edb7a9f10f3c5a96c3984ef92c6fdcb581ced03930d1779d6e3",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -113,6 +135,10 @@
         {
           "version": "schema.sha256.49f288080d9867c97db9d2c2157a7b05b4ae339c04022c44dc0439deeb7e6021",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.14e6349ef663d7bccd94a416c336dd2ce7bf276a8e0a023b7c195aee5b1a0477",
+          "family": 3
         }
       ]
     },
@@ -161,8 +187,52 @@
         }
       ]
     },
+    "object/crm.erp_appointment": {
+      "digest": "sha256:261f50b43cbadcd11eb7b472617d702d2f04e7ace75e9bac3564a2fd130b4868",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.32b37e17c9f85f66cb73161c91dc7012a0e2a6318dbdb99e3210554ac31b356a",
+          "family": 1
+        }
+      ]
+    },
+    "object/crm.erp_campaign": {
+      "digest": "sha256:5dc5ef54efd4e0bbd5dbfa185c68c73c1c77dcb059296293bca7c036ce7a1b71",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.f0fc4f40d86a14879fcca0d1378ec9c2962e6171d29425e740e384326e044f9a",
+          "family": 1
+        }
+      ]
+    },
+    "object/crm.erp_contract": {
+      "digest": "sha256:1edc980f9c8f491f978a1ed80b7366d51c070c2d9998d6557919cdacd86dc5b0",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.9021d06ad96d0885da036f4631bd2f5b983d8a935587d9625d78ed44c1dd52fc",
+          "family": 1
+        }
+      ]
+    },
+    "object/crm.erp_prospect": {
+      "digest": "sha256:28f229c52d5964e9f24b310f793c89d91f469c27e11e9a5e2a4c72d721fb6253",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.83b5bb8550c517ff3bdb230e5bd5f8f163c778604f2fc5214f75f7f94993e870",
+          "family": 1
+        }
+      ]
+    },
     "object/crm.lead": {
-      "digest": "sha256:989b101ead26601d149d3637373b1caa873cc79e001e9f714333d24737fb7805",
+      "digest": "sha256:2922e89e45fe27c88ca8cce851a5a7d5a5601722b8b0b2159323b6c9a2fc5afb",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -181,6 +251,10 @@
         {
           "version": "schema.sha256.a4ef5f501c918b447a75851debfe9a44b4defc0d2df9034b91d3955481182618",
           "family": 3
+        },
+        {
+          "version": "schema.sha256.1ff969286a98628b2615b6fe80d4bb1cfd1540e3dfc632ac308eb663d12d8641",
+          "family": 4
         }
       ]
     },
@@ -196,17 +270,6 @@
         {
           "version": "schema.sha256.a120a78b7896e4342a6d224c19ae7cd427a7e2a6b1f06814e40c04632b9ff0f9",
           "family": 2
-        }
-      ]
-    },
-    "object/crm.navpending": {
-      "digest": "sha256:b373392e37f9586fe8e4372ec5ef933c9c9885709d88dac41f3d29616086b954",
-      "contractVersion": 1,
-      "sourceVersion": "1",
-      "schemaVersions": [
-        {
-          "version": "schema.sha256.dca7e831c95d7b738116926849e0e7d1683a56f2d19418243bb717a4247b2d51",
-          "family": 1
         }
       ]
     },
@@ -295,6 +358,11 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/crm.campaignschedule": {
+      "digest": "sha256:8bca5b9b185fa8f8f2a155bc6bae5cd1ea94531a4052aeb1aeab6f97ff9892a3",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/crm.competitor": {
       "digest": "sha256:ccea3d927286a366326d0fc5261f65abebe408d2912e71e494df09dc08369936",
       "contractVersion": 1,
@@ -305,8 +373,13 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/crm.contractterm": {
+      "digest": "sha256:29a9f4111d5cc22418520cd99ca6e838fe2f416ac3c7c4d363fd8d3f05504c03",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/crm.deal": {
-      "digest": "sha256:27aad63db0c9b79e2191213e228a55eb2cf4dbeebfc9dabd670c34c0559631ec",
+      "digest": "sha256:ed493332efd3e0ce1bd21b38f52e18848c8c0971310bdd5759107c90d8cfcd08",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -316,22 +389,12 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_appointment": {
-      "digest": "sha256:3961e17a399fe6ed90f2d3c7c451afb77671de82c74dd583454107e555706cfd",
+      "digest": "sha256:36f1f4b71bf293e36c48c893a636c47f28c7dc3a7ed4f1f4be83b0afc61d9ac8",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/crm.erp_campaign": {
-      "digest": "sha256:07c897c65fe1a0360398c62a781cd295ae97bc0050906e3d93007c2a5cb8ae48",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_campaign_efficiency": {
-      "digest": "sha256:ebd96286c72372e42dc4738e81a0caff5075a01d4f79c4f47d56e8cd26da4c4b",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_communication": {
-      "digest": "sha256:10f79a9666e262aafb4b5bfa324673bdfbc40900e223d744ad9c4ec24dabf19c",
+      "digest": "sha256:f1b0c7efc258093ad2bb2d93bf8e89265fd52073ac0a47aca69eb8bc8aba7de8",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -341,42 +404,7 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_contract": {
-      "digest": "sha256:1371dd39e07405c8fb12675602b4faf3aa79e1ba0c1ba02d91c166b3e85cf2a2",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_crm_settings": {
-      "digest": "sha256:189a6dbff5fd67eab13003e30f54bf903c8320e12d44455e3bf3f399942f6008",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_customer_group": {
-      "digest": "sha256:b38acaca073c167d5da7c1c5a985e04ea32fd0049aacb6d83319c2219e3af018",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_email_campaign": {
-      "digest": "sha256:5bdf08bc9528020e9bf8a444996e257555bf0d7ac2cd65bd7fa8142e4fd50a65",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_email_group": {
-      "digest": "sha256:5fee009be51bbd4f7c0a39049b350edceac08096242e5fb3793188ee0a0bbcf7",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_first_response_time_for_opportunity": {
-      "digest": "sha256:de5ca616237c8dfeeddb0d82f84a48bf561fa1d0328b84f1038b67fe7094ba5f",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_lead_details": {
-      "digest": "sha256:5d828fab40d5dd582308eb3f7f92109152f383e3c52da4fa6c111886b4cc7883",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_lead_owner_efficiency": {
-      "digest": "sha256:36f3ba9fcaa162cdfdc7bc8c474ed490da358c7af4157764331afd0d08018718",
+      "digest": "sha256:042227073254e5bd66d03a2f6841f3fbda7ac66010da57db7b8e6c54167000b1",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -385,48 +413,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/crm.erp_maintenance_schedule": {
-      "digest": "sha256:841eaf2dab91e8216e42a76a7ba938e943ae0e7392fc3d34cd5def5f3b3dcacf",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_maintenance_visit": {
-      "digest": "sha256:c13d83d78033683eb0a1ed24e02f27ad2d0796dd2646894be7bd9f44551e1134",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_opportunity_summary_by_sales_stage": {
-      "digest": "sha256:f4acf08f2d9faf786c170c091a627e6403151486d9379f5e1e9f44699c7ed8f7",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/crm.erp_prospect": {
-      "digest": "sha256:f4f2613de821b6f162767a4c71672de05d661f318a4265371ac61e55777662f9",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_prospects_engaged_but_not_converted": {
-      "digest": "sha256:87d93ad5a21fd0da4294b55720fd701a30baa85ce03a28494c7a3941876b1590",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sales_analytics": {
-      "digest": "sha256:84b26214a61d9c973ff64b7c913d7d8039ed77db48208424c51baa02bdd3d9da",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sales_funnel": {
-      "digest": "sha256:d42fd9d2931509c0b01d2cba31d6599a25ff7f3e606db77857d5ee17cfb3cbc9",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sales_person": {
-      "digest": "sha256:08202455eb4a60b7e0e7f7b9c90b2714b371ae361672b78ab9315bd4edf3e413",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sales_pipeline_analytics": {
-      "digest": "sha256:9a0ecfbd0b322c50013c5b4d6e48aceb00c803ea728742bd2a4bf3f21a352f75",
+      "digest": "sha256:6eddb8a2251cddaf707435b2dd1a4442d6ba6842a0597b231f07172e5d4781a4",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -435,33 +423,13 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/crm.erp_sms_center": {
-      "digest": "sha256:ab188959aaa6f6c826959e1e5f7198d05fb274b83a0c6e62ba144002383d9320",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sms_log": {
-      "digest": "sha256:8cf25c528176c38c4a9697169d4520b8769d3ea3b57d0647c919b9cb295fdcaf",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/crm.erp_sms_settings": {
-      "digest": "sha256:8d998a28714c5f8d8f70dea6180f8d29a6bb50e143aa7a0bb45403d3a22c7253",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/crm.erp_territory": {
       "digest": "sha256:97cffb4b26a2f4af686139bada7985e7b7c0d94f6aaa92ffe63cde1a48704f93",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/crm.erp_warranty_claim": {
-      "digest": "sha256:c7052f485197c065243f541598c007711398627cfcdbcdc0951602bcab8078ac",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/crm.lead": {
-      "digest": "sha256:2eebeb49877620cd098de9f2e2ceb22fa9504d49806ef74053426d5878d0eeaf",
+      "digest": "sha256:85ae30dda3d2206eaf25fadb9724be02d56630615b4716f3485debba52121310",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

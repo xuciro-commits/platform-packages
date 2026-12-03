@@ -1,0 +1,22 @@
+{
+  "title": "Activate SLA policy",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "supervisor"
+  ],
+  "transaction": {
+    "guard": "targetcount > 0",
+    "message": "Activating an SLA policy requires at least one priority response target.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}
