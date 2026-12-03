@@ -51,3 +51,17 @@ test('a shared navigation entry reaches an implemented page of its owning applic
  page.object.name='purchase.navpending';
  assert.throws(()=>verify(c,raw,a,shared),/shared destination absent/);
 });
+
+test('product navigation excludes pending links without erasing source coverage',()=>{
+ const {c,raw,a}=fixture();
+ c.navigationMode='implemented-only';
+ c.groups=[];
+ const app=a.blueprint.assets[0].body;
+ app.pages=[];app.groups=[];
+ assert.equal(verify(c,raw,a).placeholders,1);
+ app.pages=['demo.missing'];
+ assert.throws(()=>verify(c,raw,a),/application pages differ/);
+ app.pages=[];
+ c.entries.pop();
+ assert.throws(()=>verify(c,raw,a),/source navigation omitted/);
+});

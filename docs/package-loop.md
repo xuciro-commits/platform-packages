@@ -68,3 +68,11 @@ IR 试验 scripts/package-ir.mjs：结构化采购申请 IR 输出到独立预�
 ## PL-022 研究元数据与业务验收解耦
 
 批次说明与字段研究矩阵仍属于冻结输入，变更需显式 freeze --accept-changes，字段审计仍运行；仅对业务任务的回执签名排除这两类描述性文件，避免单纯研究记录变化导致已通过运行门禁被重复执行。执行器、探针、制品、工具链、环境及全包树仍参与签名；研究任务和全局门禁仍保守失效，历史已经清空的完成记录不恢复。新增专项测试验证冻结、回执复用及真实模型修改重新验收，23/23综合回归通过。
+
+## PL-023 批量包规格脚手架与产品导航分离
+
+`scripts/package-scaffold.mjs` 支持以单份规格批量生成主子表、动作、菜单及双语词条，编译期强制执行 6 条 DSL 防呆规则；`scripts/package-navigation.mjs` 支持 `navigationMode: implemented-only`，保留完整来源覆盖条目但不在应用侧栏暴露未实现占位。
+
+## PL-024 十条防呆铁律与上游防失真对账
+
+`scripts/package-scaffold.mjs inspect` 从固定上游提交提取 DocType 结构指纹（可提交状态机、树层级、子表明细与控制器钩子），配合规格 `sourceAnchor` 与 10 条编译期 DSL 门禁防止简化失真与语法返工。

@@ -36,14 +36,20 @@ export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
  if(!same(extra.flatMap(g=>g.pages),contract.additional))fail('additional groups mismatch');
  for(const g of groups){const roles=contract.groupRoles?.[g.title];if(roles)g.roles=roles}
  groups.push(...extra);
- const expected=groups.flatMap(g=>g.pages);
+ // Research coverage and delivered navigation are distinct. Keep pending
+ // source entries in the contract, but never publish their links in product mode.
+ const pendingTargets=new Set([...entries,...supplemental].filter(e=>e.implementation==='pending').map(e=>e.target));
+ const productGroups=contract.navigationMode==='implemented-only'
+  ? groups.map(g=>({...g,pages:g.pages.filter(n=>!pendingTargets.has(n))})).filter(g=>g.pages.length||g.entries?.length)
+  : groups;
+ const expected=productGroups.flatMap(g=>g.pages);
  if(new Set(expected).size!==expected.length||!same(app.pages,expected))fail('application pages differ from source contract');
  const canon=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
- if(canon(groups)!==canon(app.groups)||canon(groups)!==canon(contract.groups))fail('group membership, order or child omitted');
+ if(canon(productGroups)!==canon(app.groups)||canon(productGroups)!==canon(contract.groups))fail('group membership, order or child omitted');
  const marker=namespace+'.navpending';
  const marked=assets.find(a=>a.ref.kind==='object'&&a.ref.name===marker)?.body;
  if([...entries,...supplemental].some(x=>x.implementation==='pending')){
-  if(!marked||!Array.isArray(marked.access)||!marked.access.length||marked.access.some(a=>Object.keys(a).some(k=>!['role','read'].includes(k)))||marked.actions?.length||marked.createTransaction)fail('placeholder exposes writes');
+  if((marked||contract.navigationMode!=='implemented-only')&&(!marked||!Array.isArray(marked.access)||!marked.access.length||marked.access.some(a=>Object.keys(a).some(k=>!['role','read'].includes(k)))||marked.actions?.length||marked.createTransaction))fail('placeholder exposes writes');
   if(assets.some(a=>a.ref.kind==='action'&&a.ref.name.startsWith(marker+'.')))fail('placeholder action exposed');
  }
  let placeholders=0,links=0;
@@ -63,11 +69,12 @@ export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
   if(e.implementation==='report'){
    const [type,name]=(e.target??'').split('--');
    const model=assets.find(a=>a.ref.kind==='object'&&a.ref.name===type)?.body;
-   const visible=assets.some(a=>a.ref.kind==='page'&&a.body.object?.name===type&&groups.some(g=>g.layout!=='settings'&&g.pages.includes(a.ref.name)));
+   const visible=assets.some(a=>a.ref.kind==='page'&&a.body.object?.name===type&&productGroups.some(g=>g.layout!=='settings'&&g.pages.includes(a.ref.name)));
    if(!name||e.target!==type+'--'+name||!visible||!model?.view?.reports?.some(r=>r.name===name))fail('report absent: '+e.target);
    continue;
   }
   const p=assets.find(a=>a.ref.kind==='page'&&a.ref.name===e.target)?.body;
+  if(!p&&e.implementation==='pending'&&contract.navigationMode==='implemented-only'){placeholders++;continue}
   if(!p)fail('missing page '+e.target);
   if(e.implementation==='pending'){placeholders++;if(p.object?.name!==marker||!p.title.startsWith('[Pending] ')||!p.description?.startsWith('Not implemented: ')||p.actionTriggers?.length)fail('misleading placeholder '+e.target)}
   else if(p.object?.name===marker||p.title.startsWith('[Pending] '))fail('placeholder credited as implemented');
