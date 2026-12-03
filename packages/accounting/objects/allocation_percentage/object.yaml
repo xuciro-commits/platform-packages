@@ -1,0 +1,119 @@
+{
+  "name": "allocation_percentage",
+  "namespace": "accounting",
+  "title": "Cost center allocation share",
+  "plural": "Cost center allocation shares",
+  "icon": "list-bullet",
+  "display": "targetcostcenter",
+  "naming": "CCP-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Allocation rule",
+      "type": "reference",
+      "ref": "accounting.cost_center_allocation",
+      "inverse": "percentages",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "targetcostcenter",
+      "title": "Target cost center",
+      "type": "reference",
+      "ref": "accounting.chart_of_cost_centers",
+      "required": true
+    },
+    {
+      "name": "percentage",
+      "title": "Allocation share (%)",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "createTransaction": {
+    "guard": "parent.state = 'draft' and targetcostcenter != parent.maincostcenter and targetcostcenter.nodekind = 'ledger' and targetcostcenter.state = 'active' and targetcostcenter.book = parent.book",
+    "message": "Target must be a distinct active leaf cost center in the same book while allocation is in draft.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "percentage": "percentage"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "ccppct",
+      "kind": "expression",
+      "fields": [
+        "percentage"
+      ],
+      "expr": "percentage > 0 and percentage <= 100",
+      "message": "Allocation percentage must be greater than 0 and at most 100."
+    },
+    {
+      "name": "ccptargetuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "targetcostcenter"
+      ],
+      "message": "Target cost center can appear only once per allocation rule."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "targetcostcenter",
+      "percentage"
+    ]
+  }
+}

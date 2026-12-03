@@ -1,0 +1,21 @@
+{
+  "title": "Cancel allocation",
+  "from": [
+    "draft",
+    "matched"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

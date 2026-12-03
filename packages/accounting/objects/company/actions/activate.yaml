@@ -1,0 +1,19 @@
+{
+  "title": "Activate company",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

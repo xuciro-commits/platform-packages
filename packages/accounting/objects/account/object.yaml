@@ -4,7 +4,7 @@ title: Account
 plural: Chart of accounts
 icon: rectangle-group
 display: title
-description: Hierarchical general ledger account with book, account class, posting flag and inventory control indicator.
+description: Hierarchical general ledger account with book, account class, statement category, cash flow activity, and inventory control indicator.
 sets:
   accountbalances: {object: accounting.journalline.accountbalance, limit: 10}
 fields:
@@ -14,8 +14,13 @@ fields:
   - {name: rootkind, title: Account class, type: choice, required: true, choices: "asset:Asset,liability:Liability,equity:Equity,income:Income,expense:Expense"}
   - {name: nodekind, title: Account kind, type: choice, required: true, choices: "group:Account group,ledger:Posting account"}
   - {name: parent, title: Parent account, type: reference, ref: accounting.account}
+  - {name: category, title: Account category, type: reference, ref: accounting.account_category}
   - {name: currency, title: Book currency, type: choice, choices: "CNY:CNY,USD:USD,EUR:EUR", readOnly: true, from: book.currency}
   - {name: inventorycontrol, title: Inventory control account, type: boolean, default: "false"}
+  - {name: cashaccount, title: Cash or bank account, type: boolean, default: "false"}
+  - {name: cashflowsection, title: Default cash flow section, type: choice, default: "none", choices: "none:Non-cash,operating:Operating activities,investing:Investing activities,financing:Financing activities"}
+  - {name: partytype, title: Subledger party kind, type: choice, default: "none", choices: "none:None,receivable:Receivable party,payable:Payable party"}
+  - {name: intercompany, title: Intercompany elimination account, type: boolean, default: "false"}
   - {name: debitbalance, title: Total debit, type: decimal, live: "round(sum(accountbalances, coalesce(item.debit, 0)), 2)"}
   - {name: creditbalance, title: Total credit, type: decimal, live: "round(sum(accountbalances, coalesce(item.credit, 0)), 2)"}
   - {name: netbalance, title: Net balance, type: decimal, live: "round(sum(accountbalances, coalesce(item.net, 0)), 2)"}
@@ -38,7 +43,7 @@ access:
 view:
   version: 1
   layout: table
-  columns: [code, title, rootkind, nodekind, parent, inventorycontrol, debitbalance, creditbalance, netbalance, state]
+  columns: [code, title, rootkind, nodekind, parent, category, cashaccount, partytype, inventorycontrol, debitbalance, creditbalance, netbalance, state]
   sort: [{sortKey: code, direction: ascending}]
   group: rootkind
   lanes: ""
@@ -47,3 +52,4 @@ view:
   reports:
     - {name: profit_and_loss, title: Profit and loss, group: rootkind, subGroup: parent, measure: "sum:netbalance"}
     - {name: balance_sheet, title: Balance sheet, group: rootkind, subGroup: parent, measure: "sum:netbalance"}
+    - {name: consolidated_report, title: Consolidated financial statement, group: rootkind, subGroup: book, measure: "sum:netbalance"}

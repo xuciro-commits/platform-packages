@@ -1,0 +1,22 @@
+{
+  "title": "Confirm bank transaction",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "bankaccount.state = 'active'",
+    "message": "Confirming a bank transaction requires an active bank account.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'posted'"
+        }
+      }
+    ]
+  }
+}

@@ -38,6 +38,27 @@
       "search": true
     },
     {
+      "name": "party",
+      "title": "Counterparty code",
+      "type": "text",
+      "search": true
+    },
+    {
+      "name": "costcenter",
+      "title": "Cost center",
+      "type": "reference",
+      "ref": "accounting.chart_of_cost_centers",
+      "default": "CC-DEFAULT"
+    },
+    {
+      "name": "cashflowsection",
+      "title": "Cash flow activity",
+      "type": "choice",
+      "required": true,
+      "default": "operating",
+      "choices": "operating:Operating activities,investing:Investing activities,financing:Financing activities"
+    },
+    {
       "name": "mode",
       "title": "Mode of payment",
       "type": "reference",
@@ -77,10 +98,16 @@
       "live": "sum(clearances, if(item.state = 'cleared', 1, 0))"
     },
     {
+      "name": "allocatedamount",
+      "title": "Matched statement amount",
+      "type": "decimal",
+      "live": "round(sum(bankallocations, if(item.state = 'matched', item.allocatedamount, 0)), 2)"
+    },
+    {
       "name": "unreconciledamount",
       "title": "Unreconciled amount",
       "type": "decimal",
-      "live": "if(state = 'posted' and clearedcount = 0, amount, 0)"
+      "live": "if(state = 'posted', if(clearedcount > 0, 0, round(amount - coalesce(allocatedamount, 0), 2)), 0)"
     },
     {
       "name": "voucher",
@@ -179,11 +206,13 @@
       "title",
       "direction",
       "partyname",
+      "party",
+      "cashflowsection",
       "bankaccount",
       "counteraccount",
       "amount",
+      "allocatedamount",
       "unreconciledamount",
-      "clearedcount",
       "voucher",
       "state"
     ],
@@ -203,6 +232,10 @@
     "clearances": {
       "object": "accounting.bank_clearance",
       "limit": 20
+    },
+    "bankallocations": {
+      "object": "accounting.bank_allocation",
+      "limit": 50
     }
   }
 }

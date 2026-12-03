@@ -1,0 +1,22 @@
+{
+  "title": "Complete reconciliation",
+  "from": [
+    "posted"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "allocatedamount = amount and unallocatedamount = 0",
+    "message": "Bank transaction can be marked reconciled only when unallocated amount reaches zero.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'reconciled'"
+        }
+      }
+    ]
+  }
+}

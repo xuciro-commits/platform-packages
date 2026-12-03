@@ -1,0 +1,149 @@
+{
+  "name": "tax_rule",
+  "namespace": "accounting",
+  "title": "Tax rule",
+  "plural": "Tax rules",
+  "icon": "scale",
+  "display": "title",
+  "naming": "TXR-{year}-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Rule title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "taxkind",
+      "title": "Tax direction",
+      "type": "choice",
+      "required": true,
+      "default": "sales",
+      "choices": "sales:Sales tax,purchase:Purchase tax"
+    },
+    {
+      "name": "party",
+      "title": "Counterparty filter",
+      "type": "text",
+      "search": true
+    },
+    {
+      "name": "country",
+      "title": "Country code",
+      "type": "text",
+      "default": "CN"
+    },
+    {
+      "name": "priority",
+      "title": "Rule priority",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "validfrom",
+      "title": "Valid from",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "validto",
+      "title": "Valid until",
+      "type": "date"
+    },
+    {
+      "name": "salestemplate",
+      "title": "Sales tax template",
+      "type": "reference",
+      "ref": "accounting.sales_tax_template"
+    },
+    {
+      "name": "purchasetemplate",
+      "title": "Purchase tax template",
+      "type": "reference",
+      "ref": "accounting.purchase_tax_template"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "((taxkind = 'sales' and not empty(salestemplate) and salestemplate.state = 'active') or (taxkind = 'purchase' and not empty(purchasetemplate) and purchasetemplate.state = 'active')) and (empty(validto) or validto >= validfrom)",
+    "message": "Tax rule requires a matching active sales or purchase tax template and valid date window.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "txrprio",
+      "kind": "expression",
+      "fields": [
+        "priority"
+      ],
+      "expr": "priority > 0",
+      "message": "Rule priority must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "priority",
+        "direction": "ascending"
+      }
+    ],
+    "group": "taxkind",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "priority",
+      "title",
+      "taxkind",
+      "party",
+      "country",
+      "salestemplate",
+      "purchasetemplate",
+      "validfrom",
+      "validto",
+      "state"
+    ]
+  }
+}

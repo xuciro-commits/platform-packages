@@ -1,0 +1,28 @@
+{
+  "title": "Activate monthly distribution",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "percentages": {
+        "object": "accounting.distribution_percentage",
+        "set": "percentages"
+      }
+    },
+    "guard": "count(percentages) > 0 and totalpct = 100",
+    "message": "Monthly distribution percentages must sum to 100% before activation.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

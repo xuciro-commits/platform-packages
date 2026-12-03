@@ -1,0 +1,140 @@
+roles: {accounting: manager, sales: manager, purchasing: manager, inventory: keeper, party: user, item: steward, uom: user, geo: user}
+at: 2026-11-26T09:00:00Z
+members:
+  mgr: {roles: {accounting: manager, sales: manager, purchasing: manager, inventory: keeper, party: user, item: user, uom: user, geo: user}}
+  rep1: {roles: {sales: rep, inventory: keeper, accounting: clerk, party: user, item: user, uom: user, geo: user}}
+  buyer: {roles: {purchasing: buyer, inventory: keeper, accounting: clerk, party: user, item: user, uom: user, geo: user}}
+  keeper1: {roles: {inventory: keeper, accounting: clerk, item: user, uom: user}}
+  reader: {roles: {accounting: reader, sales: reader, purchasing: reader, inventory: reader, party: user, item: user, uom: user, geo: user}}
+steps:
+  - {do: platform.protocol.bind, on: platform.protocol/stock.post/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.reserve/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.close/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/stock.balance/1, with: {provider: build}}
+  - {do: platform.protocol.bind, on: platform.protocol/gl.post/1, with: {provider: build}}
+
+  # 1. Master Data & Accounts (Bank Cash + Share Capital + Fixed Equipment)
+  - {do: accounting.account.create, on: accounting.account/ACC-1002, as: mgr, with: {book: DEFAULT, code: "1002", title: Bank Deposit ICBC, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, cashaccount: true, cashflowsection: operating}}
+  - {do: accounting.account.create, on: accounting.account/ACC-1601, as: mgr, with: {book: DEFAULT, code: "1601", title: Production Equipment, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, cashflowsection: investing}}
+  - {do: accounting.account.create, on: accounting.account/ACC-3001, as: mgr, with: {book: DEFAULT, code: "3001", title: Share Capital, rootkind: equity, nodekind: ledger, parent: GRP-EQUITY, cashflowsection: financing}}
+  - {do: accounting.bank_account.create, on: accounting.bank_account/BA-ICBC, as: mgr, with: {title: ICBC Main Operating, bankname: ICBC, accountno: "622208880001", book: DEFAULT, glaccount: ACC-1002}}
+
+  - {do: party.organization.create, on: party.organization/ORG-SUP, with: {name: Suzhou Servo Motors}}
+  - {do: purchasing.supplier.create, on: purchasing.supplier/SUP1, as: mgr, with: {base: ORG-SUP, supplierkind: company}}
+  - {do: purchasing.supplier.qualify, on: purchasing.supplier/SUP1, as: mgr, expect: {state: qualified}}
+
+  - {do: party.organization.create, on: party.organization/ORG-CUST, with: {name: BYD Automation}}
+  - {do: sales.customergroup.create, on: sales.customergroup/CG-ENT, as: mgr, with: {title: Enterprise, code: ENT}}
+  - {do: sales.territory.create, on: sales.territory/TER-CN, as: mgr, with: {title: South China, code: CN-SOUTH}}
+  - {do: sales.customer.create, on: sales.customer/C1, as: rep1, with: {base: ORG-CUST, customerkind: company, group: CG-ENT, territory: TER-CN, creditlimit: 500000}}
+  - {do: sales.customer.activate, on: sales.customer/C1, as: rep1, expect: {state: active}}
+
+  - {do: item.category.create, on: item.category/CAT-MA, with: {title: Servo goods, code: CAT-MA, valuation: moving_average}}
+  - {do: item.master.create, on: item.master/IMA, with: {title: Servo Drive Unit, code: SRV-01, kind: goods, unit: pcs, category: CAT-MA}}
+  - {do: inventory.warehouse.create, on: inventory.warehouse/MAIN, as: keeper1, with: {title: Main Warehouse, code: MAIN}}
+
+  # 2. Financing Cash Inflow (+1000 Share Capital Injection)
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-FIN-1, as: mgr, with: {book: DEFAULT, title: PAY-FIN-1, direction: receive, partyname: Founding Shareholders, party: SHAREHOLDERS, cashflowsection: financing, bankaccount: BA-ICBC, counteraccount: ACC-3001, amount: 1000, paidon: "2026-11-02"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-FIN-1, as: mgr, expect: {state: posted, unreconciledamount: 1000}}
+
+  # 3. Purchase Receipt (10 @ 50 = 500) + Purchase Invoice with 13% Input VAT (500 + 65 = 565) -> clears GRNI & posts ORG-SUP payable
+  - {do: purchasing.receipt.create, on: purchasing.receipt/RCV-201, as: buyer, with: {title: RCV-201, supplier: SUP1, warehouse: MAIN, receivedon: "2026-11-05"}}
+  - {do: purchasing.receiptline.create, on: purchasing.receiptline/RL-201, as: buyer, with: {receipt: RCV-201, material: IMA, warehouse: MAIN, quantity: 10, unitprice: 50}}
+  - {do: purchasing.receipt.post, on: purchasing.receipt/RCV-201, as: buyer, expect: {state: posted, total: 500}}
+
+  - {do: purchasing.purchase_invoice.create, on: purchasing.purchase_invoice/PINV-201, as: buyer, with: {title: PINV-201, supplier: SUP1, receipt: RCV-201, postedon: "2026-11-06", duedate: "2026-12-06", currency: CNY}}
+  - {do: purchasing.invoiceline.create, on: purchasing.invoiceline/PIL-201, as: buyer, with: {invoice: PINV-201, material: IMA, quantity: 10, unitprice: 50, taxrate: 13}}
+  - {do: purchasing.purchase_invoice.post, on: purchasing.purchase_invoice/PINV-201, as: buyer, expect: {state: posted, expenseamount: 500, taxamount: 65, payableamount: 565, openpayable: 565}}
+  - {read: accounting.journal/GL-PINV-PINV-201, as: reader, expect: {state: posted, rule: PURCHASE_INVOICE, party: ORG-SUP, posteddebit: 565, postedcredit: 565}}
+  - {read: accounting.account/ACC-2202, as: reader, expect: {netbalance: 0}}
+  - {read: accounting.account/ACC-2222, as: reader, expect: {netbalance: 65}}
+  - {read: accounting.account/ACC-2201, as: reader, expect: {netbalance: -565}}
+
+  # 4. Sales Order + Delivery (6 units -> COGS 300) + Sales Invoice with 13% Output VAT (600 + 78 = 678) -> posts ORG-CUST receivable
+  - {do: sales.order.create, on: sales.order/SO-201, as: rep1, with: {title: SO-201, customer: C1, orderedon: "2026-11-08", deliverydate: "2026-11-12", currency: CNY, warehouse: MAIN}}
+  - {do: sales.orderline.create, on: sales.orderline/SOL-201, as: rep1, with: {order: SO-201, material: IMA, quantity: 6, unitprice: 100}}
+  - {do: sales.order.confirm, on: sales.order/SO-201, as: rep1, expect: {state: confirmed}}
+  - {do: sales.delivery.create, on: sales.delivery/DN-201, as: rep1, with: {title: DN-201, order: SO-201, customer: C1, warehouse: MAIN, postedon: "2026-11-09", currency: CNY}}
+  - {do: sales.deliveryline.create, on: sales.deliveryline/DNL-201, as: rep1, with: {delivery: DN-201, orderline: SOL-201, material: IMA, quantity: 6, unitprice: 100}}
+  - {do: sales.delivery.post, on: sales.delivery/DN-201, as: rep1, expect: {state: posted, totalcost: 300}}
+  - {do: sales.delivery.queuegl, on: sales.delivery/DN-201, as: rep1, expect: {glqueued: true}}
+
+  - {do: sales.invoice.create, on: sales.invoice/SINV-201, as: rep1, with: {title: SINV-201, order: SO-201, delivery: DN-201, customer: C1, postedon: "2026-11-10", duedate: "2026-12-10", currency: CNY}}
+  - {do: sales.invoiceline.create, on: sales.invoiceline/SIL-201, as: rep1, with: {invoice: SINV-201, orderline: SOL-201, deliveryline: DNL-201, material: IMA, quantity: 6, unitprice: 100, taxrate: 13}}
+  - {do: sales.invoice.post, on: sales.invoice/SINV-201, as: rep1, expect: {state: posted, revenueamount: 600, taxamount: 78, receivableamount: 678}}
+  - {read: accounting.journal/GL-SINV-SINV-201, as: reader, expect: {state: posted, rule: SALES_REVENUE, party: ORG-CUST, posteddebit: 678, postedcredit: 678}}
+
+  # Verify Party Subledger BEFORE settlement
+  - period:
+      object: accounting.journalline.partybalance
+      groups: [party, account]
+      measures: ["sum:net"]
+      from: "2026-11-01"
+      to: "2026-11-10"
+      expectRows:
+        - {party: ORG-CUST, account: ACC-1122, "closing:net": 678}
+        - {party: ORG-CUST, account: ACC-6001, "closing:net": -600}
+        - {party: ORG-CUST, account: ACC-2221, "closing:net": -78}
+        - {party: ORG-SUP, account: ACC-2202, "closing:net": 500}
+        - {party: ORG-SUP, account: ACC-2222, "closing:net": 65}
+        - {party: ORG-SUP, account: ACC-2201, "closing:net": -565}
+        - {party: NONE, account: ACC-1405, "closing:net": 200}
+        - {party: NONE, account: ACC-2202, "closing:net": -500}
+        - {party: NONE, account: ACC-6401, "closing:net": 300}
+        - {party: SHAREHOLDERS, account: ACC-1002, "closing:net": 1000}
+        - {party: SHAREHOLDERS, account: ACC-3001, "closing:net": -1000}
+
+  # 5. Operating Settlements (+678 Customer Receipt, -565 Supplier Payment) & Investing Outflow (-200 Equipment)
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-CUST-201, as: rep1, with: {book: DEFAULT, title: PAY-CUST-201, direction: receive, partyname: BYD Automation, party: ORG-CUST, cashflowsection: operating, bankaccount: BA-ICBC, counteraccount: ACC-1122, amount: 678, paidon: "2026-11-15"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-CUST-201, as: rep1, expect: {state: posted, unreconciledamount: 678}}
+
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-SUP-201, as: buyer, with: {book: DEFAULT, title: PAY-SUP-201, direction: pay, partyname: Suzhou Servo Motors, party: ORG-SUP, cashflowsection: operating, bankaccount: BA-ICBC, counteraccount: ACC-2201, amount: 565, paidon: "2026-11-16"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-SUP-201, as: buyer, expect: {state: posted, unreconciledamount: 565}}
+
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-CAPEX-1, as: mgr, with: {book: DEFAULT, title: PAY-CAPEX-1, direction: pay, partyname: CNC Vendor, party: VENDOR-CAPEX, cashflowsection: investing, bankaccount: BA-ICBC, counteraccount: ACC-1601, amount: 200, paidon: "2026-11-18"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-CAPEX-1, as: mgr, expect: {state: posted, unreconciledamount: 200}}
+
+  # 6. Bank Statement Import & Automated Guarded Matching
+  - {do: accounting.banking.create, on: accounting.banking/BTN-FIN, as: mgr, with: {title: STMT-FIN-1000, bankaccount: BA-ICBC, txndate: "2026-11-02", direction: deposit, counterparty: Founding Shareholders, party: SHAREHOLDERS, amount: 1000}}
+  - {do: accounting.banking.confirmstatement, on: accounting.banking/BTN-FIN, as: mgr, expect: {state: posted}}
+  # Guard refusal: cannot match a withdrawal payment against a deposit bank statement
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-WRONG, as: mgr, with: {parent: BTN-FIN, idx: 1, payment: PAY-SUP-201, matchrule: exactref, allocatedamount: 565}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-WRONG, as: mgr, refused: true}
+  - {do: accounting.bank_allocation.cancel, on: accounting.bank_allocation/BAL-WRONG, as: mgr, expect: {state: cancelled}}
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-FIN, as: mgr, with: {parent: BTN-FIN, idx: 2, payment: PAY-FIN-1, matchrule: exactref, allocatedamount: 1000}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-FIN, as: mgr, expect: {state: matched}}
+  - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-FIN, as: mgr, expect: {state: reconciled, unallocatedamount: 0}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-FIN-1, as: mgr, expect: {state: reconciled, unreconciledamount: 0}}
+
+  - {do: accounting.banking.create, on: accounting.banking/BTN-CUST, as: rep1, with: {title: STMT-CUST-678, bankaccount: BA-ICBC, txndate: "2026-11-15", direction: deposit, counterparty: BYD Automation, party: ORG-CUST, amount: 678}}
+  - {do: accounting.banking.confirmstatement, on: accounting.banking/BTN-CUST, as: rep1, expect: {state: posted}}
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-CUST, as: rep1, with: {parent: BTN-CUST, idx: 1, payment: PAY-CUST-201, matchrule: exactref, allocatedamount: 678}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-CUST, as: rep1, expect: {state: matched}}
+  - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-CUST, as: rep1, expect: {state: reconciled, unallocatedamount: 0}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-CUST-201, as: rep1, expect: {state: reconciled, unreconciledamount: 0}}
+
+  - {do: accounting.banking.create, on: accounting.banking/BTN-SUP, as: buyer, with: {title: STMT-SUP-565, bankaccount: BA-ICBC, txndate: "2026-11-16", direction: withdrawal, counterparty: Suzhou Servo Motors, party: ORG-SUP, amount: 565}}
+  - {do: accounting.banking.confirmstatement, on: accounting.banking/BTN-SUP, as: buyer, expect: {state: posted}}
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-SUP, as: buyer, with: {parent: BTN-SUP, idx: 1, payment: PAY-SUP-201, matchrule: exactref, allocatedamount: 565}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-SUP, as: buyer, expect: {state: matched}}
+  - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-SUP, as: buyer, expect: {state: reconciled, unallocatedamount: 0}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-SUP-201, as: buyer, expect: {state: reconciled, unreconciledamount: 0}}
+
+  # 7. Three Financial Statements Articulation: BS Cash (913) == Financing (+1000) + Operating (+113) + Investing (-200), AR = 0, AP = 0, Trial Balance Diff = 0
+  - period:
+      object: accounting.journalline.cashflowbalance
+      groups: [cashflowsection]
+      measures: ["sum:net"]
+      from: "2026-11-01"
+      to: "2026-11-30"
+      expectRows:
+        - {cashflowsection: financing, "closing:net": 1000}
+        - {cashflowsection: operating, "closing:net": 113}
+        - {cashflowsection: investing, "closing:net": -200}
+        - {cashflowsection: none, "closing:net": -913}
+
+  - {read: accounting.account/ACC-1002, as: reader, expect: {netbalance: 913}}
+  - {read: accounting.account/ACC-1122, as: reader, expect: {netbalance: 0}}
+  - {read: accounting.account/ACC-2201, as: reader, expect: {netbalance: 0}}
+  - {read: accounting.account/ACC-1405, as: reader, expect: {netbalance: 200}}
+  - {read: accounting.book/DEFAULT, as: reader, expect: {subledgervalue: 200, glinventorybalance: 200, reconciliationdiff: 0, trialbalancediff: 0}}

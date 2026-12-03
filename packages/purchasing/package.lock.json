@@ -1,16 +1,16 @@
 {
   "format": 2,
   "package": "purchasing",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "requires": [
     "party@^0.2.2",
     "item-master@^0.1.2",
     "uom@^0.1.3",
     "stock-contract@^0.1.3",
-    "gl-contract@^0.1.0",
+    "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:2cfb5294cc8b0f0cb50680e085994b9f0349e65b5a583951573c3573ec5964d7",
+  "artifact": "sha256:e84a9fe99206fcde4387ee8061c653a1325a88ac685245f9545f3a43e378ba5a",
   "assets": {
     "app/purchasing": {
       "digest": "sha256:00a7cda68ddc8bcd2269c9ad300cc9982bc29eeb3d585a72ee31c82dd5c06bae",
@@ -85,12 +85,12 @@
       ]
     },
     "object/purchasing.purchase_invoice": {
-      "digest": "sha256:0cb5fe399a5d2e98910eaba60cf62e1c9788f1d1304c5c489a6dcd5a47fa7cb1",
+      "digest": "sha256:f01f2ef7085a5ede61c8ebde45e8a8f581be90e6b2d61b15d7dabad8888e575c",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.4ad7a5ba453e746cd341e974449d029ece73fb506f8303b093bffb771f5ef6aa",
+          "version": "schema.sha256.1baf6bbf507f4b09bda14b09f11fbb934e13853c9e20d67a33b68915b9953375",
           "family": 1
         }
       ]

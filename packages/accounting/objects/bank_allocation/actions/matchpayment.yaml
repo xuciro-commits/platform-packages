@@ -1,0 +1,22 @@
+{
+  "title": "Match payment to statement",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "parent.state = 'posted' and payment.state = 'posted' and payment.bankaccount = parent.bankaccount and ((parent.direction = 'deposit' and payment.direction = 'receive') or (parent.direction = 'withdrawal' and payment.direction = 'pay')) and allocatedamount <= parent.unallocatedamount and allocatedamount <= payment.unreconciledamount and parent.txndate >= payment.paidon",
+    "message": "Statement allocation requires a confirmed statement on or after payment date, matching flow direction and bank account, and sufficient unallocated balance on both sides.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'matched'"
+        }
+      }
+    ]
+  }
+}

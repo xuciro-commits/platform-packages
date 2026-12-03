@@ -1,0 +1,128 @@
+{
+  "name": "withholding_rate",
+  "namespace": "accounting",
+  "title": "Withholding rate schedule",
+  "plural": "Withholding rate schedules",
+  "icon": "list-bullet",
+  "display": "taxrate",
+  "naming": "TWR-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Withholding category",
+      "type": "reference",
+      "ref": "accounting.tax_withholding_category",
+      "inverse": "rates",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "fromdate",
+      "title": "Effective from",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "todate",
+      "title": "Effective to",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "taxrate",
+      "title": "Withholding rate (%)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "singlethreshold",
+      "title": "Single invoice threshold",
+      "type": "decimal",
+      "default": "0"
+    },
+    {
+      "name": "cumulativethreshold",
+      "title": "Annual threshold",
+      "type": "decimal",
+      "default": "0"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "twrrate",
+      "kind": "expression",
+      "fields": [
+        "taxrate"
+      ],
+      "expr": "taxrate > 0 and taxrate <= 100",
+      "message": "Withholding tax rate must be between 0 and 100 percent."
+    },
+    {
+      "name": "twrdates",
+      "kind": "expression",
+      "fields": [
+        "fromdate",
+        "todate"
+      ],
+      "expr": "todate >= fromdate",
+      "message": "Effective end date must be on or after start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "fromdate",
+      "todate",
+      "taxrate",
+      "singlethreshold",
+      "cumulativethreshold"
+    ]
+  }
+}

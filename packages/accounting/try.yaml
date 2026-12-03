@@ -84,3 +84,63 @@ steps:
   - {do: accounting.budget.create, on: accounting.budget/BDG-1, as: clerk1, with: {title: BDG-2026-MFG, book: DEFAULT, fiscalyear: FY-2026, costcenter: CC-MFG, expenseaccount: ACC-6601, budgetamount: 50000}, expect: {state: draft, variance: 50000}}
   - {do: accounting.budget.approve, on: accounting.budget/BDG-1, as: clerk1, refused: true}
   - {do: accounting.budget.approve, on: accounting.budget/BDG-1, as: mgr, expect: {state: approved}}
+
+  # 6. Wave 2 Deep-Water: Company Tree, Statement Templates, Item Tax / Tax Rule / Withholding, 100% Allocation & Distribution, Dimensions, Multi-Payment Bank Statement Reconciliation, Party & Cash Flow Ledger Balances
+  - {do: accounting.company.create, on: accounting.company/COMP-HOLD, as: mgr, with: {code: HRG, title: Horizon Holdings Group, isgroup: true, book: DEFAULT, currency: CNY, country: CN}, expect: {state: active}}
+  - {do: accounting.company.create, on: accounting.company/COMP-SUB, as: mgr, with: {code: HRSZ, title: Horizon Shenzhen Co, isgroup: false, parent: COMP-HOLD, book: DEFAULT, currency: CNY, country: CN, taxid: "91440300MA5D0001X"}, expect: {state: active}}
+  - {do: accounting.company.create, on: accounting.company/COMP-BAD, as: mgr, with: {code: HRBAD, title: Invalid Leaf Parent, parent: COMP-SUB, book: DEFAULT}, refused: true}
+
+  - {do: accounting.account_category.create, on: accounting.account_category/ACAT-CASH, as: mgr, with: {code: BS-CASH, title: Cash and Cash Equivalents, statement: balancesheet, rootkind: asset, displayorder: 10}, expect: {state: active}}
+  - {do: accounting.financial_report_template.create, on: accounting.financial_report_template/FRT-BS, as: mgr, with: {code: BS-STD, title: Standard Balance Sheet, reportkind: balancesheet, book: DEFAULT}, expect: {state: draft, rowcount: 0}}
+  - {do: accounting.financial_report_template.activate, on: accounting.financial_report_template/FRT-BS, as: mgr, refused: true}
+  - {do: accounting.report_row.create, on: accounting.report_row/FRR-1, as: mgr, with: {parent: FRT-BS, idx: 1, rowcode: A10, label: Cash and Equivalents, rowkind: category, category: ACAT-CASH}}
+  - {do: accounting.financial_report_template.activate, on: accounting.financial_report_template/FRT-BS, as: mgr, expect: {state: active, rowcount: 1}}
+
+  - {do: accounting.item_tax_template.create, on: accounting.item_tax_template/ITT-13, as: mgr, with: {code: ITT-CN13, title: Standard 13% Goods Tax, book: DEFAULT}, expect: {state: draft}}
+  - {do: accounting.item_tax_rate.create, on: accounting.item_tax_rate/ITR-1, as: mgr, with: {parent: ITT-13, idx: 1, taxaccount: ACC-2221, taxrate: 13}}
+  - {do: accounting.item_tax_template.activate, on: accounting.item_tax_template/ITT-13, as: mgr, expect: {state: active, totalrate: 13}}
+  - {do: accounting.tax_rule.create, on: accounting.tax_rule/TXR-1, as: mgr, with: {title: Domestic Sales 13%, taxkind: sales, country: CN, priority: 1, validfrom: "2026-01-01", salestemplate: STAX-13}, expect: {state: active}}
+  - {do: accounting.tax_withholding_category.create, on: accounting.tax_withholding_category/TWC-SRV, as: mgr, with: {code: TDS-SRV, title: Consulting Withholding 6%, basis: net, book: DEFAULT, withholdingaccount: ACC-2221}, expect: {state: draft}}
+  - {do: accounting.withholding_rate.create, on: accounting.withholding_rate/TWR-1, as: mgr, with: {parent: TWC-SRV, idx: 1, fromdate: "2026-01-01", todate: "2026-12-31", taxrate: 6, singlethreshold: 1000, cumulativethreshold: 50000}}
+  - {do: accounting.tax_withholding_category.activate, on: accounting.tax_withholding_category/TWC-SRV, as: mgr, expect: {state: active, ratecount: 1}}
+
+  - {do: accounting.chart_of_cost_centers.create, on: accounting.chart_of_cost_centers/CC-RND, as: mgr, with: {title: R&D Lab, code: CC-200, book: DEFAULT, nodekind: ledger}, expect: {state: active}}
+  - {do: accounting.cost_center_allocation.create, on: accounting.cost_center_allocation/CCA-1, as: mgr, with: {title: Shared HQ Split, book: DEFAULT, maincostcenter: CC-DEFAULT, validfrom: "2026-11-01"}, expect: {state: draft, totalpct: 0}}
+  - {do: accounting.allocation_percentage.create, on: accounting.allocation_percentage/CCP-1, as: mgr, with: {parent: CCA-1, idx: 1, targetcostcenter: CC-MFG, percentage: 60}}
+  - {do: accounting.cost_center_allocation.approve, on: accounting.cost_center_allocation/CCA-1, as: mgr, refused: true}
+  - {do: accounting.allocation_percentage.create, on: accounting.allocation_percentage/CCP-2, as: mgr, with: {parent: CCA-1, idx: 2, targetcostcenter: CC-RND, percentage: 40}}
+  - {do: accounting.cost_center_allocation.approve, on: accounting.cost_center_allocation/CCA-1, as: mgr, expect: {state: active, totalpct: 100}}
+
+  - {do: accounting.monthly_distribution.create, on: accounting.monthly_distribution/MD-H2, as: mgr, with: {code: MD-EVEN2, title: Semi-Annual Split, fiscalyear: FY-2026}, expect: {state: draft}}
+  - {do: accounting.distribution_percentage.create, on: accounting.distribution_percentage/MDP-1, as: mgr, with: {parent: MD-H2, idx: 1, monthno: 6, percentage: 50}}
+  - {do: accounting.monthly_distribution.activate, on: accounting.monthly_distribution/MD-H2, as: mgr, refused: true}
+  - {do: accounting.distribution_percentage.create, on: accounting.distribution_percentage/MDP-2, as: mgr, with: {parent: MD-H2, idx: 2, monthno: 12, percentage: 50}}
+  - {do: accounting.monthly_distribution.activate, on: accounting.monthly_distribution/MD-H2, as: mgr, expect: {state: active, totalpct: 100}}
+
+  - {do: accounting.accounting_dimension.create, on: accounting.accounting_dimension/ADIM-PROJ, as: mgr, with: {code: projectcode, title: Project Dimension, targetobject: projects.project, mandatorypl: true}, expect: {state: active}}
+  - {do: accounting.dimension_default.create, on: accounting.dimension_default/ADD-1, as: mgr, with: {parent: ADIM-PROJ, idx: 1, company: COMP-SUB, defaultvalue: PRJ-CORE, mandatory: true}}
+  - {read: accounting.accounting_dimension/ADIM-PROJ, as: reader1, expect: {defaultcount: 1}}
+
+  # Split bank statement reconciliation across two supplier payments + input VAT debit rule
+  - {do: accounting.journal.create, on: accounting.journal/JV-PINV-TAX, as: mgr, with: {book: DEFAULT, title: PINV-TAX-1, on: "2026-11-15", rule: PURCHASE_INVOICE, party: ORG-SUP, costcenter: CC-MFG, amount: 1000, taxamount: 130, sourcetype: purchasing.purchase_invoice, sourceid: PINV-TAX-1}, expect: {state: posted, posteddebit: 1130, postedcredit: 1130}}
+  - {read: accounting.account/ACC-2222, as: reader1, expect: {debitbalance: 130, netbalance: 130}}
+  - {read: accounting.account/ACC-2201, as: reader1, expect: {netbalance: -1930}}
+
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-SUP-A, as: clerk1, with: {book: DEFAULT, title: PAY-SUP-A, direction: pay, partyname: Precision Metals, party: ORG-SUP, costcenter: CC-MFG, cashflowsection: operating, bankaccount: BA-MAIN, counteraccount: ACC-2201, amount: 500, paidon: "2026-11-16"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-SUP-A, as: clerk1, expect: {state: posted, unreconciledamount: 500}}
+  - {do: accounting.payment_entry.create, on: accounting.payment_entry/PAY-SUP-B, as: clerk1, with: {book: DEFAULT, title: PAY-SUP-B, direction: pay, partyname: Precision Metals, party: ORG-SUP, costcenter: CC-MFG, cashflowsection: operating, bankaccount: BA-MAIN, counteraccount: ACC-2201, amount: 630, paidon: "2026-11-17"}}
+  - {do: accounting.payment_entry.post, on: accounting.payment_entry/PAY-SUP-B, as: clerk1, expect: {state: posted, unreconciledamount: 630}}
+  - {read: accounting.account/ACC-2201, as: reader1, expect: {netbalance: -800}}
+
+  - {do: accounting.banking.create, on: accounting.banking/BTN-WDR-1, as: clerk1, with: {title: ICBC-20261118-8801, bankaccount: BA-MAIN, txndate: "2026-11-18", direction: withdrawal, counterparty: Precision Metals, party: ORG-SUP, amount: 1130}, expect: {state: draft, unallocatedamount: 1130}}
+  - {do: accounting.banking.confirmstatement, on: accounting.banking/BTN-WDR-1, as: clerk1, expect: {state: posted, unallocatedamount: 1130}}
+  - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-WDR-1, as: clerk1, refused: true}
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-1, as: clerk1, with: {parent: BTN-WDR-1, idx: 1, payment: PAY-SUP-A, matchrule: split, allocatedamount: 500}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-1, as: clerk1, expect: {state: matched}}
+  - {read: accounting.banking/BTN-WDR-1, as: reader1, expect: {allocatedamount: 500, unallocatedamount: 630}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-SUP-A, as: clerk1, expect: {state: reconciled, unreconciledamount: 0}}
+  - {do: accounting.bank_allocation.create, on: accounting.bank_allocation/BAL-2, as: clerk1, with: {parent: BTN-WDR-1, idx: 2, payment: PAY-SUP-B, matchrule: split, allocatedamount: 630}}
+  - {do: accounting.bank_allocation.matchpayment, on: accounting.bank_allocation/BAL-2, as: clerk1, expect: {state: matched}}
+  - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-WDR-1, as: clerk1, expect: {state: reconciled, allocatedamount: 1130, unallocatedamount: 0}}
+  - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-SUP-B, as: clerk1, expect: {state: reconciled, unreconciledamount: 0}}
+  - {read: accounting.book/DEFAULT, as: reader1, expect: {trialbalancediff: 0}}

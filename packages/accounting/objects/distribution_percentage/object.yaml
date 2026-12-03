@@ -1,0 +1,116 @@
+{
+  "name": "distribution_percentage",
+  "namespace": "accounting",
+  "title": "Monthly distribution share",
+  "plural": "Monthly distribution shares",
+  "icon": "list-bullet",
+  "display": "monthno",
+  "naming": "MDP-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Monthly distribution",
+      "type": "reference",
+      "ref": "accounting.monthly_distribution",
+      "inverse": "percentages",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "monthno",
+      "title": "Month number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "percentage",
+      "title": "Monthly share (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "mdpmonth",
+      "kind": "expression",
+      "fields": [
+        "monthno"
+      ],
+      "expr": "monthno >= 1 and monthno <= 12",
+      "message": "Month number must be between 1 and 12."
+    },
+    {
+      "name": "mdppct",
+      "kind": "expression",
+      "fields": [
+        "percentage"
+      ],
+      "expr": "percentage >= 0 and percentage <= 100",
+      "message": "Monthly share must be between 0 and 100 percent."
+    },
+    {
+      "name": "mdpmonthuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "monthno"
+      ],
+      "message": "Each calendar month can appear only once per distribution."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "monthno",
+      "percentage"
+    ]
+  }
+}

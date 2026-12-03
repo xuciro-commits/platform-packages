@@ -9,6 +9,9 @@ description: Editable preparation line on a manual draft journal voucher prior t
 fields:
   - {name: journal, title: Journal voucher, type: reference, ref: accounting.journal, inverse: entrylines, required: true}
   - {name: account, title: Account, type: reference, ref: accounting.account, required: true}
+  - {name: party, title: Counterparty code, type: text, search: true}
+  - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, default: CC-DEFAULT}
+  - {name: cashflowsection, title: Cash flow activity, type: text, default: "none"}
   - {name: debit, title: Debit, type: decimal, required: true, default: "0"}
   - {name: credit, title: Credit, type: decimal, required: true, default: "0"}
   - {name: remarks, title: Remarks, type: longtext}
@@ -25,4 +28,4 @@ access:
   - {role: reader, read: all}
   - {role: clerk, read: all, create: true, edit: true}
   - {role: manager, read: all, create: true, edit: true}
-view: {version: 1, layout: table, columns: [journal, account, debit, credit, remarks, postedline], sort: [], group: none, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [journal, account, party, costcenter, cashflowsection, debit, credit, remarks, postedline], sort: [], group: none, lanes: "", filters: [], search: ""}

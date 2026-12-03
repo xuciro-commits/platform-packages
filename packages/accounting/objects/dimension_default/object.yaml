@@ -1,0 +1,105 @@
+{
+  "name": "dimension_default",
+  "namespace": "accounting",
+  "title": "Dimension company default",
+  "plural": "Dimension company defaults",
+  "icon": "list-bullet",
+  "display": "defaultvalue",
+  "naming": "ADD-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Accounting dimension",
+      "type": "reference",
+      "ref": "accounting.accounting_dimension",
+      "inverse": "defaults",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "company",
+      "title": "Company",
+      "type": "reference",
+      "ref": "accounting.company",
+      "required": true
+    },
+    {
+      "name": "defaultvalue",
+      "title": "Default dimension code",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "mandatory",
+      "title": "Mandatory for company",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "addcompuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "company"
+      ],
+      "message": "Each company may configure at most one default per accounting dimension."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "company",
+      "defaultvalue",
+      "mandatory"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Activate cost center allocation",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "percentages": {
+        "object": "accounting.allocation_percentage",
+        "set": "percentages"
+      }
+    },
+    "guard": "count(percentages) > 0 and totalpct = 100 and maincostcenter.nodekind = 'ledger' and maincostcenter.state = 'active' and maincostcenter.book = book",
+    "message": "Cost center allocation requires an active leaf source cost center and target percentages summing to exactly 100%.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

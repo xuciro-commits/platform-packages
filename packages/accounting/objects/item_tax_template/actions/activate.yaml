@@ -1,0 +1,28 @@
+{
+  "title": "Activate item tax template",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "taxes": {
+        "object": "accounting.item_tax_rate",
+        "set": "taxes"
+      }
+    },
+    "guard": "count(taxes) > 0",
+    "message": "Item tax template requires at least one tax rate line before activation.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

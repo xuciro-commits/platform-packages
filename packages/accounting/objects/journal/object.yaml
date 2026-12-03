@@ -15,6 +15,9 @@ fields:
   - {name: on, title: Posting date, type: date, required: true, default: today}
   - {name: currency, title: Currency, type: choice, choices: "CNY:CNY,USD:USD,EUR:EUR", readOnly: true, from: book.currency}
   - {name: rule, title: Posting rule, type: reference, ref: accounting.postingrule}
+  - {name: party, title: Counterparty code, type: text, search: true}
+  - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, default: CC-DEFAULT}
+  - {name: cashflowsection, title: Cash flow activity, type: text, default: "none"}
   - {name: amount, title: Net amount, type: decimal, default: "0"}
   - {name: taxamount, title: Tax amount, type: decimal, default: "0"}
   - {name: inventorydelta, title: Inventory valuation delta, type: decimal, default: "0"}
@@ -52,9 +55,12 @@ createTransaction:
         book: book
         journal: $subject
         account: rule.debitaccount
-        debit: "round(coalesce(amount, 0) + coalesce(taxamount, 0), 2)"
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: costcenter
+        cashflowsection: "if(coalesce(cashflowsection, '') = '', 'none', cashflowsection)"
+        debit: "if(rule.taxside = 'debit', round(coalesce(amount, 0), 2), round(coalesce(amount, 0) + coalesce(taxamount, 0), 2))"
         credit: 0
-        net: "round(coalesce(amount, 0) + coalesce(taxamount, 0), 2)"
+        net: "if(rule.taxside = 'debit', round(coalesce(amount, 0), 2), round(coalesce(amount, 0) + coalesce(taxamount, 0), 2))"
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
@@ -66,9 +72,12 @@ createTransaction:
         book: book
         journal: $subject
         account: rule.creditaccount
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: costcenter
+        cashflowsection: "'none'"
         debit: 0
-        credit: "round(coalesce(amount, 0), 2)"
-        net: "0 - round(coalesce(amount, 0), 2)"
+        credit: "if(rule.taxside = 'debit', round(coalesce(amount, 0) + coalesce(taxamount, 0), 2), round(coalesce(amount, 0), 2))"
+        net: "0 - if(rule.taxside = 'debit', round(coalesce(amount, 0) + coalesce(taxamount, 0), 2), round(coalesce(amount, 0), 2))"
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
@@ -80,9 +89,12 @@ createTransaction:
         book: book
         journal: $subject
         account: rule.taxaccount
-        debit: 0
-        credit: "round(coalesce(taxamount, 0), 2)"
-        net: "0 - round(coalesce(taxamount, 0), 2)"
+        party: "if(coalesce(party, '') = '', 'NONE', party)"
+        costcenter: costcenter
+        cashflowsection: "'none'"
+        debit: "if(rule.taxside = 'debit', round(coalesce(taxamount, 0), 2), 0)"
+        credit: "if(rule.taxside = 'debit', 0, round(coalesce(taxamount, 0), 2))"
+        net: "if(rule.taxside = 'debit', round(coalesce(taxamount, 0), 2), 0 - round(coalesce(taxamount, 0), 2))"
         on: on
         sourcetype: "coalesce(sourcetype, 'accounting.journal')"
         sourceid: "coalesce(sourceid, id)"
@@ -100,7 +112,7 @@ access:
 view:
   version: 1
   layout: table
-  columns: [on, title, book, rule, draftdebit, draftcredit, posteddebit, postedcredit, sourcetype, sourceid, state]
+  columns: [on, title, book, rule, party, costcenter, draftdebit, draftcredit, posteddebit, postedcredit, sourcetype, sourceid, state]
   sort: [{sortKey: on, direction: descending}]
   group: state
   lanes: ""
@@ -108,4 +120,4 @@ view:
   search: ""
   lines:
     field: entrylines
-    columns: [account, debit, credit, remarks]
+    columns: [account, party, costcenter, cashflowsection, debit, credit, remarks]

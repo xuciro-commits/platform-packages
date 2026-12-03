@@ -1,0 +1,4 @@
+type: accounting.chart_of_cost_centers
+records:
+  - {id: CC-ROOT, book: DEFAULT, code: "CC-0000", title: Corporate Cost Centers, nodekind: group}
+  - {id: CC-DEFAULT, book: DEFAULT, code: "CC-1000", title: General Operations, nodekind: ledger, parent: CC-ROOT}

@@ -12,6 +12,9 @@ fields:
   - {name: book, title: Accounting book, type: reference, ref: accounting.book, inverse: bookbalances, required: true, default: DEFAULT}
   - {name: journal, title: Journal voucher, type: reference, ref: accounting.journal, inverse: journalbalances, required: true}
   - {name: account, title: Account, type: reference, ref: accounting.account, inverse: accountbalances, required: true}
+  - {name: party, title: Counterparty code, type: text, required: true, default: "NONE", search: true}
+  - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, inverse: costcenterbalances, required: true, default: CC-DEFAULT}
+  - {name: cashflowsection, title: Cash flow activity, type: text, required: true, default: "none"}
   - {name: fiscalyear, title: Fiscal year, type: integer, required: true, from: "date_part(on, 'year')"}
   - {name: fiscalmonth, title: Fiscal month, type: integer, required: true, from: "date_part(on, 'month')"}
   - {name: debit, title: Debit, type: decimal, required: true, default: "0"}
@@ -55,6 +58,30 @@ balances:
       - {role: reader, read: all}
       - {role: clerk, read: all}
       - {role: manager, read: all}
+  - name: partybalance
+    title: Counterparty balance
+    keys: [book, account, party]
+    measures: [debit, credit, net]
+    access:
+      - {role: reader, read: all}
+      - {role: clerk, read: all}
+      - {role: manager, read: all}
+  - name: costcenterbalance
+    title: Cost center balance
+    keys: [book, costcenter, account]
+    measures: [debit, credit, net]
+    access:
+      - {role: reader, read: all}
+      - {role: clerk, read: all}
+      - {role: manager, read: all}
+  - name: cashflowbalance
+    title: Cash flow balance
+    keys: [book, cashflowsection, fiscalyear, fiscalmonth]
+    measures: [debit, credit, net]
+    access:
+      - {role: reader, read: all}
+      - {role: clerk, read: all}
+      - {role: manager, read: all}
 constraints:
   - {name: activepostingaccount, kind: expression, fields: [account, book], expr: "account.book = book and account.nodekind = 'ledger' and account.state = 'active'", message: General ledger entry requires an active posting account in the same book.}
   - {name: balancednet, kind: expression, fields: [debit, credit, net], expr: "((debit != 0 and credit = 0) or (credit != 0 and debit = 0)) and round(debit - credit, 2) = net", message: General ledger entry requires one non-zero debit or credit matching its signed net amount.}
@@ -65,7 +92,7 @@ access:
 view:
   version: 1
   layout: table
-  columns: [on, fiscalyear, fiscalmonth, title, account, debit, credit, net, journal, sourcetype, sourceid, reversed, reverses]
+  columns: [on, fiscalyear, fiscalmonth, title, account, party, costcenter, cashflowsection, debit, credit, net, journal, sourcetype, sourceid, reversed, reverses]
   sort: [{sortKey: on, direction: descending}]
   group: account
   lanes: ""
@@ -75,3 +102,8 @@ view:
   reports:
     - {name: trial_balance, title: Trial balance, group: account, measure: "sum:net", dates: on}
     - {name: account_summary, title: Account period summary, group: account, subGroup: fiscalmonth, measure: "sum:net", dates: on}
+    - {name: trial_balance_for_party, title: Trial balance for party, group: party, subGroup: account, measure: "sum:net", dates: on}
+    - {name: cash_flow, title: Cash flow statement, group: cashflowsection, subGroup: fiscalmonth, measure: "sum:net", dates: on}
+    - {name: profitability_analysis, title: Profitability analysis, group: costcenter, subGroup: account, measure: "sum:net", dates: on}
+    - {name: accounts_receivable, title: Accounts receivable ledger, group: party, subGroup: fiscalmonth, measure: "sum:net", dates: on}
+    - {name: accounts_payable, title: Accounts payable ledger, group: party, subGroup: fiscalmonth, measure: "sum:net", dates: on}

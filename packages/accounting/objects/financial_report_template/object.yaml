@@ -1,0 +1,135 @@
+{
+  "name": "financial_report_template",
+  "namespace": "accounting",
+  "title": "Financial report template",
+  "plural": "Financial report templates",
+  "icon": "document-text",
+  "display": "title",
+  "naming": "FRT-{n:4}",
+  "sets": {
+    "rows": {
+      "object": "accounting.report_row",
+      "limit": 200
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Template code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Template name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "reportkind",
+      "title": "Report type",
+      "type": "choice",
+      "required": true,
+      "default": "balancesheet",
+      "choices": "balancesheet:Balance sheet,profitloss:Profit and loss,cashflow:Cash flow,custom:Custom statement"
+    },
+    {
+      "name": "book",
+      "title": "Default book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "default": "DEFAULT"
+    },
+    {
+      "name": "rowcount",
+      "title": "Configured rows",
+      "type": "integer",
+      "formula": "count(rows)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "frtcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Financial report template code must be unique."
+    },
+    {
+      "name": "frttitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Financial report template name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "reportkind",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "reportkind",
+      "book",
+      "rowcount",
+      "state"
+    ],
+    "lines": {
+      "field": "rows",
+      "columns": [
+        "idx",
+        "rowcode",
+        "label",
+        "rowkind",
+        "category",
+        "formulaexpr"
+      ]
+    }
+  }
+}

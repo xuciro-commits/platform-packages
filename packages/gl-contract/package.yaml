@@ -1,5 +1,5 @@
 id: gl-contract
-version: 0.1.0
+version: 0.1.1
 title: General ledger contract
 namespace: glcontract
 description: General ledger voucher posting and reversal capability contract gl.post/1.
