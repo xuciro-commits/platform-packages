@@ -177,3 +177,17 @@ test("Loop rejects a successful probe with a wrong business refusal",()=>{const 
  const receipts=path.join(x.root,"runtime/demo/gate-receipts.json");assert.equal(JSON.parse(fs.readFileSync(receipts)).entries["A:probe"],undefined);
  x.write("fake-pkg",fake("ERROR_CODE_INVALID_ARGUMENT"),0o700);assert.equal(x.run("verify",["--task","A"]).status,0);
  }finally{x.close()}});
+
+test("backlog classifies operational vs settings pending entries",()=>{const x=fixture();try{
+ x.write("docs/nav.json",JSON.stringify({package:"demo",entries:[{reference:"Order",kind:"page",implementation:"partial"},{reference:"POS Invoice",kind:"page",implementation:"pending"},{reference:"Selling Settings",kind:"page",implementation:"pending"}]}));
+ const cfg=JSON.parse(fs.readFileSync(path.join(x.root,"loop/projects/demo.json"),"utf8"));
+ cfg.navigationContracts=["docs/nav.json"];
+ x.write("loop/projects/demo.json",JSON.stringify(cfg));
+ const out=x.run("backlog");
+ assert.equal(out.status,0);
+ const res=JSON.parse(out.stdout);
+ assert.equal(res.totalPending,2);
+ assert.equal(res.operationalCount,1);
+ assert.equal(res.settingsCount,1);
+ assert.equal(res.operationalItems[0].reference,"POS Invoice");
+}finally{x.close()}});

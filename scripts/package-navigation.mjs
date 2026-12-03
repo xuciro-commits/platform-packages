@@ -4,6 +4,12 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+export function resolvePinnedPkg(repoRoot=root){
+ if(process.env.PACKAGE_LOOP_PKG)return process.env.PACKAGE_LOOP_PKG;
+ const lockPath=path.join(repoRoot,'platform.lock');
+ if(fs.existsSync(lockPath)){const ver=fs.readFileSync(lockPath,'utf8').trim();const p=path.join(repoRoot,'.package-loop','toolchains','pkg-'+ver);if(ver&&fs.existsSync(p))return p;}
+ return path.join(os.homedir(),'bin/pkg');
+}
 const fail=m=>{throw Error(m)};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const virtualEntry=e=>e.implementation==='dashboard'||e.implementation==='report'||e.implementation==='workspace'||e.implementation==='platform-native';
@@ -84,7 +90,7 @@ export function verify(contract,raw,artifact,sharedArtifacts=new Map()){
  for(const n of contract.additional)if(!assets.some(a=>a.ref.kind==='page'&&a.ref.name===n))fail('missing additional page '+n);
  return {module:contract.module,links,groups:entries.filter(x=>x.kind==='group').length,placeholders,additional:contract.additional.length,...(supplemental.length?{supplemental:supplemental.length}:{}),browserVerified:false};
 }
-export function run(contractPath,pkg=process.env.PACKAGE_LOOP_PKG||path.join(os.homedir(),'bin/pkg')){
+export function run(contractPath,pkg=resolvePinnedPkg()){
  const contract=JSON.parse(fs.readFileSync(contractPath,'utf8'));
  if(!/^[a-z][a-z0-9-]*$/.test(contract.package)||!/^[0-9a-f]{40}$/.test(contract.source.commit)||!/^erpnext\/[a-z_]+\/sidebar\/[a-z_]+\/[a-z_]+\.json$/.test(contract.source.path))fail('invalid contract identity');
  const raw=JSON.parse(execFileSync('git',['-C',path.resolve(root,'../Frappe/erpnext'),'show',contract.source.commit+':'+contract.source.path],{encoding:'utf8',timeout:10000})).items;

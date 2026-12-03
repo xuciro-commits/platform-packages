@@ -8,7 +8,7 @@
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
       "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.0/accounting.json",
-      "sha256": "sha256:4ad4c818748ead443b8a28eedbacea89f631ac5b5fd7c58bb7b9273728d27982",
+      "sha256": "sha256:840b712e22fb5e661196e1f2df856d3a1f83b97297f5676e5ce4f3f864c95826",
       "listing": {
         "icon": "scale",
         "industries": [

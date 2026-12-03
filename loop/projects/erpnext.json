@@ -44,5 +44,93 @@
     "docs/erpnext/purchasing-five-batches.json",
     "docs/erpnext/supplier-master-operation-supplement.json"
   ],
-  "deliveryLayout": true
+  "deliveryLayout": true,
+  "e2eSuites": [
+    {
+      "id": "threshold-1-5",
+      "script": "tests/erp-threshold-1-5.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting"
+      ]
+    },
+    {
+      "id": "sales-4-6",
+      "script": "tests/erp-sales-4-6.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting"
+      ]
+    },
+    {
+      "id": "gl-4-7",
+      "script": "tests/erp-gl-4-7.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting"
+      ]
+    },
+    {
+      "id": "mrp-4-8",
+      "script": "tests/erp-mrp-4-8.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting",
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "cashflow-bank",
+      "script": "tests/erp-cashflow-bank.try.yaml",
+      "packages": [
+        "geo",
+        "uom",
+        "party",
+        "item-master",
+        "stock-contract",
+        "gl-contract",
+        "plan-contract",
+        "inventory",
+        "purchasing",
+        "sales",
+        "accounting"
+      ]
+    }
+  ]
 }
