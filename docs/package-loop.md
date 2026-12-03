@@ -77,4 +77,5 @@ IR 试验 scripts/package-ir.mjs：结构化采购申请 IR 输出到独立预�
 
 `scripts/package-scaffold.mjs inspect` 从固定上游提交提取 DocType 结构指纹（可提交状态机、树层级、子表明细与控制器钩子），配合规格 `sourceAnchor` 与 10 条编译期 DSL 门禁防止简化失真与语法返工。
 - 导航契约支持 `workspace`（映射应用原生 `dashboard`）与 `platform-native`（标记平台内核能力边界并附原因）两类分级确权模式（`PL-025`）。
-- `package-loop.mjs backlog` 实时分类盘点剩余契约待定项，`package-loop.mjs wave` 一键串联 `scaffold lint`、导航契约、目录同步、可复现哈希、5 套注册跨包联调（支持 `--rebaseline-inflight` 自动校准在途变更号）与 `freeze`，且默认自动解析 `platform.lock` 工具链（`PL-026`）。
+- `package-loop.mjs backlog` 实时分类盘点剩余契约待定项，`package-loop.mjs wave` 一键串联 `scaffold lint`、导航契约、目录同步、可复现哈希、6 套注册跨包联调（支持 `--rebaseline-inflight` 自动校准在途变更号）与 `freeze`，且默认自动解析 `platform.lock` 工具链（`PL-026`）。
+- `package-loop.mjs profile` 输出跨包 `e2eSuites` 实测/配置双轨耗时画像（支持 `--harvest-logs` 从历史日志提取安装与步数并做 EMA 自适应平滑）及 FFD+LPT 耗时预算分批计划；`wave` 支持内容寻址 E2E 回执复用（`e2e:<id>`）、`--wave-budget-seconds <sec|auto>` 有界断点续跑（未跑完批次自动暂缓 `freeze` 并返回 `status: "partial"`）与 `--batch <k>/<n>` 无状态均匀分片（`PL-027`）。

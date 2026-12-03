@@ -11,7 +11,8 @@
     "maxTurns": 20,
     "turnSeconds": 900,
     "maxMinutes": 240,
-    "gateSeconds": 240,
+    "gateSeconds": 420,
+    "waveSeconds": 450,
     "maxAttempts": 6,
     "maxStalls": 2
   },
@@ -49,6 +50,9 @@
     {
       "id": "threshold-1-5",
       "script": "tests/erp-threshold-1-5.try.yaml",
+      "steps": 130,
+      "resources": 257,
+      "estimatedSeconds": 305,
       "packages": [
         "geo",
         "uom",
@@ -66,6 +70,9 @@
     {
       "id": "sales-4-6",
       "script": "tests/erp-sales-4-6.try.yaml",
+      "steps": 69,
+      "resources": 257,
+      "estimatedSeconds": 105,
       "packages": [
         "geo",
         "uom",
@@ -83,6 +90,10 @@
     {
       "id": "gl-4-7",
       "script": "tests/erp-gl-4-7.try.yaml",
+      "steps": 64,
+      "resources": 257,
+      "estimatedSeconds": 100,
+      "rebaselineSeconds": 180,
       "packages": [
         "geo",
         "uom",
@@ -100,6 +111,9 @@
     {
       "id": "mrp-4-8",
       "script": "tests/erp-mrp-4-8.try.yaml",
+      "steps": 74,
+      "resources": 315,
+      "estimatedSeconds": 145,
       "packages": [
         "geo",
         "uom",
@@ -118,6 +132,9 @@
     {
       "id": "cashflow-bank",
       "script": "tests/erp-cashflow-bank.try.yaml",
+      "steps": 77,
+      "resources": 257,
+      "estimatedSeconds": 115,
       "packages": [
         "geo",
         "uom",
@@ -135,6 +152,9 @@
     {
       "id": "pos-shopfloor",
       "script": "tests/erp-pos-shopfloor.try.yaml",
+      "steps": 37,
+      "resources": 315,
+      "estimatedSeconds": 110,
       "packages": [
         "geo",
         "uom",
