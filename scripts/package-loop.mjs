@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 import {createHash,randomUUID} from "node:crypto";
 import {spawn} from "node:child_process";
 import {loadQuality,validateSourceScope,validateProbeRefusals,checkProbeRefusals} from "./package-loop-quality.mjs";
-import {LIMITS,validateRules,observe,brief} from "./package-loop-reflect.mjs";
+import {LIMITS,validateRules,observe,brief,extractSuiteLogMetrics,recordSuiteSample,estimateSuiteMs,planE2EBatches,planE2EShards} from "./package-loop-reflect.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const args=process.argv.slice(2),mode=args[0]||"status";
@@ -30,6 +30,20 @@ const deferred=queue.tasks.filter(t=>t.defer).map(t=>{const d=t.defer;if(!d||typ
 const deferredIds=new Set(deferred.map(d=>d.task));
 const budget=(name,key,def,min,max)=>{const n=Number(opt(name,cfg.budgets?.[key]??def));if(!Number.isInteger(n)||n<min||n>max)throw Error("Invalid "+name);return n};
 const maxMs=budget("--max-minutes","maxMinutes",240,1,720)*60000,gateMs=budget("--gate-seconds","gateSeconds",120,5,900)*1000,maxSteps=budget("--max-steps","maxTurns",20,1,1000),maxAttempts=budget("--max-attempts","maxAttempts",6,1,100),maxStalls=budget("--max-stalls","maxStalls",2,1,100);
+const parseWaveBudgetMs=()=>{
+ const raw=opt("--wave-budget-seconds",null);if(raw===null)return null;
+ const sec=raw==="auto"?Number(cfg.budgets?.waveSeconds??450):Number(raw);
+ if(!Number.isInteger(sec)||sec<10||sec>7200)throw Error("Invalid --wave-budget-seconds");
+ return sec*1000;
+};
+const parseBatchSpec=()=>{
+ const raw=opt("--batch",null);if(raw===null)return null;
+ const m=/^(\d+)\/(\d+)$/.exec(raw.trim());
+ if(!m)throw Error("Invalid --batch (expected <index>/<count>, e.g. 1/3)");
+ const index=Number(m[1]),count=Number(m[2]);
+ if(index<1||count<1||index>count||count>64)throw Error("Invalid --batch range: "+raw);
+ return {index,count,label:`${index}/${count}`};
+};
 
 const base=path.resolve(process.env.PACKAGE_LOOP_DIR||path.join(root,".package-loop")),dir=path.join(base,id),stateFile=path.join(dir,"state.json"),manifestFile=path.join(dir,"gates.json"),stopFile=path.join(dir,"STOP"),lock=path.join(base,"lock");
 const resolvePkg=()=>{if(process.env.PACKAGE_LOOP_PKG)return process.env.PACKAGE_LOOP_PKG;const lp=path.join(root,"platform.lock");if(fs.existsSync(lp)){const v=fs.readFileSync(lp,"utf8").trim();const p=path.join(root,".package-loop","toolchains","pkg-"+v);if(v&&fs.existsSync(p))return p}return path.join(os.homedir(),"bin/pkg")};
@@ -41,8 +55,93 @@ const next=()=>queue.tasks.find(t=>!deferredIds.has(t.id)&&!state.completed.incl
 const digest=v=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
 const envFingerprint=()=>digest([root,process.platform,process.arch,process.version,Object.entries(process.env).sort(([a],[b])=>a.localeCompare(b))]);
 const rulesFile=local("loop/rules.json"),ruleDoc=validateRules(read(rulesFile));
-const reflectionFile=path.join(dir,"reflection.json"),rulesBaseline=path.join(dir,"rules-baseline.json");
+const reflectionFile=path.join(dir,"reflection.json"),rulesBaseline=path.join(dir,"rules-baseline.json"),profilesFile=path.join(dir,"e2e-profiles.json");
 let reflection=fs.existsSync(reflectionFile)?read(reflectionFile):{version:1};
+let e2eProfiles=fs.existsSync(profilesFile)?read(profilesFile):{version:1,suites:{}};
+
+const pass=r=>r.reason==="passed"&&r.code===0;
+const runGateCache=new Map();
+const receiptsFile=path.join(dir,"gate-receipts.json");
+let receipts=fs.existsSync(receiptsFile)?read(receiptsFile):{version:1,entries:{}};
+if(receipts.version!==1||!receipts.entries||typeof receipts.entries!=="object")throw Error("Invalid gate receipt store");
+const environmentHash=envFingerprint();
+function gateContent(){
+ const h=createHash("sha256");
+ function walk(p){if(!fs.existsSync(p)){h.update("missing:"+p);return}
+  for(const n of fs.readdirSync(p).sort()){const x=path.join(p,n),s=fs.lstatSync(x);if(s.isSymbolicLink())throw Error("Unexpected symlink in package: "+x);if(s.isDirectory())walk(x);else if(s.isFile()){h.update(JSON.stringify([path.relative(root,x),s.size,hash(x)]))}else throw Error("Unexpected package file: "+x)}
+ }
+ // pkg may resolve sibling dependencies and released snapshots. Fingerprint the complete local package tree conservatively.
+ walk(local("packages"));const pinned=local("platform.lock");if(fs.existsSync(pinned))h.update(hash(pinned));return h.digest("hex")
+}
+function cacheReceipt(slot,key,r){receipts.entries[slot]={key,log:r.log,logHash:hash(path.join(dir,r.log)),at:new Date().toISOString()};save(receiptsFile,receipts)}
+function receiptValid(r,key){return !!(r&&r.key===key&&typeof r.log==="string"&&path.basename(r.log)===r.log&&fs.existsSync(path.join(dir,r.log))&&r.logHash===hash(path.join(dir,r.log)))}
+function verifiedReceipt(slot,key){const r=receipts.entries[slot];if(!receiptValid(r,key))return null;return {code:0,reason:"passed",log:r.log,tail:"Exact successful receipt reused",cached:true}}
+
+function suiteHasInflightCursor(s){
+ const p=local(s.script);if(!fs.existsSync(p))return false;
+ return /\.inflight\/chg-\d+-/.test(fs.readFileSync(p,"utf8"));
+}
+function e2eReceiptSlot(s){return "e2e:"+s.id}
+function e2eReceiptKey(s,contentHash=gateContent(),pkgHash=fs.existsSync(pkg)?hash(pkg):"missing"){
+ const sp=local(s.script);
+ return digest(["e2e-v1",s.id,s.packages,fs.existsSync(sp)?hash(sp):"missing",contentHash,pkgHash,environmentHash]);
+}
+function selectConfiguredSuites(pkgFilter,suiteOpt){
+ const configured=cfg.e2eSuites??[];
+ if(suiteOpt==="none")return [];
+ if(suiteOpt==="all")return configured;
+ if(suiteOpt==="affected")return configured.filter(s=>!pkgFilter.length||pkgFilter.some(p=>s.packages.includes(p)));
+ const wanted=new Set(suiteOpt.split(",").map(x=>x.trim()).filter(Boolean));
+ return configured.filter(s=>wanted.has(s.id));
+}
+function harvestE2ELogs(){
+ const known=new Map((cfg.e2eSuites??[]).map(s=>[s.id,s]));
+ if(!fs.existsSync(dir))return 0;
+ const files=fs.readdirSync(dir).filter(f=>/^\d+-[a-f0-9]+-wave-e2e-(?:rebased-)?[a-zA-Z0-9._-]+\.log$/.test(f)).sort();
+ let harvested=0;
+ for(const f of files){
+   const m=/^(\d+)-[a-f0-9]+-wave-e2e-(rebased-)?([a-zA-Z0-9._-]+)\.log$/.exec(f);
+   if(!m||!known.has(m[3]))continue;
+   const suiteId=m[3],s=known.get(suiteId),full=path.join(dir,f),txt=fs.readFileSync(full,"utf8");
+   const metrics=extractSuiteLogMetrics(txt);
+   if(metrics.stepsPassed===null)continue;
+   const elapsedMs=Math.round(fs.statSync(full).mtimeMs-Number(m[1]));
+   const maxReasonableMs=(Number(s.estimatedSeconds||180)*1000)*2.2;
+   if(elapsedMs<=0||elapsedMs>maxReasonableMs)continue;
+   recordSuiteSample(e2eProfiles,suiteId,{elapsedMs,rebased:Boolean(m[2]),logText:txt,at:new Date(fs.statSync(full).mtimeMs).toISOString()});
+   harvested++;
+ }
+ if(harvested>0)save(profilesFile,e2eProfiles);
+ return harvested;
+}
+function buildSuitePlanEntries(suites,{rebaseline=false,useCache=true,ignoreEmpirical=false}={}){
+ const needCache=useCache&&suites.length>0;
+ const contentHash=needCache?gateContent():null;
+ const pkgHash=needCache&&fs.existsSync(pkg)?hash(pkg):"missing";
+ return suites.map(s=>{
+   const prof=ignoreEmpirical?null:(e2eProfiles.suites?.[s.id]??null);
+   const hasInflightCursor=suiteHasInflightCursor(s);
+   const est=estimateSuiteMs(s,prof,{rebaseline,hasInflightCursor});
+   const hit=needCache?verifiedReceipt(e2eReceiptSlot(s),e2eReceiptKey(s,contentHash,pkgHash)):null;
+   return {
+     id:s.id,
+     script:s.script,
+     packages:s.packages,
+     packagesCount:s.packages.length,
+     steps:prof?.stepsPassed??s.steps??null,
+     resources:prof?.resourcesInstalled??s.resources??null,
+     hasInflightCursor,
+     source:est.source,
+     baseMs:est.baseMs,
+     effectiveMs:hit?0:est.effectiveMs,
+     unfilteredEffectiveMs:est.effectiveMs,
+     cached:Boolean(hit),
+     runs:prof?.runs??0,
+     slowestPackages:prof?.slowestPackages??[]
+   };
+ });
+}
+
 if(mode==="backlog"){
  const byPackage=[],operationalItems=[],settingsItems=[];
  for(const n of navigationContracts){
@@ -56,6 +155,47 @@ if(mode==="backlog"){
   byPackage.push({package:n.package,live:pages.length-pend.length,total:pages.length,pending:pend.length,operational:op,settings:st});
  }
  console.log(JSON.stringify({project:id,totalPending:operationalItems.length+settingsItems.length,operationalCount:operationalItems.length,settingsCount:settingsItems.length,byPackage,operationalItems,settingsItems},null,2));
+ process.exit(0);
+}
+if(mode==="profile"){
+ const harvestedLogs=args.includes("--harvest-logs")?harvestE2ELogs():0;
+ const pkgFilter=opt("--packages","")?opt("--packages","").split(",").map(s=>s.trim()).filter(Boolean):[];
+ for(const p of pkgFilter)if(!safeId(p))throw Error("Invalid package in --packages: "+p);
+ const suiteOpt=opt("--suites",pkgFilter.length?"affected":"all");
+ const budgetMs=parseWaveBudgetMs()??((cfg.budgets?.waveSeconds??450)*1000);
+ const batchSpec=parseBatchSpec();
+ const rebaseline=args.includes("--rebaseline-inflight");
+ const useCache=!args.includes("--no-e2e-cache");
+ const selected=selectConfiguredSuites(pkgFilter,suiteOpt);
+ const entries=buildSuitePlanEntries(selected,{rebaseline,useCache});
+ const statelessSeed=buildSuitePlanEntries(selected,{rebaseline,useCache:false,ignoreEmpirical:true});
+ const pendingBatches=batchSpec?planE2EShards(statelessSeed.map(e=>({...e,effectiveMs:e.unfilteredEffectiveMs})),batchSpec.count):planE2EBatches(entries,budgetMs);
+ const statelessBatches=planE2EBatches(entries.map(e=>({...e,effectiveMs:e.unfilteredEffectiveMs})),budgetMs);
+ console.log(JSON.stringify({
+   project:id,
+   waveBudgetSeconds:Math.round(budgetMs/1000),
+   rebaselineInflight:rebaseline,
+   harvestedLogs,
+   totalSteadySeconds:Math.round(entries.reduce((s,e)=>s+e.baseMs,0)/1000),
+   pendingEstimatedSeconds:Math.round(entries.reduce((s,e)=>s+e.effectiveMs,0)/1000),
+   cachedCount:entries.filter(e=>e.cached).length,
+   suites:entries.map(e=>({
+     id:e.id,
+     script:e.script,
+     packagesCount:e.packagesCount,
+     steps:e.steps,
+     resources:e.resources,
+     hasInflightCursor:e.hasInflightCursor,
+     source:e.source,
+     steadySeconds:Math.round(e.baseMs/1000),
+     effectiveSeconds:Math.round(e.unfilteredEffectiveMs/1000),
+     cached:e.cached,
+     runs:e.runs,
+     slowestPackages:e.slowestPackages
+   })),
+   pendingBatches:pendingBatches.map(b=>({...b,e2eSeconds:Math.round(b.e2eMs/1000),estimatedTotalSeconds:Math.round(b.estimatedTotalMs/1000)})),
+   statelessBatches:statelessBatches.map(b=>({...b,e2eSeconds:Math.round(b.e2eMs/1000),estimatedTotalSeconds:Math.round(b.estimatedTotalMs/1000)})),
+ },null,2));
  process.exit(0);
 }
 if(mode==="reflect"){console.log(JSON.stringify(reflection,null,2));process.exit(0)}
@@ -75,13 +215,15 @@ if(mode==="recover"){
  }}finally{fs.closeSync(fd);fs.unlinkSync(recovery)}
  process.exit(0)
 }
-if(!["run","verify","freeze","wave"].includes(mode))throw Error("Usage: package-loop.mjs run|status|stop|verify|freeze|reflect|backlog|wave --project <id>");
+if(!["run","verify","freeze","wave"].includes(mode))throw Error("Usage: package-loop.mjs run|status|stop|verify|freeze|reflect|backlog|profile|wave --project <id>");
 let fd;try{fd=fs.openSync(lock,"wx",0o600)}catch(e){throw Error("Repository loop locked; inspect PID before recovery: "+lock+" ("+e.code+")")}
 const token=randomUUID(),owner={pid:process.pid,project:id,token,started:new Date().toISOString()};fs.writeFileSync(fd,JSON.stringify(owner));fs.closeSync(fd);
 function trackChild(pid){if(lockInfo()?.token!==token)throw Error("Lost repository lock");owner.childPid=pid??null;save(lock,owner)}
-// State must be read under the repository lock.
+// State, receipts, and empirical profiles must be read under the repository lock.
 if(fs.existsSync(stateFile))state=read(stateFile);
 if(fs.existsSync(reflectionFile))reflection=read(reflectionFile);
+if(fs.existsSync(receiptsFile))receipts=read(receiptsFile);
+if(fs.existsSync(profilesFile))e2eProfiles=read(profilesFile);
 let child=null,stopping=false,returnFromRun=false;
 function kill(signal){if(child?.pid){try{if(process.platform==="win32")child.kill(signal);else process.kill(-child.pid,signal)}catch(e){if(e.code!=="ESRCH")throw e}}}
 function onStop(){stopping=true;kill("SIGTERM")}
@@ -124,25 +266,8 @@ function command(bin,argv,label,limit,stdin=""){
     child.once("close",(code,signal)=>{why=why||stopReason();finish(code,signal)});
   });
 }
-const pass=r=>r.reason==="passed"&&r.code===0;
-const runGateCache=new Map();
-const receiptsFile=path.join(dir,"gate-receipts.json");
-let receipts=fs.existsSync(receiptsFile)?read(receiptsFile):{version:1,entries:{}};
-if(receipts.version!==1||!receipts.entries||typeof receipts.entries!=="object")throw Error("Invalid gate receipt store");
-const environmentHash=envFingerprint();
-function gateContent(task){
- const h=createHash("sha256");
- function walk(p){if(!fs.existsSync(p)){h.update("missing:"+p);return}
-  for(const n of fs.readdirSync(p).sort()){const x=path.join(p,n),s=fs.lstatSync(x);if(s.isSymbolicLink())throw Error("Unexpected symlink in package: "+x);if(s.isDirectory())walk(x);else if(s.isFile()){h.update(JSON.stringify([path.relative(root,x),s.size,hash(x)]))}else throw Error("Unexpected package file: "+x)}
- }
- // pkg may resolve sibling dependencies and released snapshots. Fingerprint the complete local package tree conservatively.
- walk(local("packages"));const pinned=local("platform.lock");if(fs.existsSync(pinned))h.update(hash(pinned));return h.digest("hex")
-}
 function receiptKey(t,argv,content){return digest([taskSignatures(frozen)[t.id],argv,content,toolHash,environmentHash])}
 function receiptSlot(t,label){return t.id+":"+label}
-function cacheReceipt(slot,key,r){receipts.entries[slot]={key,log:r.log,logHash:hash(path.join(dir,r.log)),at:new Date().toISOString()};save(receiptsFile,receipts)}
-function receiptValid(r,key){return !!(r&&r.key===key&&typeof r.log==="string"&&path.basename(r.log)===r.log&&fs.existsSync(path.join(dir,r.log))&&r.logHash===hash(path.join(dir,r.log)))}
-function verifiedReceipt(slot,key){const r=receipts.entries[slot];if(!receiptValid(r,key))return null;return {code:0,reason:"passed",log:r.log,tail:"Exact successful receipt reused",cached:true}}
 function gateCommands(t){const pk=t.packages.map(p=>"packages/"+p);return [...(cfg.deliveryLayout?[["layout",process.execPath,["scripts/packages.mjs","layout",...t.packages]]]:[]),...navigationContracts.filter(n=>t.packages.includes(n.package)).map(n=>["nav-"+n.package,process.execPath,["scripts/package-navigation.mjs",n.path]]),["check",pkg,["check",...pk]],["probe",pkg,["try","-script",t.probe,...pk]]]}
 function freshAcceptance(){
  const previous=[...state.completed],verified=[];
@@ -175,10 +300,10 @@ async function gate(task){
     }
     if(!t.probe)throw Error("No independent acceptance gate: "+t.id);
     for(const [label,bin,argv] of gateCommands(t)){
-      const before=gateContent(t),key=receiptKey(t,argv,before),slot=receiptSlot(t,label);
+      const before=gateContent(),key=receiptKey(t,argv,before),slot=receiptSlot(t,label);
       const commonKey=digest([argv,before,toolHash,environmentHash,label==="probe"?t.probeRefusals??null:null]);
       const cached=runGateCache.get(commonKey)??verifiedReceipt(slot,key);let r=cached??await command(bin,argv,t.id+"-"+label,gateMs);verifyFrozen();
-      if(gateContent(t)!==before)throw Error("Package changed during verification: "+t.id);
+      if(gateContent()!==before)throw Error("Package changed during verification: "+t.id);
       if(pass(r)&&label==="probe"&&t.probeRefusals){const failures=checkProbeRefusals(fs.readFileSync(path.join(dir,r.log),"utf8"),t.probeRefusals);if(failures.length)r={...r,code:1,reason:"failed",tail:"Probe refusal mismatch: "+JSON.stringify(failures).slice(0,5000)}}
       if(pass(r)){runGateCache.set(commonKey,r);if(!verifiedReceipt(slot,key))cacheReceipt(slot,key,r)}else if(receipts.entries[slot]){delete receipts.entries[slot];save(receiptsFile,receipts)}
       if(!pass(r))return {...r,gateTask:t.id,gateKind:label};
@@ -194,6 +319,10 @@ try{
     const pkgFilter=opt("--packages","")?opt("--packages","").split(",").map(s=>s.trim()).filter(Boolean):[];
     for(const p of pkgFilter)if(!safeId(p))throw Error("Invalid package in --packages: "+p);
     const suiteOpt=opt("--suites",pkgFilter.length?"affected":"all");
+    const waveBudgetMs=parseWaveBudgetMs();
+    const batchSpec=parseBatchSpec();
+    const rebaseline=args.includes("--rebaseline-inflight");
+    const useE2ECache=!args.includes("--no-e2e-cache");
     const {lintPackage}=await import("./package-scaffold.mjs");
     await runStage("lint",async()=>{
       const dirs=pkgFilter.length?pkgFilter.map(p=>local("packages/"+p)):fs.readdirSync(local("packages")).map(n=>path.join(local("packages"),n)).filter(p=>fs.statSync(p).isDirectory()&&fs.existsSync(path.join(p,"package.yaml")));
@@ -217,21 +346,56 @@ try{
         return {reproducibleChecked:pkgFilter.length};
       });
     }
-    const configuredSuites=cfg.e2eSuites??[];
-    const selectedSuites=suiteOpt==="none"?[]:suiteOpt==="all"?configuredSuites:suiteOpt==="affected"?configuredSuites.filter(s=>!pkgFilter.length||pkgFilter.some(p=>s.packages.includes(p))):configuredSuites.filter(s=>suiteOpt.split(",").includes(s.id));
-    if(selectedSuites.length){
+    const baseSelected=selectConfiguredSuites(pkgFilter,suiteOpt);
+    let targetSuites=baseSelected,shardMeta=null;
+    if(batchSpec&&baseSelected.length){
+      const statelessEntries=buildSuitePlanEntries(baseSelected,{rebaseline,useCache:false,ignoreEmpirical:true});
+      const shards=planE2EShards(statelessEntries.map(e=>({...e,effectiveMs:e.unfilteredEffectiveMs})),batchSpec.count);
+      const chosenShard=shards[batchSpec.index-1];
+      const byId=new Map(baseSelected.map(s=>[s.id,s]));
+      targetSuites=chosenShard.suites.map(sid=>byId.get(sid)).filter(Boolean);
+      shardMeta={batch:chosenShard.label,suites:chosenShard.suites,estimatedSeconds:Math.round(chosenShard.estimatedTotalMs/1000)};
+    }
+    let deferredSuites=[],unverifiedSiblingSuites=[];
+    if(targetSuites.length){
       await runStage("e2e",async()=>{
-        const passedSuites=[];
-        for(const s of selectedSuites){
+        const contentHash=gateContent(),pkgHash=fs.existsSync(pkg)?hash(pkg):"missing";
+        const planMap=new Map(buildSuitePlanEntries(targetSuites,{rebaseline,useCache:useE2ECache}).map(e=>[e.id,e]));
+        let orderedSuites=targetSuites,firstBatchIds=null;
+        if(waveBudgetMs!==null){
+          const uncached=targetSuites.filter(s=>!planMap.get(s.id)?.cached);
+          const plannedBatches=planE2EBatches(uncached.map(s=>planMap.get(s.id)),waveBudgetMs,{staticOverheadMs:Math.min(waveBudgetMs-1000,Math.max(1000,Date.now()-startedAt))});
+          firstBatchIds=new Set(plannedBatches[0]?.suites??[]);
+          const plannedOrder=plannedBatches.flatMap(b=>b.suites);
+          const byId=new Map(targetSuites.map(s=>[s.id,s]));
+          orderedSuites=[...targetSuites.filter(s=>planMap.get(s.id)?.cached),...plannedOrder.map(sid=>byId.get(sid)).filter(Boolean)];
+        }
+        const passedSuites=[],cachedSuites=[],timings=[];
+        let executedLive=0;
+        const freezeReserveMs=args.includes("--freeze")?4000:500;
+        for(const s of orderedSuites){
+          const slot=e2eReceiptSlot(s),initKey=e2eReceiptKey(s,contentHash,pkgHash);
+          const hit=useE2ECache?verifiedReceipt(slot,initKey):null;
+          if(hit){
+            passedSuites.push(s.id);cachedSuites.push(s.id);
+            timings.push({id:s.id,status:"cached",elapsedMs:0,rebased:false,log:hit.log});
+            continue;
+          }
+          const estMs=planMap.get(s.id)?.effectiveMs??120000;
+          if(waveBudgetMs!==null&&executedLive>0&&(!firstBatchIds?.has(s.id)||(Date.now()-startedAt+estMs+freezeReserveMs)>waveBudgetMs)){
+            deferredSuites.push(s.id);
+            continue;
+          }
           const scriptAbs=local(s.script),pkArgs=s.packages.map(p=>"packages/"+p);
+          const tSuite0=Date.now();
           let r=await command(pkg,["try","-script",s.script,...pkArgs],"wave-e2e-"+s.id,gateMs);
-          if(!pass(r)&&args.includes("--rebaseline-inflight")){
+          let rebased=false,cleanElapsedMs=Date.now()-tSuite0;
+          if(!pass(r)&&rebaseline){
             const fullLog=fs.readFileSync(path.join(dir,r.log),"utf8");
             const m=/step (\d+): read ([a-z0-9_.]+\.inflight)\/(chg-\d+)-([^:\s]+):/.exec(fullLog);
             if(m){
               const oldToken=m[3]+"-"+m[4],suffix="-"+m[4];
               const creates=[...fullLog.slice(0,m.index).matchAll(/"change":"(chg-\d+)"/g)].map(x=>x[1]);
-              // Find the post step change immediately preceding any async reply
               const postMatch=[...fullLog.slice(0,m.index).matchAll(/\n\d+\. [a-z0-9_.]+\.post [^\n]+\n([\s\S]*?)(?=\n\d+\. |$)/g)].at(-1);
               let candidate=null;
               if(postMatch){
@@ -243,17 +407,31 @@ try{
               if(!candidate&&creates.length)candidate=creates.at(-1);
               if(candidate&&candidate+suffix!==oldToken){
                 fs.writeFileSync(scriptAbs,fs.readFileSync(scriptAbs,"utf8").replaceAll(oldToken,candidate+suffix));
+                const tClean0=Date.now();
                 r=await command(pkg,["try","-script",s.script,...pkArgs],"wave-e2e-rebased-"+s.id,gateMs);
+                rebased=true;cleanElapsedMs=Date.now()-tClean0;
               }
             }
           }
+          const totalSuiteMs=Date.now()-tSuite0;
           if(!pass(r))throw Error("E2E suite "+s.id+" failed ("+r.log+"): "+r.tail.slice(-800));
-          passedSuites.push(s.id);
+          const afterContent=gateContent();
+          if(afterContent!==contentHash)throw Error("Packages changed during E2E suite: "+s.id);
+          cacheReceipt(slot,e2eReceiptKey(s,afterContent,pkgHash),r);
+          recordSuiteSample(e2eProfiles,s.id,{elapsedMs:cleanElapsedMs,rebased,rebaseTotalMs:rebased?totalSuiteMs:null,logText:fs.readFileSync(path.join(dir,r.log),"utf8")});
+          save(profilesFile,e2eProfiles);
+          executedLive++;passedSuites.push(s.id);
+          timings.push({id:s.id,status:"passed",elapsedMs:totalSuiteMs,rebased,log:r.log});
         }
-        return {suites:passedSuites};
+        return {suites:passedSuites,cachedSuites,deferredSuites,timings};
       });
     }
-    if(args.includes("--freeze")){
+    if(batchSpec&&baseSelected.length){
+      const postContent=gateContent(),postPkg=fs.existsSync(pkg)?hash(pkg):"missing";
+      unverifiedSiblingSuites=baseSelected.filter(s=>!verifiedReceipt(e2eReceiptSlot(s),e2eReceiptKey(s,postContent,postPkg))).map(s=>s.id);
+    }
+    const freezeDeferred=args.includes("--freeze")&&(deferredSuites.length>0||unverifiedSiblingSuites.length>0);
+    if(args.includes("--freeze")&&!freezeDeferred){
       await runStage("freeze",async()=>{
         validateSourceScope(root,cfg);
         if((cfg.fieldAudits??[]).length){const {run}=await import("./package-field-audit.mjs");for(const file of cfg.fieldAudits)run(local(file))}
@@ -264,7 +442,16 @@ try{
         return {frozenInputs:Object.keys(fresh).length};
       });
     }
-    console.log(JSON.stringify({project:id,mode:"wave",status:"passed",totalElapsedMs:Date.now()-startedAt,stages},null,2));
+    const waveStatus=deferredSuites.length>0?"partial":"passed";
+    console.log(JSON.stringify({
+      project:id,
+      mode:"wave",
+      status:waveStatus,
+      ...(shardMeta?{shard:shardMeta}:{}),
+      ...(freezeDeferred?{freezeDeferred:true,remainingSuites:deferredSuites.length?deferredSuites:unverifiedSiblingSuites}:{}),
+      totalElapsedMs:Date.now()-startedAt,
+      stages
+    },null,2));
   }else if(mode==="freeze"){
     validateSourceScope(root,cfg);
     if((cfg.fieldAudits??[]).length){const {run}=await import("./package-field-audit.mjs");for(const file of cfg.fieldAudits)run(local(file))}

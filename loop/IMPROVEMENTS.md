@@ -69,3 +69,8 @@ PL-017：源侧栏与真实制品逐项导航验收，保留来源顺序、组�
 - **问题**：多包高频冲刺中暴露出五处手工摩擦：(1) 未传 `PACKAGE_LOOP_PKG` 时误调 `~/bin/pkg` 旧版编译器；(2) 手改存量对象易踩 `round(0, N)` 静默返回 `null`、多参 `coalesce`、`coalesce(choice, 'str')` 类型冲突及 `ledger` `balances` 非必填键；(3) 缺失 `zh-CN` 词条靠人工解析报错提取；(4) 5 套跨包联调剧本靠手拼依赖顺序且新增资源后需手动查日志校准 `chg-XXXX` 在途凭证号；(5) 缺少按“纯业务深水区 vs 策略设置”拆解契约待定项的实时盘点命令。
 - **修正**：在 `package-navigation.mjs`、`package-scaffold.mjs` 与 `package-loop.mjs` 内置 `platform.lock` 工具链自动解析；在 `package-scaffold.mjs` 补齐第 11~13 条防呆铁律并新增 `lint` 与 `missing-locales` 子命令；在 `loop/projects/erpnext.json` 固化 5 套 `e2eSuites` 拓扑并在 `package-loop.mjs` 新增 `backlog` 与 `wave`（含 `--rebaseline-inflight`、`--sync-catalog`、`--freeze`）。
 - **验证**：全仓 24 包 `scaffold lint` 零告警通过，`backlog` 精准识别 17 项业务深水区与 30 项配置项，新增单测与全仓 52 项脚本单测全部通过。
+
+### PL-027 — 跨包 E2E 联调耗时画像、内容寻址回执复用与耗时预算自动分批
+- **问题**：随着全域业务包扩展至 257~315 个资源，6 套跨包端到端联调（`threshold-1-5` 305s、`mrp-4-8` 145s、`cashflow-bank` 115s、`pos-shopfloor` 110s、`sales-4-6` 105s、`gl-4-7` 稳态 100s / 重定基线 180s）单次串行总耗时达 880s~960s，超出终端执行器单任务 600s 墙钟上限；一旦中途超时被杀，前期已通过套件无持久化回执，重跑既浪费算力又需手工按套件名切分命令。
+- **修正**：(1) 在 `loop/projects/erpnext.json` 固化 6 套 `e2eSuites` 步数、资源规模与基准耗时（同步上调 `gateSeconds: 420`、`waveSeconds: 450`）；(2) 在 `package-loop-reflect.mjs` 实现 `pkg try` 安装耗时解析、EMA 指数滑动校准（`e2e-profiles.json`）及 FFD+LPT 双阶段装箱算法（`planE2EBatches` / `planE2EShards`）；(3) 在 `package-loop.mjs` 新增 `profile` 画像命令（含 `--harvest-logs`），并为 `wave` 接入内容寻址回执复用（`e2e:<id>`，绑定全包树、联调脚本与编译器哈希）、`--wave-budget-seconds <sec|auto>` 有界分批续跑（未完批自动暂缓 `freeze`）及 `--batch <k>/<n>` 无状态均匀分片。
+- **验证**：实测 450s 预算下 6 套联调自动均衡拆分为 3 批（单批 307s~380s），专项单测覆盖 EMA 采样、FFD+LPT 分批、跨轮 `e2e:*` 回执命中/包变更失效与暂缓冻结，全仓脚本单测全部通过。

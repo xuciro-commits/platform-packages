@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import {spawnSync,execFileSync} from "node:child_process";
 import {loadQuality,validateSourceScope,checkProbeRefusals,validateProbeRefusals} from "./package-loop-quality.mjs";
-import {LIMITS,validateRules,observe,brief} from "./package-loop-reflect.mjs";
+import {LIMITS,validateRules,observe,brief,parseGoDurationMs,extractSuiteLogMetrics,recordSuiteSample,estimateSuiteMs,planE2EBatches,planE2EShards} from "./package-loop-reflect.mjs";
 import {fileURLToPath} from "node:url";
 import {test} from "node:test";
 const runner=fileURLToPath(new URL("./package-loop.mjs",import.meta.url));
@@ -15,6 +15,7 @@ function fixture(){
  write("scripts/package-loop.mjs",fs.readFileSync(runner));
  write("scripts/package-loop-quality.mjs",fs.readFileSync(new URL("./package-loop-quality.mjs",import.meta.url)));
  write("scripts/package-loop-reflect.mjs",fs.readFileSync(new URL("./package-loop-reflect.mjs",import.meta.url)));
+ write("scripts/package-scaffold.mjs",fs.readFileSync(new URL("./package-scaffold.mjs",import.meta.url)));
  write("loop/rules.json",JSON.stringify({version:1,rules:[{id:"scope",text:"Preserve the gate."}]}));
  const cfg={version:1,id:"demo",queue:"docs/queue.json",protocol:"docs/protocol.md",plan:"docs/plan.md",checkpoint:"docs/checkpoint.json",evidenceDir:"docs",budgets:{maxTurns:3,maxAttempts:2,maxStalls:2}};
  json("loop/projects/demo.json",cfg);
@@ -190,4 +191,113 @@ test("backlog classifies operational vs settings pending entries",()=>{const x=f
  assert.equal(res.operationalCount,1);
  assert.equal(res.settingsCount,1);
  assert.equal(res.operationalItems[0].reference,"POS Invoice");
+}finally{x.close()}});
+
+test("E2E telemetry parser, EMA smoothing, and FFD+LPT budget batch planner",()=>{
+ assert.equal(parseGoDurationMs("968ms"),968);
+ assert.equal(parseGoDurationMs("25.257s"),25257);
+ assert.equal(parseGoDurationMs("1m24.358s"),84358);
+ assert.equal(parseGoDurationMs("invalid"),null);
+ const sampleLog="installed sales@0.3.1 (52 resources) in 14.5s\ninstalled accounting@0.3.1 (73 resources) in 1m24.358s\nerp-gl-4-7.try.yaml: 64 steps passed\n";
+ const metrics=extractSuiteLogMetrics(sampleLog);
+ assert.equal(metrics.stepsPassed,64);
+ assert.equal(metrics.packagesInstalled,2);
+ assert.equal(metrics.resourcesInstalled,125);
+ assert.equal(metrics.slowestPackages[0].pkg,"accounting@0.3.1");
+
+ const store={};
+ recordSuiteSample(store,"gl-4-7",{elapsedMs:100000,logText:sampleLog});
+ recordSuiteSample(store,"gl-4-7",{elapsedMs:90000,rebased:true,rebaseTotalMs:178000,logText:sampleLog});
+ assert.equal(store.suites["gl-4-7"].runs,2);
+ assert.equal(store.suites["gl-4-7"].emaElapsedMs,97000);
+ assert.equal(store.suites["gl-4-7"].lastRebaseTotalMs,178000);
+ assert.equal(estimateSuiteMs({estimatedSeconds:100},store.suites["gl-4-7"],{rebaseline:true,hasInflightCursor:true}).effectiveMs,178000);
+
+ const erpSuites=[
+  {id:"threshold-1-5",effectiveMs:305000},
+  {id:"sales-4-6",effectiveMs:105000},
+  {id:"gl-4-7",effectiveMs:180000},
+  {id:"mrp-4-8",effectiveMs:145000},
+  {id:"cashflow-bank",effectiveMs:115000},
+  {id:"pos-shopfloor",effectiveMs:110000}
+ ];
+ const batches=planE2EBatches(erpSuites,450000,{staticOverheadMs:15000});
+ assert.equal(batches.length,3);
+ assert.deepEqual(batches.flatMap(b=>b.suites).sort(),erpSuites.map(s=>s.id).sort());
+ assert.ok(batches.every(b=>b.estimatedTotalMs<=450000));
+ const shards=planE2EShards(erpSuites,2);
+ assert.equal(shards.length,2);
+ assert.deepEqual(shards.flatMap(s=>s.suites).sort(),erpSuites.map(s=>s.id).sort());
+});
+
+test("wave budget batching defers freeze on partial runs, reuses content-addressed E2E receipts, and invalidates on package edit",()=>{const x=fixture();try{
+ x.write("packages/demo/package.yaml",'id: "demo"\nversion: "0.1.0"\n');
+ x.write("tests/s1.try.yaml","steps: []\n");
+ x.write("tests/s2.try.yaml","steps:\n  - read: accounting.journal.inflight/chg-10-gl.post-1\n");
+ const cfg=JSON.parse(fs.readFileSync(path.join(x.root,"loop/projects/demo.json"),"utf8"));
+ cfg.budgets.waveSeconds=20;
+ cfg.e2eSuites=[
+  {id:"s1",script:"tests/s1.try.yaml",estimatedSeconds:15,steps:10,packages:["demo"]},
+  {id:"s2",script:"tests/s2.try.yaml",estimatedSeconds:15,rebaselineSeconds:25,steps:12,packages:["demo"]}
+ ];
+ x.write("loop/projects/demo.json",JSON.stringify(cfg));
+ x.write("fake-pkg","#!"+process.execPath+"\n"+'const fs=require("fs");const a=process.argv.slice(2);if(a[0]==="try"){const c=fs.existsSync("runs.count")?Number(fs.readFileSync("runs.count","utf8")):0;fs.writeFileSync("runs.count",String(c+1));console.log("installed demo@0.1.0 (5 resources) in 120ms");console.log(a[2]+": 10 steps passed");}\n',0o700);
+
+ const profBefore=JSON.parse(x.run("profile",["--rebaseline-inflight"]).stdout);
+ assert.equal(profBefore.suites.find(s=>s.id==="s2").hasInflightCursor,true);
+ assert.equal(profBefore.suites.find(s=>s.id==="s2").effectiveSeconds,25);
+ assert.equal(profBefore.pendingBatches.length,2);
+
+ // Pass 1 under 20s budget: executes 1 suite, defers the other, and defers freeze
+ const w1=x.run("wave",["--wave-budget-seconds","20","--freeze"]);
+ assert.equal(w1.status,0,w1.stderr);
+ const r1=JSON.parse(w1.stdout);
+ assert.equal(r1.status,"partial");
+ assert.equal(r1.freezeDeferred,true);
+ assert.equal(r1.remainingSuites.length,1);
+ assert.equal(fs.existsSync(path.join(x.root,"runtime/demo/gates.json")),false);
+ assert.equal(Number(fs.readFileSync(path.join(x.root,"runs.count"),"utf8")),1);
+
+ // Pass 2 with identical command: reuses cached receipt for first suite, runs remaining suite, and freezes!
+ const w2=x.run("wave",["--wave-budget-seconds","20","--freeze"]);
+ assert.equal(w2.status,0,w2.stderr);
+ const r2=JSON.parse(w2.stdout);
+ assert.equal(r2.status,"passed");
+ assert.equal(fs.existsSync(path.join(x.root,"runtime/demo/gates.json")),true);
+ assert.equal(Number(fs.readFileSync(path.join(x.root,"runs.count"),"utf8")),2);
+ const e2eStage2=r2.stages.find(s=>s.stage==="e2e");
+ assert.equal(e2eStage2.cachedSuites.length,1);
+
+ // Pass 3 with zero changes: both suites hit cache (runs.count stays 2!)
+ const w3=x.run("wave",["--wave-budget-seconds","20","--freeze"]);
+ assert.equal(w3.status,0,w3.stderr);
+ assert.equal(Number(fs.readFileSync(path.join(x.root,"runs.count"),"utf8")),2);
+
+ // Modifying package content invalidates E2E receipts immediately
+ x.write("packages/demo/model.yaml","updated-schema");
+ const profAfterEdit=JSON.parse(x.run("profile").stdout);
+ assert.equal(profAfterEdit.cachedCount,0);
+}finally{x.close()}});
+
+test("wave stateless --batch k/n runs balanced shards and defers freeze until all shards pass",()=>{const x=fixture();try{
+ x.write("packages/demo/package.yaml",'id: "demo"\nversion: "0.1.0"\n');
+ x.write("tests/s1.try.yaml","steps: []\n");
+ x.write("tests/s2.try.yaml","steps: []\n");
+ const cfg=JSON.parse(fs.readFileSync(path.join(x.root,"loop/projects/demo.json"),"utf8"));
+ cfg.e2eSuites=[
+  {id:"s1",script:"tests/s1.try.yaml",estimatedSeconds:100,packages:["demo"]},
+  {id:"s2",script:"tests/s2.try.yaml",estimatedSeconds:90,packages:["demo"]}
+ ];
+ x.write("loop/projects/demo.json",JSON.stringify(cfg));
+ x.write("fake-pkg","#!"+process.execPath+"\n"+'console.log("installed demo@0.1.0 (3 resources) in 50ms\\nsuite.try.yaml: 5 steps passed");\n',0o700);
+
+ const b1=JSON.parse(x.run("wave",["--batch","1/2","--freeze"]).stdout);
+ assert.equal(b1.shard.batch,"1/2");
+ assert.equal(b1.freezeDeferred,true);
+ assert.equal(fs.existsSync(path.join(x.root,"runtime/demo/gates.json")),false);
+
+ const b2=JSON.parse(x.run("wave",["--batch","2/2","--freeze"]).stdout);
+ assert.equal(b2.shard.batch,"2/2");
+ assert.equal(b2.freezeDeferred,undefined);
+ assert.equal(fs.existsSync(path.join(x.root,"runtime/demo/gates.json")),true);
 }finally{x.close()}});
