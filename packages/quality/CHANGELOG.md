@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Add preventive maintenance schedules (`quality.maintenance_schedule`) and technician maintenance visits (`quality.maintenance_visit`), and switch `quality-navigation-contract.json` to `implemented-only` navigation without placeholder pages.
+
 ## 0.1.1
 
 - Add versioned inspection templates, numeric and visual criteria, sample readings and supervisor decisions.

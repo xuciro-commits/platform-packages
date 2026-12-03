@@ -20,7 +20,7 @@ transaction:
               journal: $subject
               account: row.account
               party: "if(coalesce(row.party, '') != '', row.party, if(coalesce(party, '') != '', party, 'NONE'))"
-              costcenter: row.costcenter
+              costcenter: "coalesce(row.costcenter, coalesce(costcenter, 'CC-DEFAULT'))"
               cashflowsection: "if(coalesce(row.cashflowsection, '') = '', 'none', row.cashflowsection)"
               debit: "coalesce(row.debit, 0)"
               credit: "coalesce(row.credit, 0)"
@@ -28,9 +28,24 @@ transaction:
               on: on
               sourcetype: "'accounting.journal'"
               sourceid: id
+          - name: sleline
+            target: accounting.subledger_entry
+            set:
+              title: title
+              book: book
+              journal: $subject
+              account: row.account
+              party: "if(coalesce(row.party, '') != '', row.party, if(coalesce(party, '') != '', party, 'NONE'))"
+              costcenter: "coalesce(row.costcenter, coalesce(costcenter, 'CC-DEFAULT'))"
+              cashflowsection: "if(coalesce(row.cashflowsection, '') = '', 'none', row.cashflowsection)"
+              debit: "coalesce(row.debit, 0)"
+              credit: "coalesce(row.credit, 0)"
+              net: "round(coalesce(row.debit, 0) - coalesce(row.credit, 0), 2)"
+              on: on
           - name: linkline
             target: $item
             set:
               postedline: step.glline
+              subledgerline: step.sleline
     - target: $subject
       set: {state: "'posted'"}

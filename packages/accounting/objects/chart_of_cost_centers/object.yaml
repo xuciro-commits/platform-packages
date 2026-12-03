@@ -118,7 +118,7 @@
   },
   "sets": {
     "costcenterbalances": {
-      "object": "accounting.journalline.costcenterbalance",
+      "object": "accounting.subledger_entry.costcenterbalance",
       "limit": 100
     }
   }

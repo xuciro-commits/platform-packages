@@ -15,16 +15,34 @@ transaction:
       target: $subject.debitline
       set:
         on: "coalesce(input.on, today())"
+    - name: revdrsle
+      when: "coalesce(debitsubline.title, '') != ''"
+      kind: reverse
+      target: $subject.debitsubline
+      set:
+        on: "coalesce(input.on, today())"
     - name: revcr
       when: "coalesce(creditline.title, '') != ''"
       kind: reverse
       target: $subject.creditline
       set:
         on: "coalesce(input.on, today())"
+    - name: revcrsle
+      when: "coalesce(creditsubline.title, '') != ''"
+      kind: reverse
+      target: $subject.creditsubline
+      set:
+        on: "coalesce(input.on, today())"
     - name: revtx
       when: "coalesce(taxline.title, '') != ''"
       kind: reverse
       target: $subject.taxline
+      set:
+        on: "coalesce(input.on, today())"
+    - name: revtxsle
+      when: "coalesce(taxsubline.title, '') != ''"
+      kind: reverse
+      target: $subject.taxsubline
       set:
         on: "coalesce(input.on, today())"
     - name: reventries
@@ -35,6 +53,12 @@ transaction:
             when: "coalesce(row.postedline.title, '') != ''"
             kind: reverse
             target: row.postedline
+            set:
+              on: "coalesce(input.on, today())"
+          - name: revsles
+            when: "coalesce(row.subledgerline.title, '') != ''"
+            kind: reverse
+            target: row.subledgerline
             set:
               on: "coalesce(input.on, today())"
     - target: $subject

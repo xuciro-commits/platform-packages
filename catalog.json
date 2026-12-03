@@ -8,7 +8,7 @@
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
       "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.1/accounting.json",
-      "sha256": "sha256:a8215726302ad2c5fe1b969561612db89fb85583c2bf1c6ae7988958d1bc3055",
+      "sha256": "sha256:48257e7e0bf3288e71d23fd504accf54ca806e9e4bd91303ed3edafaa7f0057a",
       "listing": {
         "industries": [
           "general",
@@ -1712,7 +1712,7 @@
       "title": "Purchasing",
       "description": "Supplier qualification, sourcing, purchase orders and receipts optionally connected to stock, general ledger, and MRP.",
       "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.9/purchasing.json",
-      "sha256": "sha256:ddbddfe41f926feaaabd3a0c7a3f566917fad760f313a93d5dfcefb185382822",
+      "sha256": "sha256:1146c1a6c9e398e5f6ffee30e520d2bd596f07a177b2ac155fc875599f744fa1",
       "listing": {
         "industries": [
           "general",
@@ -1863,6 +1863,42 @@
         "zh-CN": {
           "title": "采购管理",
           "description": "供应商准入、寻源比价、采购订单与收货过账，可选接入库存、总账与物料需求计划。"
+        }
+      }
+    },
+    {
+      "id": "quality",
+      "version": "0.1.2",
+      "title": "Quality management",
+      "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/quality/v0.1.2/quality.json",
+      "sha256": "sha256:219caece12532d565bd3c9841f18b616fc85e7477114c1f33b4e8155ddae37c4",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "quality"
+        ],
+        "keywords": [
+          "erp",
+          "inspection",
+          "sampling"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "质量管理",
+          "description": "按受控模板登记物料质检，读数齐全后签发判定。"
         }
       }
     },

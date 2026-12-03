@@ -16,6 +16,7 @@ fields:
   - {name: credit, title: Credit, type: decimal, required: true, default: "0"}
   - {name: remarks, title: Remarks, type: longtext}
   - {name: postedline, title: Posted ledger fact, type: reference, ref: accounting.journalline}
+  - {name: subledgerline, title: Subledger dimension entry, type: reference, ref: accounting.subledger_entry}
 constraints:
   - {name: sided, kind: expression, fields: [debit, credit], expr: "((debit > 0 and credit = 0) or (credit > 0 and debit = 0)) and round(debit, 2) = debit and round(credit, 2) = credit", message: Enter one positive debit or credit with at most two decimal places.}
 createTransaction:
