@@ -386,10 +386,10 @@
       "sourceTarget": "Stock Settings",
       "target": "inventory.stock_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Organization inventory policy is not implemented."
+      "note": "Stock policy profile covering default valuation method, negative stock guard, over-delivery tolerance, and reservation toggle."
     }
   ],
   "additional": [
@@ -475,6 +475,10 @@
         "inventory.brand",
         "inventory.uom",
         "inventory.inventory_dimension",
+        "inventory.stock_settings",
+        "inventory.variant_settings",
+        "inventory.delivery_settings",
+        "inventory.stock_reposting_settings",
         "inventory.stockbook"
       ]
     },
@@ -517,30 +521,33 @@
       "kind": "page",
       "target": "inventory.variant_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "source": "user screenshot",
-      "browserVerified": false
+      "browserVerified": false,
+      "note": "Item variant policy controlling template field propagation and attribute rename rules."
     },
     {
       "reference": "Delivery settings",
       "kind": "page",
       "target": "inventory.delivery_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "source": "user screenshot",
-      "browserVerified": false
+      "browserVerified": false,
+      "note": "Delivery dispatch policy controlling outbound notification templates and stop delay buffers."
     },
     {
       "reference": "Stock cost reposting settings",
       "kind": "page",
       "target": "inventory.stock_reposting_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "source": "user screenshot",
-      "browserVerified": false
+      "browserVerified": false,
+      "note": "Stock valuation reposting window and item-warehouse granularity policy."
     },
     {
       "reference": "Reservations",

@@ -1,0 +1,88 @@
+{
+  "name": "common_code",
+  "namespace": "erpsettings",
+  "title": "Common code",
+  "plural": "Common codes",
+  "icon": "tag",
+  "display": "title",
+  "naming": "CMC-{n:4}",
+  "fields": [
+    {
+      "name": "codelist",
+      "title": "Code list",
+      "type": "reference",
+      "ref": "erpsettings.code_list",
+      "inverse": "codes",
+      "required": true
+    },
+    {
+      "name": "commoncode",
+      "title": "Code value",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Display label",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "description",
+      "title": "Code description",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "cmclistcode",
+      "kind": "unique",
+      "fields": [
+        "codelist",
+        "commoncode"
+      ],
+      "message": "Code value must be unique within the selected code list."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "commoncode",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "codelist",
+      "commoncode",
+      "title",
+      "state"
+    ]
+  }
+}

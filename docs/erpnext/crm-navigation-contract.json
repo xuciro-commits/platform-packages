@@ -469,10 +469,10 @@
       "sourceTarget": "CRM Settings",
       "target": "crm.erp_crm_settings",
       "group": "ERP Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "CRM policy profile covering lead deduplication, automatic contact creation, communication carry-forward, and quote validity."
     },
     {
       "reference": "SMS Settings",
@@ -481,10 +481,10 @@
       "sourceTarget": "SMS Settings",
       "target": "crm.erp_sms_settings",
       "group": "ERP Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "SMS gateway endpoint and parameter mapping profile for outbound CRM broadcasts."
     }
   ],
   "additional": [
@@ -625,6 +625,16 @@
           "title": "Sales persons",
           "body": "[Open Sales persons](/sales/sales.sales_person)"
         }
+      ],
+      "roles": [
+        "salesmanager"
+      ]
+    },
+    {
+      "title": "ERP Settings",
+      "pages": [
+        "crm.erp_crm_settings",
+        "crm.erp_sms_settings"
       ],
       "roles": [
         "salesmanager"

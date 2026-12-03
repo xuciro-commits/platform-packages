@@ -1,0 +1,106 @@
+{
+  "name": "holiday_entry",
+  "namespace": "erpsettings",
+  "title": "Holiday entry",
+  "plural": "Holiday entries",
+  "icon": "calendar",
+  "display": "description",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Holiday list",
+      "type": "reference",
+      "ref": "erpsettings.holiday_list",
+      "inverse": "holidays",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "holidaydate",
+      "title": "Holiday date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "description",
+      "title": "Holiday description",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "isweeklyoff",
+      "title": "Weekly off",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "hlddateuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "holidaydate"
+      ],
+      "message": "This date is already registered in the holiday list."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "delete": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "idx",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "holidaydate",
+      "description",
+      "isweeklyoff"
+    ]
+  }
+}

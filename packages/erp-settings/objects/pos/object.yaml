@@ -1,0 +1,96 @@
+{
+  "name": "pos",
+  "namespace": "erpsettings",
+  "title": "POS policy",
+  "plural": "POS policies",
+  "icon": "building-storefront",
+  "display": "title",
+  "naming": "POSS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "POS policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "invoicetype",
+      "title": "POS billing document mode",
+      "type": "choice",
+      "required": true,
+      "default": "posinvoice",
+      "choices": "posinvoice:POS invoice with shift closing,salesinvoice:Direct sales invoice"
+    },
+    {
+      "name": "allowdiscountchange",
+      "title": "Allow cashier discount edit",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "allowratechange",
+      "title": "Allow cashier rate edit",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "posscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "POS policy profile code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "invoicetype",
+      "allowdiscountchange",
+      "allowratechange",
+      "state"
+    ]
+  }
+}

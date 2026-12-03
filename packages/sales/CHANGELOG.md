@@ -1,3 +1,7 @@
+## 0.3.1
+
+- Add `sales.settings` policy profile governing SO/delivery prerequisites, analytics update cadence, and price override rules, completing 22/22 `selling-navigation-contract.json` entries.
+
 ## 0.3.0
 
 - Implement `pricing_rule`, `pos_profile`, `pos` register shifts, and `pos_invoice` immediate checkout emitting `stock.post/1` and `gl.post/1`.

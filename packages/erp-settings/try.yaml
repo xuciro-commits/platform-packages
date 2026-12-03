@@ -60,6 +60,256 @@
         "title": "Primary Tenant Defaults",
         "distanceunit": "km"
       }
+    },
+    {
+      "do": "erpsettings.branch.create",
+      "on": "erpsettings.branch/BRN-SH",
+      "as": "admin1",
+      "with": {
+        "code": "SH-HQ",
+        "title": "Shanghai Headquarters",
+        "city": "Shanghai",
+        "managername": "Lin Wei"
+      },
+      "expect": {
+        "state": "active",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "do": "erpsettings.branch.create",
+      "on": "erpsettings.branch/BRN-DUP",
+      "as": "admin1",
+      "with": {
+        "code": "SH-DUP",
+        "title": "Shanghai Headquarters"
+      },
+      "refused": true
+    },
+    {
+      "do": "erpsettings.holiday_list.create",
+      "on": "erpsettings.holiday_list/HLD-BAD",
+      "as": "admin1",
+      "with": {
+        "code": "CN-BAD",
+        "title": "Invalid Calendar",
+        "fromdate": "2026-12-31",
+        "todate": "2026-01-01"
+      },
+      "refused": true
+    },
+    {
+      "do": "erpsettings.holiday_list.create",
+      "on": "erpsettings.holiday_list/HLD-2026",
+      "as": "admin1",
+      "with": {
+        "code": "CN-2026",
+        "title": "China Statutory Holidays 2026",
+        "fromdate": "2026-01-01",
+        "todate": "2026-12-31",
+        "weeklyoff": "weekend"
+      },
+      "expect": {
+        "state": "active",
+        "totalholidays": 0
+      }
+    },
+    {
+      "do": "erpsettings.holiday_entry.create",
+      "on": "erpsettings.holiday_entry/HENT-1",
+      "as": "admin1",
+      "with": {
+        "parent": "HLD-2026",
+        "idx": 1,
+        "holidaydate": "2026-01-01",
+        "description": "New Year Day"
+      }
+    },
+    {
+      "do": "erpsettings.holiday_entry.create",
+      "on": "erpsettings.holiday_entry/HENT-2",
+      "as": "admin1",
+      "with": {
+        "parent": "HLD-2026",
+        "idx": 2,
+        "holidaydate": "2026-10-01",
+        "description": "National Day"
+      }
+    },
+    {
+      "do": "erpsettings.holiday_entry.create",
+      "on": "erpsettings.holiday_entry/HENT-DUP",
+      "as": "admin1",
+      "with": {
+        "parent": "HLD-2026",
+        "idx": 3,
+        "holidaydate": "2026-10-01",
+        "description": "Duplicate National Day"
+      },
+      "refused": true
+    },
+    {
+      "read": "erpsettings.holiday_list/HLD-2026",
+      "as": "reader1",
+      "expect": {
+        "totalholidays": 2
+      }
+    },
+    {
+      "do": "erpsettings.authorization_rule.create",
+      "on": "erpsettings.authorization_rule/ARU-PO",
+      "as": "admin1",
+      "with": {
+        "code": "PO-GT-50K",
+        "title": "PO Over 50k Director Approval",
+        "transactiontype": "purchaseorder",
+        "basedon": "grandtotal",
+        "thresholdvalue": 50000,
+        "approverrole": "manager"
+      },
+      "expect": {
+        "state": "active",
+        "thresholdvalue": 50000
+      }
+    },
+    {
+      "do": "erpsettings.authorization_rule.create",
+      "on": "erpsettings.authorization_rule/ARU-NEG",
+      "as": "admin1",
+      "with": {
+        "code": "PO-NEG",
+        "title": "Invalid Negative Rule",
+        "thresholdvalue": -1,
+        "approverrole": "manager"
+      },
+      "refused": true
+    },
+    {
+      "do": "erpsettings.code_list.create",
+      "on": "erpsettings.code_list/CDL-UOM",
+      "as": "admin1",
+      "with": {
+        "code": "UNECEREC20",
+        "title": "UN/CEFACT Units of Measure",
+        "canonicaluri": "urn:un:unece:uncefact:codelist:standard:UNECE:Recommendation20",
+        "listversion": "17",
+        "publisher": "UNECE"
+      },
+      "expect": {
+        "state": "active",
+        "codecount": 0
+      }
+    },
+    {
+      "do": "erpsettings.common_code.create",
+      "on": "erpsettings.common_code/CMC-EA",
+      "as": "admin1",
+      "with": {
+        "codelist": "CDL-UOM",
+        "commoncode": "EA",
+        "title": "Each"
+      }
+    },
+    {
+      "do": "erpsettings.common_code.create",
+      "on": "erpsettings.common_code/CMC-KGM",
+      "as": "admin1",
+      "with": {
+        "codelist": "CDL-UOM",
+        "commoncode": "KGM",
+        "title": "Kilogram"
+      }
+    },
+    {
+      "do": "erpsettings.common_code.create",
+      "on": "erpsettings.common_code/CMC-DUP",
+      "as": "admin1",
+      "with": {
+        "codelist": "CDL-UOM",
+        "commoncode": "EA",
+        "title": "Duplicate Each"
+      },
+      "refused": true
+    },
+    {
+      "read": "erpsettings.code_list/CDL-UOM",
+      "as": "reader1",
+      "expect": {
+        "codecount": 2
+      }
+    },
+    {
+      "do": "erpsettings.pos.create",
+      "on": "erpsettings.pos/POSS-MAIN",
+      "as": "admin1",
+      "with": {
+        "code": "POS-DEFAULT",
+        "title": "Retail Shift Closing Mode",
+        "invoicetype": "posinvoice",
+        "allowdiscountchange": true
+      },
+      "expect": {
+        "state": "active",
+        "allowdiscountchange": true,
+        "allowratechange": false
+      }
+    },
+    {
+      "do": "erpsettings.subscription.create",
+      "on": "erpsettings.subscription/SUBS-MAIN",
+      "as": "admin1",
+      "with": {
+        "code": "SUB-DEFAULT",
+        "title": "SaaS Annual Subscription Policy",
+        "graceperioddays": 7,
+        "prorate": true
+      },
+      "expect": {
+        "state": "active",
+        "graceperioddays": 7
+      }
+    },
+    {
+      "do": "erpsettings.currency_exchange.create",
+      "on": "erpsettings.currency_exchange/FXS-MAIN",
+      "as": "admin1",
+      "with": {
+        "code": "FX-ECB",
+        "title": "Frankfurter Daily Rates",
+        "serviceprovider": "frankfurter"
+      },
+      "expect": {
+        "state": "active",
+        "allowstale": true
+      }
+    },
+    {
+      "do": "erpsettings.appointment_booking.create",
+      "on": "erpsettings.appointment_booking/APBS-ZERO",
+      "as": "admin1",
+      "with": {
+        "code": "APB-ZERO",
+        "title": "Zero Duration Slot",
+        "durationminutes": 0
+      },
+      "refused": true
+    },
+    {
+      "do": "erpsettings.appointment_booking.create",
+      "on": "erpsettings.appointment_booking/APBS-MAIN",
+      "as": "admin1",
+      "with": {
+        "code": "APB-DEFAULT",
+        "title": "Standard 30m Advisory Slot",
+        "holidaylist": "HLD-2026",
+        "durationminutes": 30,
+        "advancebookingdays": 21
+      },
+      "expect": {
+        "state": "active",
+        "durationminutes": 30,
+        "advancebookingdays": 21
+      }
     }
   ]
 }

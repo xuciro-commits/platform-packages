@@ -248,12 +248,19 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Accounts Settings",
-      "target": "assets.erp_settings",
+      "target": "accounts_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Asset accounting and book-lock policies live in the accounting package.",
+      "title": "Accounting policies",
+      "body": "[Open Accounting policies](/accounting/accounting.settings)",
+      "destination": {
+        "package": "accounting",
+        "app": "accounting",
+        "page": "accounting.settings"
+      }
     }
   ],
   "additional": [
@@ -315,6 +322,14 @@
       "pages": [
         "assets.erp_asset_category",
         "assets.erp_location"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "accounts_settings",
+          "title": "Accounting policies",
+          "body": "[Open Accounting policies](/accounting/accounting.settings)"
+        }
       ],
       "roles": [
         "custodian"

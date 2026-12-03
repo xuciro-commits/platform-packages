@@ -67,10 +67,10 @@
       "sourceTarget": "Branch",
       "target": "erpsettings.branch",
       "group": "Organization",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Operating branch directory with unique branch code and name."
     },
     {
       "reference": "Department",
@@ -117,10 +117,10 @@
       "sourceTarget": "Holiday List",
       "target": "erpsettings.holiday_list",
       "group": "Organization",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Organization holiday calendar with child holiday dates and total holiday count rollup."
     },
     {
       "reference": "Access",
@@ -176,10 +176,10 @@
       "sourceTarget": "Authorization Rule",
       "target": "erpsettings.authorization_rule",
       "group": "Access",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Cross-module transaction threshold approval rules by document type and basis."
     },
     {
       "reference": "Printing",
@@ -421,10 +421,10 @@
       "sourceTarget": "Code List",
       "target": "erpsettings.code_list",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Standardized EDI/Genericode code list registry with defined code count rollup."
     },
     {
       "reference": "Common Code",
@@ -433,10 +433,10 @@
       "sourceTarget": "Common Code",
       "target": "erpsettings.common_code",
       "group": "Integrations",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Standardized code entries scoped to a code list."
     },
     {
       "reference": "Settings",
@@ -476,96 +476,152 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Accounts Settings",
-      "target": "erpsettings.accounts",
+      "target": "accounts_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Accounting policy settings live in the accounting package.",
+      "title": "Accounting policies",
+      "body": "[Open Accounting policies](/accounting/accounting.settings)",
+      "destination": {
+        "package": "accounting",
+        "app": "accounting",
+        "page": "accounting.settings"
+      }
     },
     {
       "reference": "Selling",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Selling Settings",
-      "target": "erpsettings.selling",
+      "target": "selling_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Selling policy settings live in the sales package.",
+      "title": "Selling policies",
+      "body": "[Open Selling policies](/sales/sales.settings)",
+      "destination": {
+        "package": "sales",
+        "app": "sales",
+        "page": "sales.settings"
+      }
     },
     {
       "reference": "Buying",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Buying Settings",
-      "target": "erpsettings.buying",
+      "target": "buying_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Purchasing policy settings live in the purchasing package.",
+      "title": "Purchasing policies",
+      "body": "[Open Purchasing policies](/purchasing/purchasing.buying_settings)",
+      "destination": {
+        "package": "purchasing",
+        "app": "purchasing",
+        "page": "purchasing.buying_settings"
+      }
     },
     {
       "reference": "Stock",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Stock Settings",
-      "target": "erpsettings.stock",
+      "target": "stock_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Stock policy settings live in the inventory package.",
+      "title": "Stock policies",
+      "body": "[Open Stock policies](/inventory/inventory.stock_settings)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.stock_settings"
+      }
     },
     {
       "reference": "Manufacturing",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Manufacturing Settings",
-      "target": "erpsettings.manufacturing",
+      "target": "manufacturing_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Manufacturing policy settings live in the manufacturing package.",
+      "title": "Manufacturing policies",
+      "body": "[Open Manufacturing policies](/manufacturing/manufacturing.settings)",
+      "destination": {
+        "package": "manufacturing",
+        "app": "manufacturing",
+        "page": "manufacturing.settings"
+      }
     },
     {
       "reference": "Projects",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Projects Settings",
-      "target": "erpsettings.projects",
+      "target": "projects_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Project policy settings live in the projects package.",
+      "title": "Project policies",
+      "body": "[Open Project policies](/projects/projects.erp_settings)",
+      "destination": {
+        "package": "projects",
+        "app": "projects",
+        "page": "projects.erp_settings"
+      }
     },
     {
       "reference": "CRM",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "CRM Settings",
-      "target": "erpsettings.crm",
+      "target": "crm_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "CRM policy settings live in the crm package.",
+      "title": "CRM policies",
+      "body": "[Open CRM policies](/crm/crm.erp_crm_settings)",
+      "destination": {
+        "package": "crm",
+        "app": "crm",
+        "page": "crm.erp_crm_settings"
+      }
     },
     {
       "reference": "Support",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Support Settings",
-      "target": "erpsettings.support",
+      "target": "support_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Support policy settings live in the helpdesk package.",
+      "title": "Support policies",
+      "body": "[Open Support policies](/helpdesk/helpdesk.erp_settings)",
+      "destination": {
+        "package": "helpdesk",
+        "app": "helpdesk",
+        "page": "helpdesk.erp_settings"
+      }
     },
     {
       "reference": "POS",
@@ -574,10 +630,10 @@
       "sourceTarget": "POS Settings",
       "target": "erpsettings.pos",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Global POS invoice mode and cashier discount/rate edit policy."
     },
     {
       "reference": "Subscription",
@@ -586,34 +642,48 @@
       "sourceTarget": "Subscription Settings",
       "target": "erpsettings.subscription",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Recurring subscription grace period, cancellation, and proration policy."
     },
     {
       "reference": "Item Variant",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Item Variant Settings",
-      "target": "erpsettings.item_variant",
+      "target": "item_variant_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Item variant settings live in the inventory package.",
+      "title": "Item variant policies",
+      "body": "[Open Item variant policies](/inventory/inventory.variant_settings)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.variant_settings"
+      }
     },
     {
       "reference": "Delivery",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Delivery Settings",
-      "target": "erpsettings.delivery",
+      "target": "delivery_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Delivery dispatch settings live in the inventory package.",
+      "title": "Delivery policies",
+      "body": "[Open Delivery policies](/inventory/inventory.delivery_settings)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.delivery_settings"
+      }
     },
     {
       "reference": "Currency Exchange",
@@ -622,10 +692,10 @@
       "sourceTarget": "Currency Exchange Settings",
       "target": "erpsettings.currency_exchange",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Currency exchange rate provider endpoint and fallback policy."
     },
     {
       "reference": "Appointment Booking",
@@ -634,25 +704,34 @@
       "sourceTarget": "Appointment Booking Settings",
       "target": "erpsettings.appointment_booking",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Appointment slot duration, holiday calendar binding, and advance booking window policy."
     },
     {
       "reference": "Stock Reposting",
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Stock Reposting Settings",
-      "target": "erpsettings.stock_reposting",
+      "target": "stock_reposting_settings",
       "group": "Settings",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "shared",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Stock reposting settings live in the inventory package.",
+      "title": "Stock reposting policies",
+      "body": "[Open Stock reposting policies](/inventory/inventory.stock_reposting_settings)",
+      "destination": {
+        "package": "inventory",
+        "app": "inventory",
+        "page": "inventory.stock_reposting_settings"
+      }
     }
   ],
-  "additional": [],
+  "additional": [
+    "erpsettings.holiday_entry"
+  ],
   "groups": [
     {
       "title": "Overview",
@@ -668,7 +747,10 @@
     },
     {
       "title": "Organization",
-      "pages": [],
+      "pages": [
+        "erpsettings.branch",
+        "erpsettings.holiday_list"
+      ],
       "entries": [
         {
           "kind": "note",
@@ -685,8 +767,17 @@
       ]
     },
     {
+      "title": "Access",
+      "pages": [
+        "erpsettings.authorization_rule"
+      ]
+    },
+    {
       "title": "Integrations",
-      "pages": [],
+      "pages": [
+        "erpsettings.code_list",
+        "erpsettings.common_code"
+      ],
       "entries": [
         {
           "kind": "note",
@@ -699,7 +790,85 @@
     {
       "title": "Settings",
       "pages": [
-        "erpsettings.global_defaults"
+        "erpsettings.global_defaults",
+        "erpsettings.pos",
+        "erpsettings.subscription",
+        "erpsettings.currency_exchange",
+        "erpsettings.appointment_booking"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "accounts_settings",
+          "title": "Accounting policies",
+          "body": "[Open Accounting policies](/accounting/accounting.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "selling_settings",
+          "title": "Selling policies",
+          "body": "[Open Selling policies](/sales/sales.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "buying_settings",
+          "title": "Purchasing policies",
+          "body": "[Open Purchasing policies](/purchasing/purchasing.buying_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "stock_settings",
+          "title": "Stock policies",
+          "body": "[Open Stock policies](/inventory/inventory.stock_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "manufacturing_settings",
+          "title": "Manufacturing policies",
+          "body": "[Open Manufacturing policies](/manufacturing/manufacturing.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "projects_settings",
+          "title": "Project policies",
+          "body": "[Open Project policies](/projects/projects.erp_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "crm_settings",
+          "title": "CRM policies",
+          "body": "[Open CRM policies](/crm/crm.erp_crm_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "support_settings",
+          "title": "Support policies",
+          "body": "[Open Support policies](/helpdesk/helpdesk.erp_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "item_variant_settings",
+          "title": "Item variant policies",
+          "body": "[Open Item variant policies](/inventory/inventory.variant_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "delivery_settings",
+          "title": "Delivery policies",
+          "body": "[Open Delivery policies](/inventory/inventory.delivery_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "stock_reposting_settings",
+          "title": "Stock reposting policies",
+          "body": "[Open Stock reposting policies](/inventory/inventory.stock_reposting_settings)"
+        }
+      ]
+    },
+    {
+      "title": "Additional operations",
+      "pages": [
+        "erpsettings.holiday_entry"
       ]
     }
   ],

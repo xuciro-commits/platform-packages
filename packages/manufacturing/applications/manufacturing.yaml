@@ -22,6 +22,7 @@
     "manufacturing.operation",
     "manufacturing.routing",
     "manufacturing.plant_floor",
+    "manufacturing.settings",
     "manufacturing.bomline",
     "manufacturing.workorderline",
     "manufacturing.costentry",
@@ -72,7 +73,8 @@
         "manufacturing.workstation",
         "manufacturing.operation",
         "manufacturing.routing",
-        "manufacturing.plant_floor"
+        "manufacturing.plant_floor",
+        "manufacturing.settings"
       ]
     },
     {

@@ -1,15 +1,15 @@
 {
   "format": 2,
   "package": "accounting",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "requires": [
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:840b712e22fb5e661196e1f2df856d3a1f83b97297f5676e5ce4f3f864c95826",
+  "artifact": "sha256:a8215726302ad2c5fe1b969561612db89fb85583c2bf1c6ae7988958d1bc3055",
   "assets": {
     "app/accounting": {
-      "digest": "sha256:b41e8691494868a61a96f9d95829159e87058fbcd366f0beaaa441cc7060baa0",
+      "digest": "sha256:cdf7247017046186d7622c564de967e201cbd0a0b1c252eafa2c1febf8e1378c",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -385,6 +385,17 @@
         }
       ]
     },
+    "object/accounting.settings": {
+      "digest": "sha256:33e29e1548acc2bbba4150372a15c24b77aec4e9f00353fda8ab3f55ace77f78",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.f9767834c39d2411c9edd896f31acd73424e48aaa23924e266031e83887f9d6e",
+          "family": 1
+        }
+      ]
+    },
     "object/accounting.tax_rule": {
       "digest": "sha256:d98cb06574bf1227f6d80d37f30d24aa4f04c62c464bfc8df337671024be962d",
       "contractVersion": 1,
@@ -575,6 +586,11 @@
     },
     "page/accounting.sales_tax_template": {
       "digest": "sha256:5a291dcfd93e48e5c8218047d844a57fc2e90897963fe55c2e91504736698157",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/accounting.settings": {
+      "digest": "sha256:381b622950aeb8ea22f735afee0e9e688f56279220eb8f74d304cd5848c3d52d",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

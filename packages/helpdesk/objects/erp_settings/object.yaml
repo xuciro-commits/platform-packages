@@ -1,0 +1,109 @@
+{
+  "name": "erp_settings",
+  "namespace": "helpdesk",
+  "title": "Support policy",
+  "plural": "Support policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "SUPS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "trackservicelevelagreement",
+      "title": "Track service level agreements",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "allowresettingsla",
+      "title": "Allow resetting SLA on hold",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "closeissueafterdays",
+      "title": "Auto-close resolved tickets after (days)",
+      "type": "integer",
+      "required": true,
+      "default": "7"
+    },
+    {
+      "name": "portalgreeting",
+      "title": "Support portal greeting",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "supscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Support policy profile code must be unique."
+    },
+    {
+      "name": "nonnegautoclose",
+      "kind": "expression",
+      "fields": [
+        "closeissueafterdays"
+      ],
+      "expr": "closeissueafterdays >= 0",
+      "message": "Auto-close days cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "agent",
+      "read": "all"
+    },
+    {
+      "role": "supervisor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "trackservicelevelagreement",
+      "allowresettingsla",
+      "closeissueafterdays",
+      "state"
+    ]
+  }
+}

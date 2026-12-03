@@ -1,0 +1,117 @@
+{
+  "name": "settings",
+  "namespace": "sales",
+  "title": "Selling policy",
+  "plural": "Selling policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "SELS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "sorequired",
+      "title": "Sales order required for delivery",
+      "type": "choice",
+      "required": true,
+      "default": "no",
+      "choices": "no:Optional,yes:Mandatory"
+    },
+    {
+      "name": "dnrequired",
+      "title": "Delivery note required for invoice",
+      "type": "choice",
+      "required": true,
+      "default": "no",
+      "choices": "no:Optional,yes:Mandatory"
+    },
+    {
+      "name": "updatefrequency",
+      "title": "Sales analytics update frequency",
+      "type": "choice",
+      "required": true,
+      "default": "transaction",
+      "choices": "transaction:Each transaction,daily:Daily,monthly:Monthly"
+    },
+    {
+      "name": "alloweditrate",
+      "title": "Allow editing price list rate",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "validateminmargin",
+      "title": "Enforce minimum margin check",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "selscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Selling policy profile code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "rep",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "sorequired",
+      "dnrequired",
+      "updatefrequency",
+      "alloweditrate",
+      "state"
+    ]
+  }
+}

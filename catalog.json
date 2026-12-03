@@ -4,11 +4,11 @@
   "packages": [
     {
       "id": "accounting",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.0/accounting.json",
-      "sha256": "sha256:840b712e22fb5e661196e1f2df856d3a1f83b97297f5676e5ce4f3f864c95826",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.1/accounting.json",
+      "sha256": "sha256:a8215726302ad2c5fe1b969561612db89fb85583c2bf1c6ae7988958d1bc3055",
       "listing": {
         "industries": [
           "general",
@@ -127,11 +127,11 @@
     },
     {
       "id": "assets",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "title": "Assets",
       "description": "Equipment and other physical assets by category and location, checked out to people and checked back in with a movement history, maintenance and repair work orders with costs, self-service fault reports, and warranty dates.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/assets/v0.1.2/assets.json",
-      "sha256": "sha256:09d2547e75a1e612301bc7050e330135588b5048e906b3c49d3e6cd8172f8c5d",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/assets/v0.1.3/assets.json",
+      "sha256": "sha256:fcb0c895aaaecdd9b73ab76b05132b7cc48fd9eb55f10cc832115806c6dd47f1",
       "listing": {
         "industries": [
           "general",
@@ -246,11 +246,11 @@
     },
     {
       "id": "crm",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "title": "CRM",
       "description": "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.4.0/crm.json",
-      "sha256": "sha256:003903482412b316bc22b5a0f37fe3b0184a2bad8b73fb4a4913df357220164e",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.4.1/crm.json",
+      "sha256": "sha256:ced78edecfeb031dfbf9cc8e0253e2598948c4cdac829e011c8e8382c39fda75",
       "listing": {
         "industries": [
           "general"
@@ -502,11 +502,11 @@
     },
     {
       "id": "erp-settings",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "title": "ERP configuration",
-      "description": "Tenant-wide ERP global defaults and cross-package organization and telephony setup links.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/erp-settings/v0.1.1/erp-settings.json",
-      "sha256": "sha256:a2703bdf062b75afb458b6d1da39b95f2e3a9c98b2be982668ec88c2e1543694",
+      "description": "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/erp-settings/v0.2.0/erp-settings.json",
+      "sha256": "sha256:4f62b3203a830a530e49ac0d2edebddeb3dbc45b267e9a7b2abce8cdd1310144",
       "listing": {
         "industries": [
           "general"
@@ -531,7 +531,7 @@
       "locales": {
         "zh-CN": {
           "title": "ERP 全局配置",
-          "description": "租户级 ERP 全局默认参数及跨包组织、岗位与通话设置导航。"
+          "description": "租户级 ERP 全局默认参数、分支机构、节假日日历、授权审批规则、标准编码字典、策略设置及跨包导航。"
         }
       }
     },
@@ -727,11 +727,11 @@
     },
     {
       "id": "helpdesk",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "title": "Helpdesk",
       "description": "Customer support ticketing with dual response and resolution SLAs, balanced team assignment, structured escalation and resolution, customer satisfaction, reusable reply templates, and a knowledge base.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/helpdesk/v0.2.3/helpdesk.json",
-      "sha256": "sha256:ec3f033b5a705ab4b61639c0ac0b1326889f6b075a4383d06bb86becda286a77",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/helpdesk/v0.2.4/helpdesk.json",
+      "sha256": "sha256:5ca345ac990dd96b0b86f8f0170c9f63b21cb2284a72d1121104bcd6f4046611",
       "listing": {
         "industries": [
           "general"
@@ -1054,11 +1054,11 @@
     },
     {
       "id": "inventory",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "title": "Inventory",
       "description": "Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/inventory/v0.3.5/inventory.json",
-      "sha256": "sha256:5b33d6c5f3b59bf0f6221782ce606e9f9b63aa574d929780a09c7966ad09d427",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/inventory/v0.3.6/inventory.json",
+      "sha256": "sha256:c297f66c60fed0108baa7ddb510ad3af5a2080e25ac409b6a3843e49ccc42c06",
       "listing": {
         "industries": [
           "general",
@@ -1216,11 +1216,11 @@
     },
     {
       "id": "manufacturing",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "title": "Manufacturing",
       "description": "Multi-level bills of materials, production work orders with component issue costing and finished-goods receipt valuation, and idempotent MRP backward scheduling with demand/supply provenance.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/manufacturing/v0.3.0/manufacturing.json",
-      "sha256": "sha256:417c1f1764dd93515d559257811f314663d874e7a7876e7c9881e8e2a7f24718",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/manufacturing/v0.3.1/manufacturing.json",
+      "sha256": "sha256:93cc228f6b690b58b3daf089450d19f2b89e4a62a141ab0475c63cce8c09fe46",
       "listing": {
         "industries": [
           "general",
@@ -1554,11 +1554,11 @@
     },
     {
       "id": "projects",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "title": "Projects",
       "description": "Projects with their tasks on a Gantt chart, task dependencies and milestones, time logged per person and task with billable hours, and progress and hours rolled up from the tasks.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/projects/v0.1.4/projects.json",
-      "sha256": "sha256:515c0053f141acd1b9c398fd9cef845f15cf1eb20721b23ea3b0ba4beb5df486",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/projects/v0.1.5/projects.json",
+      "sha256": "sha256:73b2da5af722272d893738b5a5560df18897261c0890479548759d45a1eef44b",
       "listing": {
         "industries": [
           "general",
@@ -1708,11 +1708,11 @@
     },
     {
       "id": "purchasing",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "title": "Purchasing",
       "description": "Supplier qualification, sourcing, purchase orders and receipts optionally connected to stock, general ledger, and MRP.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.8/purchasing.json",
-      "sha256": "sha256:e84a9fe99206fcde4387ee8061c653a1325a88ac685245f9545f3a43e378ba5a",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.9/purchasing.json",
+      "sha256": "sha256:ddbddfe41f926feaaabd3a0c7a3f566917fad760f313a93d5dfcefb185382822",
       "listing": {
         "industries": [
           "general",
@@ -1939,11 +1939,11 @@
     },
     {
       "id": "sales",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "title": "Sales",
       "description": "Manage customers, sales orders with stock reservation, delivery notes with outbound costing, and sales invoices optionally connected to general ledger and MRP.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/sales/v0.3.0/sales.json",
-      "sha256": "sha256:892edfa10aa0606a91e28b7c1003407f98bf70dc9ccbfc56fa445abbea6e2824",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/sales/v0.3.1/sales.json",
+      "sha256": "sha256:00906be2e5783cd865a1f9a7aa168866aa2bff152604f48ed083936ebc1d754a",
       "listing": {
         "industries": [
           "general",

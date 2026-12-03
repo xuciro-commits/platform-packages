@@ -1,13 +1,13 @@
 name: inventory
 title: Inventory
 icon: archive-box
-pages: ["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count","inventory.pick_list","inventory.landed_cost","inventory.packing_slip","inventory.serial","inventory.batch","inventory.serial_batch_bundle","inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stockbook","inventory.layer","inventory.pickline","inventory.packingline","inventory.landedcostline","inventory.bundleline"]
+pages: ["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count","inventory.pick_list","inventory.landed_cost","inventory.packing_slip","inventory.serial","inventory.batch","inventory.serial_batch_bundle","inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings","inventory.stockbook","inventory.layer","inventory.pickline","inventory.packingline","inventory.landedcostline","inventory.bundleline"]
 groups:
   - {"title":"Overview","pages":["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count"],"entries":[{"kind":"note","id":"purchase_receipts","title":"Purchase receipts","body":"[Open Purchasing receipts](/purchasing/purchasing.receipt)"},{"kind":"note","id":"sales_deliveries","title":"Sales deliveries","body":"[Open Sales delivery notes](/sales/sales.delivery_note)"}]}
   - {"title":"Reports","pages":[],"entries":[{"kind":"note","id":"stock_ledger","title":"Stock ledger","body":"[Open posted stock movements](/inventory/inventory.movement)"},{"kind":"note","id":"reservation_availability","title":"Available quantity at reservation","body":"[Open reservation quantities](/inventory/inventory.reservation)"}]}
   - {"title":"Tools","pages":["inventory.pick_list","inventory.landed_cost","inventory.packing_slip"],"entries":[{"kind":"note","id":"quality_inspections","title":"Quality inspections","body":"[Open Quality inspections](/quality/quality.inspection)"}]}
   - {"title":"Serial & Batch","pages":["inventory.serial","inventory.batch","inventory.serial_batch_bundle"]}
-  - {"title":"Setup","pages":["inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stockbook"]}
+  - {"title":"Setup","pages":["inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings","inventory.stockbook"]}
   - {"title":"Additional operations","pages":["inventory.layer","inventory.pickline","inventory.packingline","inventory.landedcostline","inventory.bundleline"]}
 dashboard:
   - {title: Posted movements, kind: metric, object: inventory.movement}

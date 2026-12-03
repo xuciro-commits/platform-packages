@@ -138,10 +138,10 @@
       "sourceTarget": "Support Settings",
       "target": "helpdesk.erp_settings",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Support SLA tracking, hold-reset policy, and resolved ticket auto-close window."
     }
   ],
   "additional": [
@@ -219,6 +219,12 @@
       ],
       "roles": [
         "supervisor"
+      ]
+    },
+    {
+      "title": "Reports",
+      "pages": [
+        "helpdesk.erp_settings"
       ]
     },
     {

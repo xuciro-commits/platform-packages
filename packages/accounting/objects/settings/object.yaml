@@ -1,0 +1,138 @@
+{
+  "name": "settings",
+  "namespace": "accounting",
+  "title": "Accounting policy",
+  "plural": "Accounting policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "ACCS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "booklockdate",
+      "title": "Book lock date",
+      "type": "date"
+    },
+    {
+      "name": "creditcontroller",
+      "title": "Credit limit policy",
+      "type": "choice",
+      "required": true,
+      "default": "warn",
+      "choices": "allow:Allow,warn:Warn,block:Block"
+    },
+    {
+      "name": "staledays",
+      "title": "Stale exchange rate days",
+      "type": "integer",
+      "required": true,
+      "default": "1"
+    },
+    {
+      "name": "overbillingallowance",
+      "title": "Over-billing allowance (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "unlinkpaymentoncancel",
+      "title": "Unlink payment on invoice cancel",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "autoreconcilepayments",
+      "title": "Auto-reconcile payments",
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "accscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Accounting policy profile code must be unique."
+    },
+    {
+      "name": "nonnegstaledays",
+      "kind": "expression",
+      "fields": [
+        "staledays"
+      ],
+      "expr": "staledays >= 0",
+      "message": "Stale exchange rate days cannot be negative."
+    },
+    {
+      "name": "nonnegoverbill",
+      "kind": "expression",
+      "fields": [
+        "overbillingallowance"
+      ],
+      "expr": "overbillingallowance >= 0",
+      "message": "Over-billing allowance cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "booklockdate",
+      "creditcontroller",
+      "staledays",
+      "autoreconcilepayments",
+      "state"
+    ]
+  }
+}

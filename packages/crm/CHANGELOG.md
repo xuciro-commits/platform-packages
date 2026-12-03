@@ -1,3 +1,7 @@
+## 0.4.1
+
+- Add `crm.erp_crm_settings` and `crm.erp_sms_settings` gateway and pipeline policy profiles, completing 33/33 `crm-navigation-contract.json` entries.
+
 ## 0.4.0
 
 - Implement `erp_communication`, `erp_email_group`, `erp_email_campaign`, `erp_sms_center`, and `erp_sms_log` decoupled via `messaging-contract` (`message.send/1`).

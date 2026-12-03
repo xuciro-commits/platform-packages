@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Add `projects.erp_settings` policy profile governing timesheet overlap, workstation window enforcement, and activity billing rate lookup, completing 17/17 `projects-navigation-contract.json` entries.
+
 ## 0.1.4
 
 - Switch `projects-navigation-contract.json` to `navigationMode: implemented-only` and remove 7 placeholder pages while preserving the full 17-link source coverage ledger.

@@ -618,5 +618,21 @@
   "Tax withholding category code must be unique per book.": "同一账簿下的代扣代缴税种编码必须唯一。",
   "This row number is already used in the table.": "该行号在当前明细表中已被占用。",
   "Withholding category requires an active posting account in the same book and at least one rate schedule.": "启用代扣代缴税种需指定同一账簿下启用状态的末级负债科目，且至少包含一条税率档期。",
-  "Withholding tax rate must be between 0 and 100 percent.": "代扣税率必须在 0%（不含）至 100% 之间。"
+  "Withholding tax rate must be between 0 and 100 percent.": "代扣税率必须在 0%（不含）至 100% 之间。",
+  "Accounting policy": "财务核算策略",
+  "Accounting policies": "财务核算策略",
+  "Profile code": "策略编码",
+  "Policy title": "策略名称",
+  "Book lock date": "账簿锁账日期",
+  "Credit limit policy": "信用额度控制策略",
+  "Allow": "允许放行",
+  "Warn": "超额预警",
+  "Block": "严格拦截",
+  "Stale exchange rate days": "汇率过期天数",
+  "Over-billing allowance (%)": "超额开票容差(%)",
+  "Unlink payment on invoice cancel": "作废发票自动解除收付款关联",
+  "Auto-reconcile payments": "启用收付款自动核销",
+  "Accounting policy profile code must be unique.": "财务核算策略编码必须唯一。",
+  "Stale exchange rate days cannot be negative.": "汇率过期天数不能为负数。",
+  "Over-billing allowance cannot be negative.": "超额开票容差不能为负数。"
 }

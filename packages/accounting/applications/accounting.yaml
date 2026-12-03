@@ -30,6 +30,7 @@
     "accounting.mode_of_payment",
     "accounting.payment_terms_template",
     "accounting.currency_exchange",
+    "accounting.settings",
     "accounting.entryline",
     "accounting.bank_allocation",
     "accounting.report_row",
@@ -108,7 +109,8 @@
         "accounting.financial_report_template",
         "accounting.mode_of_payment",
         "accounting.payment_terms_template",
-        "accounting.currency_exchange"
+        "accounting.currency_exchange",
+        "accounting.settings"
       ]
     },
     {
