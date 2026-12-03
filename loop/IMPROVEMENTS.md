@@ -64,3 +64,8 @@ PL-017：源侧栏与真实制品逐项导航验收，保留来源顺序、组�
 - **问题**：上游 ERPNext 侧边栏包含模块工作区首页（`[Workspace] Home`）及平台内核级管理入口（`Users`、`Role Permissions`、`Data Import` 等），旧契约将其混入业务 `pending` 占位计数；同时批量对象生成在省略 `view.version` 时会触发运行时安装冲突。
 - **修正**：在 `scripts/package-navigation.mjs` 与 `scripts/package-scaffold.mjs` 中新增 `workspace`（校验存在应用原生 `dashboard`）和 `platform-native`（强制记录架构边界原因且禁止暴露占位页）两类契约边界模式，并在 `package-scaffold.mjs` 中为 `view` 自动补齐 `version: 1` 默认结构。
 - **验证**：`scripts/package-navigation.test.mjs` 新增边界单测通过，全仓 50 项脚本单测与 11 份导航契约全部通过，留档 `pending` 条目从 103 项收敛至 48 项。
+
+### PL-026 — 工具链自举内化：自动锚定 platform.lock、13 条静态防呆、backlog 雷达与 wave 波次门禁
+- **问题**：多包高频冲刺中暴露出五处手工摩擦：(1) 未传 `PACKAGE_LOOP_PKG` 时误调 `~/bin/pkg` 旧版编译器；(2) 手改存量对象易踩 `round(0, N)` 静默返回 `null`、多参 `coalesce`、`coalesce(choice, 'str')` 类型冲突及 `ledger` `balances` 非必填键；(3) 缺失 `zh-CN` 词条靠人工解析报错提取；(4) 5 套跨包联调剧本靠手拼依赖顺序且新增资源后需手动查日志校准 `chg-XXXX` 在途凭证号；(5) 缺少按“纯业务深水区 vs 策略设置”拆解契约待定项的实时盘点命令。
+- **修正**：在 `package-navigation.mjs`、`package-scaffold.mjs` 与 `package-loop.mjs` 内置 `platform.lock` 工具链自动解析；在 `package-scaffold.mjs` 补齐第 11~13 条防呆铁律并新增 `lint` 与 `missing-locales` 子命令；在 `loop/projects/erpnext.json` 固化 5 套 `e2eSuites` 拓扑并在 `package-loop.mjs` 新增 `backlog` 与 `wave`（含 `--rebaseline-inflight`、`--sync-catalog`、`--freeze`）。
+- **验证**：全仓 24 包 `scaffold lint` 零告警通过，`backlog` 精准识别 17 项业务深水区与 30 项配置项，新增单测与全仓 52 项脚本单测全部通过。

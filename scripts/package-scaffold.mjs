@@ -42,12 +42,93 @@ const FIELD_TYPES = new Set([
 const NUMERIC_TYPES = new Set(['integer', 'decimal', 'money']);
 const LAYOUT_FIELDTYPES = new Set(['Section Break', 'Column Break', 'Tab Break', 'Fold', 'HTML', 'Button', 'Heading', 'Image']);
 
-function verifyTransaction(owner, tx, refFields = new Map(), siblingObjects = new Map()) {
+
+export function resolvePinnedPkg(repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')) {
+  if (process.env.PACKAGE_LOOP_PKG) return process.env.PACKAGE_LOOP_PKG;
+  const lockPath = path.join(repoRoot, 'platform.lock');
+  if (fs.existsSync(lockPath)) {
+    const ver = fs.readFileSync(lockPath, 'utf8').trim();
+    const pinned = path.join(repoRoot, '.package-loop', 'toolchains', `pkg-${ver}`);
+    if (ver && fs.existsSync(pinned)) return pinned;
+  }
+  return path.join(process.env.HOME || '', 'bin/pkg');
+}
+
+// Guardrail #12: static expression typing checks (no round(0, N) integer literals, 2-arg coalesce only, no coalesce(choiceField, 'literal'))
+export function verifyExpressionTyping(owner, expr, choiceFields = new Set()) {
+  if (typeof expr !== 'string' || !expr.trim()) return;
+  const masked = expr.replace(/'(?:\\.|[^'\\])*'/g, "''");
+  if (/\bround\s*\(\s*-?\d+\s*,/.test(masked)) {
+    fail(`${owner}: Guardrail #12 violated — round(<integer>, n) evaluates to null at runtime in Platform (${expr}); use 0 directly outside round()`);
+  }
+  const re = /\bcoalesce\s*\(/g;
+  let m;
+  while ((m = re.exec(expr)) !== null) {
+    let i = m.index + m[0].length;
+    let depth = 1;
+    let inStr = false;
+    let commas = 0;
+    const start = i;
+    while (i < expr.length && depth > 0) {
+      const ch = expr[i];
+      if (inStr) {
+        if (ch === "'" && expr[i - 1] !== '\\') inStr = false;
+      } else if (ch === "'") {
+        inStr = true;
+      } else if (ch === '(') {
+        depth += 1;
+      } else if (ch === ')') {
+        depth -= 1;
+        if (depth === 0) break;
+      } else if (ch === ',' && depth === 1) {
+        commas += 1;
+      }
+      i += 1;
+    }
+    if (depth !== 0 || commas !== 1) {
+      fail(`${owner}: Guardrail #12 violated — coalesce() requires exactly 2 arguments (${expr.slice(m.index, i + 1)})`);
+    }
+    const inner = expr.slice(start, i);
+    // Split on the single top-level comma
+    let d = 0, s = false, splitAt = -1;
+    for (let j = 0; j < inner.length; j += 1) {
+      const c = inner[j];
+      if (s) { if (c === "'" && inner[j - 1] !== '\\') s = false; }
+      else if (c === "'") s = true;
+      else if (c === '(') d += 1;
+      else if (c === ')') d -= 1;
+      else if (c === ',' && d === 0) { splitAt = j; break; }
+    }
+    const arg1 = inner.slice(0, splitAt).trim();
+    const arg2 = inner.slice(splitAt + 1).trim();
+    if (/^'/.test(arg2) && choiceFields.has(arg1)) {
+      fail(`${owner}: Guardrail #12 violated — coalesce(${arg1}, ${arg2}) mixes choice field with text literal; compare choice field directly`);
+    }
+  }
+}
+
+// Guardrail #13: ledger balances keys must reference required: true fields
+export function verifyLedgerBalances(owner, isLedger, balances, fields) {
+  if (!isLedger || !Array.isArray(balances) || balances.length === 0) return;
+  const byName = new Map((fields ?? []).map((f) => [f.name, f]));
+  for (const bal of balances) {
+    for (const key of (bal.keys ?? [])) {
+      const f = byName.get(key);
+      if (!f || !f.required) {
+        fail(`${owner}: Guardrail #13 violated — ledger balance "${bal.name}" key "${key}" must be a required: true field`);
+      }
+    }
+  }
+}
+
+function verifyTransaction(owner, tx, refFields = new Map(), siblingObjects = new Map(), choiceFields = new Set()) {
+  if (tx?.guard) verifyExpressionTyping(`${owner}.guard`, tx.guard, choiceFields);
   if (!tx || typeof tx !== 'object' || Array.isArray(tx)) {
     fail(`${owner}: Guardrail #1 violated — missing top-level transaction object`);
   }
   if (Object.hasOwn(tx, 'guard')) {
-    if (!nonEmpty(tx.guard)) fail(`${owner}: transaction.guard cannot be empty`);
+    const validGuard = nonEmpty(tx.guard) || (tx.guard && typeof tx.guard === 'object' && !Array.isArray(tx.guard));
+    if (!validGuard) fail(`${owner}: transaction.guard cannot be empty`);
     if (!nonEmpty(tx.message)) {
       fail(`${owner}: Guardrail #1 violated — transaction with guard requires a non-empty message`);
     }
@@ -78,8 +159,10 @@ function verifyTransaction(owner, tx, refFields = new Map(), siblingObjects = ne
       }
     }
 
+    if (step.when) verifyExpressionTyping(`${owner}.when`, step.when, choiceFields);
     if (step.set && typeof step.set === 'object') {
       for (const [k, expr] of Object.entries(step.set)) {
+        if (typeof expr === 'string') verifyExpressionTyping(`${owner}.set.${k}`, expr, choiceFields);
         if (typeof expr === 'string' && /\$subject\./.test(expr)) {
           fail(`${owner}: Guardrail #6 violated — step.set.${k} references $subject.<field> (${expr}); use bare field name`);
         }
@@ -211,6 +294,7 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
 
   const seenFields = new Set();
   const refFields = new Map();
+  const choiceFields = new Set();
   for (const f of rawFields) {
     if (!isPlainLowerAlnum(f.name) || seenFields.has(f.name)) {
       fail(`${owner}: Guardrail #7 violated — duplicate or non-alphanumeric field name "${f?.name}" (underscores not allowed in field names)`);
@@ -222,7 +306,10 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
       if (!nonEmpty(f.ref)) fail(`${owner}.${f.name}: reference requires ref`);
       refFields.set(f.name, f.ref);
     }
-    if (f.type === 'choice' && !nonEmpty(f.choices) && !nonEmpty(f.from)) fail(`${owner}.${f.name}: choice requires choices or from`);
+    if (f.type === 'choice') {
+      if (!nonEmpty(f.choices) && !nonEmpty(f.from)) fail(`${owner}.${f.name}: choice requires choices or from`);
+      choiceFields.add(f.name);
+    }
     if (NUMERIC_TYPES.has(f.type) && Object.hasOwn(f, 'default') && f.default !== '' && positiveFields.has(f.name)) {
       fail(`${owner}.${f.name}: Guardrail #2 violated — numeric field with > 0 constraint cannot set default (${f.default}); 0 input falls back to default`);
     }
@@ -231,8 +318,15 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
     }
   }
 
+  verifyLedgerBalances(owner, Boolean(spec.ledger), spec.balances, rawFields);
+  for (const c of rawConstraints) {
+    if (typeof c.expr === 'string') verifyExpressionTyping(`${owner}.constraint.${c.name}`, c.expr, choiceFields);
+  }
   // Second pass on formulas now that all reference fields and sets are known
   for (const f of rawFields) {
+    for (const ek of ['formula', 'live', 'from']) {
+      if (typeof f[ek] === 'string') verifyExpressionTyping(`${owner}.${f.name}.${ek}`, f[ek], choiceFields);
+    }
     if (typeof f.formula === 'string') {
       const stripped = f.formula.replace(/'[^']*'/g, '');
       const withoutDotState = stripped.replace(/[a-zA-Z0-9_]+\.state\b/g, '');
@@ -249,7 +343,7 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
     }
   }
 
-  if (spec.createTransaction) verifyTransaction(`${owner}.createTransaction`, spec.createTransaction, refFields, siblingObjects);
+  if (spec.createTransaction) verifyTransaction(`${owner}.createTransaction`, spec.createTransaction, refFields, siblingObjects, choiceFields);
 
   const actionFiles = {};
   const actionNames = [];
@@ -262,7 +356,7 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
     if (!Object.hasOwn(act, 'transaction')) {
       fail(`${owner}.${act.name}: Guardrail #1 violated — action must wrap logic in top-level transaction`);
     }
-    verifyTransaction(`${owner}.${act.name}`, act.transaction, refFields, siblingObjects);
+    verifyTransaction(`${owner}.${act.name}`, act.transaction, refFields, siblingObjects, choiceFields);
     const { name, ...body } = act;
     actionNames.push(name);
     actionFiles[`objects/${spec.name}/actions/${name}.yaml`] = JSON.stringify(body, null, 2) + '\n';
@@ -279,6 +373,7 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
     ...(spec.description ? { description: spec.description } : {}),
     ...(spec.scope ? { scope: spec.scope } : {}),
     ...(spec.ledger ? { ledger: true } : {}),
+    ...(spec.balances ? { balances: spec.balances } : {}),
     ...(spec.sets ? { sets: spec.sets } : {}),
     fields: rawFields,
     ...(spec.states ? { states: spec.states } : {}),
@@ -287,7 +382,7 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
     ...(spec.createTransaction ? { createTransaction: spec.createTransaction } : {}),
     ...(rawConstraints.length ? { constraints: rawConstraints } : {}),
     access: spec.access,
-    ...(spec.view ? { view: spec.view } : {})
+    ...(spec.view ? { view: { version: 1, layout: 'table', sort: [], group: 'none', lanes: '', filters: [], search: '', ...spec.view } } : {})
   };
 
   return {
@@ -516,6 +611,86 @@ export function applyPackageWave(specPath, repoRoot = path.resolve(path.dirname(
   };
 }
 
+
+export function lintPackage(pkgDir) {
+  const objectsRoot = path.join(pkgDir, 'objects');
+  if (!fs.existsSync(objectsRoot)) return { package: path.basename(pkgDir), checkedObjects: 0 };
+  let checkedObjects = 0;
+  for (const objName of fs.readdirSync(objectsRoot).sort()) {
+    const objFile = path.join(objectsRoot, objName, 'object.yaml');
+    if (!fs.existsSync(objFile)) continue;
+    checkedObjects += 1;
+    const raw = fs.readFileSync(objFile, 'utf8');
+    const owner = `${path.basename(pkgDir)}.${objName}`;
+    if (raw.trimStart().startsWith('{')) {
+      const doc = JSON.parse(raw);
+      if (doc.view && !doc.view.version) fail(`${owner}: Guardrail #11 violated — view.version is missing`);
+      const choiceFields = new Set((doc.fields ?? []).filter((f) => f.type === 'choice').map((f) => f.name));
+      verifyLedgerBalances(owner, Boolean(doc.ledger), doc.balances, doc.fields);
+      for (const f of (doc.fields ?? [])) {
+        for (const ek of ['formula', 'live', 'from']) {
+          if (typeof f[ek] === 'string') verifyExpressionTyping(`${owner}.${f.name}`, f[ek], choiceFields);
+        }
+      }
+      for (const c of (doc.constraints ?? [])) {
+        if (typeof c.expr === 'string') verifyExpressionTyping(`${owner}.${c.name}`, c.expr, choiceFields);
+      }
+      if (doc.createTransaction) {
+        const ctx = { ...doc.createTransaction };
+        if (ctx.guard === "") { delete ctx.guard; delete ctx.message; }
+        verifyTransaction(`${owner}.createTransaction`, ctx, new Map(), new Map(), choiceFields);
+      }
+    } else {
+      // Scan block-YAML lines for Guardrail #12 expression traps
+      for (const [idx, line] of raw.split('\n').entries()) {
+        if (/^\s*(formula|live|from|expr|guard|when|debit|credit|net|party|costcenter|cashflowsection):/.test(line)) {
+          verifyExpressionTyping(`${owner}:L${idx + 1}`, line);
+        }
+      }
+    }
+    const actDir = path.join(objectsRoot, objName, 'actions');
+    if (fs.existsSync(actDir)) {
+      for (const af of fs.readdirSync(actDir).filter((f) => f.endsWith('.yaml')).sort()) {
+        const aRaw = fs.readFileSync(path.join(actDir, af), 'utf8');
+        if (aRaw.trimStart().startsWith('{')) {
+          const aDoc = JSON.parse(aRaw);
+          const tx = aDoc.transaction ? { ...aDoc.transaction } : aDoc.transaction;
+          if (tx && tx.guard === "") { delete tx.guard; delete tx.message; }
+          verifyTransaction(`${owner}.${af}`, tx);
+        } else {
+          for (const [idx, line] of aRaw.split('\n').entries()) {
+            if (/^\s*(guard|when|party|costcenter|cashflowsection|debit|credit|net|amount):/.test(line)) {
+              verifyExpressionTyping(`${owner}.${af}:L${idx + 1}`, line);
+            }
+          }
+        }
+      }
+    }
+  }
+  return { package: path.basename(pkgDir), checkedObjects };
+}
+
+export function extractMissingLocales(pkgDir, pkgBin = resolvePinnedPkg()) {
+  const outFile = path.join(process.env.TMPDIR || '/tmp', `scaffold-loc-${process.pid}-${Date.now()}.json`);
+  try {
+    execFileSync(pkgBin, ['build', '-o', outFile, pkgDir], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return { package: path.basename(pkgDir), missing: 0, keys: [], template: {} };
+  } catch (err) {
+    const stderr = String(err.stderr || err.message || '');
+    const m = /has no translation for \d+ texts: \[(.*)\]/s.exec(stderr);
+    if (!m) throw err;
+    const keys = [...m[1].matchAll(/"((?:\\.|[^"\\])*)"/g)].map((x) => JSON.parse(`"${x[1]}"`));
+    return {
+      package: path.basename(pkgDir),
+      missing: keys.length,
+      keys,
+      template: Object.fromEntries(keys.map((k) => [k, '']))
+    };
+  } finally {
+    if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
+  }
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === 'apply' && rest.length === 1) {
@@ -525,7 +700,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const repoDir = repoIdx >= 0 ? path.resolve(rest[repoIdx + 1]) : undefined;
     const names = repoIdx >= 0 ? rest.filter((_, i) => i !== repoIdx && i !== repoIdx + 1) : rest;
     console.log(JSON.stringify(names.map((n) => inspectUpstreamDocType(n, repoDir ? { repoDir } : {})), null, 2));
+  } else if (cmd === 'lint') {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+    const targets = rest.length
+      ? rest.map((p) => path.resolve(p))
+      : fs.readdirSync(path.join(repoRoot, 'packages'))
+          .map((n) => path.join(repoRoot, 'packages', n))
+          .filter((p) => fs.statSync(p).isDirectory() && fs.existsSync(path.join(p, 'package.yaml')));
+    console.log(JSON.stringify(targets.map((p) => lintPackage(p)), null, 2));
+  } else if (cmd === 'missing-locales' && rest.length === 1) {
+    console.log(JSON.stringify(extractMissingLocales(path.resolve(rest[0])), null, 2));
   } else {
-    fail('usage:\n  node scripts/package-scaffold.mjs inspect [--repo <checkout>] <DocType...>\n  node scripts/package-scaffold.mjs apply <spec.json>');
+    fail('usage:\n  node scripts/package-scaffold.mjs inspect [--repo <checkout>] <DocType...>\n  node scripts/package-scaffold.mjs apply <spec.json>\n  node scripts/package-scaffold.mjs lint [packages/<id>...]\n  node scripts/package-scaffold.mjs missing-locales packages/<id>');
   }
 }

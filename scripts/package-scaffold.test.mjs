@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compileObjectSpec, compilePackageWave } from './package-scaffold.mjs';
+import { compileObjectSpec, compilePackageWave, verifyExpressionTyping, verifyLedgerBalances } from './package-scaffold.mjs';
 
 function sampleObjectSpec() {
   return {
@@ -173,4 +173,31 @@ test('enforces upstream sourceAnchor anti-distortion checks (submittable, tree, 
     sourceAnchor: { docType: 'Department' }
   };
   assert.throws(() => compileObjectSpec('hr', flatDept, new Map(), mockUpstream), /Anti-Distortion.*tree/);
+});
+
+test('enforces Guardrails #11-#13 (view.version default, round(0,n) / coalesce typing, ledger required keys)', () => {
+  const valid = compileObjectSpec('demo', {
+    name: 'entry',
+    title: 'Entry',
+    plural: 'Entries',
+    fields: [
+      { name: 'title', title: 'Title', type: 'text', required: true },
+      { name: 'taxside', title: 'Tax side', type: 'choice', choices: 'credit:Credit,debit:Debit', default: 'credit' }
+    ],
+    access: [{ role: 'admin', read: 'all', create: true }],
+    view: { columns: ['title'] }
+  });
+  assert.equal(valid.object.view.version, 1);
+  assert.equal(valid.object.view.layout, 'table');
+
+  // Guardrail #12a: round(<int>, n)
+  assert.throws(() => verifyExpressionTyping('demo', 'if(a > 0, round(a, 2), round(0, 2))'), /Guardrail #12/);
+  // Guardrail #12b: 3-arg coalesce
+  assert.throws(() => verifyExpressionTyping('demo', "coalesce(a, b, 'c')"), /Guardrail #12/);
+  // Guardrail #12c: coalesce(choiceField, 'literal')
+  assert.throws(() => verifyExpressionTyping('demo', "coalesce(taxside, 'credit')", new Set(['taxside'])), /Guardrail #12/);
+
+  // Guardrail #13: ledger balance key must be required: true
+  assert.throws(() => verifyLedgerBalances('demo.line', true, [{ name: 'partybal', keys: ['party'] }], [{ name: 'party', type: 'text' }]), /Guardrail #13/);
+  assert.doesNotThrow(() => verifyLedgerBalances('demo.line', true, [{ name: 'partybal', keys: ['party'] }], [{ name: 'party', type: 'text', required: true }]));
 });

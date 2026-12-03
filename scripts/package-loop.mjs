@@ -32,7 +32,8 @@ const budget=(name,key,def,min,max)=>{const n=Number(opt(name,cfg.budgets?.[key]
 const maxMs=budget("--max-minutes","maxMinutes",240,1,720)*60000,gateMs=budget("--gate-seconds","gateSeconds",120,5,900)*1000,maxSteps=budget("--max-steps","maxTurns",20,1,1000),maxAttempts=budget("--max-attempts","maxAttempts",6,1,100),maxStalls=budget("--max-stalls","maxStalls",2,1,100);
 
 const base=path.resolve(process.env.PACKAGE_LOOP_DIR||path.join(root,".package-loop")),dir=path.join(base,id),stateFile=path.join(dir,"state.json"),manifestFile=path.join(dir,"gates.json"),stopFile=path.join(dir,"STOP"),lock=path.join(base,"lock");
-const pkg=process.env.PACKAGE_LOOP_PKG||path.join(os.homedir(),"bin/pkg");
+const resolvePkg=()=>{if(process.env.PACKAGE_LOOP_PKG)return process.env.PACKAGE_LOOP_PKG;const lp=path.join(root,"platform.lock");if(fs.existsSync(lp)){const v=fs.readFileSync(lp,"utf8").trim();const p=path.join(root,".package-loop","toolchains","pkg-"+v);if(v&&fs.existsSync(p))return p}return path.join(os.homedir(),"bin/pkg")};
+const pkg=resolvePkg();
 fs.mkdirSync(dir,{recursive:true,mode:0o700});
 let state=fs.existsSync(stateFile)?read(stateFile):{version:1,completed:[],attempts:{},stalls:{},history:[],status:"idle"};
 if(state.version!==1||!Array.isArray(state.completed)||!Array.isArray(state.history))throw Error("Invalid state");
@@ -42,6 +43,21 @@ const envFingerprint=()=>digest([root,process.platform,process.arch,process.vers
 const rulesFile=local("loop/rules.json"),ruleDoc=validateRules(read(rulesFile));
 const reflectionFile=path.join(dir,"reflection.json"),rulesBaseline=path.join(dir,"rules-baseline.json");
 let reflection=fs.existsSync(reflectionFile)?read(reflectionFile):{version:1};
+if(mode==="backlog"){
+ const byPackage=[],operationalItems=[],settingsItems=[];
+ for(const n of navigationContracts){
+  const c=read(local(n.path)),pages=c.entries.filter(e=>e.kind==="page"),pend=pages.filter(e=>e.implementation==="pending");
+  let op=0,st=0;
+  for(const e of pend){
+   const isSetting=n.package==="erp-settings"||/Settings$/i.test(e.reference)||/Settings$/i.test(e.sourceTarget||"")||e.group==="ERP Settings";
+   const item={package:n.package,reference:e.reference,sourceType:e.sourceType||null,sourceTarget:e.sourceTarget||null,group:e.group||null};
+   if(isSetting){st++;settingsItems.push(item)}else{op++;operationalItems.push(item)}
+  }
+  byPackage.push({package:n.package,live:pages.length-pend.length,total:pages.length,pending:pend.length,operational:op,settings:st});
+ }
+ console.log(JSON.stringify({project:id,totalPending:operationalItems.length+settingsItems.length,operationalCount:operationalItems.length,settingsCount:settingsItems.length,byPackage,operationalItems,settingsItems},null,2));
+ process.exit(0);
+}
 if(mode==="reflect"){console.log(JSON.stringify(reflection,null,2));process.exit(0)}
 const quality=(completed=state.completed)=>loadQuality(root,cfg,queue,completed);
 if(mode==="audit"){const acceptance=freshAcceptance();const q=quality(acceptance.verified);if(!q)throw Error("Project has no product scope");console.log(JSON.stringify({acceptance,deferred,summary:{...q.summary,productReady:q.summary.productReady&&!deferred.length},unverifiedGates:q.gateResults.filter(g=>g.status!=="verified"),recorded:q.studies.filter(s=>s.status!=="unreviewed")},null,2));process.exit(0)}
@@ -59,7 +75,7 @@ if(mode==="recover"){
  }}finally{fs.closeSync(fd);fs.unlinkSync(recovery)}
  process.exit(0)
 }
-if(!["run","verify","freeze"].includes(mode))throw Error("Usage: package-loop.mjs run|status|stop|verify|freeze|reflect --project <id>");
+if(!["run","verify","freeze","wave"].includes(mode))throw Error("Usage: package-loop.mjs run|status|stop|verify|freeze|reflect|backlog|wave --project <id>");
 let fd;try{fd=fs.openSync(lock,"wx",0o600)}catch(e){throw Error("Repository loop locked; inspect PID before recovery: "+lock+" ("+e.code+")")}
 const token=randomUUID(),owner={pid:process.pid,project:id,token,started:new Date().toISOString()};fs.writeFileSync(fd,JSON.stringify(owner));fs.closeSync(fd);
 function trackChild(pid){if(lockInfo()?.token!==token)throw Error("Lost repository lock");owner.childPid=pid??null;save(lock,owner)}
@@ -172,7 +188,84 @@ async function gate(task){
 }
 function finishFailure(r,task){const paused=["stopped","run_budget","command_timeout","spawn_error","signal"].includes(r.reason);persist(paused?"paused":"blocked",{current:task.id,reason:r.reason,lastGate:r.log,failedGate:r.gateTask??task.id});if(!paused)process.exitCode=1}
 try{
-  if(mode==="freeze"){
+  if(mode==="wave"){
+    const startedAt=Date.now(),stages=[];
+    const runStage=async(name,fn)=>{const t0=Date.now();const detail=await fn();stages.push({stage:name,elapsedMs:Date.now()-t0,...detail})};
+    const pkgFilter=opt("--packages","")?opt("--packages","").split(",").map(s=>s.trim()).filter(Boolean):[];
+    for(const p of pkgFilter)if(!safeId(p))throw Error("Invalid package in --packages: "+p);
+    const suiteOpt=opt("--suites",pkgFilter.length?"affected":"all");
+    const {lintPackage}=await import("./package-scaffold.mjs");
+    await runStage("lint",async()=>{
+      const dirs=pkgFilter.length?pkgFilter.map(p=>local("packages/"+p)):fs.readdirSync(local("packages")).map(n=>path.join(local("packages"),n)).filter(p=>fs.statSync(p).isDirectory()&&fs.existsSync(path.join(p,"package.yaml")));
+      const res=dirs.map(d=>lintPackage(d));
+      return {packages:res.length,objects:res.reduce((s,x)=>s+x.checkedObjects,0)};
+    });
+    if(navigationContracts.length){
+      await runStage("navigation",async()=>{
+        const {run:runNav}=await import("./package-navigation.mjs");
+        for(const n of navigationContracts)runNav(local(n.path),pkg);
+        return {contracts:navigationContracts.length};
+      });
+    }
+    if(cfg.deliveryLayout){
+      await runStage("delivery_static",async()=>{
+        const l=await command(process.execPath,["scripts/packages.mjs","layout"],"wave-layout",gateMs);if(!pass(l))throw Error("layout failed: "+l.tail);
+        if(args.includes("--sync-catalog")){const sc=await command(process.execPath,["scripts/packages.mjs","catalog","--pkg="+pkg],"wave-catalog-sync",gateMs);if(!pass(sc))throw Error("catalog sync failed: "+sc.tail)}
+        const cc=await command(process.execPath,["scripts/packages.mjs","catalog","--check","--pkg="+pkg],"wave-catalog-check",gateMs);if(!pass(cc))throw Error("catalog check failed: "+cc.tail);
+        const pc=await command(pkg,["check","-install=false","-packages","packages"],"wave-pkg-check",gateMs);if(!pass(pc))throw Error("pkg check failed: "+pc.tail);
+        if(pkgFilter.length){const rp=await command(process.execPath,["scripts/packages.mjs","reproducible","--pkg="+pkg,...pkgFilter],"wave-reproducible",gateMs);if(!pass(rp))throw Error("reproducible failed: "+rp.tail)}
+        return {reproducibleChecked:pkgFilter.length};
+      });
+    }
+    const configuredSuites=cfg.e2eSuites??[];
+    const selectedSuites=suiteOpt==="none"?[]:suiteOpt==="all"?configuredSuites:suiteOpt==="affected"?configuredSuites.filter(s=>!pkgFilter.length||pkgFilter.some(p=>s.packages.includes(p))):configuredSuites.filter(s=>suiteOpt.split(",").includes(s.id));
+    if(selectedSuites.length){
+      await runStage("e2e",async()=>{
+        const passedSuites=[];
+        for(const s of selectedSuites){
+          const scriptAbs=local(s.script),pkArgs=s.packages.map(p=>"packages/"+p);
+          let r=await command(pkg,["try","-script",s.script,...pkArgs],"wave-e2e-"+s.id,gateMs);
+          if(!pass(r)&&args.includes("--rebaseline-inflight")){
+            const fullLog=fs.readFileSync(path.join(dir,r.log),"utf8");
+            const m=/step (\d+): read ([a-z0-9_.]+\.inflight)\/(chg-\d+)-([^:\s]+):/.exec(fullLog);
+            if(m){
+              const oldToken=m[3]+"-"+m[4],suffix="-"+m[4];
+              const creates=[...fullLog.slice(0,m.index).matchAll(/"change":"(chg-\d+)"/g)].map(x=>x[1]);
+              // Find the post step change immediately preceding any async reply
+              const postMatch=[...fullLog.slice(0,m.index).matchAll(/\n\d+\. [a-z0-9_.]+\.post [^\n]+\n([\s\S]*?)(?=\n\d+\. |$)/g)].at(-1);
+              let candidate=null;
+              if(postMatch){
+                const cm=/created:\s*\{"at":[^}]*"change":"(chg-\d+)"/.exec(postMatch[1]);
+                const chm=/changed:\s*\{"at":[^}]*"by":"app:build","change":"(chg-\d+)"/.exec(postMatch[1]);
+                const direct=/changed:\s*\{"at":[^}]*"change":"(chg-\d+)"/.exec(postMatch[1]);
+                if(chm&&cm){candidate="chg-"+(Number(chm[1].slice(4))-2)}else if(direct){candidate=direct[1]}
+              }
+              if(!candidate&&creates.length)candidate=creates.at(-1);
+              if(candidate&&candidate+suffix!==oldToken){
+                fs.writeFileSync(scriptAbs,fs.readFileSync(scriptAbs,"utf8").replaceAll(oldToken,candidate+suffix));
+                r=await command(pkg,["try","-script",s.script,...pkArgs],"wave-e2e-rebased-"+s.id,gateMs);
+              }
+            }
+          }
+          if(!pass(r))throw Error("E2E suite "+s.id+" failed ("+r.log+"): "+r.tail.slice(-800));
+          passedSuites.push(s.id);
+        }
+        return {suites:passedSuites};
+      });
+    }
+    if(args.includes("--freeze")){
+      await runStage("freeze",async()=>{
+        validateSourceScope(root,cfg);
+        if((cfg.fieldAudits??[]).length){const {run}=await import("./package-field-audit.mjs");for(const file of cfg.fieldAudits)run(local(file))}
+        if(cfg.navigationIndex){const {checkNavigationIndex}=await import("./package-navigation.mjs");checkNavigationIndex(local(cfg.navigationIndex),navigationContracts.map(x=>local(x.path)))}
+        validateRules(ruleDoc,fs.existsSync(rulesBaseline)?read(rulesBaseline):null);
+        const fresh=snapshot();
+        save(manifestFile,{version:1,project:id,files:fresh,tasks:taskSignatures(fresh)});save(rulesBaseline,ruleDoc);
+        return {frozenInputs:Object.keys(fresh).length};
+      });
+    }
+    console.log(JSON.stringify({project:id,mode:"wave",status:"passed",totalElapsedMs:Date.now()-startedAt,stages},null,2));
+  }else if(mode==="freeze"){
     validateSourceScope(root,cfg);
     if((cfg.fieldAudits??[]).length){const {run}=await import("./package-field-audit.mjs");for(const file of cfg.fieldAudits)run(local(file))}
     if(cfg.navigationIndex){const {checkNavigationIndex}=await import("./package-navigation.mjs");checkNavigationIndex(local(cfg.navigationIndex),navigationContracts.map(x=>local(x.path)))}

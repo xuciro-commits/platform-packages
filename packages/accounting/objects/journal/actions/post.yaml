@@ -19,7 +19,7 @@ transaction:
               book: book
               journal: $subject
               account: row.account
-              party: "coalesce(row.party, party, '')"
+              party: "if(coalesce(row.party, '') != '', row.party, if(coalesce(party, '') != '', party, 'NONE'))"
               costcenter: row.costcenter
               cashflowsection: "if(coalesce(row.cashflowsection, '') = '', 'none', row.cashflowsection)"
               debit: "coalesce(row.debit, 0)"
