@@ -1,0 +1,21 @@
+{
+  "title": "Approve budget",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "fiscalyear.state = 'open' and costcenter.state = 'active' and costcenter.nodekind = 'ledger' and expenseaccount.state = 'active' and expenseaccount.rootkind = 'expense' and expenseaccount.nodekind = 'ledger'",
+    "message": "Approving a budget requires an open fiscal year, active leaf cost center, and active expense posting account.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'approved'"
+        }
+      }
+    ]
+  }
+}

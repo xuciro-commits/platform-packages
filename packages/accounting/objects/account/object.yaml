@@ -35,4 +35,15 @@ access:
   - {role: reader, read: all}
   - {role: clerk, read: all}
   - {role: manager, read: all, create: true, edit: true}
-view: {version: 1, layout: table, columns: [code, title, rootkind, nodekind, parent, inventorycontrol, debitbalance, creditbalance, netbalance, state], sort: [{sortKey: code, direction: ascending}], group: rootkind, lanes: "", filters: [], search: ""}
+view:
+  version: 1
+  layout: table
+  columns: [code, title, rootkind, nodekind, parent, inventorycontrol, debitbalance, creditbalance, netbalance, state]
+  sort: [{sortKey: code, direction: ascending}]
+  group: rootkind
+  lanes: ""
+  filters: []
+  search: ""
+  reports:
+    - {name: profit_and_loss, title: Profit and loss, group: rootkind, subGroup: parent, measure: "sum:netbalance"}
+    - {name: balance_sheet, title: Balance sheet, group: rootkind, subGroup: parent, measure: "sum:netbalance"}

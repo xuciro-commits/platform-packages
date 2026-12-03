@@ -1,0 +1,21 @@
+{
+  "title": "Approve subcontracting order",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "sbom.state = 'active' and sbom.finisheditem.state = 'active' and sbom.rawitem.state = 'active'",
+    "message": "Approving a subcontracting order requires an active subcontracting BOM and active items.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'approved'"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Complete subcontracting order",
+  "from": [
+    "approved",
+    "materialssent"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "receivedqty >= quantity",
+    "message": "Completing a subcontracting order requires posted receipts covering the ordered quantity.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'"
+        }
+      }
+    ]
+  }
+}

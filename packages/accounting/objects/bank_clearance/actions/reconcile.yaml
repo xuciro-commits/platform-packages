@@ -1,0 +1,22 @@
+{
+  "title": "Reconcile bank statement",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "payment.state = 'posted' and payment.bankaccount = bankaccount and statementdate >= payment.paidon",
+    "message": "Bank clearance requires a posted payment on the same bank account with statement date on or after payment date.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cleared'"
+        }
+      }
+    ]
+  }
+}

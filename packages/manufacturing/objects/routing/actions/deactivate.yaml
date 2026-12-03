@@ -1,0 +1,20 @@
+{
+  "title": "Deactivate routing",
+  "from": [
+    "active"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inactive'"
+        }
+      }
+    ]
+  }
+}

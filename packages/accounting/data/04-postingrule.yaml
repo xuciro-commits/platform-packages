@@ -7,3 +7,4 @@ records:
   - {id: INVENTORY_LOSS, book: DEFAULT, code: INVENTORY_LOSS, title: Stock count loss adjustment, debitaccount: ACC-6601, creditaccount: ACC-1405}
   - {id: PRODUCTION_ISSUE, book: DEFAULT, code: PRODUCTION_ISSUE, title: Production material issue to WIP, debitaccount: ACC-1406, creditaccount: ACC-1405}
   - {id: PRODUCTION_RECEIPT, book: DEFAULT, code: PRODUCTION_RECEIPT, title: Production finished goods receipt, debitaccount: ACC-1405, creditaccount: ACC-1406}
+  - {id: PURCHASE_INVOICE, book: DEFAULT, code: PURCHASE_INVOICE, title: Purchase invoice payable posting, debitaccount: ACC-2202, creditaccount: ACC-2201, taxaccount: ACC-2222}

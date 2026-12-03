@@ -1,0 +1,22 @@
+{
+  "title": "Mark payment reconciled",
+  "from": [
+    "posted"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "clearedcount > 0",
+    "message": "Marking a payment reconciled requires a recorded bank clearance date.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'reconciled'"
+        }
+      }
+    ]
+  }
+}

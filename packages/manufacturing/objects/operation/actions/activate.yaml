@@ -1,0 +1,22 @@
+{
+  "title": "Activate operation",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "workstation.state = 'active'",
+    "message": "Activating an operation requires an active default workstation.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

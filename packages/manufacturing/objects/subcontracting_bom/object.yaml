@@ -1,0 +1,152 @@
+{
+  "name": "subcontracting_bom",
+  "namespace": "manufacturing",
+  "title": "Subcontracting BOM",
+  "plural": "Subcontracting BOMs",
+  "icon": "cube",
+  "display": "title",
+  "naming": "SBOM-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Subcontracting BOM code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "finisheditem",
+      "title": "Finished item",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "rawitem",
+      "title": "Supplied raw material",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "rawqtyperunit",
+      "title": "Raw material per finished unit",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "servicecharge",
+      "title": "Service charge per unit",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "sbomcode",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Subcontracting BOM code must be unique."
+    },
+    {
+      "name": "sbomrawqty",
+      "kind": "expression",
+      "fields": [
+        "rawqtyperunit"
+      ],
+      "expr": "rawqtyperunit > 0",
+      "message": "Raw material per unit must be positive."
+    },
+    {
+      "name": "sbomfee",
+      "kind": "expression",
+      "fields": [
+        "servicecharge"
+      ],
+      "expr": "servicecharge >= 0",
+      "message": "Service charge per unit cannot be negative."
+    },
+    {
+      "name": "sbomdistinct",
+      "kind": "expression",
+      "fields": [
+        "finisheditem",
+        "rawitem"
+      ],
+      "expr": "finisheditem != rawitem",
+      "message": "Finished item and supplied raw material must differ."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "finisheditem",
+      "rawitem",
+      "rawqtyperunit",
+      "servicecharge",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "chart_of_cost_centers",
+  "namespace": "accounting",
+  "title": "Cost center",
+  "plural": "Chart of cost centers",
+  "icon": "chart-pie",
+  "display": "title",
+  "naming": "CC-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Cost center name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "code",
+      "title": "Cost center code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "nodekind",
+      "title": "Cost center kind",
+      "type": "choice",
+      "required": true,
+      "default": "ledger",
+      "choices": "group:Cost center group,ledger:Leaf cost center"
+    },
+    {
+      "name": "parent",
+      "title": "Parent cost center",
+      "type": "reference",
+      "ref": "accounting.chart_of_cost_centers"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "cccode",
+      "kind": "unique",
+      "fields": [
+        "book",
+        "code"
+      ],
+      "message": "Cost center code must be unique per book."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "code",
+      "title",
+      "book",
+      "nodekind",
+      "parent",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

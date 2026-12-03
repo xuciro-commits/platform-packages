@@ -1,0 +1,208 @@
+{
+  "name": "payment_entry",
+  "namespace": "accounting",
+  "title": "Payment entry",
+  "plural": "Payment entries",
+  "icon": "banknotes",
+  "display": "title",
+  "naming": "PAY-{year}-{n:5}",
+  "fields": [
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "title",
+      "title": "Payment reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "direction",
+      "title": "Payment direction",
+      "type": "choice",
+      "required": true,
+      "default": "receive",
+      "choices": "receive:Receive from customer,pay:Pay to supplier"
+    },
+    {
+      "name": "partyname",
+      "title": "Counterparty",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "mode",
+      "title": "Mode of payment",
+      "type": "reference",
+      "ref": "accounting.mode_of_payment"
+    },
+    {
+      "name": "bankaccount",
+      "title": "Bank account",
+      "type": "reference",
+      "ref": "accounting.bank_account",
+      "required": true
+    },
+    {
+      "name": "counteraccount",
+      "title": "Counterparty GL account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    },
+    {
+      "name": "amount",
+      "title": "Settlement amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "paidon",
+      "title": "Payment date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "clearedcount",
+      "title": "Cleared statements",
+      "type": "integer",
+      "live": "sum(clearances, if(item.state = 'cleared', 1, 0))"
+    },
+    {
+      "name": "unreconciledamount",
+      "title": "Unreconciled amount",
+      "type": "decimal",
+      "live": "if(state = 'posted' and clearedcount = 0, amount, 0)"
+    },
+    {
+      "name": "voucher",
+      "title": "Journal voucher",
+      "type": "reference",
+      "ref": "accounting.journal",
+      "readOnly": true
+    },
+    {
+      "name": "debitline",
+      "title": "Debit ledger entry",
+      "type": "reference",
+      "ref": "accounting.journalline",
+      "readOnly": true
+    },
+    {
+      "name": "creditline",
+      "title": "Credit ledger entry",
+      "type": "reference",
+      "ref": "accounting.journalline",
+      "readOnly": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "posted",
+      "title": "Posted",
+      "tone": "success"
+    },
+    {
+      "name": "reconciled",
+      "title": "Reconciled",
+      "tone": "info"
+    },
+    {
+      "name": "reversed",
+      "title": "Reversed",
+      "tone": "neutral"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "post",
+    "voidpayment",
+    "cancel",
+    "markreconciled"
+  ],
+  "constraints": [
+    {
+      "name": "payamount",
+      "kind": "expression",
+      "fields": [
+        "amount"
+      ],
+      "expr": "amount > 0",
+      "message": "Payment settlement amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "paidon",
+      "title",
+      "direction",
+      "partyname",
+      "bankaccount",
+      "counteraccount",
+      "amount",
+      "unreconciledamount",
+      "clearedcount",
+      "voucher",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "paidon",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "paidon"
+  },
+  "sets": {
+    "clearances": {
+      "object": "accounting.bank_clearance",
+      "limit": 20
+    }
+  }
+}

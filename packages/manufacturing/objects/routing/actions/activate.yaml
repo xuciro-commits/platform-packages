@@ -1,0 +1,23 @@
+{
+  "title": "Activate routing",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "stepcount > 0 and product.state = 'active'",
+    "message": "Activating a routing requires an active product and at least one routing step.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

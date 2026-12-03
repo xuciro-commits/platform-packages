@@ -29,4 +29,15 @@ access:
   - {role: operator, read: all}
   - {role: planner, read: all, create: true, edit: true, archive: true}
   - {role: manager, read: all, create: true, edit: true, archive: true}
-view: {version: 1, layout: table, columns: [material, unit, quantity, startdate, duedate, lowlevelcode, demandorigin, calculation, sourceid, generatedworkorder, state], sort: [{sortKey: startdate, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view:
+  version: 1
+  layout: table
+  columns: [material, unit, quantity, startdate, duedate, lowlevelcode, demandorigin, calculation, sourceid, generatedworkorder, state]
+  sort: [{sortKey: startdate, direction: ascending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""
+  dates: duedate
+  reports:
+    - {name: production_planning_report, title: Production planning report, group: material, subGroup: state, measure: "sum:quantity", dates: duedate}

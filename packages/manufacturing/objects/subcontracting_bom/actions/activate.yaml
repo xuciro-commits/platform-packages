@@ -1,0 +1,23 @@
+{
+  "title": "Activate subcontracting BOM",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "finisheditem.state = 'active' and rawitem.state = 'active'",
+    "message": "Activating a subcontracting BOM requires active finished and raw items.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

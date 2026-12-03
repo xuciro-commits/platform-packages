@@ -1,0 +1,19 @@
+{
+  "title": "Close fiscal year",
+  "from": [
+    "open"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'closed'"
+        }
+      }
+    ]
+  }
+}

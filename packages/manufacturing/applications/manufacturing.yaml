@@ -3,58 +3,38 @@
   "title": "Manufacturing",
   "icon": "building-office",
   "pages": [
-    "manufacturing.home",
     "manufacturing.bom",
     "manufacturing.mrprun",
     "manufacturing.workorder",
     "manufacturing.job_card",
-    "manufacturing.stock_entry",
     "manufacturing.plannedworkorder",
-    "manufacturing.production_analytics",
-    "manufacturing.work_order_summary",
-    "manufacturing.job_card_summary",
-    "manufacturing.production_planning_report",
     "manufacturing.plannedrequisition",
     "manufacturing.subcontracting_order",
     "manufacturing.subcontracting_receipt",
     "manufacturing.subcontracting_bom",
-    "manufacturing.subcontracting_inward_order",
-    "manufacturing.inward_order_summary",
-    "manufacturing.raw_materials_to_be_received",
-    "manufacturing.items_to_be_delivered",
-    "manufacturing.bom_creator",
-    "manufacturing.bom_update_tool",
-    "manufacturing.bom_comparison_tool",
     "manufacturing.downtime_entry",
     "manufacturing.workstation",
     "manufacturing.operation",
     "manufacturing.routing",
-    "manufacturing.plant_floor",
-    "manufacturing.settings",
     "manufacturing.bomline",
     "manufacturing.workorderline",
-    "manufacturing.costentry"
+    "manufacturing.costentry",
+    "manufacturing.routingstep"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "manufacturing.home",
         "manufacturing.bom",
         "manufacturing.mrprun",
         "manufacturing.workorder",
         "manufacturing.job_card",
-        "manufacturing.stock_entry",
         "manufacturing.plannedworkorder"
       ]
     },
     {
       "title": "Reports",
       "pages": [
-        "manufacturing.production_analytics",
-        "manufacturing.work_order_summary",
-        "manufacturing.job_card_summary",
-        "manufacturing.production_planning_report",
         "manufacturing.plannedrequisition"
       ]
     },
@@ -63,19 +43,12 @@
       "pages": [
         "manufacturing.subcontracting_order",
         "manufacturing.subcontracting_receipt",
-        "manufacturing.subcontracting_bom",
-        "manufacturing.subcontracting_inward_order",
-        "manufacturing.inward_order_summary",
-        "manufacturing.raw_materials_to_be_received",
-        "manufacturing.items_to_be_delivered"
+        "manufacturing.subcontracting_bom"
       ]
     },
     {
       "title": "Tools",
       "pages": [
-        "manufacturing.bom_creator",
-        "manufacturing.bom_update_tool",
-        "manufacturing.bom_comparison_tool",
         "manufacturing.downtime_entry"
       ]
     },
@@ -84,9 +57,7 @@
       "pages": [
         "manufacturing.workstation",
         "manufacturing.operation",
-        "manufacturing.routing",
-        "manufacturing.plant_floor",
-        "manufacturing.settings"
+        "manufacturing.routing"
       ]
     },
     {
@@ -94,7 +65,8 @@
       "pages": [
         "manufacturing.bomline",
         "manufacturing.workorderline",
-        "manufacturing.costentry"
+        "manufacturing.costentry",
+        "manufacturing.routingstep"
       ]
     }
   ],

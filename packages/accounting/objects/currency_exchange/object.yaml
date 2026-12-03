@@ -1,0 +1,106 @@
+{
+  "name": "currency_exchange",
+  "namespace": "accounting",
+  "title": "Currency exchange",
+  "plural": "Currency exchange rates",
+  "icon": "globe-alt",
+  "display": "title",
+  "naming": "FX-{n:4}",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Rate reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "fromcurrency",
+      "title": "Source currency",
+      "type": "choice",
+      "required": true,
+      "default": "USD",
+      "choices": "USD:USD,EUR:EUR,CNY:CNY"
+    },
+    {
+      "name": "tocurrency",
+      "title": "Target currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "effectiveon",
+      "title": "Effective date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "rate",
+      "title": "Exchange rate",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "fxrate",
+      "kind": "expression",
+      "fields": [
+        "rate"
+      ],
+      "expr": "rate > 0",
+      "message": "Exchange rate must be positive."
+    },
+    {
+      "name": "fxpair",
+      "kind": "expression",
+      "fields": [
+        "fromcurrency",
+        "tocurrency"
+      ],
+      "expr": "fromcurrency != tocurrency",
+      "message": "Source and target currencies must differ."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "effectiveon",
+      "title",
+      "fromcurrency",
+      "tocurrency",
+      "rate"
+    ],
+    "sort": [
+      {
+        "sortKey": "effectiveon",
+        "direction": "descending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "effectiveon"
+  }
+}

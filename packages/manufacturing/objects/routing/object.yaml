@@ -1,0 +1,132 @@
+{
+  "name": "routing",
+  "namespace": "manufacturing",
+  "title": "Routing",
+  "plural": "Routings",
+  "icon": "wrench-screwdriver",
+  "display": "title",
+  "naming": "RT-{n:4}",
+  "sets": {
+    "steps": {
+      "object": "manufacturing.routingstep",
+      "limit": 200
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Routing code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "product",
+      "title": "Product",
+      "type": "reference",
+      "ref": "item.master",
+      "required": true
+    },
+    {
+      "name": "stepcount",
+      "title": "Routing steps",
+      "type": "integer",
+      "formula": "count(steps)"
+    },
+    {
+      "name": "totalminutes",
+      "title": "Total standard minutes",
+      "type": "decimal",
+      "formula": "round(sum(steps, coalesce(item.timeminutes, 0)), 2)"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "routingtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Routing code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "product",
+      "stepcount",
+      "totalminutes",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "lines": {
+      "field": "steps",
+      "columns": [
+        "idx",
+        "operation",
+        "workstation",
+        "timeminutes",
+        "notes"
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Complete job card",
+  "from": [
+    "inprogress"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "completedqty",
+      "title": "Completed quantity",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "actualminutes",
+      "title": "Actual minutes",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "guard": "input.completedqty > 0 and input.completedqty <= plannedqty and input.actualminutes > 0",
+    "message": "Completed quantity must be positive and within planned quantity, with positive actual minutes.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'",
+          "completedqty": "input.completedqty",
+          "actualminutes": "input.actualminutes"
+        }
+      }
+    ]
+  }
+}

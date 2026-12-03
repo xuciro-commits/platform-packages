@@ -1,0 +1,23 @@
+{
+  "title": "Start job card",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "guard": "workstation.state = 'active' and operation.state = 'active' and workorder.state != 'draft' and workorder.state != 'cancelled'",
+    "message": "Starting a job card requires an active workstation, active operation, and released work order.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'inprogress'"
+        }
+      }
+    ]
+  }
+}

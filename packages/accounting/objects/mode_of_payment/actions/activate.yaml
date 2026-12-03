@@ -1,0 +1,21 @@
+{
+  "title": "Activate payment mode",
+  "from": [
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "guard": "defaultaccount.state = 'active'",
+    "message": "Activating a payment mode requires an active default GL account.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}
