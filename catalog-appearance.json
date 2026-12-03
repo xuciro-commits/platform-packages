@@ -4,11 +4,11 @@
   "packages": [
     {
       "id": "accounting",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.2.2/accounting.json",
-      "sha256": "sha256:788e7375b6325c2cd350e135efa6a388c0ccf545771e4e8f94f2537a5d16cbf1",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.0/accounting.json",
+      "sha256": "sha256:4ad4c818748ead443b8a28eedbacea89f631ac5b5fd7c58bb7b9273728d27982",
       "listing": {
         "icon": "scale",
         "industries": [
@@ -251,11 +251,11 @@
     },
     {
       "id": "crm",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "title": "CRM",
       "description": "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.3.8/crm.json",
-      "sha256": "sha256:3b654454187364f1b89633d9fcd1c00fe1c6f62d3b15933ffa4f831b29cd4d30",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.3.9/crm.json",
+      "sha256": "sha256:e4293dfee6ba091499adc31bb3322d3dc093738cfeca5c155c28b1fdee3398c6",
       "listing": {
         "icon": "user-group",
         "industries": [
@@ -519,6 +519,42 @@
     },
     {
       "id": "erp-settings",
+      "version": "0.1.1",
+      "title": "ERP configuration",
+      "description": "Tenant-wide ERP global defaults and cross-package organization and telephony setup links.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/erp-settings/v0.1.1/erp-settings.json",
+      "sha256": "sha256:a2703bdf062b75afb458b6d1da39b95f2e3a9c98b2be982668ec88c2e1543694",
+      "listing": {
+        "icon": "cog-6-tooth",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "operations"
+        ],
+        "keywords": [
+          "erp",
+          "navigation"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "ERP 全局配置",
+          "description": "租户级 ERP 全局默认参数及跨包组织、岗位与通话设置导航。"
+        }
+      }
+    },
+    {
+      "id": "erp-settings",
       "version": "0.1.0",
       "title": "ERP configuration",
       "description": "Navigation candidate only; no business posting or settings operations.",
@@ -636,6 +672,43 @@
         "icon": "globe-alt"
       },
       "kind": "master-data"
+    },
+    {
+      "id": "gl-contract",
+      "version": "0.1.1",
+      "title": "General ledger contract",
+      "description": "General ledger voucher posting and reversal capability contract gl.post/1.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/gl-contract/v0.1.1/gl-contract.json",
+      "sha256": "sha256:35134ee8aaeb80db21cca45487d031107053d25cf5f2c132f08ad10e1cae7ea7",
+      "listing": {
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "accounting"
+        ],
+        "keywords": [
+          "gl",
+          "ledger",
+          "voucher",
+          "contract"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "platform",
+          "app": "gl",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "总账契约",
+          "description": "跨包总账凭证过账与冲销能力契约 gl.post/1。"
+        }
+      }
     },
     {
       "id": "gl-contract",
@@ -1655,11 +1728,11 @@
     },
     {
       "id": "purchasing",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "title": "Purchasing",
       "description": "Supplier qualification, sourcing, purchase orders and receipts optionally connected to stock, general ledger, and MRP.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.7/purchasing.json",
-      "sha256": "sha256:2cfb5294cc8b0f0cb50680e085994b9f0349e65b5a583951573c3573ec5964d7",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.8/purchasing.json",
+      "sha256": "sha256:e84a9fe99206fcde4387ee8061c653a1325a88ac685245f9545f3a43e378ba5a",
       "listing": {
         "icon": "briefcase",
         "industries": [
@@ -1887,6 +1960,48 @@
         "zh-CN": {
           "title": "质量管理",
           "description": "仅导航候选，不含业务过账或设置操作。"
+        }
+      }
+    },
+    {
+      "id": "sales",
+      "version": "0.2.4",
+      "title": "Sales",
+      "description": "Manage customers, sales orders with stock reservation, delivery notes with outbound costing, and sales invoices optionally connected to general ledger and MRP.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/sales/v0.2.4/sales.json",
+      "sha256": "sha256:4ae20a0be19bef58fb195dd466d421c7e46e396e7c1558f7afebf291746f4e4e",
+      "listing": {
+        "icon": "shopping-cart",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "sales"
+        ],
+        "keywords": [
+          "erp",
+          "sales",
+          "order",
+          "delivery",
+          "invoice",
+          "reservation"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "销售管理",
+          "description": "管理客户、带库存预留的销售订单、带出库成本结转的发货单及销售发票，可选接入总账与物料需求计划。"
         }
       }
     },

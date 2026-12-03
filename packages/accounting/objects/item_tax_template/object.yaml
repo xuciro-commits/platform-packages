@@ -1,0 +1,117 @@
+{
+  "name": "item_tax_template",
+  "namespace": "accounting",
+  "title": "Item tax template",
+  "plural": "Item tax templates",
+  "icon": "receipt-percent",
+  "display": "title",
+  "naming": "ITT-{n:4}",
+  "sets": {
+    "taxes": {
+      "object": "accounting.item_tax_rate",
+      "limit": 20
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Template code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Template title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "totalrate",
+      "title": "Combined tax rate (%)",
+      "type": "decimal",
+      "formula": "round(sum(taxes.taxrate), 2)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "ittcode",
+      "kind": "unique",
+      "fields": [
+        "book",
+        "code"
+      ],
+      "message": "Item tax template code must be unique per book."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "book",
+      "totalrate",
+      "state"
+    ],
+    "lines": {
+      "field": "taxes",
+      "columns": [
+        "idx",
+        "taxaccount",
+        "taxrate"
+      ]
+    }
+  }
+}

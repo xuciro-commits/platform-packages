@@ -1,0 +1,120 @@
+{
+  "name": "account_category",
+  "namespace": "accounting",
+  "title": "Account category",
+  "plural": "Account categories",
+  "icon": "rectangle-group",
+  "display": "title",
+  "naming": "ACAT-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Category code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Category name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "statement",
+      "title": "Financial statement",
+      "type": "choice",
+      "required": true,
+      "default": "balancesheet",
+      "choices": "balancesheet:Balance sheet,profitloss:Profit and loss,cashflow:Cash flow"
+    },
+    {
+      "name": "rootkind",
+      "title": "Account class",
+      "type": "choice",
+      "required": true,
+      "default": "asset",
+      "choices": "asset:Asset,liability:Liability,equity:Equity,income:Income,expense:Expense"
+    },
+    {
+      "name": "displayorder",
+      "title": "Display order",
+      "type": "integer",
+      "required": true,
+      "default": "10"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "constraints": [
+    {
+      "name": "acatcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Account category code must be unique."
+    },
+    {
+      "name": "acattitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Account category name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "displayorder",
+        "direction": "ascending"
+      }
+    ],
+    "group": "statement",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "statement",
+      "rootkind",
+      "displayorder",
+      "state"
+    ]
+  }
+}

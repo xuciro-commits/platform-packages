@@ -1,0 +1,20 @@
+{
+  "title": "Cancel bank transaction",
+  "from": [
+    "draft"
+  ],
+  "roles": [
+    "clerk",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

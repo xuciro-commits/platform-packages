@@ -1,3 +1,10 @@
+## 0.3.0
+
+- Add counterparty, cost center, and cash flow activity dimensions across `journalline`, `journal`, `entryline`, and `payment_entry`, unlocking native Cash Flow, Trial Balance for Party, Accounts Receivable, Accounts Payable, Profitability Analysis, and Multi-Book Consolidated statements.
+- Add `banking` statement transactions and `bank_allocation` multi-payment matching rules for automated bank reconciliation.
+- Add `account_category`, `financial_report_template`, `item_tax_template`, `tax_rule`, `tax_withholding_category`, `cost_center_allocation` (100% guard), `monthly_distribution` (100% guard), hierarchical `company`, and `accounting_dimension`.
+- Support input VAT debit side (`taxside: debit`) on `postingrule`.
+
 # Changelog
 
 ## 0.2.2

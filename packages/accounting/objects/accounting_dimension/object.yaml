@@ -1,0 +1,132 @@
+{
+  "name": "accounting_dimension",
+  "namespace": "accounting",
+  "title": "Accounting dimension",
+  "plural": "Accounting dimensions",
+  "icon": "adjustments-horizontal",
+  "display": "title",
+  "naming": "ADIM-{n:4}",
+  "sets": {
+    "defaults": {
+      "object": "accounting.dimension_default",
+      "limit": 30
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Dimension key",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Dimension label",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "targetobject",
+      "title": "Reference object type",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "mandatorybs",
+      "title": "Mandatory on balance sheet",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mandatorypl",
+      "title": "Mandatory on profit and loss",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "defaultcount",
+      "title": "Company defaults",
+      "type": "integer",
+      "formula": "count(defaults)"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "disabled",
+      "title": "Disabled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "disable",
+    "enable"
+  ],
+  "constraints": [
+    {
+      "name": "adimcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Accounting dimension key must be unique."
+    },
+    {
+      "name": "adimtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Accounting dimension label must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "targetobject",
+      "mandatorybs",
+      "mandatorypl",
+      "defaultcount",
+      "state"
+    ],
+    "lines": {
+      "field": "defaults",
+      "columns": [
+        "idx",
+        "company",
+        "defaultvalue",
+        "mandatory"
+      ]
+    }
+  }
+}

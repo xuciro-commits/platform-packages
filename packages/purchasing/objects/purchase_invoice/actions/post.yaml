@@ -24,8 +24,9 @@ transaction:
         title: title
         rule: "'PURCHASE_INVOICE'"
         amount: "sum(lines.amount)"
-        taxamount: 0
+        taxamount: "sum(lines.taxamount)"
         inventorydelta: 0
         on: postedon
         sourcetype: "'purchasing.purchase_invoice'"
+        party: supplier.base
         sourceid: id

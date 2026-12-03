@@ -1,0 +1,184 @@
+{
+  "name": "banking",
+  "namespace": "accounting",
+  "title": "Bank transaction",
+  "plural": "Bank transactions",
+  "icon": "banknotes",
+  "display": "title",
+  "naming": "BTN-{year}-{n:5}",
+  "sets": {
+    "allocations": {
+      "object": "accounting.bank_allocation",
+      "limit": 50
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Statement reference",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "bankaccount",
+      "title": "Bank account",
+      "type": "reference",
+      "ref": "accounting.bank_account",
+      "required": true
+    },
+    {
+      "name": "txndate",
+      "title": "Statement date",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "direction",
+      "title": "Flow direction",
+      "type": "choice",
+      "required": true,
+      "default": "deposit",
+      "choices": "deposit:Deposit inflow,withdrawal:Withdrawal outflow"
+    },
+    {
+      "name": "counterparty",
+      "title": "Counterparty name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "party",
+      "title": "Counterparty code",
+      "type": "text",
+      "search": true
+    },
+    {
+      "name": "amount",
+      "title": "Statement amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "allocatedamount",
+      "title": "Allocated amount",
+      "type": "decimal",
+      "live": "round(sum(allocations, if(item.state = 'matched', item.allocatedamount, 0)), 2)"
+    },
+    {
+      "name": "unallocatedamount",
+      "title": "Unallocated amount",
+      "type": "decimal",
+      "live": "if(state = 'cancelled', 0, round(amount - coalesce(allocatedamount, 0), 2))"
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "longtext"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "posted",
+      "title": "Confirmed",
+      "tone": "info"
+    },
+    {
+      "name": "reconciled",
+      "title": "Reconciled",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "confirmstatement",
+    "markreconciled",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "btnrefuniq",
+      "kind": "unique",
+      "fields": [
+        "bankaccount",
+        "title"
+      ],
+      "message": "Bank statement reference must be unique per bank account."
+    },
+    {
+      "name": "btnposamt",
+      "kind": "expression",
+      "fields": [
+        "amount"
+      ],
+      "expr": "amount > 0",
+      "message": "Bank statement amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "txndate",
+        "direction": "descending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "txndate",
+      "title",
+      "bankaccount",
+      "direction",
+      "counterparty",
+      "party",
+      "amount",
+      "allocatedamount",
+      "unallocatedamount",
+      "state"
+    ],
+    "dates": "txndate",
+    "lines": {
+      "field": "allocations",
+      "columns": [
+        "idx",
+        "payment",
+        "matchrule",
+        "allocatedamount",
+        "state"
+      ]
+    }
+  }
+}

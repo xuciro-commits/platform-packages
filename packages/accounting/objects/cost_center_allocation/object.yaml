@@ -1,0 +1,114 @@
+{
+  "name": "cost_center_allocation",
+  "namespace": "accounting",
+  "title": "Cost center allocation",
+  "plural": "Cost center allocations",
+  "icon": "chart-pie",
+  "display": "title",
+  "naming": "CCA-{n:4}",
+  "sets": {
+    "percentages": {
+      "object": "accounting.allocation_percentage",
+      "limit": 50
+    }
+  },
+  "fields": [
+    {
+      "name": "title",
+      "title": "Allocation title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "maincostcenter",
+      "title": "Source cost center",
+      "type": "reference",
+      "ref": "accounting.chart_of_cost_centers",
+      "required": true
+    },
+    {
+      "name": "validfrom",
+      "title": "Valid from",
+      "type": "date",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "name": "totalpct",
+      "title": "Total allocated (%)",
+      "type": "decimal",
+      "formula": "round(sum(percentages.percentage), 2)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "approve",
+    "cancel"
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "title",
+      "maincostcenter",
+      "validfrom",
+      "totalpct",
+      "state"
+    ],
+    "dates": "validfrom",
+    "lines": {
+      "field": "percentages",
+      "columns": [
+        "idx",
+        "targetcostcenter",
+        "percentage"
+      ]
+    }
+  }
+}

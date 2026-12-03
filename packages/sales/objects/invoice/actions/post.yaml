@@ -27,4 +27,5 @@ transaction:
         inventorydelta: 0
         on: postedon
         sourcetype: "'sales.invoice'"
+        party: customer.base
         sourceid: id

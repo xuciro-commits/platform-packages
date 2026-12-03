@@ -42,6 +42,12 @@
       "title": "Parent cost center",
       "type": "reference",
       "ref": "accounting.chart_of_cost_centers"
+    },
+    {
+      "name": "netbalance",
+      "title": "Cost center balance",
+      "type": "decimal",
+      "live": "round(sum(costcenterbalances, coalesce(item.net, 0)), 2)"
     }
   ],
   "states": [
@@ -96,6 +102,7 @@
       "book",
       "nodekind",
       "parent",
+      "netbalance",
       "state"
     ],
     "sort": [
@@ -108,5 +115,11 @@
     "lanes": "",
     "filters": [],
     "search": ""
+  },
+  "sets": {
+    "costcenterbalances": {
+      "object": "accounting.journalline.costcenterbalance",
+      "limit": 100
+    }
   }
 }

@@ -1,3 +1,7 @@
+## 0.2.8
+
+- Emit supplier organization counterparty code and input tax total on `gl.post/1` purchase invoice vouchers, and map workspace home to application dashboard.
+
 # Changelog
 
 ## 0.2.7

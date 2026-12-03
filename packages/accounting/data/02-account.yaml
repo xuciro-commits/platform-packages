@@ -5,7 +5,7 @@ records:
   - {id: GRP-EQUITY, book: DEFAULT, code: "3000", title: Equity, rootkind: equity, nodekind: group, inventorycontrol: false}
   - {id: GRP-EXP, book: DEFAULT, code: "5000", title: Expenses, rootkind: expense, nodekind: group, inventorycontrol: false}
   - {id: GRP-INC, book: DEFAULT, code: "6000", title: Income, rootkind: income, nodekind: group, inventorycontrol: false}
-  - {id: ACC-1122, book: DEFAULT, code: "1122", title: Accounts Receivable, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: false}
+  - {id: ACC-1122, book: DEFAULT, code: "1122", title: Accounts Receivable, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: false, partytype: receivable}
   - {id: ACC-1405, book: DEFAULT, code: "1405", title: Inventory, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: true}
   - {id: ACC-1406, book: DEFAULT, code: "1406", title: Work in Process, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: false}
   - {id: ACC-2202, book: DEFAULT, code: "2202", title: Goods Received Not Invoiced, rootkind: liability, nodekind: ledger, parent: GRP-LIAB, inventorycontrol: false}
@@ -14,5 +14,5 @@ records:
   - {id: ACC-6301, book: DEFAULT, code: "6301", title: Inventory Adjustment Gain, rootkind: income, nodekind: ledger, parent: GRP-INC, inventorycontrol: false}
   - {id: ACC-6401, book: DEFAULT, code: "6401", title: Cost of Goods Sold, rootkind: expense, nodekind: ledger, parent: GRP-EXP, inventorycontrol: false}
   - {id: ACC-6601, book: DEFAULT, code: "6601", title: Inventory Variance Expense, rootkind: expense, nodekind: ledger, parent: GRP-EXP, inventorycontrol: false}
-  - {id: ACC-2201, book: DEFAULT, code: "2201", title: Accounts Payable, rootkind: liability, nodekind: ledger, parent: GRP-LIAB, inventorycontrol: false}
+  - {id: ACC-2201, book: DEFAULT, code: "2201", title: Accounts Payable, rootkind: liability, nodekind: ledger, parent: GRP-LIAB, inventorycontrol: false, partytype: payable}
   - {id: ACC-2222, book: DEFAULT, code: "2222", title: Input Tax Receivable, rootkind: asset, nodekind: ledger, parent: GRP-ASSET, inventorycontrol: false}

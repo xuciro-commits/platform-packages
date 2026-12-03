@@ -1,0 +1,28 @@
+{
+  "title": "Activate withholding category",
+  "from": [
+    "draft",
+    "inactive"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "collections": {
+      "rates": {
+        "object": "accounting.withholding_rate",
+        "set": "rates"
+      }
+    },
+    "guard": "count(rates) > 0 and withholdingaccount.nodekind = 'ledger' and withholdingaccount.state = 'active' and withholdingaccount.book = book",
+    "message": "Withholding category requires an active posting account in the same book and at least one rate schedule.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

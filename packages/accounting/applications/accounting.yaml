@@ -8,19 +8,36 @@
     "accounting.journal",
     "accounting.journalline",
     "accounting.book",
+    "accounting.banking",
     "accounting.bank_account",
     "accounting.bank_clearance",
     "accounting.sales_tax_template",
     "accounting.purchase_tax_template",
+    "accounting.item_tax_template",
+    "accounting.tax_rule",
+    "accounting.tax_withholding_category",
     "accounting.budget",
+    "accounting.cost_center_allocation",
+    "accounting.monthly_distribution",
     "accounting.postingrule",
     "accounting.period",
+    "accounting.company",
     "accounting.fiscal_year",
     "accounting.chart_of_cost_centers",
+    "accounting.accounting_dimension",
+    "accounting.account_category",
+    "accounting.financial_report_template",
     "accounting.mode_of_payment",
     "accounting.payment_terms_template",
     "accounting.currency_exchange",
-    "accounting.entryline"
+    "accounting.entryline",
+    "accounting.bank_allocation",
+    "accounting.report_row",
+    "accounting.item_tax_rate",
+    "accounting.withholding_rate",
+    "accounting.allocation_percentage",
+    "accounting.distribution_percentage",
+    "accounting.dimension_default"
   ],
   "groups": [
     {
@@ -29,6 +46,20 @@
         "accounting.account",
         "accounting.payment_entry",
         "accounting.journal"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "sales_invoices",
+          "title": "Sales invoices",
+          "body": "[Open Sales invoices](/sales/sales.sales_invoice)"
+        },
+        {
+          "kind": "note",
+          "id": "purchase_invoices",
+          "title": "Purchase invoices",
+          "body": "[Open Purchasing invoices](/purchasing/purchasing.purchase_invoice)"
+        }
       ]
     },
     {
@@ -41,6 +72,7 @@
     {
       "title": "Banking",
       "pages": [
+        "accounting.banking",
         "accounting.bank_account",
         "accounting.bank_clearance"
       ]
@@ -49,13 +81,18 @@
       "title": "Taxes",
       "pages": [
         "accounting.sales_tax_template",
-        "accounting.purchase_tax_template"
+        "accounting.purchase_tax_template",
+        "accounting.item_tax_template",
+        "accounting.tax_rule",
+        "accounting.tax_withholding_category"
       ]
     },
     {
       "title": "Budgeting",
       "pages": [
-        "accounting.budget"
+        "accounting.budget",
+        "accounting.cost_center_allocation",
+        "accounting.monthly_distribution"
       ]
     },
     {
@@ -63,8 +100,12 @@
       "pages": [
         "accounting.postingrule",
         "accounting.period",
+        "accounting.company",
         "accounting.fiscal_year",
         "accounting.chart_of_cost_centers",
+        "accounting.accounting_dimension",
+        "accounting.account_category",
+        "accounting.financial_report_template",
         "accounting.mode_of_payment",
         "accounting.payment_terms_template",
         "accounting.currency_exchange"
@@ -73,7 +114,14 @@
     {
       "title": "Additional operations",
       "pages": [
-        "accounting.entryline"
+        "accounting.entryline",
+        "accounting.bank_allocation",
+        "accounting.report_row",
+        "accounting.item_tax_rate",
+        "accounting.withholding_rate",
+        "accounting.allocation_percentage",
+        "accounting.distribution_percentage",
+        "accounting.dimension_default"
       ]
     }
   ],

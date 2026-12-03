@@ -1,0 +1,136 @@
+{
+  "name": "tax_withholding_category",
+  "namespace": "accounting",
+  "title": "Tax withholding category",
+  "plural": "Tax withholding categories",
+  "icon": "shield-check",
+  "display": "title",
+  "naming": "TWC-{n:4}",
+  "sets": {
+    "rates": {
+      "object": "accounting.withholding_rate",
+      "limit": 24
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Category code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Category name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "basis",
+      "title": "Deduction basis",
+      "type": "choice",
+      "required": true,
+      "default": "net",
+      "choices": "net:Net total,gross:Gross total"
+    },
+    {
+      "name": "book",
+      "title": "Accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "withholdingaccount",
+      "title": "Withholding payable account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    },
+    {
+      "name": "ratecount",
+      "title": "Rate schedules",
+      "type": "integer",
+      "formula": "count(rates)"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "warning"
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "activate",
+    "deactivate"
+  ],
+  "constraints": [
+    {
+      "name": "twccode",
+      "kind": "unique",
+      "fields": [
+        "book",
+        "code"
+      ],
+      "message": "Tax withholding category code must be unique per book."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "basis",
+      "withholdingaccount",
+      "ratecount",
+      "state"
+    ],
+    "lines": {
+      "field": "rates",
+      "columns": [
+        "idx",
+        "fromdate",
+        "todate",
+        "taxrate",
+        "singlethreshold",
+        "cumulativethreshold"
+      ]
+    }
+  }
+}

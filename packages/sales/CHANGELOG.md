@@ -1,3 +1,7 @@
+## 0.2.4
+
+- Emit customer organization counterparty code on `gl.post/1` sales invoice vouchers and map workspace home to application dashboard.
+
 ## 0.2.3
 
 - Use the existing sales dashboard and remove its duplicate placeholder.

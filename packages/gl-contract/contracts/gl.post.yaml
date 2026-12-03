@@ -16,6 +16,9 @@ actions:
       - {name: inventorydelta, label: Inventory valuation delta, type: decimal}
       - {name: sourcetype, label: Source document type, type: text}
       - {name: sourceid, label: Source document, type: text, refType: sourcetype}
+      - {name: party, label: Counterparty code, type: text}
+      - {name: costcenter, label: Cost center code, type: text}
+      - {name: cashflowsection, label: Cash flow activity, type: text}
       - {name: remarks, label: Remarks, type: text}
   - name: reverse
     title: Reverse voucher

@@ -1,0 +1,137 @@
+{
+  "name": "bank_allocation",
+  "namespace": "accounting",
+  "title": "Bank reconciliation allocation",
+  "plural": "Bank reconciliation allocations",
+  "icon": "shield-check",
+  "display": "payment",
+  "naming": "BAL-{n:6}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Bank transaction",
+      "type": "reference",
+      "ref": "accounting.banking",
+      "inverse": "allocations",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "payment",
+      "title": "Payment entry",
+      "type": "reference",
+      "ref": "accounting.payment_entry",
+      "inverse": "bankallocations",
+      "required": true
+    },
+    {
+      "name": "matchrule",
+      "title": "Match basis",
+      "type": "choice",
+      "required": true,
+      "default": "exactref",
+      "choices": "exactref:Reference and amount,counterparty:Counterparty and amount,split:Partial split"
+    },
+    {
+      "name": "allocatedamount",
+      "title": "Allocated amount",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "remarks",
+      "title": "Remarks",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Pending match",
+      "tone": "warning"
+    },
+    {
+      "name": "matched",
+      "title": "Matched",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "matchpayment",
+    "cancel"
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "allocpos",
+      "kind": "expression",
+      "fields": [
+        "allocatedamount"
+      ],
+      "expr": "allocatedamount > 0",
+      "message": "Allocated amount must be positive."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "payment",
+      "matchrule",
+      "allocatedamount",
+      "state"
+    ]
+  }
+}

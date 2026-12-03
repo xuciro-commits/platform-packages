@@ -1,0 +1,162 @@
+{
+  "name": "company",
+  "namespace": "accounting",
+  "title": "Company",
+  "plural": "Companies",
+  "icon": "building-office-2",
+  "display": "title",
+  "naming": "COMP-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Abbreviation",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Company name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "isgroup",
+      "title": "Holding group",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "parent",
+      "title": "Parent company",
+      "type": "reference",
+      "ref": "accounting.company"
+    },
+    {
+      "name": "book",
+      "title": "Primary accounting book",
+      "type": "reference",
+      "ref": "accounting.book",
+      "required": true,
+      "default": "DEFAULT"
+    },
+    {
+      "name": "currency",
+      "title": "Default currency",
+      "type": "choice",
+      "required": true,
+      "default": "CNY",
+      "choices": "CNY:CNY,USD:USD,EUR:EUR"
+    },
+    {
+      "name": "country",
+      "title": "Country",
+      "type": "text",
+      "required": true,
+      "default": "CN"
+    },
+    {
+      "name": "valuationmethod",
+      "title": "Default valuation",
+      "type": "choice",
+      "required": true,
+      "default": "movingaverage",
+      "choices": "movingaverage:Moving average,fifo:FIFO"
+    },
+    {
+      "name": "taxid",
+      "title": "Tax registration ID",
+      "type": "text",
+      "search": true
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    },
+    {
+      "name": "inactive",
+      "title": "Inactive",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "deactivate",
+    "activate"
+  ],
+  "createTransaction": {
+    "guard": "empty(parent) or (parent.code != code and parent.isgroup = true and parent.state = 'active')",
+    "message": "Subsidiary company must attach to an active holding group company.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "title": "title"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "compcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Company abbreviation must be unique."
+    },
+    {
+      "name": "comptitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Company name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "isgroup",
+      "parent",
+      "book",
+      "currency",
+      "country",
+      "valuationmethod",
+      "taxid",
+      "state"
+    ]
+  }
+}

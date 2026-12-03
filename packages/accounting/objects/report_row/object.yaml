@@ -1,0 +1,129 @@
+{
+  "name": "report_row",
+  "namespace": "accounting",
+  "title": "Financial report row",
+  "plural": "Financial report rows",
+  "icon": "list-bullet",
+  "display": "label",
+  "naming": "FRR-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Report template",
+      "type": "reference",
+      "ref": "accounting.financial_report_template",
+      "inverse": "rows",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "rowcode",
+      "title": "Line code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "label",
+      "title": "Line label",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "rowkind",
+      "title": "Line type",
+      "type": "choice",
+      "required": true,
+      "default": "category",
+      "choices": "heading:Section heading,category:Account category balance,formula:Subtotal formula"
+    },
+    {
+      "name": "category",
+      "title": "Account category",
+      "type": "reference",
+      "ref": "accounting.account_category"
+    },
+    {
+      "name": "signmode",
+      "title": "Sign presentation",
+      "type": "choice",
+      "default": "normal",
+      "choices": "normal:Natural sign,invert:Invert credit sign"
+    },
+    {
+      "name": "formulaexpr",
+      "title": "Subtotal expression",
+      "type": "text"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "frrcodeuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "rowcode"
+      ],
+      "message": "Line code must be unique within a report template."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "rowcode",
+      "label",
+      "rowkind",
+      "category",
+      "signmode",
+      "formulaexpr"
+    ]
+  }
+}

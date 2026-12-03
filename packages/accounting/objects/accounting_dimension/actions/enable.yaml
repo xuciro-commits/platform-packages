@@ -1,0 +1,19 @@
+{
+  "title": "Enable dimension",
+  "from": [
+    "disabled"
+  ],
+  "roles": [
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'active'"
+        }
+      }
+    ]
+  }
+}

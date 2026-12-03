@@ -8,8 +8,8 @@
     "manager"
   ],
   "transaction": {
-    "guard": "clearedcount > 0",
-    "message": "Marking a payment reconciled requires a recorded bank clearance date.",
+    "guard": "clearedcount > 0 or (allocatedamount >= amount and unreconciledamount = 0)",
+    "message": "Marking a payment reconciled requires either a bank clearance record or matched bank statement allocations covering the full amount.",
     "steps": [
       {
         "target": "$subject",

@@ -1,0 +1,120 @@
+{
+  "name": "item_tax_rate",
+  "namespace": "accounting",
+  "title": "Item tax rate",
+  "plural": "Item tax rates",
+  "icon": "list-bullet",
+  "display": "taxaccount",
+  "naming": "ITR-{n:5}",
+  "fields": [
+    {
+      "name": "parent",
+      "title": "Item tax template",
+      "type": "reference",
+      "ref": "accounting.item_tax_template",
+      "inverse": "taxes",
+      "required": true
+    },
+    {
+      "name": "idx",
+      "title": "Row number",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "taxaccount",
+      "title": "Tax GL account",
+      "type": "reference",
+      "ref": "accounting.account",
+      "required": true
+    },
+    {
+      "name": "taxrate",
+      "title": "Tax rate (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    }
+  ],
+  "createTransaction": {
+    "guard": "taxaccount.nodekind = 'ledger' and taxaccount.state = 'active' and taxaccount.book = parent.book",
+    "message": "Item tax rate must reference an active posting account in the template book.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "taxrate": "taxrate"
+        }
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "name": "rowposition",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "idx"
+      ],
+      "message": "This row number is already used in the table."
+    },
+    {
+      "name": "positiverow",
+      "kind": "expression",
+      "fields": [
+        "idx"
+      ],
+      "expr": "idx > 0",
+      "message": "Row number must be positive."
+    },
+    {
+      "name": "itrbounds",
+      "kind": "expression",
+      "fields": [
+        "taxrate"
+      ],
+      "expr": "taxrate >= 0 and taxrate <= 100",
+      "message": "Tax rate must be between 0 and 100 percent."
+    },
+    {
+      "name": "itracctuniq",
+      "kind": "unique",
+      "fields": [
+        "parent",
+        "taxaccount"
+      ],
+      "message": "Each tax account may appear once per item tax template."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "clerk",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "parent",
+      "idx",
+      "taxaccount",
+      "taxrate"
+    ]
+  }
+}
