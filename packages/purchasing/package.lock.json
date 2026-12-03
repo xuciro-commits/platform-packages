@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "purchasing",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "requires": [
     "party@^0.2.2",
     "item-master@^0.1.2",
@@ -10,12 +10,23 @@
     "gl-contract@^0.1.0",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:c7f127a6c25cc4ab4e64228894d83b659f5cb45042bf97e01dafe1241c694b51",
+  "artifact": "sha256:2cfb5294cc8b0f0cb50680e085994b9f0349e65b5a583951573c3573ec5964d7",
   "assets": {
     "app/purchasing": {
-      "digest": "sha256:176c5e8779b6b753d1e6e38733df95f22bce10a82f1e0a4c1a7687aa4710d16d",
+      "digest": "sha256:00a7cda68ddc8bcd2269c9ad300cc9982bc29eeb3d585a72ee31c82dd5c06bae",
       "contractVersion": 1,
       "sourceVersion": "1"
+    },
+    "object/purchasing.invoiceline": {
+      "digest": "sha256:a5a3bb6cac2341d2260d79e92916738994e5f9a536d2c4e74ad6d9a4d9808a84",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.9528032df495580e13a570a91666b76bc380e73fbb14e68b9db1acc49738be26",
+          "family": 1
+        }
+      ]
     },
     "object/purchasing.navpending": {
       "digest": "sha256:40630993fcc842642cfc2b384cb03bd599eb56cb1647f2caa6aab814765cfbf4",
@@ -29,7 +40,7 @@
       ]
     },
     "object/purchasing.order": {
-      "digest": "sha256:ff74f58197ac1e386ab16b7f0f93f6eaa92936759278c749d980c012e2a12789",
+      "digest": "sha256:f1f6a1eb85415788caf00691c9ffbcc5d2b87d527f4ee43805eeeefb85a6fd21",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -42,13 +53,13 @@
           "family": 2
         },
         {
-          "version": "schema.sha256.3c3fce14dd8de84bf86f65b624f5eb32b4bb196d27025968c57ed7f2a668ea1e",
-          "family": 2
+          "version": "schema.sha256.128ffd138d7f1a224eeb6310f7f944fabc2f00f575fa470d4ded449438ff5384",
+          "family": 3
         }
       ]
     },
     "object/purchasing.orderline": {
-      "digest": "sha256:481115c0e3d376dad52a89c700263cd1b3da2f12a46d4f0b3ff797b80e6dd5e7",
+      "digest": "sha256:c655834460216ffb37305141860a513bfac49ebabfc85a7abc2eb2f764647059",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -59,6 +70,28 @@
         {
           "version": "schema.sha256.20afe0c313bf3cf47dc6693f9933a8273a5c7cc2c1b2636f28b6c42e1830c124",
           "family": 2
+        }
+      ]
+    },
+    "object/purchasing.price_list": {
+      "digest": "sha256:33feddc20189d09b2bfb9dbfbf18a54e8b9868862e12d08d98cc695c11756df1",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.573590ea36554b3f697cc46706f3b521385cf97f90367fb8685245338e555418",
+          "family": 1
+        }
+      ]
+    },
+    "object/purchasing.purchase_invoice": {
+      "digest": "sha256:0cb5fe399a5d2e98910eaba60cf62e1c9788f1d1304c5c489a6dcd5a47fa7cb1",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.4ad7a5ba453e746cd341e974449d029ece73fb506f8303b093bffb771f5ef6aa",
+          "family": 1
         }
       ]
     },
@@ -96,13 +129,17 @@
       ]
     },
     "object/purchasing.receipt": {
-      "digest": "sha256:17ad318becd079eaa58eceb4642d8b2516e5891c6003ab46ca2091c7fb47a21f",
+      "digest": "sha256:6c2bd5c76f04632d5ae46bdcd897303892433f6dd3205d6d0d9532c5c1317a0f",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.2640fb6dbdbf3a1e52a5db8385811093421da363d1dbbe0fb9161e7d53f80878",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.036b6ff8c84b02abc72d1132221c77befd9edd42bb4753ceca8ac17e2a395b73",
+          "family": 2
         }
       ]
     },
@@ -172,6 +209,17 @@
         }
       ]
     },
+    "object/purchasing.supplier_scorecard": {
+      "digest": "sha256:524ef296d6b1fee89fa9550331c407c3b4bf39139666ea4fa0100a3e092444f8",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.0e5b5b21387c9c1ff03fa720ae7200a93ef3fbaf255f89f2d55e7b6029be0116",
+          "family": 1
+        }
+      ]
+    },
     "object/purchasing.suppliergroup": {
       "digest": "sha256:e3c5d380e11da6c65d57fcdb63637db8f6ffc59ec17084f0dbd53fb72386df9a",
       "contractVersion": 1,
@@ -183,18 +231,19 @@
         }
       ]
     },
-    "page/purchasing.accounts_payable": {
-      "digest": "sha256:6db8e7ee991d470442281c4558d63570d65326cc225a10cfde84b91a922e59f5",
+    "object/purchasing.supplierprice": {
+      "digest": "sha256:84989d6f2b1b4e43f276e460b8b7766cdaf466b8dc23ee3069cdae24ce7ebf2b",
       "contractVersion": 1,
-      "sourceVersion": "1"
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.9f4557947d88cdb83dacf48825936752298a7e4b1751327e7c482bb3bf9ba21a",
+          "family": 1
+        }
+      ]
     },
-    "page/purchasing.buying_settings": {
-      "digest": "sha256:65f180c9e7626b538414971ebc82cc286e4aa2669c5f08e52dc956c11eba6fd2",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/purchasing.home": {
-      "digest": "sha256:ef92be69f9a74bf88f36e69b6c3a0fbfcdd9df5227f7824645ef43d42460149f",
+    "page/purchasing.invoiceline": {
+      "digest": "sha256:a623601a63580d01714356510981e89fee9976f09d9da4bd9c4a81acfb2771a4",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -213,38 +262,18 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/purchasing.order_analysis": {
-      "digest": "sha256:5dd93a0ded74e484c35ece8a99bde47d8e5b2faff62b2ac1c41700d9c0afe678",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/purchasing.orderline": {
       "digest": "sha256:3be67edfb9b35b6bc3ea0e96c6aa8d0aa365c595316c1418b19e38de8b86e569",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/purchasing.payable_summary": {
-      "digest": "sha256:a4ff6a093e000f07687353ede42f90be21da696cb58ce8f7ec9b7cfac3f82085",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/purchasing.price_list": {
-      "digest": "sha256:778c4964b580af595ec3a4253253562bb2b5ad2a535ca2a244e124de184edf82",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/purchasing.purchase_analytics": {
-      "digest": "sha256:b66a682ddb53d5a4f6ecec5a22d3cabda04594aa2e7c74eb4ad66ff8276a6a4d",
+      "digest": "sha256:4e789af8e3e0ba1383b8089dcbe5fb5ebebbe25481b8ce908f782963301a67d4",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/purchasing.purchase_invoice": {
-      "digest": "sha256:1a56fd9b394e5e6d057906c209e5f9bf582a51bc7f691398cb05440fb9515aec",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/purchasing.purchase_register": {
-      "digest": "sha256:b9c9f90e043163f88511019c55d8df6d76cfc3d90009be2500a98d15eaa84fc4",
+      "digest": "sha256:dc3f872da0606740787ce6dce0389e7b89c1a6eb14dc8c9e78d7f60636cb4c95",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -299,12 +328,17 @@
       "sourceVersion": "1"
     },
     "page/purchasing.supplier_scorecard": {
-      "digest": "sha256:e5195cc1aab8bb659cc33954fdc2253059fd568db39f7c7e5161b407270cefb1",
+      "digest": "sha256:8f6e86db038ea49fc6f1ae435a588e4f74c652f30eb23f0cd7fdb605adb63c3a",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/purchasing.suppliergroup": {
       "digest": "sha256:418962110521bca8028a9e30d26bc09d522e467c0fffb2ef30f7002f1ac8a500",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/purchasing.supplierprice": {
+      "digest": "sha256:e432d6764ce97a5ad2d77706be1f32aabe40a970f07d27b93afe318d5e510297",
       "contractVersion": 1,
       "sourceVersion": "1"
     }

@@ -1,0 +1,19 @@
+ask: Voiding a posted purchase invoice cancels its payable facts and reverses its general ledger voucher when connected.
+title: Void purchase invoice
+from: [draft, posted]
+roles: [manager]
+uses: [gl.post/1#reverse]
+inputs:
+  - {name: on, title: Reversal date, type: date}
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}
+    - name: voidgl
+      when: "state = 'posted' and expenseamount > 0"
+      request: gl.post/1#reverse
+      deferred: true
+      optional: true
+      key: "concat('GL-PINV-', id)"
+      with:
+        on: "coalesce(input.on, today())"

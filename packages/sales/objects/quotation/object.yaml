@@ -1,0 +1,44 @@
+name: quotation
+namespace: sales
+title: Sales quotation
+plural: Sales quotations
+icon: document-text
+display: title
+naming: SQ-{year}-{n:5}
+sets:
+  lines: {object: sales.quotationline, limit: 51}
+fields:
+  - {name: title, title: Quotation reference, type: text, required: true, search: true}
+  - {name: customer, title: Customer, type: reference, ref: sales.customer, required: true}
+  - {name: quotedon, title: Quoted on, type: date, required: true, default: today}
+  - {name: validuntil, title: Valid until, type: date, required: true}
+  - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR"}
+  - {name: warehouse, title: Default warehouse, type: text, required: true, default: MAIN}
+  - {name: remarks, title: Remarks, type: longtext}
+  - {name: linecount, title: Line count, type: integer, live: "count(lines)"}
+  - {name: inactiveitems, title: Inactive quoted items, type: integer, live: "sum(lines, if(item.material.state = 'active', 0, 1))"}
+  - {name: total, title: Net amount, type: decimal, formula: sum(lines.amount)}
+  - {name: issuedat, title: Issued at, type: datetime, readOnly: true}
+  - {name: order, title: Generated sales order, type: reference, ref: sales.order, readOnly: true}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: issued, title: Issued, tone: info}
+  - {name: converted, title: Converted, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [revise, issue, makeorder, cancel]
+constraints:
+  - {name: validity, kind: expression, fields: [quotedon, validuntil], expr: "validuntil >= quotedon", message: Validity must end on or after the quotation date.}
+access:
+  - {role: reader, read: all}
+  - {role: rep, read: all, create: true}
+  - {role: manager, read: all, create: true}
+view:
+  version: 1
+  layout: table
+  columns: [title, customer, quotedon, validuntil, currency, linecount, total, state, order]
+  sort: [{sortKey: quotedon, direction: descending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""
+  print: {title: Sales quotation, fields: [title, customer, quotedon, validuntil, currency, remarks, linecount, total]}

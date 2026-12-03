@@ -93,3 +93,4 @@ view:
   reports:
     - {name: period_summary, title: Stock period summary, group: material, subGroup: warehouse, measure: "sum:quantity", dates: on}
     - {name: value_summary, title: Stock value period summary, group: material, subGroup: warehouse, measure: "sum:amount", dates: on}
+    - {name: stock_analytics, title: Stock analytics, group: warehouse, subGroup: sourcetype, measure: "sum:amount", dates: on}

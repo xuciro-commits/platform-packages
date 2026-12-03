@@ -1,0 +1,9 @@
+title: Finalize scorecard
+from: [draft]
+roles: [manager]
+transaction:
+  guard: "supplier.state = 'qualified'"
+  message: Finalize scorecard only for a qualified supplier.
+  steps:
+    - target: $subject
+      set: {state: "'finalized'"}

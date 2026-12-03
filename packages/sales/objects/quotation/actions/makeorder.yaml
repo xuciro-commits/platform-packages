@@ -1,0 +1,35 @@
+title: Create sales order from quotation
+from: [issued]
+roles: [rep, manager]
+inputs:
+  - {name: deliverydate, title: Delivery date, type: date, required: true}
+  - {name: customerpo, title: Customer PO, type: text}
+transaction:
+  guard: "customer.state = 'active' and validuntil >= today() and input.deliverydate >= today() and inactiveitems = 0"
+  message: Use an unexpired quotation with an active customer and items. Select today or a later delivery date.
+  steps:
+    - name: generated
+      target: sales.order
+      set:
+        title: title
+        customer: customer
+        orderedon: "today()"
+        deliverydate: input.deliverydate
+        currency: currency
+        warehouse: warehouse
+        customerpo: input.customerpo
+        remarks: remarks
+        quotation: $subject
+    - name: copylines
+      forEach:
+        set: lines
+        steps:
+          - name: orderline
+            target: sales.orderline
+            set:
+              order: step.generated
+              material: row.material
+              quantity: row.quantity
+              unitprice: row.unitprice
+    - target: $subject
+      set: {state: "'converted'", order: step.generated}

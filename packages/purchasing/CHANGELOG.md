@@ -1,12 +1,9 @@
-## 0.2.3
-
-- Connected `purchasing.receipt` optionally to `gl.post/1` (`PURCHASE_RECEIPT`) with closed-period refusal feedback.
-
-## 0.2.2
-
-- Align `stock-contract` dependency to `^0.1.2`.
-
 # Changelog
+
+## 0.2.7
+
+- Add `purchase_invoice` and `invoiceline` linked to approved orders and posted receipts with input tax calculation, live `openpayable` tracking, and optional `gl.post/1` voucher emission and reversal.
+- Add currency-scoped buying `price_list` and `supplierprice` schedules, `supplier_scorecard` evaluations with derived standing, and five native reports (`purchase_analytics`, `order_analysis`, `purchase_register`, `accounts_payable`, `payable_summary`).
 
 ## 0.2.6
 
@@ -20,6 +17,14 @@
 ## 0.2.4
 
 - Provided `supply.order/1#orders` on `purchasing.orderline` (tracking open unreceived approved quantities) and `supply.requisition/1#submit` on `purchasing.requisition` with source provenance.
+
+## 0.2.3
+
+- Connected `purchasing.receipt` optionally to `gl.post/1` (`PURCHASE_RECEIPT`) with closed-period refusal feedback.
+
+## 0.2.2
+
+- Align `stock-contract` dependency to `^0.1.2`.
 
 ## 0.2.1
 

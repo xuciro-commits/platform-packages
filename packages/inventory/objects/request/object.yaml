@@ -35,4 +35,15 @@ constraints:
 access:
   - {role: reader, read: all}
   - {role: keeper, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, material, warehouse, quantity, neededon, state], sort: [{sortKey: neededon, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view:
+  version: 1
+  layout: table
+  columns: [title, material, warehouse, quantity, neededon, state]
+  sort: [{sortKey: neededon, direction: ascending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""
+  dates: neededon
+  reports:
+    - {name: stock_projected_qty, title: Stock projected quantity, group: material, subGroup: warehouse, measure: "sum:quantity", dates: neededon}

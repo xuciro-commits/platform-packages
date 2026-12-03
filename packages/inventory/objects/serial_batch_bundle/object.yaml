@@ -1,0 +1,28 @@
+name: serial_batch_bundle
+namespace: inventory
+title: Serial and batch bundle
+plural: Serial and batch bundles
+icon: queue-list
+display: title
+naming: SBB-{year}-{n:5}
+sets:
+  lines: {object: inventory.bundleline, limit: 200}
+fields:
+  - {name: title, title: Bundle reference, type: text, required: true, search: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: direction, title: Direction, type: choice, required: true, default: outbound, choices: "inbound:Inbound,outbound:Outbound"}
+  - {name: sourcedocument, title: Source document reference, type: text, search: true}
+  - {name: linecount, title: Bundle entries, type: integer, live: "count(lines)"}
+  - {name: totalquantity, title: Bundle quantity, type: decimal, formula: sum(lines.quantity)}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: committed, title: Committed, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [commit, cancel]
+constraints:
+  - {name: storageonly, kind: expression, fields: [warehouse], expr: "warehouse = empty or coalesce(warehouse.nodekind, 'storage') = 'storage'", message: "Select a storage warehouse, not a group."}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, material, warehouse, direction, sourcedocument, linecount, totalquantity, state], sort: [], group: state, lanes: "", filters: [], search: ""}

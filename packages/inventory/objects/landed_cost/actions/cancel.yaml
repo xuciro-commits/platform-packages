@@ -1,0 +1,7 @@
+title: Cancel landed cost voucher
+from: [draft]
+roles: [keeper]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}

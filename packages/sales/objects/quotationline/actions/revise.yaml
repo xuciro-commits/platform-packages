@@ -1,0 +1,12 @@
+title: Revise sales quotation line
+from: [active]
+roles: [rep, manager]
+inputs:
+  - {name: quantity, title: Quantity, type: decimal, required: true}
+  - {name: unitprice, title: Unit price, type: decimal}
+transaction:
+  guard: "quotation.state = 'draft'"
+  message: Revise lines while the sales quotation is a draft.
+  steps:
+    - target: $subject
+      set: {quantity: input.quantity, unitprice: input.unitprice}

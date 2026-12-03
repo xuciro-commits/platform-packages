@@ -1,3 +1,10 @@
+# Changelog
+
+## 0.3.4
+
+- Add `pick_list` + `pickline`, `packing_slip` + `packingline`, `landed_cost` + `landedcostline`, and `serial_batch_bundle` + `bundleline` warehouse execution records and actions.
+- Add three native reports (`stock_projected_qty`, `stock_ageing`, `stock_analytics`) and remove seven placeholder pages.
+
 ## 0.3.3
 
 - 增加采购收货、销售交付和质量检验的实际跳转入口，库存台账、期间余额和预留可用量使用现有库存数据。
@@ -10,8 +17,6 @@
 
 - Implement `stock.reserve/1` on `inventory.reservation` with `onhand - reserved` availability guard and exact shortage messaging.
 - Add polymorphic `refType: sourcetype` provenance on `inventory.movement` and `inventory.reservation`.
-
-# Changelog
 
 ## 0.3.0
 

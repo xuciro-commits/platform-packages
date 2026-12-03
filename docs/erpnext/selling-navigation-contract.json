@@ -51,10 +51,10 @@
       "sourceTarget": "Quotation",
       "target": "sales.quotation",
       "group": "Overview",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Issues customer quotations with item prices and creates a draft sales order from a valid quotation. Quoting prospects, pricing rules and outbound delivery remain open."
     },
     {
       "reference": "Sales Order",
@@ -105,60 +105,60 @@
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Sales Analytics",
-      "target": "sales.sales_analytics",
+      "target": "sales.order--sales_analytics",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Aggregates sales order totals by customer, state and order date."
     },
     {
       "reference": "Sales Register",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Sales Register",
-      "target": "sales.sales_register",
+      "target": "sales.invoice--sales_register",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Aggregates invoice net revenue by customer, state and posting date."
     },
     {
       "reference": "Accounts Receivable",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Accounts Receivable",
-      "target": "sales.accounts_receivable",
+      "target": "sales.invoice--accounts_receivable",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Aggregates unpaid posted invoice balances by customer, currency and due date."
     },
     {
       "reference": "Accounts Receivable Summary",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Accounts Receivable Summary",
-      "target": "sales.accounts_receivable_summary",
+      "target": "sales.invoice--accounts_receivable_summary",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Summarizes unpaid receivable balances by customer and invoice state."
     },
     {
       "reference": "Gross Profit",
       "kind": "page",
       "sourceType": "Report",
       "sourceTarget": "Gross Profit",
-      "target": "sales.gross_profit",
+      "target": "sales.delivery--gross_profit",
       "group": "Reports",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "report",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Aggregates delivery gross profit (sales amount minus outbound cost) by customer, state and posting date."
     },
     {
       "reference": "Items",
@@ -187,10 +187,10 @@
       "sourceTarget": "Price List",
       "target": "sales.price_list",
       "group": "Items",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains currency-scoped sales price lists and item price schedules with minimum quantity and validity dates."
     },
     {
       "reference": "Pricing Rule",
@@ -287,10 +287,10 @@
       "sourceTarget": "Sales Person",
       "target": "sales.sales_person",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "partial",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Maintains sales person hierarchy, member assignment, territory and commission rate."
     },
     {
       "reference": "Settings",
@@ -313,13 +313,14 @@
     "sales.costentry",
     "sales.invoice",
     "sales.invoiceline",
-    "sales.customergroup"
+    "sales.customergroup",
+    "sales.quotationline",
+    "sales.itemprice"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "sales.home",
         "sales.customer",
         "sales.quotation",
         "sales.sales_order",
@@ -328,29 +329,10 @@
       ]
     },
     {
-      "title": "Reports",
-      "pages": [
-        "sales.sales_analytics",
-        "sales.sales_register",
-        "sales.accounts_receivable",
-        "sales.accounts_receivable_summary",
-        "sales.gross_profit"
-      ]
-    },
-    {
       "title": "Items",
       "pages": [
         "sales.item",
-        "sales.price_list",
-        "sales.pricing_rule"
-      ]
-    },
-    {
-      "title": "POS",
-      "pages": [
-        "sales.pos",
-        "sales.pos_profile",
-        "sales.pos_invoice"
+        "sales.price_list"
       ]
     },
     {
@@ -358,8 +340,7 @@
       "pages": [
         "sales.customer_group",
         "sales.territory",
-        "sales.sales_person",
-        "sales.settings"
+        "sales.sales_person"
       ]
     },
     {
@@ -372,12 +353,15 @@
         "sales.costentry",
         "sales.invoice",
         "sales.invoiceline",
-        "sales.customergroup"
+        "sales.customergroup",
+        "sales.quotationline",
+        "sales.itemprice"
       ]
     }
   ],
   "limitations": [
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

@@ -1,0 +1,12 @@
+title: Seal packing slip
+from: [draft]
+roles: [keeper]
+transaction:
+  reads:
+    collections:
+      lines: {app: build, object: inventory.packingline, policy: complete, query: "", set: lines, version: 0}
+  guard: "warehouse.nodekind = 'storage' and count(lines) > 0 and grossweight >= coalesce(netweight, 0)"
+  message: Seal packing slip only for a storage warehouse with at least one line and gross weight at least total net weight.
+  steps:
+    - target: $subject
+      set: {state: "'sealed'"}

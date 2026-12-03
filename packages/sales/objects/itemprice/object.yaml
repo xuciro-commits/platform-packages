@@ -1,0 +1,31 @@
+name: itemprice
+namespace: sales
+title: Item price
+plural: Item prices
+icon: receipt-percent
+display: material
+fields:
+  - {name: pricelist, title: Price list, type: reference, ref: sales.price_list, inverse: prices, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: minqty, title: Minimum quantity, type: decimal, required: true}
+  - {name: unitprice, title: Unit price, type: decimal, required: true}
+  - {name: validfrom, title: Valid from, type: date, required: true, default: today}
+  - {name: validuntil, title: Valid until, type: date}
+states:
+  - {name: active, title: Active, tone: success}
+actions: [revise]
+constraints:
+  - {name: pricebounds, kind: expression, fields: [minqty, unitprice], expr: "minqty > 0 and unitprice >= 0", message: Minimum quantity must be positive and unit price cannot be negative.}
+  - {name: pricevalidity, kind: expression, fields: [validfrom, validuntil], expr: "empty(validuntil) or validuntil >= validfrom", message: Price validity end date cannot precede start date.}
+createTransaction:
+  guard: "pricelist.state = 'active' and material.state = 'active'"
+  message: Item price requires an active price list and an active item.
+  steps:
+    - target: $subject
+      set: {state: "'active'"}
+access:
+  - {role: reader, read: all}
+  - {role: rep, read: all}
+  - {role: manager, read: all, create: true}
+view: {version: 1, layout: table, columns: [pricelist, material, unit, minqty, unitprice, validfrom, validuntil], sort: [{sortKey: validfrom, direction: descending}], group: none, lanes: "", filters: [], search: ""}

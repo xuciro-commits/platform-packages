@@ -1,0 +1,7 @@
+title: Cancel pick list
+from: [draft]
+roles: [keeper]
+transaction:
+  steps:
+    - target: $subject
+      set: {state: "'cancelled'"}

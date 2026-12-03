@@ -1,0 +1,12 @@
+title: Complete picking
+from: [draft]
+roles: [keeper]
+transaction:
+  reads:
+    collections:
+      lines: {app: build, object: inventory.pickline, policy: complete, query: "", set: lines, version: 0}
+  guard: "warehouse.nodekind = 'storage' and count(lines) > 0 and sum(lines, if(item.material.state = 'active' and item.pickedqty > 0 and item.pickedqty <= item.requestedqty, 0, 1)) = 0"
+  message: Complete picking only for a storage warehouse with positive picked quantities within requested limits for active items.
+  steps:
+    - target: $subject
+      set: {state: "'completed'"}

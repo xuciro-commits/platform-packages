@@ -1,0 +1,26 @@
+name: sales_person
+namespace: sales
+title: Sales person
+plural: Sales persons
+icon: identification
+display: title
+fields:
+  - {name: title, title: Sales person name, type: text, required: true, search: true}
+  - {name: code, title: Sales person code, type: text, required: true, search: true}
+  - {name: member, title: Workspace member, type: member}
+  - {name: nodekind, title: Node kind, type: choice, default: leaf, choices: "group:Group,leaf:Leaf"}
+  - {name: parent, title: Parent sales person, type: reference, ref: sales.sales_person}
+  - {name: territory, title: Primary territory, type: reference, ref: sales.territory}
+  - {name: commissionrate, title: Commission rate %, type: decimal, default: "0"}
+states:
+  - {name: active, title: Active, tone: success}
+  - {name: inactive, title: Inactive, tone: neutral}
+actions: [deactivate, activate]
+constraints:
+  - {name: salespersoncode, kind: unique, fields: [code], message: Sales person code must be unique.}
+  - {name: commissionbounds, kind: expression, fields: [commissionrate], expr: "coalesce(commissionrate, 0) >= 0 and coalesce(commissionrate, 0) <= 100", message: Commission rate must be between 0 and 100.}
+access:
+  - {role: reader, read: all}
+  - {role: rep, read: all}
+  - {role: manager, read: all, create: true, edit: true}
+view: {version: 1, layout: table, columns: [code, title, member, nodekind, parent, territory, commissionrate, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}

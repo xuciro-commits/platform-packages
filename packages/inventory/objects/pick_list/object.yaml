@@ -1,0 +1,30 @@
+name: pick_list
+namespace: inventory
+title: Pick list
+plural: Pick lists
+icon: clipboard-document-list
+display: title
+naming: PICK-{year}-{n:5}
+sets:
+  lines: {object: inventory.pickline, limit: 200}
+fields:
+  - {name: title, title: Pick list reference, type: text, required: true, search: true}
+  - {name: warehouse, title: Source warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: purpose, title: Pick purpose, type: choice, required: true, default: delivery, choices: "delivery:Customer delivery,production:Production issue,transfer:Internal transfer"}
+  - {name: sourcedocument, title: Source document reference, type: text, search: true}
+  - {name: scheduledon, title: Scheduled date, type: date, required: true, default: today}
+  - {name: notes, title: Notes, type: longtext}
+  - {name: linecount, title: Line count, type: integer, live: "count(lines)"}
+  - {name: requestedqty, title: Requested quantity, type: decimal, formula: sum(lines.requestedqty)}
+  - {name: pickedqty, title: Picked quantity, type: decimal, formula: sum(lines.pickedqty)}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: completed, title: Picked, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [complete, cancel]
+constraints:
+  - {name: storageonly, kind: expression, fields: [warehouse], expr: "warehouse = empty or coalesce(warehouse.nodekind, 'storage') = 'storage'", message: "Select a storage warehouse, not a group."}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, warehouse, purpose, sourcedocument, scheduledon, linecount, requestedqty, pickedqty, state], sort: [{sortKey: scheduledon, direction: descending}], group: state, lanes: "", filters: [], search: ""}

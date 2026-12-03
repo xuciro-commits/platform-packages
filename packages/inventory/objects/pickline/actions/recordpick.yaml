@@ -1,0 +1,12 @@
+title: Record picked quantity
+from: [active]
+roles: [keeper]
+inputs:
+  - {name: pickedqty, title: Picked quantity, type: decimal, required: true}
+  - {name: binlocation, title: Bin location, type: text}
+transaction:
+  guard: "picklist.state = 'draft' and input.pickedqty >= 0 and input.pickedqty <= requestedqty"
+  message: Record picked quantity between zero and requested quantity while the pick list is a draft.
+  steps:
+    - target: $subject
+      set: {pickedqty: input.pickedqty, binlocation: "coalesce(input.binlocation, binlocation)"}

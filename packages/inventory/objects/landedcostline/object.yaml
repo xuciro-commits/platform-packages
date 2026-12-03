@@ -1,0 +1,26 @@
+name: landedcostline
+namespace: inventory
+title: Landed cost line
+plural: Landed cost lines
+icon: cube
+display: material
+naming: LCVL-{n:6}
+fields:
+  - {name: voucher, title: Landed cost voucher, type: reference, ref: inventory.landed_cost, inverse: lines, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: basequantity, title: Receipt quantity, type: decimal, required: true}
+  - {name: baseamount, title: Receipt value, type: decimal, required: true}
+  - {name: allocatedcharge, title: Allocated charge, type: decimal, required: true}
+constraints:
+  - {name: landedbounds, kind: expression, fields: [basequantity, baseamount, allocatedcharge], expr: "basequantity > 0 and baseamount >= 0 and allocatedcharge > 0", message: "Receipt quantity and allocated charge must be positive, and receipt value cannot be negative."}
+createTransaction:
+  guard: "voucher.state = 'draft' and material.state = 'active'"
+  message: Add active items only to a draft landed cost voucher.
+  steps:
+    - target: $subject
+      set: {allocatedcharge: allocatedcharge}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [voucher, material, unit, basequantity, baseamount, allocatedcharge], sort: [], group: none, lanes: "", filters: [], search: ""}

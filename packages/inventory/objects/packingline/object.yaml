@@ -1,0 +1,26 @@
+name: packingline
+namespace: inventory
+title: Packing slip line
+plural: Packing slip lines
+icon: cube
+display: material
+naming: PACKL-{n:6}
+fields:
+  - {name: packingslip, title: Packing slip, type: reference, ref: inventory.packing_slip, inverse: lines, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: caseno, title: Package no, type: integer, required: true}
+  - {name: quantity, title: Packed quantity, type: decimal, required: true}
+  - {name: netweight, title: Line net weight, type: decimal, required: true}
+constraints:
+  - {name: packingbounds, kind: expression, fields: [caseno, quantity, netweight], expr: "caseno >= 1 and quantity > 0 and netweight >= 0", message: "Package number and quantity must be positive, and line net weight cannot be negative."}
+createTransaction:
+  guard: "packingslip.state = 'draft' and material.state = 'active' and caseno >= packingslip.fromcase and caseno <= packingslip.tocase"
+  message: Add active items within the packing slip package range while the slip is a draft.
+  steps:
+    - target: $subject
+      set: {quantity: quantity}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [packingslip, caseno, material, unit, quantity, netweight], sort: [{sortKey: caseno, direction: ascending}], group: none, lanes: "", filters: [], search: ""}

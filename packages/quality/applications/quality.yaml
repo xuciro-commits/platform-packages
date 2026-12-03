@@ -9,7 +9,6 @@
     "quality.review",
     "quality.nonconformance",
     "quality.improvement",
-    "quality.maintenance_schedules",
     "quality.meeting",
     "quality.feedback",
     "quality.maintenance_schedule",
@@ -39,9 +38,7 @@
     },
     {
       "title": "Reports",
-      "pages": [
-        "quality.maintenance_schedules"
-      ]
+      "pages": []
     },
     {
       "title": "Meetings & Feedback",

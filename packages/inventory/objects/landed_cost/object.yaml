@@ -1,0 +1,30 @@
+name: landed_cost
+namespace: inventory
+title: Landed cost voucher
+plural: Landed cost vouchers
+icon: calculator
+display: title
+naming: LCV-{year}-{n:5}
+sets:
+  lines: {object: inventory.landedcostline, limit: 200}
+fields:
+  - {name: title, title: Voucher reference, type: text, required: true, search: true}
+  - {name: warehouse, title: Receiving warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: receiptreference, title: Source receipt reference, type: text, required: true, search: true}
+  - {name: basis, title: Allocation basis, type: choice, required: true, default: amount, choices: "amount:By value,quantity:By quantity"}
+  - {name: freightamount, title: Freight and customs charges, type: decimal, required: true}
+  - {name: postedon, title: Posting date, type: date, required: true, default: today}
+  - {name: linecount, title: Allocated lines, type: integer, live: "count(lines)"}
+  - {name: allocatedtotal, title: Allocated charge total, type: decimal, formula: sum(lines.allocatedcharge)}
+states:
+  - {name: draft, title: Draft, tone: neutral}
+  - {name: applied, title: Applied, tone: success}
+  - {name: cancelled, title: Cancelled, tone: neutral}
+actions: [apply, cancel]
+constraints:
+  - {name: positivecharge, kind: expression, fields: [freightamount], expr: "freightamount > 0", message: Freight and customs charges must be positive.}
+  - {name: storageonly, kind: expression, fields: [warehouse], expr: "warehouse = empty or coalesce(warehouse.nodekind, 'storage') = 'storage'", message: "Select a storage warehouse, not a group."}
+access:
+  - {role: reader, read: all}
+  - {role: keeper, read: all, create: true}
+view: {version: 1, layout: table, columns: [title, receiptreference, warehouse, basis, freightamount, allocatedtotal, postedon, state], sort: [{sortKey: postedon, direction: descending}], group: state, lanes: "", filters: [], search: ""}

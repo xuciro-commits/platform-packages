@@ -3,27 +3,16 @@
   "title": "Sales",
   "icon": "shopping-cart",
   "pages": [
-    "sales.home",
     "sales.customer",
     "sales.quotation",
     "sales.sales_order",
     "sales.delivery_note",
     "sales.sales_invoice",
-    "sales.sales_analytics",
-    "sales.sales_register",
-    "sales.accounts_receivable",
-    "sales.accounts_receivable_summary",
-    "sales.gross_profit",
     "sales.item",
     "sales.price_list",
-    "sales.pricing_rule",
-    "sales.pos",
-    "sales.pos_profile",
-    "sales.pos_invoice",
     "sales.customer_group",
     "sales.territory",
     "sales.sales_person",
-    "sales.settings",
     "sales.order",
     "sales.orderline",
     "sales.delivery",
@@ -31,13 +20,14 @@
     "sales.costentry",
     "sales.invoice",
     "sales.invoiceline",
-    "sales.customergroup"
+    "sales.customergroup",
+    "sales.quotationline",
+    "sales.itemprice"
   ],
   "groups": [
     {
       "title": "Overview",
       "pages": [
-        "sales.home",
         "sales.customer",
         "sales.quotation",
         "sales.sales_order",
@@ -46,29 +36,10 @@
       ]
     },
     {
-      "title": "Reports",
-      "pages": [
-        "sales.sales_analytics",
-        "sales.sales_register",
-        "sales.accounts_receivable",
-        "sales.accounts_receivable_summary",
-        "sales.gross_profit"
-      ]
-    },
-    {
       "title": "Items",
       "pages": [
         "sales.item",
-        "sales.price_list",
-        "sales.pricing_rule"
-      ]
-    },
-    {
-      "title": "POS",
-      "pages": [
-        "sales.pos",
-        "sales.pos_profile",
-        "sales.pos_invoice"
+        "sales.price_list"
       ]
     },
     {
@@ -76,8 +47,7 @@
       "pages": [
         "sales.customer_group",
         "sales.territory",
-        "sales.sales_person",
-        "sales.settings"
+        "sales.sales_person"
       ]
     },
     {
@@ -90,7 +60,9 @@
         "sales.costentry",
         "sales.invoice",
         "sales.invoiceline",
-        "sales.customergroup"
+        "sales.customergroup",
+        "sales.quotationline",
+        "sales.itemprice"
       ]
     }
   ],

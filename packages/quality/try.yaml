@@ -133,3 +133,21 @@ steps:
   - {do: quality.meeting.close, on: quality.meeting/QM1, as: lead, with: {attendees: Lead and operator, minutes: Check carton seals each shift.}, expect: {state: closed, closedby: lead}}
   - {do: quality.meetingtopic.recorddecision, on: quality.meetingtopic/MT1, as: lead, with: {decision: Change the minutes.}, refused: true}
   - {do: quality.improvement.create, on: quality.improvement/SEALS, as: lead, with: {title: Agreed seal inspection, meeting: QM1, feedback: FB1, category: preventive, instructions: Add a packaging check., assignee: tech}, expect: {meeting: QM1, feedback: FB1}}
+
+  - {do: party.organization.create, on: party.organization/SERVICE-CUSTOMER, with: {name: Bay Equipment Services}}
+  - {do: quality.maintenance_schedule.create, on: quality.maintenance_schedule/UNAUTHORIZED, as: tech, with: {title: Equipment service, customer: SERVICE-CUSTOMER, material: BRACKET, site: Yard 1, scheduledon: "2026-11-28", technician: tech, work: Inspect joints.}, refused: true}
+  - {do: quality.maintenance_schedule.create, on: quality.maintenance_schedule/MS1, as: lead, with: {title: Equipment service, customer: SERVICE-CUSTOMER, material: BRACKET, serial: EQ-01, site: Yard 1, scheduledon: "2026-11-27", technician: tech, work: Inspect joints.}, expect: {progress: planned, visitcount: 0}}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/WRONG-TECH, as: lead, with: {schedule: MS1, visitedon: "2026-11-28", outcome: partial, work: Inspected two joints.}, refused: true}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/FUTURE, as: tech, with: {schedule: MS1, visitedon: "2026-11-29", outcome: partial, work: Inspected two joints.}, refused: true}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/V1, as: tech, with: {schedule: MS1, visitedon: "2026-11-28", outcome: partial, work: Two joints need new fasteners.}, expect: {technician: tech, plannedon: "2026-11-27"}}
+  - {read: quality.maintenance_schedule/MS1, as: audit, expect: {progress: inprogress, visitcount: 1}}
+  - {do: quality.maintenance_schedule.reschedule, on: quality.maintenance_schedule/MS1, as: tech, with: {scheduledon: "2026-11-29", technician: lead}, refused: true}
+  - {do: quality.maintenance_schedule.reschedule, on: quality.maintenance_schedule/MS1, as: lead, with: {scheduledon: "2026-11-28", technician: lead}, expect: {progress: inprogress, technician: lead, visitcount: 1}}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/OLD-TECH, as: tech, with: {schedule: MS1, visitedon: "2026-11-28", outcome: complete, work: Replaced fasteners.}, refused: true}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/V2, as: lead, with: {schedule: MS1, visitedon: "2026-11-28", outcome: complete, work: Replaced fasteners and signed work.}, expect: {technician: lead, plannedon: "2026-11-28", outcome: complete}}
+  - {read: quality.maintenance_visit/V1, as: audit, expect: {schedule: MS1, technician: tech, plannedon: "2026-11-27", outcome: partial, work: Two joints need new fasteners.}}
+  - {read: quality.maintenance_schedule/MS1, as: audit, expect: {progress: done, visitcount: 2, customer: SERVICE-CUSTOMER, serial: EQ-01}}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/DONE, as: lead, with: {schedule: MS1, visitedon: "2026-11-28", outcome: complete, work: Replaced fasteners.}, refused: true}
+  - {do: quality.maintenance_schedule.create, on: quality.maintenance_schedule/MS2, as: lead, with: {title: Cancelled service, customer: SERVICE-CUSTOMER, material: BRACKET, site: Yard 2, scheduledon: "2026-11-28", technician: tech, work: Inspect joints.}}
+  - {do: quality.maintenance_schedule.cancel, on: quality.maintenance_schedule/MS2, as: lead, with: {reason: Customer requested cancellation.}, expect: {state: cancelled, cancelledreason: Customer requested cancellation.}}
+  - {do: quality.maintenance_visit.create, on: quality.maintenance_visit/CANCELLED, as: tech, with: {schedule: MS2, visitedon: "2026-11-28", outcome: complete, work: Replaced fasteners.}, refused: true}

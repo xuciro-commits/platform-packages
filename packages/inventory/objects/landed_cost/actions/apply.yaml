@@ -1,0 +1,12 @@
+title: Apply landed cost
+from: [draft]
+roles: [keeper]
+transaction:
+  reads:
+    collections:
+      lines: {app: build, object: inventory.landedcostline, policy: complete, query: "", set: lines, version: 0}
+  guard: "warehouse.nodekind = 'storage' and count(lines) > 0 and round(sum(lines.allocatedcharge), 2) = round(freightamount, 2)"
+  message: Apply landed cost only for a storage warehouse when line allocations equal total freight and customs charges.
+  steps:
+    - target: $subject
+      set: {state: "'applied'"}

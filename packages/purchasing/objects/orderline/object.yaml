@@ -46,4 +46,14 @@ access:
   - {role: reader, read: all}
   - {role: buyer, read: all, create: true}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [order, sourcequote, sourcerequest, material, unit, quantity, receivedqty, openqty, unitprice, amount], sort: [], group: none, lanes: "", filters: [], search: ""}
+view:
+  version: 1
+  layout: table
+  columns: [order, sourcequote, sourcerequest, material, unit, quantity, receivedqty, openqty, unitprice, amount]
+  sort: []
+  group: none
+  lanes: ""
+  filters: []
+  search: ""
+  reports:
+    - {name: order_analysis, title: Purchase order analysis, group: material, subGroup: order, measure: "sum:openqty"}
