@@ -278,10 +278,10 @@
       "sourceTarget": "Buying Settings",
       "target": "purchasing.buying_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Organization purchasing policy is not implemented."
+      "note": "Purchasing policy profile governing PO/receipt prerequisites, price consistency, and over-receipt tolerance."
     }
   ],
   "additional": [
@@ -324,7 +324,8 @@
       "title": "Setup",
       "pages": [
         "purchasing.suppliergroup",
-        "purchasing.supplier_scorecard"
+        "purchasing.supplier_scorecard",
+        "purchasing.buying_settings"
       ]
     },
     {

@@ -1,0 +1,120 @@
+{
+  "name": "appointment_booking",
+  "namespace": "erpsettings",
+  "title": "Appointment booking policy",
+  "plural": "Appointment booking policies",
+  "icon": "clock",
+  "display": "title",
+  "naming": "APBS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Booking policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "holidaylist",
+      "title": "Holiday calendar",
+      "type": "reference",
+      "ref": "erpsettings.holiday_list"
+    },
+    {
+      "name": "durationminutes",
+      "title": "Slot duration (minutes)",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "advancebookingdays",
+      "title": "Advance booking window (days)",
+      "type": "integer",
+      "required": true,
+      "default": "14"
+    },
+    {
+      "name": "enableportalbooking",
+      "title": "Enable self-service booking",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "apbscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Appointment booking policy code must be unique."
+    },
+    {
+      "name": "apbduration",
+      "kind": "expression",
+      "fields": [
+        "durationminutes"
+      ],
+      "expr": "durationminutes > 0",
+      "message": "Slot duration minutes must be positive."
+    },
+    {
+      "name": "apbadvance",
+      "kind": "expression",
+      "fields": [
+        "advancebookingdays"
+      ],
+      "expr": "advancebookingdays >= 0",
+      "message": "Advance booking days cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "holidaylist",
+      "durationminutes",
+      "advancebookingdays",
+      "enableportalbooking",
+      "state"
+    ]
+  }
+}

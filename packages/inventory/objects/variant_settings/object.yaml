@@ -1,0 +1,95 @@
+{
+  "name": "variant_settings",
+  "namespace": "inventory",
+  "title": "Item variant policy",
+  "plural": "Item variant policies",
+  "icon": "adjustments-horizontal",
+  "display": "title",
+  "naming": "VARS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "donotupdatevariants",
+      "title": "Freeze variants on template update",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "allowrenameattribute",
+      "title": "Allow renaming attribute values",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "copiedfieldlist",
+      "title": "Synced template fields",
+      "type": "text",
+      "required": true,
+      "default": "description,brand,uom"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "varscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Item variant policy profile code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "donotupdatevariants",
+      "allowrenameattribute",
+      "copiedfieldlist",
+      "state"
+    ]
+  }
+}

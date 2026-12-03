@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "manufacturing",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
@@ -9,10 +9,10 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:417c1f1764dd93515d559257811f314663d874e7a7876e7c9881e8e2a7f24718",
+  "artifact": "sha256:93cc228f6b690b58b3daf089450d19f2b89e4a62a141ab0475c63cce8c09fe46",
   "assets": {
     "app/manufacturing": {
-      "digest": "sha256:a83af9e8edd163ffa1d3f5a43fcd6c581a4bfa6a4bebac78e2dfc23754577e48",
+      "digest": "sha256:d7cfa59b590095050a259cc9028b106f1617546942f52942a3749813eb955d9f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -203,6 +203,17 @@
         }
       ]
     },
+    "object/manufacturing.settings": {
+      "digest": "sha256:0f3c7f62bd24c25cf009a7a504d420ef13a1b852506934fb7632ee54e3eb3cb6",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.fceea57946a111e636b0711a0ca01b200c8ba6dc4745f5cd5257a8482aac8771",
+          "family": 1
+        }
+      ]
+    },
     "object/manufacturing.stock_entry": {
       "digest": "sha256:3de4093225c67f48de3b425150290222f494130801675c896d5541bce9768b53",
       "contractVersion": 1,
@@ -384,6 +395,11 @@
     },
     "page/manufacturing.routingstep": {
       "digest": "sha256:69a0ac450e4f99481906c8716abc8cb1dfa8a5d43045a4670f61823b224ea736",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/manufacturing.settings": {
+      "digest": "sha256:8cfa4c23a6ae5220b62fff8b7416d3646aa1b1df25f380d49ff0473404195b64",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

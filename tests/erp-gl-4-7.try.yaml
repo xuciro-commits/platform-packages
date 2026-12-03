@@ -58,7 +58,7 @@ steps:
   - {do: purchasing.receiptline.create, on: purchasing.receiptline/RL-102, as: buyer, with: {receipt: RCV-102, material: IMA, warehouse: MAIN, quantity: 4, unitprice: 50}}
   - {do: purchasing.receipt.post, on: purchasing.receipt/RCV-102, as: buyer, expect: {state: posted, total: 200}}
   - {read: accounting.book/DEFAULT, as: reader, expect: {subledgervalue: 400, glinventorybalance: 200, reconciliationdiff: 200, inflightdelta: 200, inflightcount: 1}}
-  - {read: accounting.journal.inflight/chg-3821-gl.post-1#post-GL-RCV-RCV-102, as: reader, expect: {state: held, rule: PURCHASE_RECEIPT, amount: 200, inventorydelta: 200, sourcetype: purchasing.receipt, sourceid: RCV-102}}
+  - {read: accounting.journal.inflight/chg-3835-gl.post-1#post-GL-RCV-RCV-102, as: reader, expect: {state: held, rule: PURCHASE_RECEIPT, amount: 200, inventorydelta: 200, sourcetype: purchasing.receipt, sourceid: RCV-102}}
   - {do: accounting.period.closeperiod, on: accounting.period/2026-10, as: mgr, refused: true, reason: "Cannot close period 2026-10: Subledger inventory reconciliation difference or undelivered vouchers remain (drafts=0, reconciliation=200, inflight=1, trial_balance=0)."}
   - {do: platform.protocol.bind, on: platform.protocol/gl.post/1, with: {provider: build, paused: false}}
   - {read: accounting.journal/GL-RCV-RCV-102, as: reader, expect: {state: posted, posteddebit: 200, postedcredit: 200}}

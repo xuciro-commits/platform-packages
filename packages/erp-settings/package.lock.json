@@ -1,14 +1,80 @@
 {
   "format": 2,
   "package": "erp-settings",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "requires": [],
-  "artifact": "sha256:a2703bdf062b75afb458b6d1da39b95f2e3a9c98b2be982668ec88c2e1543694",
+  "artifact": "sha256:4f62b3203a830a530e49ac0d2edebddeb3dbc45b267e9a7b2abce8cdd1310144",
   "assets": {
     "app/erpsettings": {
-      "digest": "sha256:68d3e919b452f33b07678b625ecb0a61cb0bfdd36cecf3124e6945c8dc3e9674",
+      "digest": "sha256:bcd2cd89dda7d88ed4792b808509315fc5cab2b906fa048d9e87d46287e50e56",
       "contractVersion": 1,
       "sourceVersion": "1"
+    },
+    "object/erpsettings.appointment_booking": {
+      "digest": "sha256:b319e45d6520268f89ae2f88895bf9cf4a3ef4603a051665490a4104f97a3c54",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.0563c9a2c3aaec1111e85ac1e5f8844a5269ba43061b29f6c732bdb912d446a8",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.authorization_rule": {
+      "digest": "sha256:fa96fe8197ef5d2111d0bfc20d54ac958bcb8d8ce241a15d9a58a6852d2664fc",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.44ec659519ad515591787153429207f0e1b0cc6f8b36284e4722751ecc95a99e",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.branch": {
+      "digest": "sha256:552b05df0a2e56fd85f7e9792dc7aeae24b7fd28d2c4fdba1fe47e4e802e269a",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.51f294167ed84386c6bb5c63bdb526fff1edb7fa97af8a7dee43d62774b7942b",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.code_list": {
+      "digest": "sha256:4f69088b2924191e3941fe065d032d35f64905ded8fcccb33f70e1ff833abd8a",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.74b300eea663801a2a0c438f860f0cf2265c29f46bd712f98b31c28a8fdcd1ec",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.common_code": {
+      "digest": "sha256:32850260ad6c18bbe15b7dc1974110984d12beec463a0290a2fc39f32583776e",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.815d892cd7c504c4b832fe3ee415eba883e9965ba95c16db6058d40b5aebaab9",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.currency_exchange": {
+      "digest": "sha256:9bc566f0523173671ced16639fdb60eb4fed8f01fc3a057f95ae84e9a0cc143b",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.342b4fa630616075ebcd6afe5778e8908c72a1edb295f391d4d4622870e301f1",
+          "family": 1
+        }
+      ]
     },
     "object/erpsettings.global_defaults": {
       "digest": "sha256:a2e60fe296797eade8cb5d08d4bf45e5ee064feb8bebf47b46087cda0ca29dc6",
@@ -21,8 +87,102 @@
         }
       ]
     },
+    "object/erpsettings.holiday_entry": {
+      "digest": "sha256:624cff6719bfce0db62435a453e726530be58566a2c995a5a044b213b4204891",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.554f1de7f3c7dbac2711ebfb3d0f2855ea6a6267aad925187282ec1eb4e95346",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.holiday_list": {
+      "digest": "sha256:0ca3d2b04ae57ca71061bf3ba8e9300649fcd1143876935a4e02c697bed6349c",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.f11ad5865d8581f071bd27a9424fad2b3549e7fd23ac2ec52f1148006062bef6",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.pos": {
+      "digest": "sha256:0f2412e1b4c60ec59e9662e41a4cbe9a39bcd5ea61b158980ebca531fa07bbd0",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.a67542c900e12755a24a8a3a577491501d547de16755881b99f259eaa5c47431",
+          "family": 1
+        }
+      ]
+    },
+    "object/erpsettings.subscription": {
+      "digest": "sha256:4f034ad693124abe670937055262451a7909e5918ed893b1b6caa167c30a616f",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.0ab695400d793349c55a4d6a4b4be4f4a03cd43889ebde6fbddb64b21d70479a",
+          "family": 1
+        }
+      ]
+    },
+    "page/erpsettings.appointment_booking": {
+      "digest": "sha256:d0866180180c196935e078dd33ea04800c8b0a2190648058c5be5f658cbcd5e3",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.authorization_rule": {
+      "digest": "sha256:4f8722d07d039a6b83cb8a0f46b4c5a02d21d5b3ccbd3aaefcf6ea9369934016",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.branch": {
+      "digest": "sha256:94c4b3fe7308596976482b1b49bf1c32bf02873be2f2a25716d6b1bb84a6dc28",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.code_list": {
+      "digest": "sha256:d11424fa11f6a1a968bf1c64af83cd32333c9231b854685cd3f0195416d6479c",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.common_code": {
+      "digest": "sha256:533748f0d5d14903986c77de9fb4107da54f7e99fb64ba1e55586484e75a3dd4",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.currency_exchange": {
+      "digest": "sha256:3cf4451eee4dfc60b32a767b0eee2a1e4513462d2070b90a62179dce399b19c4",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/erpsettings.global_defaults": {
       "digest": "sha256:83927c7d43e3352c6634b5a8dc1aeff89acd6e776be3d89f2bd85fd59029d451",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.holiday_entry": {
+      "digest": "sha256:63dce2a1af302c091b9f3b4a1daf74c64922bf18890a768b8a1e93a3be4f6647",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.holiday_list": {
+      "digest": "sha256:93fd78815f305ae0acade8d437d064faf7478f91fc69852eb64a9aa0f604c6fd",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.pos": {
+      "digest": "sha256:ac1e868d6d7dda54811fa58efa87925de2dbc832e309fcf49da15fb39e6e946a",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/erpsettings.subscription": {
+      "digest": "sha256:135f9d70b489bd9a1530b718a63370f9f563ca374fffb656db10b1d550a4da5b",
       "contractVersion": 1,
       "sourceVersion": "1"
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Connect `Settings` (`Accounts Settings`) to `/accounting/accounting.settings` via `shared` cross-package link, completing 18/18 `assets-navigation-contract.json` entries with zero app-to-app `requires`.
+
 ## 0.1.2
 
 - Switch `assets-navigation-contract.json` to `navigationMode: implemented-only` and remove 12 placeholder pages while preserving the full 18-link source coverage ledger.

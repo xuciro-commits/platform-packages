@@ -3,7 +3,17 @@
   "title": "ERP configuration",
   "icon": "cog-6-tooth",
   "pages": [
-    "erpsettings.global_defaults"
+    "erpsettings.branch",
+    "erpsettings.holiday_list",
+    "erpsettings.authorization_rule",
+    "erpsettings.code_list",
+    "erpsettings.common_code",
+    "erpsettings.global_defaults",
+    "erpsettings.pos",
+    "erpsettings.subscription",
+    "erpsettings.currency_exchange",
+    "erpsettings.appointment_booking",
+    "erpsettings.holiday_entry"
   ],
   "groups": [
     {
@@ -20,7 +30,10 @@
     },
     {
       "title": "Organization",
-      "pages": [],
+      "pages": [
+        "erpsettings.branch",
+        "erpsettings.holiday_list"
+      ],
       "entries": [
         {
           "kind": "note",
@@ -37,8 +50,17 @@
       ]
     },
     {
+      "title": "Access",
+      "pages": [
+        "erpsettings.authorization_rule"
+      ]
+    },
+    {
       "title": "Integrations",
-      "pages": [],
+      "pages": [
+        "erpsettings.code_list",
+        "erpsettings.common_code"
+      ],
       "entries": [
         {
           "kind": "note",
@@ -51,7 +73,85 @@
     {
       "title": "Settings",
       "pages": [
-        "erpsettings.global_defaults"
+        "erpsettings.global_defaults",
+        "erpsettings.pos",
+        "erpsettings.subscription",
+        "erpsettings.currency_exchange",
+        "erpsettings.appointment_booking"
+      ],
+      "entries": [
+        {
+          "kind": "note",
+          "id": "accounts_settings",
+          "title": "Accounting policies",
+          "body": "[Open Accounting policies](/accounting/accounting.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "selling_settings",
+          "title": "Selling policies",
+          "body": "[Open Selling policies](/sales/sales.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "buying_settings",
+          "title": "Purchasing policies",
+          "body": "[Open Purchasing policies](/purchasing/purchasing.buying_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "stock_settings",
+          "title": "Stock policies",
+          "body": "[Open Stock policies](/inventory/inventory.stock_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "manufacturing_settings",
+          "title": "Manufacturing policies",
+          "body": "[Open Manufacturing policies](/manufacturing/manufacturing.settings)"
+        },
+        {
+          "kind": "note",
+          "id": "projects_settings",
+          "title": "Project policies",
+          "body": "[Open Project policies](/projects/projects.erp_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "crm_settings",
+          "title": "CRM policies",
+          "body": "[Open CRM policies](/crm/crm.erp_crm_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "support_settings",
+          "title": "Support policies",
+          "body": "[Open Support policies](/helpdesk/helpdesk.erp_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "item_variant_settings",
+          "title": "Item variant policies",
+          "body": "[Open Item variant policies](/inventory/inventory.variant_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "delivery_settings",
+          "title": "Delivery policies",
+          "body": "[Open Delivery policies](/inventory/inventory.delivery_settings)"
+        },
+        {
+          "kind": "note",
+          "id": "stock_reposting_settings",
+          "title": "Stock reposting policies",
+          "body": "[Open Stock reposting policies](/inventory/inventory.stock_reposting_settings)"
+        }
+      ]
+    },
+    {
+      "title": "Additional operations",
+      "pages": [
+        "erpsettings.holiday_entry"
       ]
     }
   ],
@@ -60,6 +160,54 @@
       "title": "Active global profiles",
       "kind": "metric",
       "object": "erpsettings.global_defaults",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    },
+    {
+      "title": "Operating branches",
+      "kind": "metric",
+      "object": "erpsettings.branch",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    },
+    {
+      "title": "Holiday calendars",
+      "kind": "metric",
+      "object": "erpsettings.holiday_list",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    },
+    {
+      "title": "Authorization rules",
+      "kind": "metric",
+      "object": "erpsettings.authorization_rule",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    },
+    {
+      "title": "EDI code lists",
+      "kind": "metric",
+      "object": "erpsettings.code_list",
       "domain": [
         [
           "state",

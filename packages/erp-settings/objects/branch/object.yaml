@@ -1,0 +1,100 @@
+{
+  "name": "branch",
+  "namespace": "erpsettings",
+  "title": "Branch",
+  "plural": "Branches",
+  "icon": "building-office",
+  "display": "title",
+  "naming": "BRN-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Branch code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Branch name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "city",
+      "title": "City",
+      "type": "text"
+    },
+    {
+      "name": "timezone",
+      "title": "Time zone",
+      "type": "text",
+      "default": "Asia/Shanghai"
+    },
+    {
+      "name": "managername",
+      "title": "Branch lead",
+      "type": "text"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "branchcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Branch code must be unique."
+    },
+    {
+      "name": "branchtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Branch name must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "city",
+      "timezone",
+      "managername",
+      "state"
+    ]
+  }
+}

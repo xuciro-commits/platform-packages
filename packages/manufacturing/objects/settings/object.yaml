@@ -1,0 +1,147 @@
+{
+  "name": "settings",
+  "namespace": "manufacturing",
+  "title": "Manufacturing policy",
+  "plural": "Manufacturing policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "MFGS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "backflushrawmaterials",
+      "title": "Backflush raw materials from",
+      "type": "choice",
+      "required": true,
+      "default": "bom",
+      "choices": "bom:BOM,materialtransferred:Material transferred"
+    },
+    {
+      "name": "capacityplanning",
+      "title": "Enable capacity planning",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "capacityplanningdays",
+      "title": "Capacity planning horizon (days)",
+      "type": "integer",
+      "required": true,
+      "default": "30"
+    },
+    {
+      "name": "minsbetweenops",
+      "title": "Buffer between operations (minutes)",
+      "type": "integer",
+      "required": true,
+      "default": "10"
+    },
+    {
+      "name": "overproductionallowance",
+      "title": "Overproduction allowance (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "mfgscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Manufacturing policy profile code must be unique."
+    },
+    {
+      "name": "nonnegcaphorizon",
+      "kind": "expression",
+      "fields": [
+        "capacityplanningdays"
+      ],
+      "expr": "capacityplanningdays >= 0",
+      "message": "Capacity planning horizon cannot be negative."
+    },
+    {
+      "name": "nonnegopbuffer",
+      "kind": "expression",
+      "fields": [
+        "minsbetweenops"
+      ],
+      "expr": "minsbetweenops >= 0",
+      "message": "Operation buffer minutes cannot be negative."
+    },
+    {
+      "name": "nonnegoverprod",
+      "kind": "expression",
+      "fields": [
+        "overproductionallowance"
+      ],
+      "expr": "overproductionallowance >= 0",
+      "message": "Overproduction allowance cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all"
+    },
+    {
+      "role": "planner",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "backflushrawmaterials",
+      "capacityplanning",
+      "capacityplanningdays",
+      "overproductionallowance",
+      "state"
+    ]
+  }
+}

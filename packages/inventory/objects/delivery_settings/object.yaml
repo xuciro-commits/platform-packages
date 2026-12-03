@@ -1,0 +1,103 @@
+{
+  "name": "delivery_settings",
+  "namespace": "inventory",
+  "title": "Delivery policy",
+  "plural": "Delivery policies",
+  "icon": "truck",
+  "display": "title",
+  "naming": "DLVS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "senddispatchnotification",
+      "title": "Send dispatch notification",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "dispatchtemplate",
+      "title": "Dispatch notification template",
+      "type": "text"
+    },
+    {
+      "name": "stopdelayminutes",
+      "title": "Stop delay buffer (minutes)",
+      "type": "integer",
+      "required": true,
+      "default": "0"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "dlvscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Delivery policy profile code must be unique."
+    },
+    {
+      "name": "nonnegstopdelay",
+      "kind": "expression",
+      "fields": [
+        "stopdelayminutes"
+      ],
+      "expr": "stopdelayminutes >= 0",
+      "message": "Stop delay buffer cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "senddispatchnotification",
+      "dispatchtemplate",
+      "stopdelayminutes",
+      "state"
+    ]
+  }
+}

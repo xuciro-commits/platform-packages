@@ -1,0 +1,134 @@
+{
+  "name": "holiday_list",
+  "namespace": "erpsettings",
+  "title": "Holiday list",
+  "plural": "Holiday lists",
+  "icon": "calendar-days",
+  "display": "title",
+  "naming": "HLD-{n:4}",
+  "sets": {
+    "holidays": {
+      "object": "erpsettings.holiday_entry",
+      "limit": 500
+    }
+  },
+  "fields": [
+    {
+      "name": "code",
+      "title": "Calendar code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Holiday list name",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "fromdate",
+      "title": "From date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "todate",
+      "title": "To date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "weeklyoff",
+      "title": "Weekly off day",
+      "type": "choice",
+      "required": true,
+      "default": "sunday",
+      "choices": "sunday:Sunday,saturday:Saturday,weekend:Saturday and Sunday,none:None"
+    },
+    {
+      "name": "country",
+      "title": "Country or region",
+      "type": "text",
+      "default": "CN"
+    },
+    {
+      "name": "totalholidays",
+      "title": "Total holidays",
+      "type": "integer",
+      "readOnly": true,
+      "live": "count(holidays)"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "hldcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Holiday calendar code must be unique."
+    },
+    {
+      "name": "hldtitle",
+      "kind": "unique",
+      "fields": [
+        "title"
+      ],
+      "message": "Holiday list name must be unique."
+    },
+    {
+      "name": "hlddates",
+      "kind": "expression",
+      "fields": [
+        "fromdate",
+        "todate"
+      ],
+      "expr": "todate >= fromdate",
+      "message": "Holiday list end date must be on or after the start date."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "fromdate",
+      "todate",
+      "weeklyoff",
+      "totalholidays",
+      "state"
+    ]
+  }
+}

@@ -1,3 +1,7 @@
+## 0.3.1
+
+- Add `accounting.settings` policy profile covering book lock date, credit limit policy, stale exchange rate threshold, and auto-reconciliation, completing 39/39 `accounts-navigation-contract.json` entries.
+
 ## 0.3.0
 
 - Add counterparty, cost center, and cash flow activity dimensions across `journalline`, `journal`, `entryline`, and `payment_entry`, unlocking native Cash Flow, Trial Balance for Party, Accounts Receivable, Accounts Payable, Profitability Analysis, and Multi-Book Consolidated statements.

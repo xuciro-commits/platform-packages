@@ -222,10 +222,10 @@
       "sourceTarget": "Projects Settings",
       "target": "projects.erp_settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Project policy profile governing timesheet overlap rules, workstation window enforcement, and billing rate lookup."
     }
   ],
   "additional": [
@@ -278,7 +278,8 @@
         "projects.erp_project_type",
         "projects.erp_task_type",
         "projects.erp_project_template",
-        "projects.projectupdate"
+        "projects.projectupdate",
+        "projects.erp_settings"
       ],
       "roles": [
         "manager"

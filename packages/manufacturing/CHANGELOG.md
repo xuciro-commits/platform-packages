@@ -1,3 +1,7 @@
+## 0.3.1
+
+- Add `manufacturing.settings` policy profile covering raw-material backflush basis, capacity planning horizon, operation buffer, and overproduction tolerance, completing 28/28 `manufacturing-navigation-contract.json` entries.
+
 ## 0.3.0
 
 - Implement `stock_entry`, `subcontracting_inward_order` (with `inward_order_summary` report), `bom_creator`, `bom_update_tool`, `bom_comparison_tool`, and `plant_floor`.

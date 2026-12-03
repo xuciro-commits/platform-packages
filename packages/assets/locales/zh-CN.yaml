@@ -235,3 +235,5 @@ staff: 员工
 "Complete asset repair": "办结故障维修"
 "Cannot complete repair on a retired asset.": "已报废资产无法办理维修完结。"
 "Cancel asset repair": "取消故障维修"
+"Accounting policies": "财务核算策略"
+"[Open Accounting policies](/accounting/accounting.settings)": "[打开财务核算策略](/accounting/accounting.settings)"

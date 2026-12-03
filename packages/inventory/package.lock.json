@@ -1,17 +1,17 @@
 {
   "format": 2,
   "package": "inventory",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:5b33d6c5f3b59bf0f6221782ce606e9f9b63aa574d929780a09c7966ad09d427",
+  "artifact": "sha256:c297f66c60fed0108baa7ddb510ad3af5a2080e25ac409b6a3843e49ccc42c06",
   "assets": {
     "app/inventory": {
-      "digest": "sha256:3b982fc0775b751127ee098af425b8b02dde832f6ee33e48b663206e731538de",
+      "digest": "sha256:fbd1e0eb2cc6eba2e4860552d12eb7f0237bf7c6c2d7659ab9dd756b26782356",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -44,6 +44,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.0a366100ceaa49dcbe35915fd5451e578fc1b8aefbdb8b0b59420ed9a35aa624",
+          "family": 1
+        }
+      ]
+    },
+    "object/inventory.delivery_settings": {
+      "digest": "sha256:e4dcacfd63f8b8698accc072db0e591da8d909d419a39ae0b717318c847a4fa4",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.3cda753be857b4677d1f9e42fbcee6fad3e8b696b571bf2a6ef7f9d7b4e7dd22",
           "family": 1
         }
       ]
@@ -191,6 +202,28 @@
         }
       ]
     },
+    "object/inventory.stock_reposting_settings": {
+      "digest": "sha256:952a9dd77f7c7c9026024f8c6a1248cb1826c01d643917338d362da0a52f096c",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.14be662f62500e476477ea8b198784225506e7301ad548828f25f69a70f0e73b",
+          "family": 1
+        }
+      ]
+    },
+    "object/inventory.stock_settings": {
+      "digest": "sha256:a34cbb9799bd54f924b3acbecf1ed7c1ea4029927afe545d8747cdfbc41c0d13",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.f6044463f032e6f68b434eed4b6c9a0d358dcead0d34528b410294e33e682129",
+          "family": 1
+        }
+      ]
+    },
     "object/inventory.stockbook": {
       "digest": "sha256:6b7ddf4598d9cc4ec436a3c0e690fa2b79cef80a217a644b1846cabfaf8f8a2c",
       "contractVersion": 1,
@@ -198,6 +231,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.81bbeafc9d6c9d7dc8119f5718452e576988a204b116537255062c5c2b86e181",
+          "family": 1
+        }
+      ]
+    },
+    "object/inventory.variant_settings": {
+      "digest": "sha256:b899a4b74b22012242f353015e409f06393f6da258a335e70a3e0ef4a629cfbe",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.3f9ddfad339346c0df1a7bdc92dfebaba9a2ca6069166719b0a262e70da75101",
           "family": 1
         }
       ]
@@ -230,6 +274,11 @@
     },
     "page/inventory.count": {
       "digest": "sha256:0392e864b41e09c7d9487640ae9f2758008e24255eaf3b6d7036a76ac7c67b36",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/inventory.delivery_settings": {
+      "digest": "sha256:905625292fbac1c89c57b7c3890cfb378bbfaf16d6c36f695c663405fa254179",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -313,6 +362,16 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/inventory.stock_reposting_settings": {
+      "digest": "sha256:8610be9ddb941217f942bf4098237768ae67021c0a14c9372ce48ca08b37f05b",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/inventory.stock_settings": {
+      "digest": "sha256:9508a6746aa5cbdab89843947095dd59f16e3ea6c82650cfad489d71b9846b0d",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/inventory.stockbook": {
       "digest": "sha256:a101e62ae3f19740cb8441bd157df6fd8880edbecfdb7846bc10d9c7ee3f76a8",
       "contractVersion": 1,
@@ -320,6 +379,11 @@
     },
     "page/inventory.uom": {
       "digest": "sha256:637ae7fd841d106dcae25203cb44dc0d10b31893c57f9935888203bfb10e1e18",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/inventory.variant_settings": {
+      "digest": "sha256:e4d9d51cfbf68611964b6ae0940b70e2d3fc864956c9f82186e8bd4e69c010ef",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

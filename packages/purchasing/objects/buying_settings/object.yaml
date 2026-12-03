@@ -1,0 +1,125 @@
+{
+  "name": "buying_settings",
+  "namespace": "purchasing",
+  "title": "Purchasing policy",
+  "plural": "Purchasing policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "BUYS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "porequired",
+      "title": "Purchase order required for receipt",
+      "type": "choice",
+      "required": true,
+      "default": "no",
+      "choices": "no:Optional,yes:Mandatory"
+    },
+    {
+      "name": "prrequired",
+      "title": "Purchase receipt required for invoice",
+      "type": "choice",
+      "required": true,
+      "default": "no",
+      "choices": "no:Optional,yes:Mandatory"
+    },
+    {
+      "name": "maintainsamerate",
+      "title": "Maintain same rate across cycle",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "allowmultipleitems",
+      "title": "Allow duplicate items in lines",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "overreceiptallowance",
+      "title": "Over-receipt allowance (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "buyscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Purchasing policy profile code must be unique."
+    },
+    {
+      "name": "nonnegoverreceipt",
+      "kind": "expression",
+      "fields": [
+        "overreceiptallowance"
+      ],
+      "expr": "overreceiptallowance >= 0",
+      "message": "Over-receipt allowance cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "buyer",
+      "read": "all"
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "porequired",
+      "prrequired",
+      "maintainsamerate",
+      "overreceiptallowance",
+      "state"
+    ]
+  }
+}

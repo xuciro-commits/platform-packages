@@ -1,5 +1,5 @@
 id: projects
-version: 0.1.4
+version: "0.1.5"
 title: Projects
 namespace: projects
 description: Projects with their tasks on a Gantt chart, task dependencies and milestones, time logged per person and task with billable hours,

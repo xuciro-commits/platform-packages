@@ -457,5 +457,20 @@
   "Deactivate plant floor": "停用车间工段",
   "Activate plant floor": "启用车间工段",
   "Item": "物料",
-  "Quantity": "数量"
+  "Quantity": "数量",
+  "Manufacturing policy": "生产制造策略",
+  "Manufacturing policies": "生产制造策略",
+  "Profile code": "策略编码",
+  "Policy title": "策略名称",
+  "Backflush raw materials from": "原材料倒冲依据",
+  "BOM": "物料清单(BOM)",
+  "Material transferred": "车间已领物料",
+  "Enable capacity planning": "启用产能排程规划",
+  "Capacity planning horizon (days)": "产能规划展望期(天)",
+  "Buffer between operations (minutes)": "工序间缓冲时间(分钟)",
+  "Overproduction allowance (%)": "超量完工容差(%)",
+  "Manufacturing policy profile code must be unique.": "生产制造策略编码必须唯一。",
+  "Capacity planning horizon cannot be negative.": "产能规划展望期不能为负数。",
+  "Operation buffer minutes cannot be negative.": "工序间缓冲时间不能为负数。",
+  "Overproduction allowance cannot be negative.": "超量完工容差不能为负数。"
 }

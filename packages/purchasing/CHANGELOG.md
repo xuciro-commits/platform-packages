@@ -1,3 +1,7 @@
+## 0.2.9
+
+- Add `purchasing.buying_settings` policy profile governing PO/receipt prerequisites, price consistency, and over-receipt tolerance, completing 21/21 `buying-navigation-contract.json` entries while preserving frozen probe guards.
+
 ## 0.2.8
 
 - Emit supplier organization counterparty code and input tax total on `gl.post/1` purchase invoice vouchers, and map workspace home to application dashboard.

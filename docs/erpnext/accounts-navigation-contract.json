@@ -525,10 +525,10 @@
       "sourceTarget": "Accounts Settings",
       "target": "accounting.settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Company accounting policy profile covering book lock date, credit limit policy, stale rate threshold, and auto-reconciliation."
     }
   ],
   "additional": [
@@ -644,7 +644,8 @@
         "accounting.financial_report_template",
         "accounting.mode_of_payment",
         "accounting.payment_terms_template",
-        "accounting.currency_exchange"
+        "accounting.currency_exchange",
+        "accounting.settings"
       ]
     },
     {

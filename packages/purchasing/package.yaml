@@ -1,5 +1,5 @@
 id: purchasing
-version: 0.2.8
+version: "0.2.9"
 title: Purchasing
 namespace: purchasing
 description: Supplier qualification, sourcing, purchase orders and receipts optionally connected to stock, general ledger, and MRP.

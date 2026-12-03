@@ -1,0 +1,111 @@
+{
+  "name": "stock_reposting_settings",
+  "namespace": "inventory",
+  "title": "Stock reposting policy",
+  "plural": "Stock reposting policies",
+  "icon": "clock",
+  "display": "title",
+  "naming": "RPOS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "itembasedreposting",
+      "title": "Item-warehouse granular reposting",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "limitreposttimeslot",
+      "title": "Restrict reposting time window",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "windowstarthour",
+      "title": "Window start hour (0-23)",
+      "type": "integer",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "notifyerrorrole",
+      "title": "Variance alert role",
+      "type": "text",
+      "default": "keeper"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "rposcode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Stock reposting policy profile code must be unique."
+    },
+    {
+      "name": "validwindowhour",
+      "kind": "expression",
+      "fields": [
+        "windowstarthour"
+      ],
+      "expr": "windowstarthour >= 0 and windowstarthour <= 23",
+      "message": "Window start hour must be between 0 and 23."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "itembasedreposting",
+      "limitreposttimeslot",
+      "windowstarthour",
+      "notifyerrorrole",
+      "state"
+    ]
+  }
+}

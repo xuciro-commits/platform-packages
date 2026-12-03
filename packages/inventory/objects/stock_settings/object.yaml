@@ -1,0 +1,119 @@
+{
+  "name": "stock_settings",
+  "namespace": "inventory",
+  "title": "Stock policy",
+  "plural": "Stock policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "STKS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "valuationmethod",
+      "title": "Default valuation method",
+      "type": "choice",
+      "required": true,
+      "default": "fifo",
+      "choices": "fifo:FIFO,movingaverage:Moving average"
+    },
+    {
+      "name": "allownegativestock",
+      "title": "Allow negative stock",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "overdeliveryallowance",
+      "title": "Over-delivery allowance (%)",
+      "type": "decimal",
+      "required": true,
+      "default": "0"
+    },
+    {
+      "name": "autocreateserialbatch",
+      "title": "Auto-create serial and batch on receipt",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "enabletrackingreservation",
+      "title": "Enable stock reservation",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "stkscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Stock policy profile code must be unique."
+    },
+    {
+      "name": "nonnegoverdeliv",
+      "kind": "expression",
+      "fields": [
+        "overdeliveryallowance"
+      ],
+      "expr": "overdeliveryallowance >= 0",
+      "message": "Over-delivery allowance cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "valuationmethod",
+      "allownegativestock",
+      "overdeliveryallowance",
+      "enabletrackingreservation",
+      "state"
+    ]
+  }
+}

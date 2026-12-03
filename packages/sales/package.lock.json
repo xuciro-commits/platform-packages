@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "sales",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "requires": [
     "geo@^0.1.0",
     "party@^0.2.2",
@@ -11,10 +11,10 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:892edfa10aa0606a91e28b7c1003407f98bf70dc9ccbfc56fa445abbea6e2824",
+  "artifact": "sha256:00906be2e5783cd865a1f9a7aa168866aa2bff152604f48ed083936ebc1d754a",
   "assets": {
     "app/sales": {
-      "digest": "sha256:3d5e83c36c13cd8c84b5f53aeb2e8556ac8dec33cc1543922fa6fb0bc6cce86c",
+      "digest": "sha256:eb54229fd595c4974c12e62e705a916e8bd1b46447d8a12c7fca54e894117383",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -261,6 +261,17 @@
         }
       ]
     },
+    "object/sales.settings": {
+      "digest": "sha256:32f52d6988c8784404f58e564ca41ec2509ebb3ad612fbd69878cc68822cb3a1",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.806fe896ece65b13b88d72e746814641ee9a1ed5dbc61c43c522d33d312998aa",
+          "family": 1
+        }
+      ]
+    },
     "object/sales.territory": {
       "digest": "sha256:772425dfa98c45522279cb4a0782555a34b87f8caca00c307c8a2cf5fc2df10d",
       "contractVersion": 1,
@@ -399,6 +410,11 @@
     },
     "page/sales.sales_person": {
       "digest": "sha256:99e05b61fe84b5731ef3c3e3fecc1b253bed4775f6c80d44fc52d5b890f31f0e",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/sales.settings": {
+      "digest": "sha256:95fe61bea945fd1ffa3b5adb461e0b0e0f19b961e13142648a530a973a8ec3b0",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

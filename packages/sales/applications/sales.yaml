@@ -17,6 +17,7 @@
     "sales.customer_group",
     "sales.territory",
     "sales.sales_person",
+    "sales.settings",
     "sales.order",
     "sales.orderline",
     "sales.delivery",
@@ -63,7 +64,8 @@
       "pages": [
         "sales.customer_group",
         "sales.territory",
-        "sales.sales_person"
+        "sales.sales_person",
+        "sales.settings"
       ]
     },
     {

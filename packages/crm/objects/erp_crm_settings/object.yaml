@@ -1,0 +1,119 @@
+{
+  "name": "erp_crm_settings",
+  "namespace": "crm",
+  "title": "CRM policy",
+  "plural": "CRM policies",
+  "icon": "cog-6-tooth",
+  "display": "title",
+  "naming": "CRMS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Profile code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Policy title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "campaignnamingby",
+      "title": "Campaign naming rule",
+      "type": "choice",
+      "required": true,
+      "default": "name",
+      "choices": "name:Campaign name,series:Naming series"
+    },
+    {
+      "name": "defaultvalidtilldays",
+      "title": "Default quotation validity (days)",
+      "type": "integer",
+      "required": true,
+      "default": "30"
+    },
+    {
+      "name": "allowleadduplication",
+      "title": "Allow duplicate lead email",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "autocreatecontact",
+      "title": "Auto-create contact on lead intake",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "carryforwardcommunication",
+      "title": "Carry forward communication on conversion",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "crmscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "CRM policy profile code must be unique."
+    },
+    {
+      "name": "nonnegvalidtill",
+      "kind": "expression",
+      "fields": [
+        "defaultvalidtilldays"
+      ],
+      "expr": "defaultvalidtilldays >= 0",
+      "message": "Default quotation validity days cannot be negative."
+    }
+  ],
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all"
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "campaignnamingby",
+      "defaultvalidtilldays",
+      "autocreatecontact",
+      "carryforwardcommunication",
+      "state"
+    ]
+  }
+}

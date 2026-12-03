@@ -299,10 +299,10 @@
       "sourceTarget": "Selling Settings",
       "target": "sales.settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Selling policy profile governing SO/delivery prerequisites, analytics update cadence, and price override rules."
     }
   ],
   "additional": [
@@ -352,7 +352,8 @@
       "pages": [
         "sales.customer_group",
         "sales.territory",
-        "sales.sales_person"
+        "sales.sales_person",
+        "sales.settings"
       ]
     },
     {

@@ -371,10 +371,10 @@
       "sourceTarget": "Manufacturing Settings",
       "target": "manufacturing.settings",
       "group": "Setup",
-      "implementation": "pending",
-      "status": "placeholder",
+      "implementation": "partial",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Business implementation pending; no operations."
+      "note": "Manufacturing policy profile covering raw-material backflush basis, capacity planning horizon, operation buffer, and overproduction tolerance."
     }
   ],
   "additional": [
@@ -428,7 +428,8 @@
         "manufacturing.workstation",
         "manufacturing.operation",
         "manufacturing.routing",
-        "manufacturing.plant_floor"
+        "manufacturing.plant_floor",
+        "manufacturing.settings"
       ]
     },
     {

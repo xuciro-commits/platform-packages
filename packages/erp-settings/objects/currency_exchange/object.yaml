@@ -1,0 +1,97 @@
+{
+  "name": "currency_exchange",
+  "namespace": "erpsettings",
+  "title": "Currency exchange provider",
+  "plural": "Currency exchange providers",
+  "icon": "currency-dollar",
+  "display": "title",
+  "naming": "FXS-{n:4}",
+  "fields": [
+    {
+      "name": "code",
+      "title": "Provider code",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "title",
+      "title": "Provider profile title",
+      "type": "text",
+      "required": true,
+      "search": true
+    },
+    {
+      "name": "serviceprovider",
+      "title": "Rate provider",
+      "type": "choice",
+      "required": true,
+      "default": "frankfurter",
+      "choices": "frankfurter:Frankfurter,exchangeratehost:ExchangeRate Host,custom:Custom endpoint"
+    },
+    {
+      "name": "apiendpoint",
+      "title": "API endpoint URL",
+      "type": "text",
+      "required": true,
+      "default": "https://api.frankfurter.dev/v1/latest"
+    },
+    {
+      "name": "allowstale",
+      "title": "Allow cached fallback rate",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "states": [
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "fxscode",
+      "kind": "unique",
+      "fields": [
+        "code"
+      ],
+      "message": "Currency exchange provider code must be unique."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "admin",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "sort": [
+      {
+        "sortKey": "code",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "columns": [
+      "code",
+      "title",
+      "serviceprovider",
+      "apiendpoint",
+      "allowstale",
+      "state"
+    ]
+  }
+}

@@ -1,3 +1,7 @@
+## 0.3.6
+
+- Add `inventory.stock_settings`, `inventory.variant_settings`, `inventory.delivery_settings`, and `inventory.stock_reposting_settings`, clearing all source and supplemental settings entries (27/27 + 6/6) in `stock-navigation-contract.json`.
+
 ## 0.3.5
 
 - Implement `inventory_dimension` custom stock dimension registry.

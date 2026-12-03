@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Add `helpdesk.erp_settings` SLA tracking, hold-reset, and resolved ticket auto-close policy profile, completing 10/10 `support-navigation-contract.json` entries.
+
 ## 0.2.3
 
 - Switch `support-navigation-contract.json` to `navigationMode: implemented-only` and remove 7 placeholder pages while preserving the full 10-link source coverage ledger.
