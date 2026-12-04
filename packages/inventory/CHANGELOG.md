@@ -1,3 +1,8 @@
+## 0.3.7
+
+- Add cleanable `seed.yaml` demo warehouse hierarchy, lot batch, and draft cycle count without polluting immutable stock ledger facts.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.3.6
 
 - Add `inventory.stock_settings`, `inventory.variant_settings`, `inventory.delivery_settings`, and `inventory.stock_reposting_settings`, clearing all source and supplemental settings entries (27/27 + 6/6) in `stock-navigation-contract.json`.

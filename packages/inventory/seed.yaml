@@ -1,0 +1,24 @@
+records:
+  - type: inventory.warehouse
+    id: demo-inv-wh-1
+    values:
+      title: Demo staging store
+      code: DEMO-STAGE
+      nodekind: storage
+      address: Bay B2, fictional industrial park
+  - type: inventory.warehouse
+    id: demo-inv-wh-2
+    values:
+      title: Demo finished-goods store
+      code: DEMO-FG
+      nodekind: storage
+      address: Bay C1, fictional industrial park
+  - type: inventory.inventory_dimension
+    id: demo-inv-dim-1
+    values:
+      code: DEMO-PROJECT
+      title: Project stock tag
+      referencedoctype: projects.project
+      applyto: all
+      mandatory: false
+      allownegative: false

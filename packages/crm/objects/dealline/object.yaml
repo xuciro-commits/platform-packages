@@ -9,6 +9,8 @@ naming: DL-{n:6}
 fields:
   - {name: deal, title: Deal, type: reference, ref: crm.deal, inverse: lines, required: true}
   - {name: product, title: Product, type: reference, ref: crm.product, required: true, search: true}
+  - {name: material, title: Shared item, type: reference, ref: item.master, readOnly: true, from: product.material}
+  - {name: baseunit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: product.baseunit}
   - {name: quantity, title: Quantity, type: integer, default: "1"}
   - {name: price, title: Unit price, type: money, from: product.price}
   - {name: discount, title: Discount %, type: integer}
@@ -20,4 +22,4 @@ access:
   - {role: salesrep, read: team, create: true, edit: true}
   - {role: salesmanager, read: all, create: true, edit: true, archive: true}
 
-view: {version: 1, layout: table, columns: [product, deal, quantity, price, discount, amount], sort: [], group: none, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [product, material, deal, quantity, baseunit, price, discount, amount], sort: [], group: none, lanes: "", filters: [], search: ""}

@@ -4,6 +4,49 @@
   "packages": [
     {
       "id": "accounting",
+      "version": "0.3.2",
+      "title": "Accounting",
+      "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.3.2/accounting.json",
+      "sha256": "sha256:823dfb31f4a0b500e69ae017c80073bed6fe1c9e759ea8c6f1b857caa8a77f1b",
+      "listing": {
+        "icon": "scale",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "accounting"
+        ],
+        "keywords": [
+          "erp",
+          "accounting",
+          "general-ledger",
+          "trial-balance",
+          "reconciliation",
+          "period-close"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/accounting/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "财务管理",
+          "description": "总账账本事实、客户可改过账规则、带未送达凭证逐笔下钻的存货对账、期间关账三守卫与试算平衡汇总。"
+        }
+      }
+    },
+    {
+      "id": "accounting",
       "version": "0.3.1",
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
@@ -130,6 +173,50 @@
     },
     {
       "id": "assets",
+      "version": "0.1.4",
+      "title": "Assets",
+      "description": "Equipment and other physical assets by category and location, checked out to people and checked back in with a movement history, maintenance and repair work orders with costs, self-service fault reports, and warranty dates.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/assets/v0.1.4/assets.json",
+      "sha256": "sha256:beef464f95cc20ed88c807c907e7fbcc4f151e7a7ee6727199a4ea424c58dace",
+      "listing": {
+        "icon": "cube",
+        "industries": [
+          "general",
+          "manufacturing",
+          "professional-services"
+        ],
+        "domains": [
+          "assets",
+          "maintenance"
+        ],
+        "keywords": [
+          "asset",
+          "equipment",
+          "checkout",
+          "maintenance",
+          "repair",
+          "warranty"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v15.x",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/assets/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "资产",
+          "description": "按类别与存放位置管理设备及实物资产，完整记录领用、归还流转台账，涵盖带费用核算的维保工单、员工自助报修与保修期跟踪。"
+        }
+      }
+    },
+    {
+      "id": "assets",
       "version": "0.1.3",
       "title": "Assets",
       "description": "Equipment and other physical assets by category and location, checked out to people and checked back in with a movement history, maintenance and repair work orders with costs, self-service fault reports, and warranty dates.",
@@ -239,13 +326,56 @@
           "ecosystem": "platform",
           "app": "call",
           "relation": "original"
-        }
+        },
+        "cover": "packages/call/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {
         "zh-CN": {
           "title": "语音通话",
           "description": "语音通话能力契约（call/1）。需要外呼的应用在动作上声明 uses call/1#dial，由管理员在“管理 → 能力连接器”中绑定实现；绑定前外呼入口自动隐藏。"
+        }
+      }
+    },
+    {
+      "id": "crm",
+      "version": "0.4.2",
+      "title": "CRM",
+      "description": "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.4.2/crm.json",
+      "sha256": "sha256:56d7255ed83ed51260686711bd01fac50ca13dbdf3962ab008121bf0d7116ee7",
+      "listing": {
+        "icon": "user-group",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "sales"
+        ],
+        "keywords": [
+          "lead",
+          "deal",
+          "pipeline",
+          "forecast",
+          "account",
+          "contact",
+          "activity"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "crm",
+          "version": "v1.x",
+          "license": "AGPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/crm/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "客户关系",
+          "description": "涵盖首响时效与资格认定的线索跟进、每笔在途商机必有下一步动作的阶段漏斗、客户与商机干系人角色、产品报价、跟进纪要、赢单丢单复盘与销售仪表盘。"
         }
       }
     },
@@ -519,6 +649,43 @@
     },
     {
       "id": "erp-settings",
+      "version": "0.2.1",
+      "title": "ERP configuration",
+      "description": "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/erp-settings/v0.2.1/erp-settings.json",
+      "sha256": "sha256:49517ff103b1d6a15958330ddd94795aba57fd7a4df0e61611d855995b1acda8",
+      "listing": {
+        "icon": "cog-6-tooth",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "operations"
+        ],
+        "keywords": [
+          "erp",
+          "navigation"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/erp-settings/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "ERP 全局配置",
+          "description": "租户级 ERP 全局默认参数、分支机构、节假日日历、授权审批规则、标准编码字典、策略设置及跨包导航。"
+        }
+      }
+    },
+    {
+      "id": "erp-settings",
       "version": "0.2.0",
       "title": "ERP configuration",
       "description": "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links.",
@@ -611,7 +778,8 @@
           "administrative-division",
           "master-data"
         ],
-        "stage": "preview"
+        "stage": "preview",
+        "cover": "packages/geo/assets/cover.avif"
       },
       "kind": "master-data",
       "locales": {
@@ -700,7 +868,8 @@
           "ecosystem": "platform",
           "app": "gl",
           "relation": "original"
-        }
+        },
+        "cover": "packages/gl-contract/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {
@@ -744,6 +913,49 @@
         "zh-CN": {
           "title": "总账契约",
           "description": "跨包总账凭证过账与冲销能力契约 gl.post/1。"
+        }
+      }
+    },
+    {
+      "id": "helpdesk",
+      "version": "0.2.5",
+      "title": "Helpdesk",
+      "description": "Customer support ticketing with dual response and resolution SLAs, balanced team assignment, structured escalation and resolution, customer satisfaction, reusable reply templates, and a knowledge base.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/helpdesk/v0.2.5/helpdesk.json",
+      "sha256": "sha256:61d8039961fc301fe1e54631b00cad77bd48f54b0f41afeb010e6219a4280682",
+      "listing": {
+        "icon": "lifebuoy",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "service",
+          "knowledge"
+        ],
+        "keywords": [
+          "helpdesk",
+          "support",
+          "ticket",
+          "sla",
+          "knowledge-base",
+          "csat",
+          "escalation"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "helpdesk",
+          "version": "v1.x",
+          "license": "AGPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/helpdesk/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "售后中心",
+          "description": "面向售后与客户支持的工单系统，内置首次响应与解决双时限、均衡派单、结构化升级与解决、客户满意度、常用回复模板与知识库。"
         }
       }
     },
@@ -1091,6 +1303,49 @@
     },
     {
       "id": "inventory",
+      "version": "0.3.7",
+      "title": "Inventory",
+      "description": "Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/inventory/v0.3.7/inventory.json",
+      "sha256": "sha256:38ea0588dc4ca24714e4e898e358133d87e1bd345d583905513e76a32c0184dc",
+      "listing": {
+        "icon": "archive-box",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "inventory"
+        ],
+        "keywords": [
+          "stock",
+          "warehouse",
+          "movement",
+          "ledger",
+          "valuation",
+          "fifo"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/inventory/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "库存",
+          "description": "按物料与仓库跟踪库存账本流水、移动加权与先进先出成本层、期间汇总及余额。"
+        }
+      }
+    },
+    {
+      "id": "inventory",
       "version": "0.3.6",
       "title": "Inventory",
       "description": "Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.",
@@ -1217,6 +1472,47 @@
     },
     {
       "id": "item-master",
+      "version": "0.1.3",
+      "title": "Item master",
+      "description": "Shared identities and base units for goods, materials and services.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/item-master/v0.1.3/item-master.json",
+      "sha256": "sha256:d3cf913577d8e25f64b8ccf250898789e2bd3df5b94cb83e88ea6127338e938b",
+      "listing": {
+        "icon": "cube",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "master-data"
+        ],
+        "keywords": [
+          "item",
+          "material",
+          "product",
+          "unit"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/item-master/assets/cover.avif"
+      },
+      "kind": "master-data",
+      "locales": {
+        "zh-CN": {
+          "title": "物料主数据",
+          "description": "统一管理商品、物料及服务的身份和基本计量单位。"
+        }
+      }
+    },
+    {
+      "id": "item-master",
       "version": "0.1.2",
       "title": "Item master",
       "description": "Shared identities and base units for goods, materials and services.",
@@ -1252,6 +1548,48 @@
         "zh-CN": {
           "title": "物料主数据",
           "description": "统一管理商品、物料及服务的身份和基本计量单位。"
+        }
+      }
+    },
+    {
+      "id": "manufacturing",
+      "version": "0.3.2",
+      "title": "Manufacturing",
+      "description": "Multi-level bills of materials, production work orders with component issue costing and finished-goods receipt valuation, and idempotent MRP backward scheduling with demand/supply provenance.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/manufacturing/v0.3.2/manufacturing.json",
+      "sha256": "sha256:5d08693fa13b6237eeb48d402eb1ebe6b2ebdc7ebbe0eafdce12af97e7a78b15",
+      "listing": {
+        "icon": "building-office",
+        "industries": [
+          "general",
+          "manufacturing"
+        ],
+        "domains": [
+          "production"
+        ],
+        "keywords": [
+          "erp",
+          "manufacturing",
+          "bom",
+          "work-order",
+          "mrp",
+          "scheduling"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/manufacturing/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "制造管理",
+          "description": "多层物料清单、带领料成本核算与完工入库计价的生产工单，以及带需求供给溯源的幂等物料需求计划（MRP）倒排。"
         }
       }
     },
@@ -1404,7 +1742,8 @@
           "ecosystem": "platform",
           "app": "messaging",
           "relation": "original"
-        }
+        },
+        "cover": "packages/messaging-contract/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {
@@ -1555,13 +1894,54 @@
           "ecosystem": "platform",
           "app": "phone",
           "relation": "original"
-        }
+        },
+        "cover": "packages/phone/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
         "zh-CN": {
           "title": "电话",
           "description": "经平台语音网关接打来电与外呼，在浏览器内直接通话，通话记录自动关联往来单位联系人；实现 call/1 通话能力契约，管理员绑定后可供其他应用直接拨号。"
+        }
+      }
+    },
+    {
+      "id": "plan-contract",
+      "version": "0.1.1",
+      "title": "Planning contracts",
+      "description": "Cross-package demand planning, scheduled supply reads, and purchase requisition intake contracts.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/plan-contract/v0.1.1/plan-contract.json",
+      "sha256": "sha256:cf92d8c45f542484d7faa09c9110222639e64a012e683ba21b884375c81c5697",
+      "listing": {
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "production"
+        ],
+        "keywords": [
+          "erp",
+          "mrp",
+          "planning",
+          "contract"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/plan-contract/assets/cover.avif"
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "计划契约",
+          "description": "跨包需求计划、在途供给读取与采购申请接收契约。"
         }
       }
     },
@@ -1601,6 +1981,48 @@
         "zh-CN": {
           "title": "计划契约",
           "description": "跨包需求计划、在途供给读取与采购申请接收契约。"
+        }
+      }
+    },
+    {
+      "id": "projects",
+      "version": "0.1.6",
+      "title": "Projects",
+      "description": "Projects with their tasks on a Gantt chart, task dependencies and milestones, time logged per person and task with billable hours, and progress and hours rolled up from the tasks.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/projects/v0.1.6/projects.json",
+      "sha256": "sha256:6b969bb72afcf601f17d2a69d65b621144f71bf9504b2664d576b009adee4c64",
+      "listing": {
+        "icon": "rectangle-group",
+        "industries": [
+          "general",
+          "professional-services"
+        ],
+        "domains": [
+          "projects"
+        ],
+        "keywords": [
+          "project",
+          "task",
+          "gantt",
+          "milestone",
+          "timesheet",
+          "time-tracking"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v15.x",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/projects/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "项目",
+          "description": "提供项目甘特图排期、任务前置依赖与里程碑、按成员与任务登记的计费工时，以及自动自下而上汇总的进度与工时统计。"
         }
       }
     },
@@ -1761,6 +2183,48 @@
         "icon": "rectangle-group"
       },
       "kind": "application"
+    },
+    {
+      "id": "purchasing",
+      "version": "0.2.10",
+      "title": "Purchasing",
+      "description": "Supplier qualification, sourcing, purchase orders and receipts optionally connected to stock, general ledger, and MRP.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/purchasing/v0.2.10/purchasing.json",
+      "sha256": "sha256:a78b9923ed7adeab46abf7159fa484d7693097efb193fb4f33f1e8a834c8878b",
+      "listing": {
+        "icon": "briefcase",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "purchasing"
+        ],
+        "keywords": [
+          "supplier",
+          "sourcing",
+          "quotation",
+          "purchase-order",
+          "receipt"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/purchasing/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "采购管理",
+          "description": "供应商准入、寻源比价、采购订单与收货过账，可选接入库存、总账与物料需求计划。"
+        }
+      }
     },
     {
       "id": "purchasing",
@@ -1928,6 +2392,44 @@
     },
     {
       "id": "quality",
+      "version": "0.1.4",
+      "title": "Quality management",
+      "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/quality/v0.1.4/quality.json",
+      "sha256": "sha256:9b25bdd5d7c3c194df7f27d8e9549af654cc7a4a8baf9018aacd047b3c793dfe",
+      "listing": {
+        "icon": "clipboard-document-check",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "quality"
+        ],
+        "keywords": [
+          "erp",
+          "inspection",
+          "sampling"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/quality/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "质量管理",
+          "description": "按受控模板登记物料质检，读数齐全后签发判定。"
+        }
+      }
+    },
+    {
+      "id": "quality",
       "version": "0.1.3",
       "title": "Quality management",
       "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",
@@ -2070,6 +2572,49 @@
         "zh-CN": {
           "title": "质量管理",
           "description": "仅导航候选，不含业务过账或设置操作。"
+        }
+      }
+    },
+    {
+      "id": "sales",
+      "version": "0.3.2",
+      "title": "Sales",
+      "description": "Manage customers, sales orders with stock reservation, delivery notes with outbound costing, and sales invoices optionally connected to general ledger and MRP.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/sales/v0.3.2/sales.json",
+      "sha256": "sha256:a9b6f13d8b699bcc369b3b1997d24d5c1fe502e70d517a4b67a99669755e787d",
+      "listing": {
+        "icon": "shopping-cart",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "sales"
+        ],
+        "keywords": [
+          "erp",
+          "sales",
+          "order",
+          "delivery",
+          "invoice",
+          "reservation"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/sales/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "销售管理",
+          "description": "管理客户、带库存预留的销售订单、带出库成本结转的发货单及销售发票，可选接入总账与物料需求计划。"
         }
       }
     },
@@ -2226,7 +2771,8 @@
           "ecosystem": "platform",
           "app": "stock",
           "relation": "original"
-        }
+        },
+        "cover": "packages/stock-contract/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {

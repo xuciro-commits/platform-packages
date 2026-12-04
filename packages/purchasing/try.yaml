@@ -910,6 +910,32 @@
         "state": "paid",
         "openpayable": 0
       }
+    },
+    {
+      "read": "purchasing.supplier/demo-pur-sup-1",
+      "expect": {
+        "state": "qualified"
+      }
+    },
+    {
+      "read": "purchasing.requisition/demo-pur-req-1",
+      "expect": {
+        "state": "draft",
+        "mode": "multi"
+      }
+    },
+    {
+      "do": "platform.package.clear-demo",
+      "on": "platform.package/purchasing",
+      "with": {
+        "id": "purchasing"
+      }
+    },
+    {
+      "read": "purchasing.requisition/demo-pur-req-1",
+      "expect": {
+        "archived": true
+      }
     }
   ]
 }

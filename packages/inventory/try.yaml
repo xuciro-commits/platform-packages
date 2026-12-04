@@ -1,4 +1,4 @@
-roles: {inventory: keeper, item: steward, uom: user}
+roles: {inventory: keeper}
 at: 2026-11-26T09:00:00Z
 members:
   keeper1: {roles: {inventory: keeper, item: user, uom: user}}
@@ -98,3 +98,6 @@ steps:
   - {do: inventory.inventory_dimension.create, on: inventory.inventory_dimension/IDIM-DUP, as: keeper1, with: {code: project, title: Duplicate Dimension, referencedoctype: projects.project}, refused: true}
   - {do: inventory.inventory_dimension.disable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: disabled}}
   - {do: inventory.inventory_dimension.enable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: active}}
+  - {read: inventory.warehouse/demo-inv-wh-1, expect: {code: DEMO-STAGE, nodekind: storage}}
+  - {do: platform.package.clear-demo, on: platform.package/inventory, with: {id: "inventory"}}
+  - {read: inventory.warehouse/demo-inv-wh-1, expect: {archived: true}}

@@ -1,0 +1,35 @@
+records:
+  - type: quality.inspectiontemplate
+    id: demo-qlt-tpl-1
+    values:
+      title: Demo incoming dimensional check
+      code: DEMO-IQC-DRAFT
+      versioncode: 1
+  - type: quality.criterion
+    id: demo-qlt-crit-1
+    values:
+      template: demo-qlt-tpl-1
+      title: Bore diameter (mm)
+      method: range
+      lowerbound: 19.95
+      upperbound: 20.05
+      instructions: Measure inner bore with a calibrated micrometer across two axes.
+  - type: quality.criterion
+    id: demo-qlt-crit-2
+    values:
+      template: demo-qlt-tpl-1
+      title: Anodized surface finish
+      method: visual
+      instructions: Confirm uniform matte coating free of scratches or burrs.
+  - type: quality.feedbacktemplate
+    id: demo-qlt-fb-1
+    values:
+      title: Demo post-delivery quality survey
+      code: DEMO-CSAT-01
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: demo-qlt-fbq-1
+    values:
+      template: demo-qlt-fb-1
+      position: 1
+      prompt: Did packaging and dimensional tolerances meet the purchase specification?

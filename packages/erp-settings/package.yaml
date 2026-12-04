@@ -1,5 +1,5 @@
 id: "erp-settings"
-version: "0.2.0"
+version: "0.2.1"
 title: "ERP configuration"
 namespace: "erpsettings"
 description: "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links."

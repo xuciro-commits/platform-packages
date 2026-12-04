@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview` on Platform `v0.3.4`.
+
 ## 0.1.5
 
 - Add `projects.erp_settings` policy profile governing timesheet overlap, workstation window enforcement, and activity billing rate lookup, completing 17/17 `projects-navigation-contract.json` entries.

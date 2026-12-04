@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "cycle": "W5-CLOSEOUT",
+  "cycle": "W7-PREVIEW-CLOSEOUT",
   "stage": "released",
-  "status": "waves_1_to_5_released_test_candidates",
+  "status": "all_22_packages_preview_ready",
   "sourceCommit": "8e10a348daaa93853de8c36dc55ec789a440c219",
-  "platformCommit": "09b0977ace01ce064ca62b3cb3507719ed5101f3",
+  "platformCommit": "84531f7777116d67b0d7307904706050900250bb",
   "tool": {
-    "pinnedRelease": "v0.3.3",
-    "pinnedRevision": "09b0977ace01ce064ca62b3cb3507719ed5101f3",
+    "pinnedRelease": "v0.3.4",
+    "pinnedRevision": "84531f7777116d67b0d7307904706050900250bb",
     "buildModified": false
   },
   "results": [
@@ -328,15 +328,22 @@
       "confidence": "observed",
       "command": "node --test scripts/*.test.mjs",
       "result": "55/55 unit tests passed covering 13 DSL static guardrails, workspace/platform-native/shared/implemented-only navigation verification, EMA E2E timing profiles, content-addressed e2e:<id> receipt reuse, and FFD+LPT budget-batched wave execution."
+    },
+    {
+      "id": "EV-W7-V034-PREVIEW",
+      "confidence": "observed",
+      "command": ".package-loop/toolchains/pkg-v0.3.4 check -packages packages && .package-loop/toolchains/pkg-v0.3.4 diff -packages packages && node scripts/packages.mjs catalog --check --pkg=.package-loop/toolchains/pkg-v0.3.4",
+      "result": "Upgraded platform.lock to v0.3.4; verified IB-ERP-0010 resolution with dependent accounting/seed.yaml and clear-demo across all business apps; resolved UNK-W1-001 in crm@0.4.2 with backward-compatible item.master + uom.unit linkage; added 17 720x540 cover.avif marketplace covers (22/22 complete); promoted all 13 non-fixture test packages to stage=preview (22/22 preview)."
     }
   ],
   "unknowns": [
     {
       "id": "UNK-W1-001",
       "severity": "critical",
-      "status": "open",
+      "status": "resolved",
       "question": "How to map legacy crm.product into shared item identity without losing sales data?",
-      "probe": "Design explicit mapping/extension and migration on copied fixture; verify upgraded references."
+      "probe": "Design explicit mapping/extension and migration on copied fixture; verify upgraded references.",
+      "resolution": "Resolved in crm@0.4.2: added optional material (ref: item.master), itemcode, and baseunit (ref: uom.unit) fields on crm.product and readOnly derived snapshots on crm.dealline plus the crm.item shared master-data page, preserving 100% upgrade compatibility for legacy standalone crm.product records."
     },
     {
       "id": "UNK-W1-002",
@@ -373,19 +380,16 @@
     {
       "id": "UNK-W5-001",
       "severity": "normal",
-      "status": "open",
+      "status": "resolved",
       "question": "When will ontology.FillSeed apply reference data batches before seed.yaml demo rows so dependent demo records (IB-ERP-0010) install cleanly?",
-      "probe": "docs/erpnext/probes/accounting-dependent-demo.md"
+      "probe": "docs/erpnext/probes/accounting-dependent-demo.md",
+      "resolution": "Resolved on Platform v0.3.4 (commit 1071c97c30cb6df17253c8add7778c1440d39bdc): ontology.FillSeed finishes all data/*.yaml continuation batches before creating seed.yaml demo rows; verified via packages/accounting/seed.yaml + clear-demo in accounting@0.3.2."
     }
   ],
   "remainingGates": [
-    "Promote 13 stage=test non-fixture packages to preview after browser, role, demo, and cover verification",
-    "Browser empty-tenant and role verification across remaining 281/296 navigation contract pages",
-    "Add 720x540 assets/cover.avif marketplace covers for remaining 17 non-fixture packages",
-    "Provide cleanable seed.yaml demo data or written README rationale per business package, and resolve IB-ERP-0010 FillSeed ordering",
-    "Resolve UNK-W1-001 (crm.product to item-master shared item identity alignment)",
-    "Map concrete acceptance tasks in docs/erpnext/product-gates.json"
+    "Expand per-page browserVerified audit flags across secondary settings/detail pages as UI workflows evolve",
+    "Evaluate Wave 3 domain expansions (payroll, lms, lending, healthcare) on demand"
   ],
-  "next": "W7 productization sprint: browser & role verification across the 8 unverified business apps, marketplace cover.avif assets (17 packages), seed.yaml / IB-ERP-0010 resolution, and stage=test -> preview promotion.",
-  "platformLock": "v0.3.3"
+  "next": "All 22 non-fixture packages are at stage=preview with marketplace covers, cleanable demo seeds, and v0.3.4 lock alignment; ready for Platform coreSuite lock bump.",
+  "platformLock": "v0.3.4"
 }

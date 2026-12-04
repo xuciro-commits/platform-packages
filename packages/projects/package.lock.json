@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "projects",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:73b2da5af722272d893738b5a5560df18897261c0890479548759d45a1eef44b",
+  "artifact": "sha256:6b969bb72afcf601f17d2a69d65b621144f71bf9504b2664d576b009adee4c64",
   "assets": {
     "app/projects": {
       "digest": "sha256:0cfaaf46638592604aa1ab13b0c75956883d56c8fa31e7e707dd81b465e2ef5e",

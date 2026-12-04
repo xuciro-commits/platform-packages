@@ -1,0 +1,36 @@
+records:
+  - type: erpsettings.global_defaults
+    id: demo-cfg-gdef-1
+    values:
+      code: DEMO-DEFAULT
+      title: Demo workspace global defaults
+      defaultcurrency: CNY
+      defaultcountry: CN
+      currentfiscalyear: "2026"
+      distanceunit: km
+  - type: erpsettings.branch
+    id: demo-cfg-brn-1
+    values:
+      code: DEMO-HQ
+      title: Demo headquarters branch
+      city: Suzhou
+      timezone: Asia/Shanghai
+      managername: Operations Office
+  - type: erpsettings.holiday_list
+    id: demo-cfg-hld-1
+    values:
+      code: DEMO-CN-2026
+      title: Demo 2026 statutory calendar
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: weekend
+      country: CN
+  - type: erpsettings.authorization_rule
+    id: demo-cfg-aru-1
+    values:
+      code: DEMO-PO-50K
+      title: Purchase orders above 50,000 require manager approval
+      transactiontype: purchaseorder
+      basedon: grandtotal
+      thresholdvalue: 50000
+      approverrole: manager

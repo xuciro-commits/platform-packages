@@ -1,5 +1,7 @@
 roles:
   crm: salesmanager
+  uom: user
+  item: steward
 at: 2026-11-23T09:00:00Z
 steps:
   - do: crm.lead.create
@@ -242,3 +244,15 @@ steps:
     on: crm.erp_sms_log/SMSL-2026-00001
     with: {receiptid: GW-ACK-9901}
     expect: {state: delivered, gatewayreceipt: GW-ACK-9901}
+
+  - do: item.master.create
+    on: item.master/CRM-ITEM-1
+    with: {title: Industrial Gateway GW-10, code: CRM-GW-10, kind: goods, unit: pcs}
+  - do: crm.product.create
+    on: crm.product/P2
+    with: {title: Industrial Gateway Bundle, code: BDL-GW-10, material: CRM-ITEM-1, category: product, price: {amount: 50000, currency: CNY}}
+    expect: {material: CRM-ITEM-1, itemcode: CRM-GW-10, baseunit: pcs}
+  - do: crm.dealline.create
+    on: crm.dealline/DL2
+    with: {deal: "{crm.lead/L1.deal}", product: P2, quantity: 2, discount: 0}
+    expect: {material: CRM-ITEM-1, baseunit: pcs, amount: {amount: 100000, currency: CNY}}

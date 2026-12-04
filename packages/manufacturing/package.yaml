@@ -1,5 +1,5 @@
 id: manufacturing
-version: "0.3.1"
+version: "0.3.2"
 title: Manufacturing
 namespace: manufacturing
 description: Multi-level bills of materials, production work orders with component issue costing and finished-goods receipt valuation, and idempotent MRP backward scheduling with demand/supply provenance.
@@ -7,7 +7,7 @@ listing:
   industries: [general, manufacturing]
   domains: [production]
   keywords: [erp, manufacturing, bom, work-order, mrp, scheduling]
-  stage: test
+  stage: preview
   source: {ecosystem: frappe, app: erpnext, version: v16, license: GPL-3.0, relation: redesign}
 roots:
   - {app: build, kind: app, name: manufacturing}

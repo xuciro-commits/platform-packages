@@ -1,3 +1,8 @@
+## 0.3.2
+
+- Add cleanable `seed.yaml` demo customer, price list, item price, and draft quotation for first-open exploration.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.3.1
 
 - Add `sales.settings` policy profile governing SO/delivery prerequisites, analytics update cadence, and price override rules, completing 22/22 `selling-navigation-contract.json` entries.

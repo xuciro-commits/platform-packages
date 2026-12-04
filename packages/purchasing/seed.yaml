@@ -1,0 +1,23 @@
+records:
+  - type: party.organization
+    id: demo-pur-org-1
+    values:
+      name: Pacific Fasteners
+      website: https://pacific-fasteners.example
+  - type: purchasing.supplier
+    id: demo-pur-sup-1
+    values:
+      base: demo-pur-org-1
+      supplierkind: company
+      defaultcurrency: CNY
+      notes: Fictional qualified supplier for sourcing and purchase order walkthroughs.
+    then:
+      - {action: qualify}
+  - type: purchasing.requisition
+    id: demo-pur-req-1
+    values:
+      title: "Demo: workshop fastener replenishment"
+      mode: multi
+      requestedon: "2026-12-01"
+      neededon: "2026-12-20"
+      reason: Fictional draft multi-item requisition. Add item lines, submit, and approve to source quotes.

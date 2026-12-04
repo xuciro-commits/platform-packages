@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Add cleanable `seed.yaml` demo inspection templates, criteria, and draft receiving inspection.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.1.3
 
 - Unify `quality_management-navigation-contract.json` on `navigationMode: implemented-only` and remove the empty `Reports` sidebar section while keeping native object reports accessible on their host pages.

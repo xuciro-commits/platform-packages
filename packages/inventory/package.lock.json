@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "inventory",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:c297f66c60fed0108baa7ddb510ad3af5a2080e25ac409b6a3843e49ccc42c06",
+  "artifact": "sha256:38ea0588dc4ca24714e4e898e358133d87e1bd345d583905513e76a32c0184dc",
   "assets": {
     "app/inventory": {
       "digest": "sha256:fbd1e0eb2cc6eba2e4860552d12eb7f0237bf7c6c2d7659ab9dd756b26782356",
@@ -60,13 +60,17 @@
       ]
     },
     "object/inventory.inventory_dimension": {
-      "digest": "sha256:a13a738c7a8654f040bcf2bd4b0d344e8c61506adfec6b03f36b000261c675be",
+      "digest": "sha256:26fd9818339e0114ac9258bd42155e537efc9b4c32933a73685df1c35d937ea8",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.734ac5e29d28ba3559a19089bd15bcebbc5336942b4683593ce9d1486e5a28ac",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.24822e4e4bbdf81b90ae21089bdb5ffa96e8d1435208e17e36b98de7245c3beb",
+          "family": 2
         }
       ]
     },
@@ -247,13 +251,17 @@
       ]
     },
     "object/inventory.warehouse": {
-      "digest": "sha256:440c3f72b8d76be31b65b3dfdeb8ad7cbaf8f4ffe6d1ec3b4062866395763683",
+      "digest": "sha256:31cad70ed59281eb532d6cdea84db5f254c53646e6e93f923752f0c3f7619118",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.b5b760761fa6522ceefc8c492cb972e84fe56894a774dd12e4621819496ce0e7",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.80a6f3a1009e57337cfc41fc53d5c00601c5645ec7b26c1f12680f025d2aa58b",
+          "family": 2
         }
       ]
     },

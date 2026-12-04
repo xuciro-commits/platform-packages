@@ -87,3 +87,7 @@ steps:
   - {read: sales.pos/POSS-1, as: reader, expect: {receiptcount: 1, shiftrevenue: 226}}
   - {do: sales.pos.cancel, on: sales.pos/POSS-1, as: mgr, refused: true}
   - {do: sales.pos.closeshift, on: sales.pos/POSS-1, as: rep1, with: {countedcash: 426}, expect: {state: closed, closingcash: 426}}
+  - {read: sales.customer/demo-sal-cust-1, expect: {state: active}}
+  - {read: sales.quotation/demo-sal-quote-1, expect: {state: draft}}
+  - {do: platform.package.clear-demo, on: platform.package/sales, with: {id: "sales"}}
+  - {read: sales.price_list/demo-sal-pl-1, expect: {archived: true}}

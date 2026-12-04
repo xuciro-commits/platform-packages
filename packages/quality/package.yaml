@@ -1,5 +1,5 @@
 id: "quality"
-version: "0.1.3"
+version: "0.1.4"
 title: "Quality management"
 namespace: "quality"
 description: "Record material inspections from controlled templates and issue decisions from complete sample readings."

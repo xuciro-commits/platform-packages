@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "helpdesk",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:5ca345ac990dd96b0b86f8f0170c9f63b21cb2284a72d1121104bcd6f4046611",
+  "artifact": "sha256:61d8039961fc301fe1e54631b00cad77bd48f54b0f41afeb010e6219a4280682",
   "assets": {
     "app/helpdesk": {
       "digest": "sha256:a91da839d297065bafbabff48a8a94078beb07b62e7ef7a70b20326a786c2cf1",

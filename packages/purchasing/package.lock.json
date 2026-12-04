@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "purchasing",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "requires": [
     "party@^0.2.2",
     "item-master@^0.1.2",
@@ -10,7 +10,7 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:1146c1a6c9e398e5f6ffee30e520d2bd596f07a177b2ac155fc875599f744fa1",
+  "artifact": "sha256:a78b9923ed7adeab46abf7159fa484d7693097efb193fb4f33f1e8a834c8878b",
   "assets": {
     "app/purchasing": {
       "digest": "sha256:96b1a80a468258b56195357795141c9f72543c387de6ee872b8f5601ced1296c",

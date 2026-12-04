@@ -15,3 +15,6 @@ steps:
   - {do: item.master.activate, on: item.master/I1, as: keeper, expect: {state: active, code: BOLT-01, unit: pcs}}
   - {do: item.master.edit, on: item.master/I1, as: keeper, with: {code: CHANGED, unit: kg}, refused: true}
   - {read: item.master/I1, expect: {state: active, code: BOLT-01, unit: pcs}}
+  - {read: item.master/demo-itm-la40, expect: {code: DEMO-LA-40, state: active}}
+  - {do: platform.package.clear-demo, on: platform.package/item-master, with: {id: "item-master"}}
+  - {read: item.category/demo-itm-cat-1, expect: {archived: true}}

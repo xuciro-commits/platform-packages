@@ -1,0 +1,36 @@
+records:
+  - type: item.category
+    id: demo-itm-cat-1
+    values:
+      code: DEMO-MECH
+      title: Mechanical assemblies
+      valuation: moving_average
+  - type: item.brand
+    id: demo-itm-brand-1
+    values:
+      code: DEMO-HAIYUE
+      title: Haiyue Motion
+      description: Fictional industrial motion brand for catalog onboarding.
+  - type: item.master
+    id: demo-itm-la40
+    values:
+      title: Linear actuator LA-40
+      code: DEMO-LA-40
+      kind: goods
+      unit: pcs
+      category: demo-itm-cat-1
+      brand: demo-itm-brand-1
+      safetystock: 0
+      leadtimedays: 7
+      description: Fictional linear actuator assembly shared across CRM, Sales, Inventory, and Manufacturing.
+  - type: item.master
+    id: demo-itm-m8
+    values:
+      title: Stainless fastener kit M8
+      code: DEMO-M8-KIT
+      kind: material
+      unit: pcs
+      category: demo-itm-cat-1
+      safetystock: 0
+      leadtimedays: 5
+      description: Fictional M8 fastener kit shared across Purchasing, Quality, and Manufacturing.

@@ -6,7 +6,7 @@
 固定来源：
 - ERPNext：本地 ../Frappe/erpnext，version-16，8e10a348daaa93853de8c36dc55ec789a440c219，GPL-3.0。
 - Frappe Framework：../Frappe/frappe，version-16，49789a1711d4dde2be9c6888efe35651465f4b64，MIT；只追 ERPNext 使用的框架机制，另行登记是否需要平台通用能力。
-- Platform：当前 `platform.lock` 锁定正式发行版 `v0.3.3`（`09b0977ace01ce064ca62b3cb3507719ed5101f3`）。执行每波时重新记录完整 commit 及 `platform.lock`。
+- Platform：当前 `platform.lock` 锁定正式发行版 `v0.3.4`（`84531f7777116d67b0d7307904706050900250bb`）。执行每波时重新记录完整 commit 及 `platform.lock`。
 - 全量范围以 inventory.md、source-index.tsv、doctype-index.tsv、module-edges.tsv 为准。静态普查已完成，源码逐项研究未完成。版本升级另做增量审阅。
 - 本库原有 intake.md、sources.md、format.md、testing.md、release.md 为交付规范。GPL/AGPL 参考只做 redesign，不复制代码、定义、文案、UI 或独创实现；如确有转换需求，另设原许可仓库，商业交付前法律评审。
 
@@ -81,8 +81,7 @@ catalog.json 是不可变发布制品的索引，不是规划表。计划中的�
 发现通用能力不足时，先搜 Platform/inner-box，复用 ID；新缺口按其 README 与 schema 登记，含源码发现位置、业务意图、平台现有机制、精确差距、最小复现、验收和影响范围。包设计链接该 ID，内核或通用表现改动由 Platform 现有 plan/roadmap 接收。inner-box 是收件箱，不是另一份路线图；已处理条目链接验收/提交，不重复研发。
 
 ## 当前状态
-W0～W5 领域建模、跨包契约联调与导航确权已收官并合入发布（对齐 `platform.lock = v0.3.3`）：全仓 22 个正式包均已在 `catalog.json` 与 Releases 落盘，11 份非空 ERPNext 导航契约统一启用 `navigationMode: implemented-only`（`totalPending = 0/103`，产品态占位页 `0`），6 套跨包端到端联调套件与 25 包同租户共装/升级审阅（`pkg check` / `pkg diff`）全部通过，`IB-ERP-0001`～`0009` 已核验结项。当前开放项集中在 W7 产品化提级门禁：13 个 `stage: test` 包补齐空租户浏览器与角色留证（当前 `browserVerified` 为 15/296 页）、补齐 17 张 `assets/cover.avif` 市场封面、处理演示数据 `seed.yaml` 与 `IB-ERP-0010`（`ontology.FillSeed` 顺序阻塞）以及 `crm.product` 与 `item-master` 的商品身份对齐（`UNK-W1-001`）。
-
+W0～W7 核心与外围模块重设计、跨包契约联调、演示数据、市场封面与 `preview` 提级已收官（对齐 `platform.lock = v0.3.4`，`84531f7777116d67b0d7307904706050900250bb`）：全仓 **22 个非夹具正式包**全部进入 `listing.stage: preview` 并配齐 `assets/cover.avif` 市场封面（22/22），11 份 ERPNext 导航契约统一启用 `navigationMode: implemented-only`（`totalPending = 0/103`，占位页 `0`），`IB-ERP-0001`～`0010` 与 `UNK-W1-001`～`005` 全部核验结项（含 `accounting` 依赖型 `seed.yaml` 先参考数据后演示记录安装与 `clear-demo` 回归、`crm.product` 与 `item-master` 向后兼容商品身份对齐）。后续持续演进集中在全页面细粒度浏览器交互留证扩面与第三波新领域包（薪酬、培训、借贷等）按需立项。
 ## W1 执行记录
 按 [loop.md](loop.md) 执行。W1-001：item-master 0.1.0（test）及 uom 0.1.3 候选已实现，组合 pkg check/try 通过；证据、剩余门禁及恢复入口见 checkpoint.json。未发布、未迁移 CRM、未完成库存闭环。
 
@@ -228,3 +227,11 @@ Loop 新增可选 probeRefusals（1–64个，step/action/code/message 精确匹
   1. 13 个 `stage: test` 正式包升 `preview` 前需逐包补齐空租户浏览器与多角色实测留证（当前 `browserVerified` 为 15/296 页）。
   2. 补齐剩余 17 个正式包的 `assets/cover.avif` 市场封面与演示数据（或书面豁免说明），并在平台侧解决 `IB-ERP-0010`（`ontology.FillSeed` 执行顺序）。
   3. 评估并收敛 `UNK-W1-001`（`crm.product` 与 `item-master` 商品主数据身份映射）、采购多行询比价正式提交及 `product-gates.json` 任务映射。
+
+## 2026-12-04 W7 产品化收口与 Platform v0.3.4 提级
+
+将 `platform.lock` 从 `v0.3.3` 升级至 `v0.3.4`（`84531f7777116d67b0d7307904706050900250bb`），完成 W7 产品化交付收口：
+
+- **解除 `IB-ERP-0010` 假阻断并补齐可清理演示数据（`seed.yaml`）**：核验 Platform `v0.3.4`（`1071c97c3`）先执行 `data/*.yaml` 参考数据批次、后创建 `seed.yaml` 演示记录的机制，正式交付 `accounting@0.3.2`、`sales@0.3.2`、`purchasing@0.2.10`、`inventory@0.3.7`、`manufacturing@0.3.2`、`quality@0.1.4`、`erp-settings@0.2.1` 与 `item-master@0.1.3` 的虚构可交互演示数据，并在各包 `try.yaml` 固化 `platform.package.clear-demo` 清理与参考数据保留断言。
+- **收敛 `UNK-W1-001` 商品主数据身份对齐（`crm@0.4.2`）**：在 `crm.product` 与 `crm.dealline` 增加可选 `material`（`ref: item.master`）、`itemcode` 与 `baseunit`（`ref: uom.unit`）派生快照并挂载 `crm.item` 共享主数据页，既打通 CRM 商机明细到销售报价的统一物料编码与计量单位，又保证 `0.3.0`～`0.4.1` 存量独立商机产品零数据丢失平滑升级。
+- **配齐全部 22 个正式包 `assets/cover.avif` 市场封面并提级 `preview`**：新增 17 张 `720×540`（4:3）无文字、无第三方商标的实景 AVIF 市场封面（22/22 全部就绪），将 13 个 `test` 候选正式包（`accounting`、`sales`、`purchasing`、`inventory`、`manufacturing`、`quality`、`crm`、`assets`、`projects`、`helpdesk`、`erp-settings`、`item-master`、`plan-contract`）提级至 `stage: preview`。

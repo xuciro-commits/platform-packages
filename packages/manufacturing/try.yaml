@@ -99,3 +99,7 @@ steps:
   - {do: manufacturing.stock_entry.post, on: manufacturing.stock_entry/STE-1, as: op1, refused: true}
   - {do: manufacturing.stock_entry.edit, on: manufacturing.stock_entry/STE-1, as: op1, with: {targetwarehouse: WIP-CNC}}
   - {do: manufacturing.stock_entry.post, on: manufacturing.stock_entry/STE-1, as: op1, expect: {state: posted, linecount: 1, totalqty: 4, totalamount: 60}}
+  - {read: manufacturing.workstation/demo-mfg-ws-1, expect: {code: DEMO-CNC-01, state: active}}
+  - {read: manufacturing.operation/demo-mfg-op-1, expect: {workstation: demo-mfg-ws-1, state: active}}
+  - {do: platform.package.clear-demo, on: platform.package/manufacturing, with: {id: "manufacturing"}}
+  - {read: manufacturing.workstation/demo-mfg-ws-1, expect: {archived: true}}

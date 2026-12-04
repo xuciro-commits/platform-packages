@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Add cleanable `seed.yaml` demo item category, brand, and shared items, and document `crm.product` item identity alignment (`UNK-W1-001`).
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.1.2
 
 - 在物料分类新增计价方法（移动加权平均 / 先进先出），在物料主数据新增安全库存与提前期字段。

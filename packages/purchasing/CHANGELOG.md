@@ -1,3 +1,8 @@
+## 0.2.10
+
+- Add cleanable `seed.yaml` demo supplier and draft multi-line purchase requisition.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.2.9
 
 - Add `purchasing.buying_settings` policy profile governing PO/receipt prerequisites, price consistency, and over-receipt tolerance, completing 21/21 `buying-navigation-contract.json` entries while preserving frozen probe guards.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Ship dependent draft journal demo data in `seed.yaml` on Platform `v0.3.4` (`IB-ERP-0010` resolved) and update onboarding documentation.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.3.1
 
 - Add `accounting.settings` policy profile covering book lock date, credit limit policy, stale exchange rate threshold, and auto-reconciliation, completing 39/39 `accounts-navigation-contract.json` entries.
