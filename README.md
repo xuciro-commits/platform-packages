@@ -74,7 +74,7 @@
 packages/<id>/    一个包一个目录：package.yaml、资源 YAML、README、CHANGELOG、LICENSE
 templates/app/    新应用包的起点
 docs/             开发文档
-scripts/          检查、目录与发版脚本；frappe-read.mjs 读 Frappe 应用的定义
+scripts/          检查、目录、Clean-Room 脚手架与发版脚本
 catalog.json      市场目录（含全部已发布版本），由 scripts/packages.mjs catalog 生成
 .claude/skills/   接入开放应用的 Skill
 platform.lock     本仓库对齐的平台：发行版（如 v0.3.4）或平台的完整提交号；见 docs/release.md

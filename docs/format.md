@@ -84,21 +84,11 @@ view:                         # 列表的默认样子：table、board（按 lane
 - 字典（阶段、来源、原因）是带 `records` 的对象：`records` 列出随包安装的参考记录，每条带自己的 `id`。
 - `sets: {deals: {object: crm.deal, limit: 500}}` 是完整写法；集合名默认就是子对象上 `inverse` 的名字。
 
-### ERPNext 与 HRMS 的本地结构草稿
+### Clean-Room 声明式脚手架与仓外转换隔离
 
-`node scripts/frappe-read.mjs <应用检出目录> --draft <DocType 名>` 从固定 Git 提交取来源，为用必填唯一文本命名的平面对象生成草稿。
-草稿保留文本字段、必填和唯一性。它按 Platform 字段规则去掉下划线，返回 `fieldNames` 对照，规范化后重名会报错。
-`Text Editor` 的字段定义落为 `longtext`。
-`Check` 只接受字面默认值 `"0"` 或 `"1"`，生成 `boolean` 字段，分别以 `"false"` 或 `"true"` 作为创建默认值。
-`Float` 的字段定义落为 `decimal`；带 `0` 至 `9` 字面 `precision` 时生成 `round` 小数位数约束，默认值或 `non_negative` 等其余属性继续要求人工处理。
-用 `--link '目标 DocType=namespace.object'` 显式绑定 `Link` 的目标对象。每个目标必须有绑定。
-各绑定使用同一个命名空间，该命名空间也写入草稿。把目标对象和引用对象放进同一包，`pkg check` 会在试装时核对目标定义。
-`source` 记录提交和许可，`path` 记录来源定义位置。把它们与原许可留在独立的包目录，用 `object` 补包的对象名、角色和应用入口，再用 `pkg check` 安装试跑。
-Frappe 的记录命名、权限和行为由包作者另行处理。转换内容沿用来源许可，在官方包库之外保存。参见[来源应用](sources.md)。
+本仓库的官方包统一按 Apache-2.0 Clean-Room 声明式规范建模（`source.relation: redesign` 或平台原生设计）：手写资源 YAML 或通过 `node scripts/package-scaffold.mjs apply <spec.json>` 编译 Clean-Room JSON 规格，并用 `node scripts/package-scaffold.mjs lint` 校验平台 DSL 护栏、导航完整性与无上游语义扭曲。
 
-`--table <父对象的 Table 字段>` 选择一张明细表。用 `--link` 为父 DocType、子 DocType 和保留列的引用目标绑定包内类型，再用一个或多个 `--column <子字段>` 选择明细列。
-将 `object` 和 `table.object` 分别放入包的父、子对象目录。父集合按整数 `idx` 升序读取，子行通过必填 `parent` 引用归属父记录。行号须为正，并且在同一父记录内唯一。
-检查草稿里的 `table.required`、`table.omittedFields` 和 `omittedNavigationLinks`，由包作者安排提交时机、其余列和来源的导航入口。将 `table.path` 和 `table.fieldNames` 随来源记录保存。
+任何针对 GPL/AGPL 来源应用的定义直转实验（如 `frappe-read.mjs`）及其转换产物均沿用来源许可，严格隔离在本仓库之外的独立目录保存，不进入 `platform-packages`。参见[来源应用](sources.md)。
 
 ## 动作
 
