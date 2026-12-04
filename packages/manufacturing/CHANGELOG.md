@@ -1,3 +1,8 @@
+## 0.3.2
+
+- Add cleanable `seed.yaml` demo workstation and draft bill of materials.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.3.1
 
 - Add `manufacturing.settings` policy profile covering raw-material backflush basis, capacity planning horizon, operation buffer, and overproduction tolerance, completing 28/28 `manufacturing-navigation-contract.json` entries.

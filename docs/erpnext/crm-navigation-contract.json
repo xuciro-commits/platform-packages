@@ -495,6 +495,7 @@
     "crm.contractterm",
     "crm.email_group_member",
     "crm.product",
+    "crm.item",
     "crm.competitor",
     "crm.stage",
     "crm.source",
@@ -523,6 +524,7 @@
       "title": "Catalog",
       "pages": [
         "crm.product",
+        "crm.item",
         "crm.competitor"
       ]
     },
@@ -660,6 +662,7 @@
       "title": "Catalog",
       "pages": [
         "crm.product",
+        "crm.item",
         "crm.competitor"
       ]
     },

@@ -1,5 +1,5 @@
 id: accounting
-version: "0.3.1"
+version: "0.3.2"
 title: Accounting
 namespace: accounting
 description: General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.
@@ -7,7 +7,7 @@ listing:
   industries: [general, manufacturing, distribution]
   domains: [accounting]
   keywords: [erp, accounting, general-ledger, trial-balance, reconciliation, period-close]
-  stage: test
+  stage: preview
   source: {ecosystem: frappe, app: erpnext, version: v16, license: GPL-3.0, relation: redesign}
 roots:
   - {app: build, kind: app, name: accounting}

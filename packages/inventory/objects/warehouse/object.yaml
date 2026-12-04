@@ -31,5 +31,5 @@ constraints:
       zh-CN: 上级仓库必须是仓库分组。
 access:
   - {role: reader, read: all}
-  - {role: keeper, read: all, create: true}
+  - {role: keeper, read: all, create: true, archive: true}
 view: {version: 1, layout: table, columns: [code, title, nodekind, parent, address], sort: [{sortKey: code, direction: ascending}], group: none, lanes: "", filters: [], search: ""}

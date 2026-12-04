@@ -1,5 +1,5 @@
 id: plan-contract
-version: 0.1.0
+version: "0.1.1"
 title: Planning contracts
 namespace: plan
 description: Cross-package demand planning, scheduled supply reads, and purchase requisition intake contracts.
@@ -7,7 +7,7 @@ listing:
   industries: [general, manufacturing, distribution]
   domains: [production]
   keywords: [erp, mrp, planning, contract]
-  stage: test
+  stage: preview
   source: {ecosystem: frappe, app: erpnext, version: v16, license: GPL-3.0, relation: redesign}
 roots:
   - {app: build, kind: contract, name: demand.plan}

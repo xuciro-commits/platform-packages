@@ -310,6 +310,33 @@
         "durationminutes": 30,
         "advancebookingdays": 21
       }
+    },
+    {
+      "read": "erpsettings.global_defaults/demo-cfg-gdef-1",
+      "expect": {
+        "code": "DEMO-DEFAULT",
+        "defaultcurrency": "CNY"
+      }
+    },
+    {
+      "read": "erpsettings.authorization_rule/demo-cfg-aru-1",
+      "expect": {
+        "code": "DEMO-PO-50K",
+        "thresholdvalue": 50000
+      }
+    },
+    {
+      "do": "platform.package.clear-demo",
+      "on": "platform.package/erp-settings",
+      "with": {
+        "id": "erp-settings"
+      }
+    },
+    {
+      "read": "erpsettings.authorization_rule/demo-cfg-aru-1",
+      "expect": {
+        "archived": true
+      }
     }
   ]
 }

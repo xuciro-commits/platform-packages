@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Promote package listing stage to `preview` on Platform `v0.3.4`.
+
 ## 0.2.4
 
 - Add `helpdesk.erp_settings` SLA tracking, hold-reset, and resolved ticket auto-close policy profile, completing 10/10 `support-navigation-contract.json` entries.

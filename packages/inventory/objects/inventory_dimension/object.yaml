@@ -91,7 +91,8 @@
       "role": "keeper",
       "read": "all",
       "create": true,
-      "edit": true
+      "edit": true,
+      "archive": true
     }
   ],
   "view": {

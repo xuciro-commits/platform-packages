@@ -1,5 +1,5 @@
 id: assets
-version: "0.1.3"
+version: "0.1.4"
 title: Assets
 namespace: assets
 description: Equipment and other physical assets by category and location, checked out to people and checked back in with a movement history,
@@ -19,7 +19,7 @@ listing:
   - maintenance
   - repair
   - warranty
-  stage: test
+  stage: preview
   source:
     ecosystem: frappe
     app: erpnext

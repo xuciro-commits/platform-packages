@@ -1,0 +1,32 @@
+records:
+  - type: party.organization
+    id: demo-sal-org-1
+    values:
+      name: Northwind Precision
+      website: https://northwind-precision.example
+  - type: sales.customer
+    id: demo-sal-cust-1
+    values:
+      base: demo-sal-org-1
+      customerkind: company
+      defaultcurrency: CNY
+      notes: Fictional manufacturing customer for quotation and order walkthroughs.
+    then:
+      - {action: activate}
+  - type: sales.price_list
+    id: demo-sal-pl-1
+    values:
+      code: DEMO-CNY-STD
+      title: Demo standard CNY catalog
+      currency: CNY
+      remarks: Fictional catalog price schedule for sales onboarding.
+  - type: sales.quotation
+    id: demo-sal-quote-1
+    values:
+      title: "Demo: LA-40 pilot batch quotation"
+      customer: demo-sal-cust-1
+      quotedon: "2026-12-01"
+      validuntil: "2026-12-31"
+      currency: CNY
+      warehouse: MAIN
+      remarks: Fictional draft quotation. Add shared items, issue, and convert to a sales order.

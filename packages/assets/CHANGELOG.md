@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview` on Platform `v0.3.4`.
+
 ## 0.1.3
 
 - Connect `Settings` (`Accounts Settings`) to `/accounting/accounting.settings` via `shared` cross-package link, completing 18/18 `assets-navigation-contract.json` entries with zero app-to-app `requires`.

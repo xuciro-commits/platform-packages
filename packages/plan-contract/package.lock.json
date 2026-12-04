@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "plan-contract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "requires": [
     "item-master@^0.1.2"
   ],
-  "artifact": "sha256:46cb322faa3efafe2493f4dce268eaa649ea979540516cc215b4422acd1aabbf",
+  "artifact": "sha256:cf92d8c45f542484d7faa09c9110222639e64a012e683ba21b884375c81c5697",
   "assets": {
     "contract/demand.plan": {
       "digest": "sha256:272b3a50a90a7f3ee7adab225a3036af6c10bb47f6f587b9ad1ddf0b655f8a54",

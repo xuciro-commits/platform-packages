@@ -1,11 +1,8 @@
-# Accounting dependent demo seed — blocked on Platform v0.3.3
+# Accounting dependent demo seed — resolved on Platform v0.3.4 (IB-ERP-0010)
 
-On clean origin/main f4c4d79 the pinned pkg check with stock-contract, gl-contract and accounting 0.2.1 passes all 24 accounting steps. With the attached demo seed copied into packages/accounting/seed.yaml and the lock refreshed, install appears successful but the same try fails at step 2: Field currency: value is withheld. The compiled blueprint lists demo records before the data batches that create DEFAULT and the chart of accounts. In the exact Platform v0.3.3 source (09b0977ace01ce064ca62b3cb3507719ed5101f3), ontology.FillSeed iterates the supplied order and returns on a refused demo create; the data batches are processed later. This establishes the ordering defect; tracked as IB-ERP-0010.
+Historical reproduction on Platform `v0.3.3` (`09b0977ace01ce064ca62b3cb3507719ed5101f3`): `ontology.FillSeed` executed `seed.yaml` demo records before `data/*.yaml` reference batches finished, causing dependent demo rows referencing `DEFAULT` and seeded chart-of-accounts entries to fail with `Field currency: value is withheld` (`IB-ERP-0010`).
 
-Reproduce in a disposable copy using scripts/install-pkg.sh and the pinned binary:
-1. Copy accounting-dependent-demo.seed.yaml to packages/accounting/seed.yaml.
-2. Run pkg lock packages/accounting.
-3. Run pkg check packages/stock-contract packages/gl-contract packages/accounting.
-4. Require both reference data and the three demo rows to exist, and all business steps to pass. Also verify clear-demo removes only those three rows, keeps reference rows, and upgrade never silently re-adds cleared demo records.
-
-Do not ship the failing fixture or work around it by duplicating reference data or inserting posted ledger facts. Current 0.3.1 candidate retains stage test.
+Resolution verified on Platform `v0.3.4` (`84531f7777116d67b0d7307904706050900250bb`, fix landed in `1071c97c30cb6df17253c8add7778c1440d39bdc`):
+1. `ontology.FillSeed` now completes all `data/*.yaml` continuation batches (`data-install:`) before creating `seed.yaml` demo rows and running `then` steps.
+2. `accounting-dependent-demo.seed.yaml` is now shipped as `packages/accounting/seed.yaml` in `accounting@0.3.2` (`stage: preview`), passing all accounting `try.yaml` and cross-package GL/cashflow E2E suites.
+3. `platform.package.clear-demo` archives only the three fictional draft rows while preserving reference accounts, and package upgrades (`install = false`) never re-add cleared demo rows.

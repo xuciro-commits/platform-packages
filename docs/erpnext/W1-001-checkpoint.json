@@ -53,9 +53,10 @@
     {
       "id": "UNK-W1-001",
       "severity": "critical",
-      "status": "open",
+      "status": "resolved",
       "question": "How to map legacy crm.product into shared item identity without losing sales data?",
-      "probe": "Design explicit mapping/extension and migration on copied fixture; verify upgraded references."
+      "probe": "Design explicit mapping/extension and migration on copied fixture; verify upgraded references.",
+      "resolution": "Resolved in crm@0.4.2 via backward-compatible crm.product.material -> item.master + uom.unit linkage and crm.item shared view."
     },
     {
       "id": "UNK-W1-002",

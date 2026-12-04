@@ -1,16 +1,18 @@
 {
   "format": 2,
   "package": "crm",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "requires": [
     "party@^0.2.0",
+    "uom@^0.1.3",
+    "item-master@^0.1.2",
     "call@^0.1.0",
     "messaging-contract@^0.1.0"
   ],
-  "artifact": "sha256:ced78edecfeb031dfbf9cc8e0253e2598948c4cdac829e011c8e8382c39fda75",
+  "artifact": "sha256:56d7255ed83ed51260686711bd01fac50ca13dbdf3962ab008121bf0d7116ee7",
   "assets": {
     "app/crm": {
-      "digest": "sha256:028da39fd037113facbc5c4a2cf2c66059dd84534a9216d4fe951e7e9f837f93",
+      "digest": "sha256:3ed4ca41c7ceb6d7cc2af6eb2ed8912721b5770819a0805d71406ab7350aa1e9",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -159,7 +161,7 @@
       ]
     },
     "object/crm.dealline": {
-      "digest": "sha256:a59317bf2d60d04ee6d8a0265c57da8a039057b0ae8639f5dd2805a2dafdfe90",
+      "digest": "sha256:0a0bb1e37c185f66ee3dc19b04e4d957f98e553d9a763a55d6f7a5bfeb86264b",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -170,6 +172,10 @@
         {
           "version": "schema.sha256.f67f0abc461af6414bb23e8aef4f9995c70e3176e9bba283189faff1a12fea20",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.ceff71e011b93d1ddaf69af55b2b9bfef84c8ee4d44c088e85e3424a07977a74",
+          "family": 2
         }
       ]
     },
@@ -378,7 +384,7 @@
       ]
     },
     "object/crm.product": {
-      "digest": "sha256:f4079ae967e168c491b4e44f16e2931ffbe30f252576b4a48b80b08d64c5ead5",
+      "digest": "sha256:24452edf88801237cbbd3421ab3bda02387ccd22a92226bd94cff59308404f55",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -389,6 +395,10 @@
         {
           "version": "schema.sha256.55b8b1da912cc21c394b647ec5c08d73923cc50838cc786a02c26d232b05bd23",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.36870da49545771f8578c35f561896bba1725d4d1ca3daa21d53f668ac3511de",
+          "family": 2
         }
       ]
     },
@@ -557,6 +567,11 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
+    "page/crm.item": {
+      "digest": "sha256:f9108dcd199e574dd09327e4b80df186af569d40301ba8e991bf940b7ac531e3",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
     "page/crm.lead": {
       "digest": "sha256:85ae30dda3d2206eaf25fadb9724be02d56630615b4716f3485debba52121310",
       "contractVersion": 1,
@@ -573,7 +588,7 @@
       "sourceVersion": "1"
     },
     "page/crm.product": {
-      "digest": "sha256:248fd202905d04817d00c7243c7b5391a693d5452b3ca6309155fe11db9df94a",
+      "digest": "sha256:21915408752f97eb9508f9d25ad720621908af473d508ea6a629a5dfb8eb70ed",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

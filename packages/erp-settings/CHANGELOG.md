@@ -1,3 +1,8 @@
+## 0.2.1
+
+- Add cleanable `seed.yaml` demo global defaults, branch, holiday calendar, and authorization rule, and update package documentation.
+- Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
+
 ## 0.2.0
 
 - Add `branch`, `holiday_list` + `holiday_entry`, `authorization_rule`, `code_list` + `common_code`, `pos`, `subscription`, `currency_exchange`, and `appointment_booking` objects with `try.yaml` behavioral coverage.

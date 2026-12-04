@@ -1,3 +1,8 @@
+## 0.4.2
+
+- Align `crm.product` and `crm.dealline` with shared `item-master` (`item.master` and `uom.unit` snapshots) and add the `crm.item` shared master-data view while keeping existing standalone products upgrade-safe (`UNK-W1-001`).
+- Promote package listing stage to `preview` on Platform `v0.3.4`.
+
 ## 0.4.1
 
 - Add `crm.erp_crm_settings` and `crm.erp_sms_settings` gateway and pipeline policy profiles, completing 33/33 `crm-navigation-contract.json` entries.

@@ -1,0 +1,24 @@
+records:
+  - type: manufacturing.plant_floor
+    id: demo-mfg-flr-1
+    values:
+      code: DEMO-ZONE-A
+      title: Demo assembly floor A
+      warehousecode: DEMO-STAGE
+      supervisor: Shift Lead Chen
+  - type: manufacturing.workstation
+    id: demo-mfg-ws-1
+    values:
+      code: DEMO-CNC-01
+      title: Demo machining cell C1
+      hourlyrate: 180
+      capacity: 2
+      plantfloor: DEMO-ZONE-A
+      remarks: Fictional shop-floor cell for routing and job-card walkthroughs.
+  - type: manufacturing.operation
+    id: demo-mfg-op-1
+    values:
+      title: Demo precision milling
+      workstation: demo-mfg-ws-1
+      stdminutes: 35
+      description: Fictional standard machining operation for routing setup.

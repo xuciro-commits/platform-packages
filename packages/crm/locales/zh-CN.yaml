@@ -555,3 +555,8 @@ salesmanager: 销售主管
 "Sender header ID": "发送方签名标识"
 "Send via HTTP POST": "使用 HTTP POST 发送"
 "SMS gateway policy profile code must be unique.": "短信网关配置编码必须唯一。"
+Shared item: 共享物料
+Shared items: 共享物料
+Shared item code: 共享物料编码
+Base unit: 基本单位
+"Shared master-data view. Records remain owned by their original package.": 共享主数据视图，记录仍归属原主数据包管理。

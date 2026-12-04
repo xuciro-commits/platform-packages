@@ -144,3 +144,7 @@ steps:
   - {do: accounting.banking.markreconciled, on: accounting.banking/BTN-WDR-1, as: clerk1, expect: {state: reconciled, allocatedamount: 1130, unallocatedamount: 0}}
   - {do: accounting.payment_entry.markreconciled, on: accounting.payment_entry/PAY-SUP-B, as: clerk1, expect: {state: reconciled, unreconciledamount: 0}}
   - {read: accounting.book/DEFAULT, as: reader1, expect: {trialbalancediff: 0}}
+  - {read: accounting.journal/demo-accounting-journal-1, expect: {book: DEFAULT, state: draft, draftdebit: 125, draftcredit: 125, draftdiff: 0}}
+  - {do: platform.package.clear-demo, on: platform.package/accounting, with: {id: "accounting"}}
+  - {read: accounting.journal/demo-accounting-journal-1, expect: {archived: true, draftdebit: 0, draftcredit: 0}}
+  - {read: accounting.account/ACC-6601, expect: {state: active, code: "6601"}}
