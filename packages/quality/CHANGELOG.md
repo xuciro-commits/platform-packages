@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 - 2026-12-04
+
+- Promote package listing stage from `test` to `preview` in `package.yaml` and `catalog.json`.
+
 ## 0.1.4
 
 - Add cleanable `seed.yaml` demo inspection templates, criteria, and draft receiving inspection.

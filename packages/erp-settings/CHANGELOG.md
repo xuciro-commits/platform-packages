@@ -14,6 +14,10 @@
 
 # Changelog
 
+## 0.2.2 - 2026-12-04
+
+- Promote package listing stage from `test` to `preview` in `package.yaml` and `catalog.json`.
+
 ## 0.1.0
 
 - Source navigation skeleton, read-only placeholders.

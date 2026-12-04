@@ -232,6 +232,6 @@ Loop 新增可选 probeRefusals（1–64个，step/action/code/message 精确匹
 
 将 `platform.lock` 从 `v0.3.3` 升级至 `v0.3.4`（`84531f7777116d67b0d7307904706050900250bb`），完成 W7 产品化交付收口：
 
-- **解除 `IB-ERP-0010` 假阻断并补齐可清理演示数据（`seed.yaml`）**：核验 Platform `v0.3.4`（`1071c97c3`）先执行 `data/*.yaml` 参考数据批次、后创建 `seed.yaml` 演示记录的机制，正式交付 `accounting@0.3.2`、`sales@0.3.2`、`purchasing@0.2.10`、`inventory@0.3.7`、`manufacturing@0.3.2`、`quality@0.1.4`、`erp-settings@0.2.1` 与 `item-master@0.1.3` 的虚构可交互演示数据，并在各包 `try.yaml` 固化 `platform.package.clear-demo` 清理与参考数据保留断言。
+- **解除 `IB-ERP-0010` 假阻断并补齐可清理演示数据（`seed.yaml`）**：核验 Platform `v0.3.4`（`1071c97c3`）先执行 `data/*.yaml` 参考数据批次、后创建 `seed.yaml` 演示记录的机制，正式交付 `accounting@0.3.2`、`sales@0.3.2`、`purchasing@0.2.10`、`inventory@0.3.7`、`manufacturing@0.3.2`、`quality@0.1.5`、`erp-settings@0.2.2` 与 `item-master@0.1.3` 的虚构可交互演示数据，并在各包 `try.yaml` 固化 `platform.package.clear-demo` 清理与参考数据保留断言。
 - **收敛 `UNK-W1-001` 商品主数据身份对齐（`crm@0.4.2`）**：在 `crm.product` 与 `crm.dealline` 增加可选 `material`（`ref: item.master`）、`itemcode` 与 `baseunit`（`ref: uom.unit`）派生快照并挂载 `crm.item` 共享主数据页，既打通 CRM 商机明细到销售报价的统一物料编码与计量单位，又保证 `0.3.0`～`0.4.1` 存量独立商机产品零数据丢失平滑升级。
 - **配齐全部 22 个正式包 `assets/cover.avif` 市场封面并提级 `preview`**：新增 17 张 `720×540`（4:3）无文字、无第三方商标的实景 AVIF 市场封面（22/22 全部就绪），将 13 个 `test` 候选正式包（`accounting`、`sales`、`purchasing`、`inventory`、`manufacturing`、`quality`、`crm`、`assets`、`projects`、`helpdesk`、`erp-settings`、`item-master`、`plan-contract`）提级至 `stage: preview`。

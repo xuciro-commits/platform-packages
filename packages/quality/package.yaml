@@ -1,5 +1,5 @@
 id: "quality"
-version: "0.1.4"
+version: "0.1.5"
 title: "Quality management"
 namespace: "quality"
 description: "Record material inspections from controlled templates and issue decisions from complete sample readings."
@@ -7,7 +7,7 @@ listing:
   industries: ["general"]
   domains: ["quality"]
   keywords: ["erp", "inspection", "sampling"]
-  stage: "test"
+  stage: preview
   source: {"ecosystem":"frappe","app":"erpnext","version":"v16","license":"GPL-3.0","relation":"redesign"}
 roots:
   - {"app":"build","kind":"app","name":"quality"}

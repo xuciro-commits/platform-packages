@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "quality",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "requires": [
     "item-master@^0.1.2",
     "party@^0.2.2"
   ],
-  "artifact": "sha256:9b25bdd5d7c3c194df7f27d8e9549af654cc7a4a8baf9018aacd047b3c793dfe",
+  "artifact": "sha256:1677ec21a84617b57cec5433edc67af31db5183e5e875b246b047f80be75abea",
   "assets": {
     "app/quality": {
       "digest": "sha256:f413472142027725e621a8255968f1a6bb1682f0caf1b2311abdad398c10af05",

@@ -625,6 +625,41 @@
     },
     {
       "id": "erp-settings",
+      "version": "0.2.2",
+      "title": "ERP configuration",
+      "description": "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/erp-settings/v0.2.2/erp-settings.json",
+      "sha256": "sha256:0fd74dfb6aaeb2e18dd16bc6b4020c38a64c022e88b40189671c983ca8954d12",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "operations"
+        ],
+        "keywords": [
+          "erp",
+          "navigation"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "ERP 全局配置",
+          "description": "租户级 ERP 全局默认参数、分支机构、节假日日历、授权审批规则、标准编码字典、策略设置及跨包导航。"
+        }
+      }
+    },
+    {
+      "id": "erp-settings",
       "version": "0.2.1",
       "title": "ERP configuration",
       "description": "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links.",
@@ -2301,6 +2336,42 @@
         "zh-CN": {
           "title": "采购管理",
           "description": "供应商准入、寻源比价、采购订单与收货过账，可选接入库存、总账与物料需求计划。"
+        }
+      }
+    },
+    {
+      "id": "quality",
+      "version": "0.1.5",
+      "title": "Quality management",
+      "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/quality/v0.1.5/quality.json",
+      "sha256": "sha256:1677ec21a84617b57cec5433edc67af31db5183e5e875b246b047f80be75abea",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "quality"
+        ],
+        "keywords": [
+          "erp",
+          "inspection",
+          "sampling"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "质量管理",
+          "description": "按受控模板登记物料质检，读数齐全后签发判定。"
         }
       }
     },
