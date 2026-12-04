@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Unify `quality_management-navigation-contract.json` on `navigationMode: implemented-only` and remove the empty `Reports` sidebar section while keeping native object reports accessible on their host pages.
+
 ## 0.1.2
 
 - Add preventive maintenance schedules (`quality.maintenance_schedule`) and technician maintenance visits (`quality.maintenance_visit`), and switch `quality-navigation-contract.json` to `implemented-only` navigation without placeholder pages.
