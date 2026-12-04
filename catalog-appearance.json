@@ -1928,6 +1928,43 @@
     },
     {
       "id": "quality",
+      "version": "0.1.3",
+      "title": "Quality management",
+      "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/quality/v0.1.3/quality.json",
+      "sha256": "sha256:21e5b40c9d440925fdc595bdd16150906b0008563193df9830a496c4045097d9",
+      "listing": {
+        "icon": "clipboard-document-check",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "quality"
+        ],
+        "keywords": [
+          "erp",
+          "inspection",
+          "sampling"
+        ],
+        "stage": "test",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "质量管理",
+          "description": "按受控模板登记物料质检，读数齐全后签发判定。"
+        }
+      }
+    },
+    {
+      "id": "quality",
       "version": "0.1.2",
       "title": "Quality management",
       "description": "Record material inspections from controlled templates and issue decisions from complete sample readings.",

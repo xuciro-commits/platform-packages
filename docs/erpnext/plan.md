@@ -6,7 +6,7 @@
 固定来源：
 - ERPNext：本地 ../Frappe/erpnext，version-16，8e10a348daaa93853de8c36dc55ec789a440c219，GPL-3.0。
 - Frappe Framework：../Frappe/frappe，version-16，49789a1711d4dde2be9c6888efe35651465f4b64，MIT；只追 ERPNext 使用的框架机制，另行登记是否需要平台通用能力。
-- Platform：本轮基线 9a2177b5b。执行每波时重新记录完整 commit 及 platform.lock。
+- Platform：当前 `platform.lock` 锁定正式发行版 `v0.3.3`（`09b0977ace01ce064ca62b3cb3507719ed5101f3`）。执行每波时重新记录完整 commit 及 `platform.lock`。
 - 全量范围以 inventory.md、source-index.tsv、doctype-index.tsv、module-edges.tsv 为准。静态普查已完成，源码逐项研究未完成。版本升级另做增量审阅。
 - 本库原有 intake.md、sources.md、format.md、testing.md、release.md 为交付规范。GPL/AGPL 参考只做 redesign，不复制代码、定义、文案、UI 或独创实现；如确有转换需求，另设原许可仓库，商业交付前法律评审。
 
@@ -81,7 +81,7 @@ catalog.json 是不可变发布制品的索引，不是规划表。计划中的�
 发现通用能力不足时，先搜 Platform/inner-box，复用 ID；新缺口按其 README 与 schema 登记，含源码发现位置、业务意图、平台现有机制、精确差距、最小复现、验收和影响范围。包设计链接该 ID，内核或通用表现改动由 Platform 现有 plan/roadmap 接收。inner-box 是收件箱，不是另一份路线图；已处理条目链接验收/提交，不重复研发。
 
 ## 当前状态
-W0：完成静态普查和研究规划；已建立库存首轮设计稿（inventory-design.md），部分关键源码路径阅读已记录；其余源码逐项研究、其他产品对照、首包实现、封面和发布均待完成。下一项：物料身份与库存过账契约最小可运行探针；验证后才创建正式包并进入市场。
+W0～W5 领域建模、跨包契约联调与导航确权已收官并合入发布（对齐 `platform.lock = v0.3.3`）：全仓 22 个正式包均已在 `catalog.json` 与 Releases 落盘，11 份非空 ERPNext 导航契约统一启用 `navigationMode: implemented-only`（`totalPending = 0/103`，产品态占位页 `0`），6 套跨包端到端联调套件与 25 包同租户共装/升级审阅（`pkg check` / `pkg diff`）全部通过，`IB-ERP-0001`～`0009` 已核验结项。当前开放项集中在 W7 产品化提级门禁：13 个 `stage: test` 包补齐空租户浏览器与角色留证（当前 `browserVerified` 为 15/296 页）、补齐 17 张 `assets/cover.avif` 市场封面、处理演示数据 `seed.yaml` 与 `IB-ERP-0010`（`ontology.FillSeed` 顺序阻塞）以及 `crm.product` 与 `item-master` 的商品身份对齐（`UNK-W1-001`）。
 
 ## W1 执行记录
 按 [loop.md](loop.md) 执行。W1-001：item-master 0.1.0（test）及 uom 0.1.3 候选已实现，组合 pkg check/try 通过；证据、剩余门禁及恢复入口见 checkpoint.json。未发布、未迁移 CRM、未完成库存闭环。
@@ -215,3 +215,16 @@ Loop 新增可选 probeRefusals（1–64个，step/action/code/message 精确匹
 - W1-009（IB-ERP-0009）的物料分类原探针在平台 `7e0c33939` 上通过 25 步，自指与改挂下级均按 `parent` 字段拒绝。
 - W2-001（IB-ERP-0007）保留 41 步采购验收。`purchasing@0.2.6` 保留录入快照 `invalidlines`。新装及带旧订单从 `0.2.5` 升级均核对了实时 `inactiveitemlines`，停用后计数为 1 并拒绝审批，启用后归零并允许审批。
 - W1-007（IB-ERP-0006）的并发与万笔重放由平台 ERP 验收覆盖。另用 `7e0c33939` 和 `inventory@0.3.2` 在独立 PostgreSQL 租户核对同键重试返回相同回执、两笔并发出库只接受一笔、全量重放后两条事实与余额一致。队列已移除该延期项。[ERP 阶段 4 验收](https://github.com/xuciro-commits/platform/blob/ed2702149e072493d25afe2529779fa3db98de32/idea/release/erp-steps1-6-gate/REPORT.md)
+
+## 2026-12-03～04 W1～W5 全域业务包收官与 PackageLoop v3 封账
+
+在 `platform.lock = v0.3.3` 基线上完成 W1～W5 全部核心与外围模块重设计、跨包契约联调、升级兼容门禁及工具链自举，线性合入 `main`（`ffc7b7a..e1ee51a`）并自动打标发版：
+
+- **11 份导航契约零待定、零占位统一收口**：`accounts`、`selling`、`buying`、`stock`、`manufacturing`、`quality_management`、`crm`、`assets`、`projects`、`support`、`setup` 全部统一为 `navigationMode: implemented-only`；工作区首页确权为原生 `workspace` 仪表盘，RBAC/导入/打印等底座归位 `platform-native`，跨包业务入口通过 `shared` 路由串联，103 项留档待定项全部清零（`totalPending: 0/103`，产品态占位页 `0`）。
+- **全域版本矩阵与跨包契约闭环**：发布 `accounting@0.3.1`（新增独立 `accounting.subledger_entry` 承载往来/成本中心/现金流汇总余额，保持已发布 `journalline` 相对 `0.2.1` 无新增必填字段平滑升级，挂载 `getting-started` 入门引导并留档 `IB-ERP-0010` 依赖演示探针）、`sales@0.3.1`（报价转单、促销定价规则、零售 POS 班次/小票）、`purchasing@0.2.9`（评分卡、价目表、采购发票应付清账）、`inventory@0.3.6`（拣货装箱、到岸成本、批次序列号包、库存维度与三项策略配置）、`manufacturing@0.3.1`（工作站/工序/工艺路线、作业卡、停机、委外与来料加工、BOM 设计/比对/升级与调拨单）、`quality@0.1.3`（预防性维保排程与 `implemented-only` 导航统一收口）、`crm@0.4.1`、`hr-core@0.2.2`、`assets@0.1.3`、`projects@0.1.5`、`helpdesk@0.2.4`、`erp-settings@0.2.0` 以及 `gl-contract@0.1.1`、`messaging-contract@0.1.0`。
+- **6 套跨包端到端联调与升级兼容全绿**：`threshold-1-5`、`sales-4-6`、`gl-4-7`、`mrp-4-8`、`cashflow-bank`、`pos-shopfloor` 六大联调套件、25 包同租户共装与包内 `try.yaml`、25 包相对已发布基线的 `pkg diff` 升级审阅及双构建可重现哈希全部通过。
+- **PackageLoop v3 自举沉淀（PL-023～PL-027）**：落地 `package-scaffold.mjs`（`inspect`、批量生成、13 条 DSL 静态防呆 `lint`、`missing-locales` 与 `sourceAnchor` 对账）及 `package-loop.mjs`（自动解析锁版本 `pkg`、`backlog` 雷达、EMA 联调耗时画像 `profile`、内容寻址 `e2e:<id>` 回执复用、FFD+LPT `--wave-budget-seconds` 预算分批与 `--batch k/n` 分片），全仓 `55/55` 脚本单测通过。
+- **未关闭的 W7 产品级放行口子（保持诚实留档，未通过前不提升 `stage`）**：
+  1. 13 个 `stage: test` 正式包升 `preview` 前需逐包补齐空租户浏览器与多角色实测留证（当前 `browserVerified` 为 15/296 页）。
+  2. 补齐剩余 17 个正式包的 `assets/cover.avif` 市场封面与演示数据（或书面豁免说明），并在平台侧解决 `IB-ERP-0010`（`ontology.FillSeed` 执行顺序）。
+  3. 评估并收敛 `UNK-W1-001`（`crm.product` 与 `item-master` 商品主数据身份映射）、采购多行询比价正式提交及 `product-gates.json` 任务映射。

@@ -256,10 +256,6 @@
       ]
     },
     {
-      "title": "Reports",
-      "pages": []
-    },
-    {
       "title": "Meetings & Feedback",
       "pages": [
         "quality.meeting",
@@ -297,5 +293,6 @@
   "limitations": [
     "Dashboard, summary, feedback and meeting routes were checked with installed package data. Other browser scenarios are recorded on their source entries.",
     "Placeholders contain no business operations."
-  ]
+  ],
+  "navigationMode": "implemented-only"
 }

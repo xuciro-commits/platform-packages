@@ -1,13 +1,14 @@
 {
   "version": 1,
-  "cycle": "W2-021",
-  "stage": "check",
-  "status": "candidate_checked",
+  "cycle": "W5-CLOSEOUT",
+  "stage": "released",
+  "status": "waves_1_to_5_released_test_candidates",
   "sourceCommit": "8e10a348daaa93853de8c36dc55ec789a440c219",
-  "platformCommit": "cada0492bf775b51832fa6d929999e1c4713ad11",
+  "platformCommit": "09b0977ace01ce064ca62b3cb3507719ed5101f3",
   "tool": {
-    "pinnedRevision": "ac5e787623a960dee31722741465bfd9c8798f18",
-    "buildModified": true
+    "pinnedRelease": "v0.3.3",
+    "pinnedRevision": "09b0977ace01ce064ca62b3cb3507719ed5101f3",
+    "buildModified": false
   },
   "results": [
     {
@@ -309,6 +310,24 @@
         "purchasing-requisition-unit-step-w21.log",
         "purchasing-live-order-approval-w21.log"
       ]
+    },
+    {
+      "id": "EV-W3-W5-SUITE",
+      "confidence": "observed",
+      "command": "node scripts/package-loop.mjs backlog --project erpnext && node scripts/package-loop.mjs wave --project erpnext --suites all --sync-catalog --freeze",
+      "result": "All 11 ERPNext navigation contracts unified on navigationMode=implemented-only with totalPending=0/103 and placeholders=0; all 6 cross-package E2E suites (threshold-1-5, sales-4-6, gl-4-7, mrp-4-8, cashflow-bank, pos-shopfloor) passed."
+    },
+    {
+      "id": "EV-UPGRADE-COMPAT",
+      "confidence": "observed",
+      "command": "pkg check -packages packages && pkg diff -packages packages && node scripts/packages.mjs reproducible",
+      "result": "All 25 packages co-installed in one tenant with all package try.yaml scripts passing; all 25 packages passed upgrade compatibility review against released baselines (accounting.subledger_entry isolated new required balance keys from released accounting.journalline); 14 new tags published on main (e1ee51a)."
+    },
+    {
+      "id": "EV-PL-027-BOOTSTRAP",
+      "confidence": "observed",
+      "command": "node --test scripts/*.test.mjs",
+      "result": "55/55 unit tests passed covering 13 DSL static guardrails, workspace/platform-native/shared/implemented-only navigation verification, EMA E2E timing profiles, content-addressed e2e:<id> receipt reuse, and FFD+LPT budget-batched wave execution."
     }
   ],
   "unknowns": [
@@ -322,42 +341,51 @@
     {
       "id": "UNK-W1-002",
       "severity": "critical",
-      "status": "open",
+      "status": "resolved",
       "question": "Can base unit and factor semantics be frozen after posting, including admin/upgrade paths?",
-      "probe": "Verify lifecycle/constraint support using committed movement facts; ordinary steward denial alone insufficient."
+      "probe": "Verify lifecycle/constraint support using committed movement facts; ordinary steward denial alone insufficient.",
+      "resolution": "Resolved on Platform v0.3.3: ledger=true facts (inventory.movement, accounting.journalline, accounting.subledger_entry) are append-only/reversible-only with closedBeforeRecord period watermarks, and pkg diff blocks incompatible schema edits on released objects."
     },
     {
       "id": "UNK-W1-003",
       "severity": "critical",
-      "status": "open",
+      "status": "resolved",
       "question": "Exact quantity arithmetic and atomic stock movement/reservation under concurrent writes?",
-      "probe": "Construct isolated ledger/position transaction probe; test fractional quantities, guards, replay and contention."
+      "probe": "Construct isolated ledger/position transaction probe; test fractional quantities, guards, replay and contention.",
+      "resolution": "Resolved on Platform 7e0c33939 / v0.3.3: verified atomic stock movement/reservation contention, idempotent retry receipts, and decimal precision in inventory/try.yaml race step and platform erp-steps1-6-gate/REPORT.md."
     },
     {
       "id": "UNK-W1-004",
       "severity": "high",
-      "status": "open",
+      "status": "resolved",
       "question": "Can current pinned toolchain and released artifacts be reproduced in clean CI?",
-      "probe": "Build pkg from clean pinned commit and run full lock/check/diff; current local binary reports vcs.modified=true."
+      "probe": "Build pkg from clean pinned commit and run full lock/check/diff; current local binary reports vcs.modified=true.",
+      "resolution": "Resolved via platform.lock=v0.3.3 and .github/workflows/check-worker.yml + release-worker.yml: clean pinned release pkg builds all 25 packages reproducibly in CI and published 14 immutable release tags on main (e1ee51a)."
     },
     {
       "id": "UNK-W1-005",
       "severity": "critical",
-      "status": "open",
+      "status": "resolved",
       "question": "Can movement and reservation aggregates remain complete beyond their collection limits and under competing submissions?",
-      "probe": "Use >500 incoming/outgoing movements and >500 reservations at one position; compare all accepted facts against projections; competing real requests, crash/replay and bounded latency."
+      "probe": "Use >500 incoming/outgoing movements and >500 reservations at one position; compare all accepted facts against projections; competing real requests, crash/replay and bounded latency.",
+      "resolution": "Resolved via host-managed ledger=true balances (IB-ERP-0006 verified): movement, general-ledger, and subledger balances aggregate without 500-item inverse-set caps and pass 10k-entry replay in PostgreSQL."
+    },
+    {
+      "id": "UNK-W5-001",
+      "severity": "normal",
+      "status": "open",
+      "question": "When will ontology.FillSeed apply reference data batches before seed.yaml demo rows so dependent demo records (IB-ERP-0010) install cleanly?",
+      "probe": "docs/erpnext/probes/accounting-dependent-demo.md"
     }
   ],
   "remainingGates": [
-    "CRM migration",
-    "immutable quantity semantics including administrative path",
-    "browser acceptance",
-    "upgrade and recovery",
-    "cover and real catalog release",
-    "independent clean pinned toolchain checks",
-    "independent controller acceptance of W1-004",
-    "stock reversal",
-    "real concurrency and >500 movement or reservation aggregates"
+    "Promote 13 stage=test non-fixture packages to preview after browser, role, demo, and cover verification",
+    "Browser empty-tenant and role verification across remaining 281/296 navigation contract pages",
+    "Add 720x540 assets/cover.avif marketplace covers for remaining 17 non-fixture packages",
+    "Provide cleanable seed.yaml demo data or written README rationale per business package, and resolve IB-ERP-0010 FillSeed ordering",
+    "Resolve UNK-W1-001 (crm.product to item-master shared item identity alignment)",
+    "Map concrete acceptance tasks in docs/erpnext/product-gates.json"
   ],
-  "next": "B5 native object.protocols receipt source authorization: independent contract install, binding, approved order identity, idempotent quantity consumption, actual stock posting; B3 multi-line formal sourcing. Do not use unverified receipt refs to create stock facts."
+  "next": "W7 productization sprint: browser & role verification across the 8 unverified business apps, marketplace cover.avif assets (17 packages), seed.yaml / IB-ERP-0010 resolution, and stage=test -> preview promotion.",
+  "platformLock": "v0.3.3"
 }
