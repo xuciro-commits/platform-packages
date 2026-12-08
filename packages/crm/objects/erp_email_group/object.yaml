@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "Email group",
   "plural": "Email groups",
-  "icon": "envelope",
+  "icon": "users",
   "display": "title",
   "naming": "EGRP-{n:4}",
   "sets": {

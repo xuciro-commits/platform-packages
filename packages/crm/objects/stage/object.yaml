@@ -2,7 +2,7 @@ name: stage
 namespace: crm
 title: Deal stage
 plural: Deal stages
-icon: queue-list
+icon: funnel
 display: title
 
 fields:

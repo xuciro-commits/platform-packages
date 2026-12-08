@@ -21,19 +21,37 @@
         "type": "item.master",
         "fields": [
           {
+            "name": "code"
+          },
+          {
             "name": "title"
           },
           {
-            "name": "code"
+            "name": "kind"
+          },
+          {
+            "name": "unit"
+          },
+          {
+            "name": "state"
           }
         ]
       },
       "fields": [
         {
+          "name": "code"
+        },
+        {
           "name": "title"
         },
         {
-          "name": "code"
+          "name": "kind"
+        },
+        {
+          "name": "unit"
+        },
+        {
+          "name": "state"
         }
       ],
       "owner": "binding:list",
@@ -54,19 +72,37 @@
         "type": "item.master",
         "fields": [
           {
+            "name": "code"
+          },
+          {
             "name": "title"
           },
           {
-            "name": "code"
+            "name": "kind"
+          },
+          {
+            "name": "unit"
+          },
+          {
+            "name": "state"
           }
         ]
       },
       "fields": [
         {
+          "name": "code"
+        },
+        {
           "name": "title"
         },
         {
-          "name": "code"
+          "name": "kind"
+        },
+        {
+          "name": "unit"
+        },
+        {
+          "name": "state"
         }
       ],
       "owner": "binding:detail",

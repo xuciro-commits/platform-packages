@@ -1,8 +1,8 @@
 {
   "format": 4,
   "name": "crm.erp_contact",
-  "title": "Contact",
-  "description": "Shared existing object view; complete source-specific workflow is unverified.",
+  "title": "Contact directory",
+  "description": "Unified directory of customer contacts and key stakeholders.",
   "object": {
     "app": "build",
     "kind": "object",
@@ -22,12 +22,30 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "account"
+          },
+          {
+            "name": "background"
+          },
+          {
+            "name": "owner"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "account"
+        },
+        {
+          "name": "background"
+        },
+        {
+          "name": "owner"
         }
       ],
       "owner": "binding:list",
@@ -49,12 +67,30 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "account"
+          },
+          {
+            "name": "background"
+          },
+          {
+            "name": "owner"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "account"
+        },
+        {
+          "name": "background"
+        },
+        {
+          "name": "owner"
         }
       ],
       "owner": "binding:detail",

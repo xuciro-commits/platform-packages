@@ -2,7 +2,7 @@ name: dealline
 namespace: crm
 title: Deal product
 plural: Deal products
-icon: cube
+icon: shopping-bag
 display: product
 naming: DL-{n:6}
 

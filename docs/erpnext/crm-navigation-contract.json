@@ -488,15 +488,12 @@
     }
   ],
   "additional": [
-    "crm.contact",
-    "crm.activity",
-    "crm.note",
-    "crm.campaignschedule",
-    "crm.contractterm",
-    "crm.email_group_member",
     "crm.product",
     "crm.item",
     "crm.competitor",
+    "crm.campaignschedule",
+    "crm.contractterm",
+    "crm.email_group_member",
     "crm.stage",
     "crm.source",
     "crm.territory",
@@ -505,27 +502,19 @@
   ],
   "additionalGroups": [
     {
-      "title": "Customers",
-      "pages": [
-        "crm.contact"
-      ]
-    },
-    {
-      "title": "Follow-up",
-      "pages": [
-        "crm.activity",
-        "crm.note",
-        "crm.campaignschedule",
-        "crm.contractterm",
-        "crm.email_group_member"
-      ]
-    },
-    {
       "title": "Catalog",
       "pages": [
         "crm.product",
         "crm.item",
         "crm.competitor"
+      ]
+    },
+    {
+      "title": "Execution Details",
+      "pages": [
+        "crm.campaignschedule",
+        "crm.contractterm",
+        "crm.email_group_member"
       ]
     },
     {
@@ -544,9 +533,6 @@
     }
   ],
   "groupRoles": {
-    "Setup": [
-      "salesmanager"
-    ],
     "ERP Settings": [
       "salesmanager"
     ]
@@ -560,7 +546,8 @@
       "pages": [
         "crm.lead",
         "crm.deal",
-        "crm.account"
+        "crm.account",
+        "crm.contact"
       ]
     },
     {
@@ -590,6 +577,8 @@
     {
       "title": "Sales Pipeline",
       "pages": [
+        "crm.activity",
+        "crm.note",
         "crm.erp_contract",
         "crm.erp_appointment",
         "crm.erp_communication"
@@ -627,9 +616,6 @@
           "title": "Sales persons",
           "body": "[Open Sales persons](/sales/sales.sales_person)"
         }
-      ],
-      "roles": [
-        "salesmanager"
       ]
     },
     {
@@ -643,27 +629,19 @@
       ]
     },
     {
-      "title": "Customers",
-      "pages": [
-        "crm.contact"
-      ]
-    },
-    {
-      "title": "Follow-up",
-      "pages": [
-        "crm.activity",
-        "crm.note",
-        "crm.campaignschedule",
-        "crm.contractterm",
-        "crm.email_group_member"
-      ]
-    },
-    {
       "title": "Catalog",
       "pages": [
         "crm.product",
         "crm.item",
         "crm.competitor"
+      ]
+    },
+    {
+      "title": "Execution Details",
+      "pages": [
+        "crm.campaignschedule",
+        "crm.contractterm",
+        "crm.email_group_member"
       ]
     },
     {
@@ -685,5 +663,39 @@
     "Existing business pages and setting-role groups preserved; aliases do not duplicate records.",
     "Flat groups, browser unverified. Existing route/menu order changes require regression."
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "supplemental": [
+    {
+      "reference": "Customer Contact",
+      "kind": "page",
+      "group": "Overview",
+      "target": "crm.contact",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Customer contact profiles grouped directly with leads, deals, and accounts."
+    },
+    {
+      "reference": "Follow-up Activity",
+      "kind": "page",
+      "group": "Sales Pipeline",
+      "before": "crm.erp_contract",
+      "target": "crm.activity",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Scheduled calls, meetings, demos, and follow-up tasks across leads and deals."
+    },
+    {
+      "reference": "Commercial Notes",
+      "kind": "page",
+      "group": "Sales Pipeline",
+      "before": "crm.erp_contract",
+      "target": "crm.note",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Pinned and chronological commercial notes across leads, deals, accounts, and contacts."
+    }
+  ]
 }

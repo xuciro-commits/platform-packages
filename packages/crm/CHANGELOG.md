@@ -17,6 +17,12 @@
 
 # Changelog
 
+## 0.4.3 - 2026-12-08
+
+- Replace legacy Western sample rows in `seed.yaml` with full-coverage Chinese domestic B2B market demo data (100% CNY currency, Chinese provinces/districts, and realistic manufacturing, new-energy, industrial-control, and medtech scenarios spanning all 24 CRM business and policy objects).
+- Add built-in China domestic sales territories (`china`, `cneast`, `cnsouth`, `cnnorth`, `cncentral`, `cnsouthwest`) and domestic acquisition channels (`wechat`, `tender`).
+- Deduplicate all 29 CRM object icons across the Heroicon allowlist, streamline sidebar group structure and Chinese group titles, enrich all 5 custom list-detail pages with full multi-column bindings, and grant `salesmanager` archive access on CRM/SMS policy profiles for clean `clear-demo` teardown.
+
 ## 0.3.8
 
 - Switch `crm-navigation-contract.json` to `navigationMode: implemented-only` and remove 25 placeholder pages so menus present only live CRM workflows, aliases, and reports while preserving the full 33-link source coverage ledger.

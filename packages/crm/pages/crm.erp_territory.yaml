@@ -1,8 +1,8 @@
 {
   "format": 4,
   "name": "crm.erp_territory",
-  "title": "Territory",
-  "description": "Shared existing object view; complete source-specific workflow is unverified.",
+  "title": "Sales territories",
+  "description": "Regional sales hierarchy and territory ownership.",
   "object": {
     "app": "build",
     "kind": "object",
@@ -22,12 +22,24 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "parent"
+          },
+          {
+            "name": "manager"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "parent"
+        },
+        {
+          "name": "manager"
         }
       ],
       "owner": "binding:list",
@@ -49,12 +61,24 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "parent"
+          },
+          {
+            "name": "manager"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "parent"
+        },
+        {
+          "name": "manager"
         }
       ],
       "owner": "binding:detail",

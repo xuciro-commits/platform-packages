@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "SMS log",
   "plural": "SMS logs",
-  "icon": "phone",
+  "icon": "inbox",
   "display": "title",
   "naming": "SMSL-{year}-{n:5}",
   "fields": [

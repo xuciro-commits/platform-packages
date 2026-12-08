@@ -35,7 +35,7 @@ CRM: 客户关系
 Call: 电话
 Cancel: 取消
 Canceled: 已取消
-Catalog: 资料
+Catalog: 产品与竞品
 Category: 类别
 Champion: 推动者
 Chose a competitor: 选了竞争对手
@@ -222,7 +222,7 @@ Retail: 零售
 Role: 角色
 Selling: 销售
 Service: 服务
-Settings: 设置
+Settings: 基础字典设置
 Software: 软件
 Source: 来源
 Source lead: 来源线索
@@ -297,21 +297,21 @@ salesmanager: 销售主管
 "Not implemented: Campaign Efficiency requires domain modeling, authorization and independent acceptance.": "待实现：营销活动效率，尚需业务建模、授权及独立验收。"
 "[Pending] Lead Owner Efficiency": "【待实现】线索负责人效率"
 "Not implemented: Lead Owner Efficiency requires domain modeling, authorization and independent acceptance.": "待实现：线索负责人效率，尚需业务建模、授权及独立验收。"
-"Maintenance": "维保"
+"Maintenance": "售后维保协同"
 "[Pending] Maintenance Schedule": "【待实现】维保计划"
 "Not implemented: Maintenance Schedule requires domain modeling, authorization and independent acceptance.": "待实现：维保计划，尚需业务建模、授权及独立验收。"
 "[Pending] Maintenance Visit": "【待实现】维保访问"
 "Not implemented: Maintenance Visit requires domain modeling, authorization and independent acceptance.": "待实现：维保访问，尚需业务建模、授权及独立验收。"
 "[Pending] Warranty Claim": "【待实现】保修申请"
 "Not implemented: Warranty Claim requires domain modeling, authorization and independent acceptance.": "待实现：保修申请，尚需业务建模、授权及独立验收。"
-"Sales Pipeline": "销售管道"
+"Sales Pipeline": "跟进与签约"
 "[Pending] Contract": "【待实现】合同"
 "Not implemented: Contract requires domain modeling, authorization and independent acceptance.": "待实现：合同，尚需业务建模、授权及独立验收。"
 "[Pending] Appointment": "【待实现】预约"
 "Not implemented: Appointment requires domain modeling, authorization and independent acceptance.": "待实现：预约，尚需业务建模、授权及独立验收。"
 "[Pending] Communication": "【待实现】沟通记录"
 "Not implemented: Communication requires domain modeling, authorization and independent acceptance.": "待实现：沟通记录，尚需业务建模、授权及独立验收。"
-"Campaign": "营销活动"
+"Campaign": "营销与触达"
 "[Pending] Campaign": "【待实现】营销活动"
 "Not implemented: Campaign requires domain modeling, authorization and independent acceptance.": "待实现：营销活动，尚需业务建模、授权及独立验收。"
 "[Pending] Email Campaign": "【待实现】邮件营销"
@@ -322,7 +322,7 @@ salesmanager: 销售主管
 "Not implemented: SMS Log requires domain modeling, authorization and independent acceptance.": "待实现：短信日志，尚需业务建模、授权及独立验收。"
 "[Pending] Email Group": "【待实现】邮件组"
 "Not implemented: Email Group requires domain modeling, authorization and independent acceptance.": "待实现：邮件组，尚需业务建模、授权及独立验收。"
-"Setup": "ERP 配置"
+"Setup": "潜客与区域目录"
 "Shared existing object view; complete source-specific workflow is unverified.": "复用已有对象，来源应用的完整业务流程尚未验收。"
 "[Pending] Customer Group": "【待实现】客户分类"
 "Not implemented: Customer Group requires domain modeling, authorization and independent acceptance.": "待实现：客户分类，尚需业务建模、授权及独立验收。"
@@ -332,7 +332,7 @@ salesmanager: 销售主管
 "Not implemented: Sales Person requires domain modeling, authorization and independent acceptance.": "待实现：销售人员，尚需业务建模、授权及独立验收。"
 "Sales Stage": "销售阶段"
 "Lead Source": "线索来源"
-"ERP Settings": "ERP 设置"
+"ERP Settings": "营销策略配置"
 "[Pending] CRM Settings": "【待实现】CRM设置"
 "Not implemented: CRM Settings requires domain modeling, authorization and independent acceptance.": "待实现：CRM设置，尚需业务建模、授权及独立验收。"
 "[Pending] SMS Settings": "【待实现】短信设置"
@@ -341,7 +341,7 @@ salesmanager: 销售主管
 "Pending features": "待实现功能"
 "Reference": "标识"
 "Technical navigation placeholder. No business records or operations.": "技术导航占位，不含业务记录和操作。"
-"Overview": "概览"
+"Overview": "核心客群与漏斗"
 "Archiving moves this record out of active views.": "归档将把这条记录移出活动视图。"
 "Calling dials an external phone number immediately.": "拨打会立即向外部号码发起通话。"
 "Marketing campaign": "市场活动"
@@ -560,3 +560,20 @@ Shared items: 共享物料
 Shared item code: 共享物料编码
 Base unit: 基本单位
 "Shared master-data view. Records remain owned by their original package.": 共享主数据视图，记录仍归属原主数据包管理。
+"China": "中国区"
+"East China": "华东大区"
+"South China": "华南大区"
+"North China": "华北大区"
+"Central China": "华中大区"
+"Southwest China": "西南大区"
+"WeChat ecosystem": "企微与公众号"
+"Public tender": "招投标平台"
+"Execution Details": "执行明细台账"
+"Contact directory": "联系人名录"
+"Unified directory of customer contacts and key stakeholders.": "客户联系人与关键决策干系人统一名录。"
+"Sales territories": "销售大区目录"
+"Regional sales hierarchy and territory ownership.": "销售大区层级架构与区域负责人归属。"
+"Pipeline stages": "漏斗阶段目录"
+"Pipeline stage progression, win probabilities, and forecast categories.": "商机漏斗推进阶段、阶段赢率与预测分类定义。"
+"Acquisition channels": "获客渠道目录"
+"Inbound and outbound customer acquisition channels.": "线上线下全渠道客户获取来源目录。"

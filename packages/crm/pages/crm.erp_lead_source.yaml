@@ -1,8 +1,8 @@
 {
   "format": 4,
   "name": "crm.erp_lead_source",
-  "title": "Lead Source",
-  "description": "Shared existing object view; complete source-specific workflow is unverified.",
+  "title": "Acquisition channels",
+  "description": "Inbound and outbound customer acquisition channels.",
   "object": {
     "app": "build",
     "kind": "object",
@@ -22,12 +22,24 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "position"
+          },
+          {
+            "name": "details"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "details"
         }
       ],
       "owner": "binding:list",
@@ -49,12 +61,24 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "position"
+          },
+          {
+            "name": "details"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "details"
         }
       ],
       "owner": "binding:detail",

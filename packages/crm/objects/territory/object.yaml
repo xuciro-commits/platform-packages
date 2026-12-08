@@ -23,3 +23,9 @@ records:
   - {id: americas, title: Americas, parent: global}
   - {id: emea, title: "Europe, Middle East and Africa", parent: global}
   - {id: apac, title: Asia Pacific, parent: global}
+  - {id: china, title: China, parent: apac}
+  - {id: cneast, title: East China, parent: china}
+  - {id: cnsouth, title: South China, parent: china}
+  - {id: cnnorth, title: North China, parent: china}
+  - {id: cncentral, title: Central China, parent: china}
+  - {id: cnsouthwest, title: Southwest China, parent: china}

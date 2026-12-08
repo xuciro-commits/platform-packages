@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "Email campaign",
   "plural": "Email campaigns",
-  "icon": "megaphone",
+  "icon": "envelope",
   "display": "title",
   "naming": "MCAMP-{year}-{n:5}",
   "fields": [

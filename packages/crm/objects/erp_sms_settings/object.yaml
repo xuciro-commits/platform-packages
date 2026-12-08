@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "SMS gateway policy",
   "plural": "SMS gateway policies",
-  "icon": "chat-bubble-bottom-center-text",
+  "icon": "adjustments-horizontal",
   "display": "title",
   "naming": "SMSS-{n:4}",
   "fields": [
@@ -79,7 +79,8 @@
       "role": "salesmanager",
       "read": "all",
       "create": true,
-      "edit": true
+      "edit": true,
+      "archive": true
     }
   ],
   "view": {

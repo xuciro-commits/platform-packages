@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "Campaign schedule step",
   "plural": "Campaign schedule steps",
-  "icon": "envelope",
+  "icon": "rocket-launch",
   "display": "subjectline",
   "fields": [
     {

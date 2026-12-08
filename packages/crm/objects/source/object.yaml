@@ -2,7 +2,7 @@ name: source
 namespace: crm
 title: Lead source
 plural: Lead sources
-icon: megaphone
+icon: globe-alt
 display: title
 
 fields:
@@ -27,3 +27,5 @@ records:
   - {id: advertising, title: Advertising, position: 6}
   - {id: customer, title: Existing customer, position: 7}
   - {id: other, title: Other, position: 8}
+  - {id: wechat, title: WeChat ecosystem, position: 9}
+  - {id: tender, title: Public tender, position: 10}

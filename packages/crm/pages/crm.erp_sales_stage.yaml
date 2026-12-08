@@ -1,8 +1,8 @@
 {
   "format": 4,
   "name": "crm.erp_sales_stage",
-  "title": "Sales Stage",
-  "description": "Shared existing object view; complete source-specific workflow is unverified.",
+  "title": "Pipeline stages",
+  "description": "Pipeline stage progression, win probabilities, and forecast categories.",
   "object": {
     "app": "build",
     "kind": "object",
@@ -22,12 +22,36 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "position"
+          },
+          {
+            "name": "probability"
+          },
+          {
+            "name": "forecast"
+          },
+          {
+            "name": "color"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "probability"
+        },
+        {
+          "name": "forecast"
+        },
+        {
+          "name": "color"
         }
       ],
       "owner": "binding:list",
@@ -49,12 +73,36 @@
         "fields": [
           {
             "name": "title"
+          },
+          {
+            "name": "position"
+          },
+          {
+            "name": "probability"
+          },
+          {
+            "name": "forecast"
+          },
+          {
+            "name": "color"
           }
         ]
       },
       "fields": [
         {
           "name": "title"
+        },
+        {
+          "name": "position"
+        },
+        {
+          "name": "probability"
+        },
+        {
+          "name": "forecast"
+        },
+        {
+          "name": "color"
         }
       ],
       "owner": "binding:detail",

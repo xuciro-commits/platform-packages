@@ -3,7 +3,7 @@
   "namespace": "crm",
   "title": "Appointment",
   "plural": "Appointments",
-  "icon": "calendar-days",
+  "icon": "clock",
   "display": "title",
   "naming": "APMT-{year}-{n:5}",
   "fields": [

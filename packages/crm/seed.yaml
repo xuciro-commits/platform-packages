@@ -1,355 +1,1481 @@
+# 中国国内 B2B 市场全场景演示种子数据（覆盖 CRM 全部 24 个业务与配置对象 + 往来单位与联系人）
+# 所有企业、人名、社会信用代码、电话与 .example 域名均为虚构演示数据，支持一键「清理演示数据」逆序归档。
 records:
+  # 1. CRM 业务策略配置 (crm.erp_crm_settings)
+  - type: crm.erp_crm_settings
+    id: demo-crm-policy-1
+    values:
+      code: CRMS-CN-DIRECT
+      title: 国内大客户直销与招投标管理策略
+      campaignnamingby: series
+      defaultvalidtilldays: 30
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_crm_settings
+    id: demo-crm-policy-2
+    values:
+      code: CRMS-CN-PARTNER
+      title: 全国生态渠道伙伴商机报备保护策略
+      campaignnamingby: name
+      defaultvalidtilldays: 45
+      allowleadduplication: true
+      autocreatecontact: true
+      carryforwardcommunication: true
+
+  # 2. 企业短信网关配置 (crm.erp_sms_settings)
+  - type: crm.erp_sms_settings
+    id: demo-sms-policy-1
+    values:
+      code: SMS-ALIYUN-CN
+      title: 阿里云国内企业通知短信主通道
+      gatewayurl: https://dysmsapi.aliyun-cn.example/v2/send
+      messageparameter: templateParam
+      receiverparameter: phoneNumbers
+      senderid: "【智造云CRM】"
+      usepost: true
+  - type: crm.erp_sms_settings
+    id: demo-sms-policy-2
+    values:
+      code: SMS-TENCENT-MKT
+      title: 腾讯云市场峰会与活动邀约通道
+      gatewayurl: https://sms.tencentcloud-cn.example/v3/send
+      messageparameter: content
+      receiverparameter: mobile
+      senderid: "【长三角智造峰会】"
+      usepost: true
+
+  # 3. 国内市场典型竞争对手画像 (crm.competitor)
   - type: crm.competitor
     id: demo-competitor-1
     values:
-      title: LegacySuite CRM
-      website: https://legacysuite.example
-      strengths: Broad partner network and familiar reporting templates.
-      weaknesses: Slow customization cycle and high per-seat licensing cost.
-      howtowin: Highlight fast object modeling, transparent pricing, and unified workflow automation.
+      title: 纷享企云 CRM
+      website: https://fxqiyun-crm.example
+      strengths: 快消与渠道外勤打卡功能成熟，企微侧边栏插件生态丰富，华东与华南市场知名度较高。
+      weaknesses: 复杂装备制造多级报价、BOM 物料联动与合同履约闭环能力较弱，深度二开按人天收费高且升级困难。
+      howtowin: 主打与共享物料主数据、销售订单及财务总账的一体化声明式底座，现场演示零代码快速调整对象流转与首响 SLA 强管控。
+  - type: crm.competitor
+    id: demo-competitor-2
+    values:
+      title: 九章传统 ERP 套件（本地版）
+      website: https://jiuzhang-erp.example
+      strengths: 老牌财务软件出身，存量制造业财务部认可度高，支持传统机房买断部署。
+      weaknesses: CRM 模块界面陈旧、移动端体验差，一线销售录入抵触重，版本补丁升级动辄停机数天。
+      howtowin: 切入销售副总与 CIO 视角，展示看板式阶段漏斗、每笔在途商机强制下一步动作、实时加权预测与低运维总拥有成本（TCO）。
+  - type: crm.competitor
+    id: demo-competitor-3
+    values:
+      title: 销易通行业云
+      website: https://xiaoyitong-cloud.example
+      strengths: 大客户 LTC 线索到回款方法论包装完整，大中型专精特新案例较多。
+      weaknesses: 席位年费单价高昂，售后维保与库存发运需额外购买第三方连接器，跨部门数据口径易割裂。
+      howtowin: 强调高性价比透明席位授权，以及原生贯通 CRM、销售、工单维保与库存履约的单租户统一权限架构。
+  - type: crm.competitor
+    id: demo-competitor-4
+    values:
+      title: 客户内部企微/多维表格自建方案
+      website: https://diy-sheet.example
+      strengths: 初期几乎零软件采购预算，业务助理可随时增删表格列。
+      weaknesses: 超过 20 名销售后大区数据隔离极易泄密，缺乏线索 4 小时首响督办、商机审计留痕与多版本报价回溯。
+      howtowin: 用真实丢单复盘与撞单案例算清隐性管理损耗，提供标准实施包 2 周内平滑导入存量 Excel 台账。
+
+  # 4. 国内代表性往来单位与 CRM 客户档案（铺满 customer / prospect / partner / former 四类关系与五大国内战区）
   - type: party.organization
     id: demo-crm-org-1
     values:
-      name: Northwind Precision Manufacturing
-      website: https://northwind-mfg.example
-      phone: "+1-555-0141"
+      name: 苏州星瀚精密装备股份有限公司
+      legalname: 苏州星瀚精密装备股份有限公司
+      taxid: 91320508MA1X88016K
       industry: manufacturing
-      size: 201-500
-      description: Precision CNC and industrial automation supplier modernizing regional sales operations.
+      size: 501-1000
+      country: CN
+      region: "320508"
+      street: 苏州市工业园区星湖街 328 号创意产业园 A2 栋
+      postcode: "215028"
+      website: https://xinghan-equip.example
+      email: info@xinghan-equip.example
+      phone: 0512-62889100
+      description: 国家级专精特新“小巨人”企业，主营半导体晶圆搬运与光伏精密直线电机模组，一期华东直销团队已上线投产，现推进全国经销商门户二期增购。
   - type: crm.account
     id: demo-account-1
     values:
       base: demo-crm-org-1
-      territory: apac
-      revenue: {amount: 4800000000}
+      territory: cneast
+      revenue: {amount: 48000000000, currency: CNY}
       relationship: customer
+
   - type: party.organization
     id: demo-crm-org-2
     values:
-      name: Harborline Logistics Group
-      website: https://harborline.example
-      phone: "+1-555-0142"
-      industry: logistics
-      size: 501-1000
-      description: Multi-hub freight operator evaluating a unified pipeline across three regional branches.
+      name: 深圳海辰新能科技有限公司
+      legalname: 深圳海辰新能科技有限公司
+      taxid: 91440305MA5F62109W
+      industry: energy
+      size: 1000+
+      country: CN
+      region: "440305"
+      street: 深圳市南山区粤海街道高新南九道 59 号新能大厦 18 层
+      postcode: "518057"
+      website: https://haichen-energy.example
+      email: contact@haichen-energy.example
+      phone: 0755-86923300
+      description: 大湾区工商业液冷储能柜与光储逆变器头部厂商，正统筹国内五大销售战区与海外渠道的统一商机漏斗及项目制报价审批。
   - type: crm.account
     id: demo-account-2
     values:
       base: demo-crm-org-2
-      territory: emea
-      revenue: {amount: 12000000000}
+      territory: cnsouth
+      revenue: {amount: 126000000000, currency: CNY}
       relationship: prospect
+
   - type: party.organization
     id: demo-crm-org-3
     values:
-      name: Clearview Cloud Labs
-      website: https://clearview-labs.example
-      phone: "+1-555-0143"
-      industry: technology
+      name: 上海云帆数智咨询有限公司
+      legalname: 上海云帆数智企业管理咨询有限公司
+      taxid: 91310115MA1K49023X
+      industry: services
       size: 51-200
-      description: Independent software vendor co-selling vertical workflow solutions.
+      country: CN
+      region: "310115"
+      street: 上海市浦东新区张江高科技园区丹桂路 899 号 6 号楼
+      postcode: "201203"
+      website: https://yunfan-digital.example
+      email: partner@yunfan-digital.example
+      phone: 021-50807760
+      description: 深耕长三角汽配与装备制造业的数字化转型咨询及认证交付合作伙伴，每年联合报备与实施 20+ 中大型企业项目。
   - type: crm.account
     id: demo-account-3
     values:
       base: demo-crm-org-3
-      territory: americas
-      revenue: {amount: 1800000000}
+      territory: cneast
+      revenue: {amount: 8500000000, currency: CNY}
       relationship: partner
+
+  - type: party.organization
+    id: demo-crm-org-4
+    values:
+      name: 北京华科智控技术有限公司
+      legalname: 北京华科智控技术有限公司
+      taxid: 91110108MA01H7352L
+      industry: technology
+      size: 201-500
+      country: CN
+      region: "110108"
+      street: 北京市海淀区西北旺东路 10 号院中关村软件园二期西区 9 号楼
+      postcode: "100193"
+      website: https://huake-control.example
+      email: bd@huake-control.example
+      phone: 010-82896610
+      description: 面向轨道交通与电力专网的工业互联网边缘测控厂商，采购明确要求支持国产信创服务器私有化部署与等保三级审计。
+  - type: crm.account
+    id: demo-account-4
+    values:
+      base: demo-crm-org-4
+      territory: cnnorth
+      revenue: {amount: 62000000000, currency: CNY}
+      relationship: prospect
+
+  - type: party.organization
+    id: demo-crm-org-5
+    values:
+      name: 成都锦江康泰医疗器械有限公司
+      legalname: 成都锦江康泰医疗器械有限公司
+      taxid: 91510107MA62P9104Q
+      industry: healthcare
+      size: 201-500
+      country: CN
+      region: "510107"
+      street: 成都市武侯区高朋大道 12 号天府生命科技园 B5 栋
+      postcode: "610041"
+      website: https://kangtai-med.example
+      email: service@kangtai-med.example
+      phone: 028-85194420
+      description: 西南地区微创内窥镜与数字化手术室设备骨干厂商，已全面上线全国省代授权签约、院端装机跟进与售后维保协同。
+  - type: crm.account
+    id: demo-account-5
+    values:
+      base: demo-crm-org-5
+      territory: cnsouthwest
+      revenue: {amount: 34000000000, currency: CNY}
+      relationship: customer
+
+  - type: party.organization
+    id: demo-crm-org-6
+    values:
+      name: 武汉楚天智联汽车部件有限公司
+      legalname: 武汉楚天智联汽车部件有限公司
+      taxid: 91420111MA4K98215R
+      industry: manufacturing
+      size: 501-1000
+      country: CN
+      region: "420111"
+      street: 武汉市洪山区光谷大道 77 号金融港 B16 栋
+      postcode: "430074"
+      website: https://chutian-auto.example
+      email: it@chutian-auto.example
+      phone: 027-87592088
+      description: 新能源汽车热管理集成阀岛一级供应商，早年曾采购旧版单机工具，现因多家新势力主机厂定点项目激增重启集团版评估。
+  - type: crm.account
+    id: demo-account-6
+    values:
+      base: demo-crm-org-6
+      territory: cncentral
+      revenue: {amount: 51000000000, currency: CNY}
+      relationship: former
+
+  # 5. 企业关键联系人档案 (party.contact + crm.contact)
   - type: party.contact
     id: demo-crm-person-1
     values:
-      fullname: Lin Hao
+      fullname: 林浩
       organization: demo-crm-org-1
-      jobtitle: VP of Sales Operations
-      email: lin.hao@northwind-mfg.example
-      mobile: "+1-555-0191"
+      department: 营销运营中心
+      jobtitle: 营销运营副总裁
+      email: lin.hao@xinghan-equip.example
+      mobile: "+8613812608101"
+      phone: 0512-62889108
+      notes: 一期项目拍板高管，习惯每周一早会直接投屏查看大区商机加权预测看板。
   - type: crm.contact
     id: demo-contact-1
     values:
       base: demo-crm-person-1
       account: demo-account-1
-      background: Primary executive sponsor for the Q4 commercial rollout.
+      background: 一期华东营销中心项目高管赞助人，正在主导二期全国 60 家核心代理商协同门户扩购。
+
   - type: party.contact
     id: demo-crm-person-2
     values:
-      fullname: Maya Patel
+      fullname: 陈婉清
       organization: demo-crm-org-2
-      jobtitle: Head of Commercial Systems
-      email: maya.patel@harborline.example
-      mobile: "+1-555-0192"
+      department: 集团数字化中心
+      jobtitle: 首席信息官（CIO）
+      email: chen.wanqing@haichen-energy.example
+      mobile: "+8613923719202"
+      phone: 0755-86923316
+      notes: 高度重视主数据唯一性、单点登录集成与 API 开放性，倾向声明式可演进架构。
   - type: crm.contact
     id: demo-contact-2
     values:
       base: demo-crm-person-2
       account: demo-account-2
-      background: Leading technical evaluation and security review.
+      background: 集团 CRM 与订单履约一体化技术选型组组长，已完成沙箱 POC 深度验证并给出高分评价。
+
   - type: party.contact
     id: demo-crm-person-3
     values:
-      fullname: Daniel Brooks
+      fullname: 周振华
       organization: demo-crm-org-2
-      jobtitle: Finance Director
-      email: daniel.brooks@harborline.example
-      mobile: "+1-555-0193"
+      department: 财经与招采管理中心
+      jobtitle: 财务兼招采副总裁
+      email: zhou.zhenhua@haichen-energy.example
+      mobile: "+8613923719203"
+      phone: 0755-86923302
+      notes: 关注三年期总体拥有成本（TCO）、阶梯增购锁价条款及里程碑验收付款比例。
   - type: crm.contact
     id: demo-contact-3
     values:
       base: demo-crm-person-3
       account: demo-account-2
-      background: Approves multi-year commercial contracts and procurement terms.
+      background: 重大数字化采购合同商务终审决策人，要求在 12 月中旬前敲定三年锁价协议。
+
   - type: party.contact
     id: demo-crm-person-4
     values:
-      fullname: Sofia Alvarez
+      fullname: 沈佳音
       organization: demo-crm-org-3
-      jobtitle: Alliances Manager
-      email: sofia.alvarez@clearview-labs.example
-      mobile: "+1-555-0194"
+      department: 生态联盟事业部
+      jobtitle: 渠道与生态合作总监
+      email: shen.jiayin@yunfan-digital.example
+      mobile: "+8613701854304"
+      phone: 021-50807768
+      notes: 负责长三角制造业客户联合沙龙、商机交叉报备及驻场实施顾问排期。
   - type: crm.contact
     id: demo-contact-4
     values:
       base: demo-crm-person-4
       account: demo-account-3
-      background: Coordinates joint customer demos and referral deals.
+      background: 华东核心生态接口人，本季度已联合推动 4 个装备制造重点商机进入方案与谈判阶段。
+
+  - type: party.contact
+    id: demo-crm-person-5
+    values:
+      fullname: 赵明远
+      organization: demo-crm-org-4
+      department: 信息化与网安部
+      jobtitle: 信息化部部长
+      email: zhao.mingyuan@huake-control.example
+      mobile: "+8613601195405"
+      phone: 010-82896618
+      notes: 硬性要求海光/鲲鹏架构容器化部署、操作全留痕与国密传输合规。
+  - type: crm.contact
+    id: demo-contact-5
+    values:
+      base: demo-crm-person-5
+      account: demo-account-4
+      background: 负责信创私有化技术准入测试与信息安全等级保护评审。
+
+  - type: party.contact
+    id: demo-crm-person-6
+    values:
+      fullname: 刘志强
+      organization: demo-crm-org-4
+      department: 行业销售管理部
+      jobtitle: 销售管理部总经理
+      email: liu.zhiqiang@huake-control.example
+      mobile: "+8613601195406"
+      phone: 010-82896625
+      notes: 迫切需要规范招投标立项报备、标书协同审批与跨省驻点销售周报机制。
+  - type: crm.contact
+    id: demo-contact-6
+    values:
+      base: demo-crm-person-6
+      account: demo-account-4
+      background: 业务需求牵头发起人，希望元旦前启动华北与西北两个事业部先行试点。
+
+  - type: party.contact
+    id: demo-crm-person-7
+    values:
+      fullname: 唐雪梅
+      organization: demo-crm-org-5
+      department: 营销商务合规部
+      jobtitle: 商务合规总监
+      email: tang.xuemei@kangtai-med.example
+      mobile: "+8613540287507"
+      phone: 028-85194429
+      notes: 聚焦医疗器械两票制渠道协议归档、效期预警及医院装机后向维保工单无缝交接。
+  - type: crm.contact
+    id: demo-contact-7
+    values:
+      base: demo-crm-person-7
+      account: demo-account-5
+      background: 一期项目业务负责人，正协助整理西南医疗行业客户口碑证言案例。
+
+  - type: party.contact
+    id: demo-crm-person-8
+    values:
+      fullname: 胡凯旋
+      organization: demo-crm-org-6
+      department: 数字化推进办
+      jobtitle: IT 架构经理
+      email: hu.kaixuan@chutian-auto.example
+      mobile: "+8613476038608"
+      phone: 027-87592095
+      notes: 负责梳理主机厂定点开发周期（RFQ-OTS-PPAP-SOP）与商机阶段映射方案。
+  - type: crm.contact
+    id: demo-contact-8
+    values:
+      base: demo-crm-person-8
+      account: demo-account-6
+      background: 历史老客重启选型内部联络人，已安排下周二与事业部副总进行需求重塑访谈。
+
+  - type: party.contact
+    id: demo-crm-person-9
+    values:
+      fullname: 郑敏
+      organization: demo-crm-org-1
+      department: 华东大区销售部
+      jobtitle: 华东大区销售总监
+      email: zheng.min@xinghan-equip.example
+      mobile: "+8613812608109"
+      phone: 0512-62889122
+      notes: 一线销售团队标杆负责人，带领 28 名销售工程师日常高频使用移动端跟进日程。
+  - type: crm.contact
+    id: demo-contact-9
+    values:
+      base: demo-crm-person-9
+      account: demo-account-1
+      background: 深度参与二期经销商报备查重与样机借用流程共创测试。
+
+  # 6. 国内 B2B 销售产品与服务方案目录（覆盖 subscription / product / service 三大分类泳道）
   - type: crm.product
     id: demo-product-1
     values:
-      title: Enterprise Workspace Subscription
-      code: ENT-ANNUAL
+      title: 智造云 CRM 企业版年度订阅（100 席位包）
+      code: CN-CRM-ENT100
       category: subscription
-      price: {amount: 18000000}
-      description: Annual platform workspace subscription for up to 100 active seats.
+      price: {amount: 18000000, currency: CNY}
+      description: 含线索首响 SLA 督办、多阶段商机漏斗看板、加权预测、合同履约跟踪及全渠道沟通工作台（最高 100 名活跃销售席位/年）。
       active: true
   - type: crm.product
     id: demo-product-2
     values:
-      title: Implementation & Data Migration
-      code: SVC-ONBOARD
+      title: 标准实施交付与历史客户台账迁移包
+      code: SVC-IMP-STD
       category: service
-      price: {amount: 6500000}
-      description: Fixed-scope onboarding, role setup, and historical pipeline migration.
+      price: {amount: 6500000, currency: CNY}
+      description: 涵盖组织与五大区权限矩阵配置、历史 Excel/旧系统客户商机清洗导入及关键用户实操培训（固定范围交付）。
       active: true
   - type: crm.product
     id: demo-product-3
     values:
-      title: Premium Support Add-on
-      code: SUP-PREM
+      title: 7x24 原厂尊享护航 SLA 与季度经营复盘服务
+      code: SUP-SLA-PREM
       category: subscription
-      price: {amount: 3600000}
-      description: Dedicated response SLA and quarterly architecture review.
+      price: {amount: 3600000, currency: CNY}
+      description: 专属客户成功经理对接、重大故障 15 分钟响应承诺及每季度漏斗转化率健康度诊断报告。
       active: true
+  - type: crm.product
+    id: demo-product-4
+    values:
+      title: 信创私有化专享底座授权（海光/鲲鹏适配版）
+      code: LIC-XC-PRIVATE
+      category: product
+      price: {amount: 28000000, currency: CNY}
+      description: 支持国产服务器与麒麟/统信操作系统容器化部署，内建多租户强隔离、国密传输与等保三级全链路审计日志。
+      active: true
+  - type: crm.product
+    id: demo-product-5
+    values:
+      title: 全国经销商商机报备与协同门户扩展包
+      code: MOD-PRM-PORTAL
+      category: product
+      price: {amount: 9600000, currency: CNY}
+      description: 支持渠道代理商在线项目报备、撞单自动保护期锁死、联合特价申请及年度返利达标看板。
+      active: true
+  - type: crm.product
+    id: demo-product-6
+    values:
+      title: 企业微信互通与电子签章（e签宝/法大大）集成服务
+      code: SVC-INT-WECHAT
+      category: service
+      price: {amount: 4500000, currency: CNY}
+      description: 打通企微客户联系侧边栏沟通归档、待办消息推送及销售合同在线实名电子盖章回传。
+      active: true
+
+  # 7. 国内市场活动与分波次触达计划 (crm.erp_campaign + crm.campaignschedule)
+  - type: crm.erp_campaign
+    id: demo-campaign-1
+    values:
+      title: 2026 长三角高端装备制造数字化峰会（苏州站）
+      channel: event
+      startdate: "2026-11-18"
+      enddate: "2026-12-25"
+      budgetamount: 150000
+      actualcost: 118500
+      description: 联合上海云帆数智在苏州金鸡湖举办的 120 人制造业营销副总与 CIO 闭门峰会，现场发布《装备制造业 LTC 从线索到回款实战白皮书》。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-1
+    values:
+      parent: demo-campaign-1
+      idx: 1
+      subjectline: "【定向邀请函】2026 长三角高端装备制造 LTC 数字化闭门峰会"
+      sendafterdays: 0
+      recipientsegment: 华东区年营收 2 亿以上制造企业营销副总 / CIO
+      bodysummary: 发送峰会议程、苏州星瀚精密标杆案例剧透与专属席位预约通道。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-2
+    values:
+      parent: demo-campaign-1
+      idx: 2
+      subjectline: "【参会签到指南】明日 13:30 苏州工业园区凯宾斯基三楼齐聚"
+      sendafterdays: 7
+      recipientsegment: 已确认报名参会嘉宾（86 人）
+      bodysummary: 附电子签到二维码、停车指引及一对一架构师诊断时段预约提醒。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-3
+    values:
+      parent: demo-campaign-1
+      idx: 3
+      subjectline: "【峰会干货回访】《装备制造业 LTC 数字化白皮书》完整版与沙箱试用"
+      sendafterdays: 10
+      recipientsegment: 现场签到及提问互动高意向嘉宾
+      bodysummary: 投递演讲嘉宾 PPT 精华版，并由华东大区顾问在 24 小时内跟进落地方案诊断。
+
+  - type: crm.erp_campaign
+    id: demo-campaign-2
+    values:
+      title: 新能源与储能企业全球化营销协同专题直播
+      channel: social
+      startdate: "2026-11-28"
+      enddate: "2026-12-20"
+      budgetamount: 60000
+      actualcost: 42800
+      description: 通过视频号与企微社群联播，拆解光储企业多战区项目报备防撞单、多币种报价及售后装机维保闭环实践。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-4
+    values:
+      parent: demo-campaign-2
+      idx: 1
+      subjectline: "【直播预约】储能大单周期长、撞单多？看头部新能企业如何管好百亿漏斗"
+      sendafterdays: 0
+      recipientsegment: 华南与华东新能源/光伏/锂电行业潜客名单
+      bodysummary: 社群海报与企微预约卡片推送，预约即赠《光储行业商机阶段定义模板》。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-5
+    values:
+      parent: demo-campaign-2
+      idx: 2
+      subjectline: "【直播回放与演示申请】光储行业 LTC 漏斗沙箱环境开放体验"
+      sendafterdays: 3
+      recipientsegment: 观看时长超 25 分钟的高活跃观众
+      bodysummary: 推送高清回放链接与 14 天企业版专属试用环境申请入口。
+
+  - type: crm.erp_campaign
+    id: demo-campaign-3
+    values:
+      title: 2027 春季国央企及专精特新信创升级专项行动
+      channel: email
+      startdate: "2026-12-05"
+      enddate: "2027-02-28"
+      budgetamount: 85000
+      actualcost: 16000
+      description: 面向京津冀与中西部工业测控、军工配套及医疗器械客户，提供旧版 CRM 平滑迁入国产信创私有化底座专项补贴。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-6
+    values:
+      parent: demo-campaign-3
+      idx: 1
+      subjectline: "【信创适配通知】智造云 CRM 海光/鲲鹏全栈互认证书与平滑迁移方案"
+      sendafterdays: 0
+      recipientsegment: 华北、西南及华中区专精特新制造企业 IT 负责人
+      bodysummary: 附信创互认证清单、单机万级并发压测报告与历史数据零丢失迁移承诺。
+  - type: crm.campaignschedule
+    id: demo-camp-sched-7
+    values:
+      parent: demo-campaign-3
+      idx: 2
+      subjectline: "【春季焕新补贴】老系统替换最高享 30% 实施服务费减免"
+      sendafterdays: 14
+      recipientsegment: 首轮打开邮件并点击白皮书的高意向受众
+      bodysummary: 邀请预约售前架构师上门或远程开展半天业务蓝图工作坊。
+
+  # 8. 邮件订阅受众组与成员明细 (crm.erp_email_group + crm.email_group_member)
+  - type: crm.erp_email_group
+    id: demo-email-group-1
+    values:
+      code: CN-MFG-CXO
+      title: 国内高端制造与新能源高管决策圈
+  - type: crm.email_group_member
+    id: demo-egm-1
+    values:
+      parent: demo-email-group-1
+      idx: 1
+      email: lin.hao@xinghan-equip.example
+      contact: demo-contact-1
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: demo-egm-2
+    values:
+      parent: demo-email-group-1
+      idx: 2
+      email: chen.wanqing@haichen-energy.example
+      contact: demo-contact-2
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: demo-egm-3
+    values:
+      parent: demo-email-group-1
+      idx: 3
+      email: zhao.mingyuan@huake-control.example
+      contact: demo-contact-5
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: demo-egm-4
+    values:
+      parent: demo-email-group-1
+      idx: 4
+      email: hu.kaixuan@chutian-auto.example
+      contact: demo-contact-8
+      unsubscribed: false
+
+  - type: crm.erp_email_group
+    id: demo-email-group-2
+    values:
+      code: CN-PARTNER-NET
+      title: 全国认证渠道与交付顾问通讯组
+  - type: crm.email_group_member
+    id: demo-egm-5
+    values:
+      parent: demo-email-group-2
+      idx: 1
+      email: shen.jiayin@yunfan-digital.example
+      contact: demo-contact-4
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: demo-egm-6
+    values:
+      parent: demo-email-group-2
+      idx: 2
+      email: archive.advisor@yunfan-digital.example
+      unsubscribed: true
+
+  # 9. 国内多渠道销售线索（铺满 new / attempting / connected / nurturing 四阶段 + due / met / missed 三种首响时效 + 已淘汰样本）
   - type: crm.lead
     id: demo-lead-1
     values:
-      fullname: Zhao Ming
-      company: Eastbridge Instruments
-      jobtitle: Sales Director
-      email: zhao.ming@eastbridge.example
-      mobile: "+1-555-0171"
+      fullname: 孙浩然
+      company: 宁波振海液压传动有限公司
+      jobtitle: 营销副总经理
+      email: sun.haoran@zhenhai-hyd.example
+      mobile: "+8613857406101"
+      phone: 0574-86275510
+      website: https://zhenhai-hyd.example
       source: website
+      campaign: demo-campaign-1
       industry: manufacturing
-      territory: apac
-      employees: 51-200
-      need: Replace scattered spreadsheets with a shared sales pipeline and weekly forecast.
-      budget: {amount: 22000000}
-      timeframe: quarter
+      territory: cneast
+      employees: 201-500
+      stage: connected
+      sla: met
+      need: 现有 35 名驻外销售用微信群和 Excel 报备主机厂项目，撞单频发且月底预测偏差超 40%，计划元旦后上线统一销售漏斗与报价管理。
+      budget: {amount: 24000000, currency: CNY}
+      timeframe: month
       authority: decisionmaker
+
   - type: crm.lead
     id: demo-lead-2
     values:
-      fullname: Claire Bennett
-      company: Summit Retail Collective
-      jobtitle: Operations Lead
-      email: claire.bennett@summitretail.example
-      mobile: "+1-555-0172"
-      source: referral
-      industry: retail
-      territory: americas
+      fullname: 梁嘉慧
+      company: 广州粤芯微电子设备有限公司
+      jobtitle: 数字化运营经理
+      email: liang.jiahui@yuexin-semi.example
+      mobile: "+8613922107202"
+      phone: 020-38912260
+      website: https://yuexin-semi.example
+      source: wechat
+      campaign: demo-campaign-2
+      industry: technology
+      territory: cnsouth
       employees: 201-500
-      need: Track wholesale partner accounts and quarterly renewal commitments.
-      budget: {amount: 31000000}
-      timeframe: month
+      stage: new
+      sla: due
+      need: 从公众号直播间留资，希望了解半导体洁净室设备从样机试用、技术协议评审到正式合同履约的全周期跟踪方案。
+      budget: {amount: 38000000, currency: CNY}
+      timeframe: quarter
       authority: influencer
+
   - type: crm.lead
     id: demo-lead-3
     values:
-      fullname: Kenji Sato
-      company: Pacific Energy Systems
-      jobtitle: Business Systems Manager
-      email: kenji.sato@pacific-energy.example
-      mobile: "+1-555-0173"
+      fullname: 钱伟东
+      company: 合肥皖能光伏科技有限公司
+      jobtitle: IT 与流程管理总监
+      email: qian.weidong@wanneng-pv.example
+      mobile: "+8613721088303"
+      website: https://wanneng-pv.example
       source: event
+      campaign: demo-campaign-1
       industry: energy
-      territory: apac
+      territory: cneast
       employees: 501-1000
-      need: Standardize regional deal approvals and multi-stakeholder account tracking.
-      budget: {amount: 45000000}
+      stage: nurturing
+      sla: met
+      need: 苏州峰会现场交流嘉宾，关注分布式光伏电站开发线索池分配、渠道商返利及与现有库存发运模块的契约打通。
+      budget: {amount: 46000000, currency: CNY}
       timeframe: half
       authority: decisionmaker
+
+  - type: crm.lead
+    id: demo-lead-4
+    values:
+      fullname: 陆建平
+      company: 无锡太湖精密数控机床有限公司
+      jobtitle: 销售总监
+      email: lu.jianping@taihu-cnc.example
+      mobile: "+8613961829404"
+      source: referral
+      industry: manufacturing
+      territory: cneast
+      employees: 51-200
+      stage: attempting
+      sla: due
+      need: 由老客户苏州星瀚林总转介绍，希望复制星瀚的商机阶段出入口标准与售后装机维保联动模式。
+      budget: {amount: 26000000, currency: CNY}
+      timeframe: quarter
+      authority: decisionmaker
+
+  - type: crm.lead
+    id: demo-lead-5
+    values:
+      fullname: 邓超群
+      company: 长沙湘江重工机械股份有限公司
+      jobtitle: 招投标与大客户部部长
+      email: deng.chaoqun@xiangjiang-hi.example
+      mobile: "+8613574810505"
+      source: tender
+      campaign: demo-campaign-3
+      industry: construction
+      territory: cncentral
+      employees: 1000+
+      stage: connected
+      sla: missed
+      need: 省级国企下属工程机械板块，近期发布营销服务一体化平台比选公告，重点考察信创私有化部署与全国服务站协同。
+      budget: {amount: 68000000, currency: CNY}
+      timeframe: quarter
+      authority: influencer
+
+  - type: crm.lead
+    id: demo-lead-6
+    values:
+      fullname: 许诺
+      company: 杭州钱塘智联跨境供应链有限公司
+      jobtitle: 业务拓展总监
+      email: xu.nuo@qiantang-scm.example
+      mobile: "+8613666511606"
+      source: advertising
+      campaign: demo-campaign-2
+      industry: logistics
+      territory: cneast
+      employees: 51-200
+      stage: attempting
+      sla: met
+      need: 跨境专线大客户销售团队扩编至 40 人，急需把散落在个人微信里的询盘和阶梯运价报价单集中纳管。
+      budget: {amount: 19500000, currency: CNY}
+      timeframe: month
+      authority: decisionmaker
+
+  - type: crm.lead
+    id: demo-lead-7
+    values:
+      fullname: 冯志远
+      company: 青岛海川生鲜冷链配送部
+      jobtitle: 门店行政主管
+      email: feng.zy@haichuan-cold.example
+      mobile: "+8615064222707"
+      source: outbound
+      industry: retail
+      territory: cnnorth
+      employees: 11-50
+      stage: connected
+      sla: met
+      need: 仅需 3 个账号登记零散社区团购团长电话，无年度软件采购预算。
+      budget: {amount: 500000, currency: CNY}
+      timeframe: unknown
+      authority: user
+    then:
+      - {action: disqualify, with: {reason: nobudget, notes: 仅 3 人小微团队且全年预算不足 5000 元，已礼貌推荐免费轻量工具并归档。}}
+
+  - type: crm.lead
+    id: demo-lead-8
+    values:
+      fullname: 测试推广号
+      company: 某群发代投营销工作室
+      email: promo888@spam-agency.example
+      mobile: "+8617000008899"
+      source: website
+      territory: cnsouth
+      employees: 1-10
+      stage: new
+      sla: met
+      need: 推销短信代发与展会名录出售广告。
+    then:
+      - {action: disqualify, with: {reason: spam, notes: 官网表单广告推销留资，已标记垃圾信息并加入过滤规则。}}
+
+  # 10. 销售商机漏斗（完整铺满 qualification / discovery / proposal / negotiation / commit 五阶段 + won 赢单 + lost 丢单）
   - type: crm.deal
     id: demo-deal-1
     values:
-      title: Northwind Regional CRM Expansion
+      title: 苏州星瀚二期全国经销商报备门户与企微签章增购
       account: demo-account-1
       contact: demo-contact-1
-      amount: {amount: 24500000}
-      expectedclose: "2026-12-20"
+      amount: {amount: 27700000, currency: CNY}
+      expectedclose: "2026-12-22"
       source: customer
       competitor: demo-competitor-1
       stage: negotiation
-      nextstep: Finalize redlines on annual renewal schedule
-      nextstepdue: "2026-11-28"
+      nextstep: 与林总及法务部终审二期补充协议付款节点并安排电子签章
+      nextstepdue: "2026-12-12"
+
   - type: crm.deal
     id: demo-deal-2
     values:
-      title: Harborline Multi-Branch Pipeline Rollout
+      title: 深圳海辰新能集团级 LTC 销售漏斗与全球战区协同平台
       account: demo-account-2
       contact: demo-contact-2
-      amount: {amount: 42000000}
-      expectedclose: "2027-01-15"
-      source: outbound
-      competitor: demo-competitor-1
+      amount: {amount: 46700000, currency: CNY}
+      expectedclose: "2027-01-18"
+      source: event
+      campaign: demo-campaign-2
+      competitor: demo-competitor-3
       stage: proposal
-      nextstep: Present pricing breakdown to finance director
-      nextstepdue: "2026-12-02"
+      nextstep: 向财务兼招采副总裁周振华汇报三年 TCO 对比测算与分期交付里程碑
+      nextstepdue: "2026-12-15"
+
   - type: crm.deal
     id: demo-deal-3
     values:
-      title: Clearview Partner Enablement Bundle
+      title: 上海云帆数智 2027 年度华东联合交付伙伴授权包
       account: demo-account-3
       contact: demo-contact-4
-      amount: {amount: 14500000}
-      expectedclose: "2026-12-10"
+      amount: {amount: 16100000, currency: CNY}
+      expectedclose: "2026-12-16"
       source: partner
       stage: commit
-      nextstep: Collect signed order form and schedule kickoff
-      nextstepdue: "2026-11-26"
+      nextstep: 回收双方盖章版年度框架订单并排定 1 月首批顾问认证集训
+      nextstepdue: "2026-12-11"
+
   - type: crm.deal
     id: demo-deal-4
     values:
-      title: Harborline APAC Field Sales Pilot
-      account: demo-account-2
-      contact: demo-contact-2
-      amount: {amount: 16000000}
-      expectedclose: "2027-02-10"
-      source: referral
+      title: 北京华科智控信创私有化 CRM 底座与招投标协同项目
+      account: demo-account-4
+      contact: demo-contact-6
+      amount: {amount: 39000000, currency: CNY}
+      expectedclose: "2027-02-15"
+      source: tender
+      campaign: demo-campaign-3
+      competitor: demo-competitor-2
       stage: discovery
-      nextstep: Run discovery workshop with regional managers
-      nextstepdue: "2026-12-05"
+      nextstep: 携信创架构师赴中关村软件园完成海光服务器容器化部署方案蓝图共创
+      nextstepdue: "2026-12-14"
+
+  - type: crm.deal
+    id: demo-deal-7
+    values:
+      title: 武汉楚天智联新能源汽车主机厂定点商机管理二期重启
+      account: demo-account-6
+      contact: demo-contact-8
+      amount: {amount: 24500000, currency: CNY}
+      expectedclose: "2027-02-28"
+      source: outbound
+      competitor: demo-competitor-4
+      stage: qualification
+      nextstep: 访谈热管理事业部销售副总，对齐主机厂 RFQ 到 SOP 五阶段评审标准
+      nextstepdue: "2026-12-17"
+
   - type: crm.deal
     id: demo-deal-5
     values:
-      title: Northwind Service Desk Add-on
+      title: 苏州星瀚精密一期华东营销中心 CRM 数字化建设
       account: demo-account-1
       contact: demo-contact-1
-      amount: {amount: 6800000}
+      amount: {amount: 24500000, currency: CNY}
       expectedclose: "2026-11-15"
-      source: customer
+      source: event
+      campaign: demo-campaign-1
       stage: commit
-      nextstep: Hand over to onboarding
-      nextstepdue: "2026-11-20"
+      nextstep: 移交实施交付团队启动上线护航
+      nextstepdue: "2026-11-18"
     then:
-      - {action: win, with: {notes: Expanded from the existing regional rollout.}}
+      - {action: win, with: {closedate: "2026-11-18", notes: 凭借共享物料主数据无缝对齐与 2 周快速沙箱验证击败纷享企云，全额签约并在 11 月底顺利上线。}}
+
+  - type: crm.deal
+    id: demo-deal-8
+    values:
+      title: 成都锦江康泰全国医疗器械省代签约与装机维保协同项目
+      account: demo-account-5
+      contact: demo-contact-7
+      amount: {amount: 32100000, currency: CNY}
+      expectedclose: "2026-12-03"
+      source: referral
+      stage: commit
+      nextstep: 完成首期款核销与西南大区实施进场交接
+      nextstepdue: "2026-12-03"
+    then:
+      - {action: win, with: {closedate: "2026-12-04", notes: 原生打通销售合同履约清单与售后工单维保巡检，完全契合医疗器械合规追溯诉求，顺利赢单。}}
+
   - type: crm.deal
     id: demo-deal-6
     values:
-      title: Clearview Field Inspection App
+      title: 上海云帆代报备某连锁茶饮快消门店巡店访销项目
       account: demo-account-3
-      amount: {amount: 9500000}
-      expectedclose: "2026-11-10"
-      source: event
+      contact: demo-contact-4
+      amount: {amount: 12000000, currency: CNY}
+      expectedclose: "2026-11-22"
+      source: partner
+      competitor: demo-competitor-1
       stage: proposal
-      nextstep: Send revised quote
-      nextstepdue: "2026-11-08"
+      nextstep: 评估门店冰柜 AI 拍照陈列识别定制范围
+      nextstepdue: "2026-11-20"
     then:
-      - {action: lose, with: {reason: competitor, competitor: demo-competitor-1, notes: Chose the incumbent bundle on price.}}
+      - {action: lose, with: {reason: competitor, competitor: demo-competitor-1, notes: 终端客户核心诉求为快消督导拍照陈列识别，偏离我方工业与 B2B 解决方案主航道，主动放弃重定制让渡竞品。}}
+
+  - type: crm.deal
+    id: demo-deal-9
+    values:
+      title: 武汉楚天智联去年底单部门轻量试点评估（历史归档）
+      account: demo-account-6
+      contact: demo-contact-8
+      amount: {amount: 9800000, currency: CNY}
+      expectedclose: "2026-11-05"
+      source: website
+      competitor: demo-competitor-2
+      stage: discovery
+      nextstep: 等待集团年度技改预算批复
+      nextstepdue: "2026-11-02"
+    then:
+      - {action: lose, with: {reason: timing, competitor: demo-competitor-4, notes: 当时客户正处产线搬迁期暂停 IT 采购，暂用多维表格过渡；目前已升级为集团级二期商机重新立项跟进。}}
+
+  # 11. 商机决策链干系人角色矩阵 (crm.dealcontact)
   - type: crm.dealcontact
     id: demo-dealcontact-1
     values:
       deal: demo-deal-1
       contact: demo-contact-1
       role: decisionmaker
-      notes: Confirmed budget allocation for Q4 expansion.
+      notes: 明确批复二期经销商协同预算，要求春节前完成首批 30 家核心省代门户开通。
   - type: crm.dealcontact
     id: demo-dealcontact-2
     values:
-      deal: demo-deal-2
-      contact: demo-contact-2
+      deal: demo-deal-1
+      contact: demo-contact-9
       role: champion
-      notes: Completed sandbox evaluation with positive feedback.
+      notes: 主动输出华东区代理商撞单痛点清单，全力推动电子签章与企微互通上线。
   - type: crm.dealcontact
     id: demo-dealcontact-3
     values:
       deal: demo-deal-2
+      contact: demo-contact-2
+      role: champion
+      notes: 技术评分第一，高度认可我方声明式元数据升级不破环存量定制数据的能力。
+  - type: crm.dealcontact
+    id: demo-dealcontact-4
+    values:
+      deal: demo-deal-2
       contact: demo-contact-3
       role: decisionmaker
-      notes: Reviewing three-year total cost comparison.
+      notes: 正审核三年期总成本与第二、三年续费涨幅封顶条款。
+  - type: crm.dealcontact
+    id: demo-dealcontact-5
+    values:
+      deal: demo-deal-3
+      contact: demo-contact-4
+      role: decisionmaker
+      notes: 已协调法务完成渠道合作协议用印流程。
+  - type: crm.dealcontact
+    id: demo-dealcontact-6
+    values:
+      deal: demo-deal-4
+      contact: demo-contact-6
+      role: champion
+      notes: 业务侧急需解决跨省招投标项目组协同，积极促成技术交流会。
+  - type: crm.dealcontact
+    id: demo-dealcontact-7
+    values:
+      deal: demo-deal-4
+      contact: demo-contact-5
+      role: influencer
+      notes: 严格把关信创环境兼容性与数据库国产化验收指标。
+  - type: crm.dealcontact
+    id: demo-dealcontact-8
+    values:
+      deal: demo-deal-7
+      contact: demo-contact-8
+      role: user
+      notes: 已提供现有主机厂定点跟踪 Excel 样表供售前团队建模映射。
+
+  # 12. 商机产品报价明细行 (crm.dealline)
   - type: crm.dealline
     id: demo-dealline-1
     values:
       deal: demo-deal-1
-      product: demo-product-1
-      quantity: 1
+      product: demo-product-5
+      quantity: 2
       discount: 0
   - type: crm.dealline
     id: demo-dealline-2
     values:
       deal: demo-deal-1
-      product: demo-product-2
+      product: demo-product-6
       quantity: 1
       discount: 0
   - type: crm.dealline
     id: demo-dealline-3
+    values:
+      deal: demo-deal-1
+      product: demo-product-3
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-4
     values:
       deal: demo-deal-2
       product: demo-product-1
       quantity: 2
       discount: 5
   - type: crm.dealline
-    id: demo-dealline-4
+    id: demo-dealline-5
+    values:
+      deal: demo-deal-2
+      product: demo-product-2
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-6
     values:
       deal: demo-deal-2
       product: demo-product-3
       quantity: 2
+      discount: 10
+  - type: crm.dealline
+    id: demo-dealline-7
+    values:
+      deal: demo-deal-3
+      product: demo-product-5
+      quantity: 1
       discount: 0
+  - type: crm.dealline
+    id: demo-dealline-8
+    values:
+      deal: demo-deal-3
+      product: demo-product-2
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-9
+    values:
+      deal: demo-deal-4
+      product: demo-product-4
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-10
+    values:
+      deal: demo-deal-4
+      product: demo-product-2
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-11
+    values:
+      deal: demo-deal-4
+      product: demo-product-6
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-12
+    values:
+      deal: demo-deal-5
+      product: demo-product-1
+      quantity: 1
+      discount: 0
+  - type: crm.dealline
+    id: demo-dealline-13
+    values:
+      deal: demo-deal-5
+      product: demo-product-2
+      quantity: 1
+      discount: 0
+
+  # 13. 重点培育潜客池 (crm.erp_prospect — 覆盖 engaged / converted / disqualified 三态与各大区报表)
+  - type: crm.erp_prospect
+    id: demo-prospect-1
+    values:
+      title: 合肥皖能光伏科技有限公司
+      industry: energy
+      territory: cneast
+      primarylead: demo-lead-3
+      estimatedemployees: 780
+      notes: 苏州峰会后已完成首轮线上系统演示，预计 12 月下旬邀请其数字化团队参访苏州星瀚精密样板工厂。
+  - type: crm.erp_prospect
+    id: demo-prospect-2
+    values:
+      title: 长沙湘江重工机械股份有限公司
+      industry: construction
+      territory: cncentral
+      primarylead: demo-lead-5
+      estimatedemployees: 1650
+      notes: 正配合准备国企集采技术应答书与信创互认证资质材料，争取列入 2027 一季度招标短名单。
+  - type: crm.erp_prospect
+    id: demo-prospect-3
+    values:
+      title: 深圳海辰新能科技有限公司（潜客转化归档）
+      industry: energy
+      territory: cnsouth
+      primarydeal: demo-deal-2
+      estimatedemployees: 1400
+      notes: 经过两轮直播互动与 CIO 架构工作坊培育，已正式立项转化为集团级 LTC 重点商机。
+    then:
+      - {action: markconverted}
+  - type: crm.erp_prospect
+    id: demo-prospect-4
+    values:
+      title: 青岛海川生鲜冷链配送部（非目标客群）
+      industry: retail
+      territory: cnnorth
+      primarylead: demo-lead-7
+      estimatedemployees: 28
+      notes: 规模与预算低于企业版服务基线，已从重点培育池淘汰归档。
+    then:
+      - {action: disqualifyprospect}
+
+  # 14. 销售合同与履约交付检查项 (crm.erp_contract + crm.contractterm)
+  - type: crm.erp_contract
+    id: demo-contract-1
+    values:
+      title: CON-2026-XH01 苏州星瀚精密一期 CRM 云平台及实施服务合同
+      account: demo-account-1
+      deal: demo-deal-5
+      startdate: "2026-11-20"
+      enddate: "2027-11-19"
+      contractterms: "1. 订购智造云 CRM 企业版 100 席年度订阅及标准数据迁移实施包，合同总额人民币贰拾肆万伍仟元整（含 6% 增值税专票）；2. 签约 5 个工作日内支付 50% 首付款，生产租户开通并完成历史台账核对后 5 个工作日内结清 50% 尾款；3. 原厂提供 99.9% 月度可用性保障。"
+    then:
+      - {action: sign, with: {signedby: "林浩（苏州星瀚精密·营销运营副总裁）"}}
+  - type: crm.contractterm
+    id: demo-cterm-1
+    values:
+      parent: demo-contract-1
+      idx: 1
+      requirement: 开通生产环境独立租户并配置五大区组织角色权限矩阵
+      notes: 已于 2026-11-22 开通验收，SSO 企业微信扫码登录联调正常。
+    then:
+      - {action: completecheck}
+  - type: crm.contractterm
+    id: demo-cterm-2
+    values:
+      parent: demo-contract-1
+      idx: 2
+      requirement: 清洗导入存量 1,860 家制造业客户档案与 320 条在途商机并完成实操考核
+      notes: 已于 2026-11-29 由郑敏总监签字确认《上线切换验收单》。
+    then:
+      - {action: completecheck}
+
+  - type: crm.erp_contract
+    id: demo-contract-2
+    values:
+      title: CON-2026-KT01 成都锦江康泰全国省代合规签约与维保协同合同
+      account: demo-account-5
+      deal: demo-deal-8
+      startdate: "2026-12-05"
+      enddate: "2027-12-04"
+      contractterms: "1. 包含企业版订阅、经销商门户扩展包及与售后维保模块双向工单联动配置，合同总额人民币叁拾贰万壹仟元整；2. 按“5-4-1”里程碑分期结算并开具增值税专用发票。"
+    then:
+      - {action: sign, with: {signedby: "唐雪梅（成都锦江康泰·商务合规总监）"}}
+  - type: crm.contractterm
+    id: demo-cterm-3
+    values:
+      parent: demo-contract-2
+      idx: 1
+      requirement: 交付西南与华西片区生产租户及医疗器械两票制渠道分类主数据
+      notes: 已于 2026-12-06 完成主数据初始化并交付测试账号。
+    then:
+      - {action: completecheck}
+  - type: crm.contractterm
+    id: demo-cterm-4
+    values:
+      parent: demo-contract-2
+      idx: 2
+      requirement: 完成省级代理商授权合同模板与到期前 30 天自动提醒流程配置
+      notes: 实施顾问驻场配置中，预计 12 月 12 日提交用户联调。
+  - type: crm.contractterm
+    id: demo-cterm-5
+    values:
+      parent: demo-contract-2
+      idx: 3
+      requirement: 开展全国 45 名省区商务经理上线培训并出具试运行验收报告
+      notes: 已排期 12 月 18 日下午线上线下同步实操集训。
+
+  - type: crm.erp_contract
+    id: demo-contract-3
+    values:
+      title: CON-2026-XH02 苏州星瀚精密二期经销商报备门户增购补充协议（草稿）
+      account: demo-account-1
+      deal: demo-deal-1
+      startdate: "2026-12-25"
+      enddate: "2027-12-24"
+      contractterms: "1. 在一期主合同基础上增购全国经销商商机报备门户（2 套许可）、企微电子签章集成及 7x24 尊享护航 SLA，增购总额人民币贰拾柒万柒仟元整；2. 法务条款沿用一期保密与数据处理协议。"
+  - type: crm.contractterm
+    id: demo-cterm-6
+    values:
+      parent: demo-contract-3
+      idx: 1
+      requirement: 部署代理商自助项目报备与 60 天撞单保护期自动锁定策略
+      notes: 待合同正式盖章生效后立刻切入沙箱联调。
+  - type: crm.contractterm
+    id: demo-cterm-7
+    values:
+      parent: demo-contract-3
+      idx: 2
+      requirement: 打通 e 签宝企业实名印章回调归档接口
+      notes: 客户法务部电子印章授权公函准备中。
+
+  # 15. 客户预约拜访与方案评审日程 (crm.erp_appointment — 覆盖 closed / open / unverified 三态)
+  - type: crm.erp_appointment
+    id: demo-appointment-1
+    values:
+      title: 深圳海辰新能 CIO 集团漏斗架构与数据安全终审会
+      customername: 陈婉清
+      customeremail: chen.wanqing@haichen-energy.example
+      scheduledat: "2026-12-03T06:30:00Z"
+      durationminutes: 90
+      deal: demo-deal-2
+      meetingnotes: 深圳南山新能大厦 18 楼第一会议室现场演示五大区权限隔离、跨包共享物料报价及高并发列表查询性能。
+    then:
+      - {action: verify}
+      - {action: completeappointment, with: {outcome: 技术与安全架构全票通过，陈总确认进入周振华副总裁商务比价与合同谈判环节。}}
+
+  - type: crm.erp_appointment
+    id: demo-appointment-2
+    values:
+      title: 北京华科智控中关村现场信创私有化蓝图工作坊
+      customername: 赵明远
+      customeremail: zhao.mingyuan@huake-control.example
+      scheduledat: "2026-12-14T01:30:00Z"
+      durationminutes: 120
+      deal: demo-deal-4
+      meetingnotes: 携带海光 C86 容器镜像包与等保三级安全加固手册，现场对接信息化部与销售管理部核心诉求。
+    then:
+      - {action: verify}
+
+  - type: crm.erp_appointment
+    id: demo-appointment-3
+    values:
+      title: 宁波振海液压孙总远程沙箱演示与历史 Excel 诊断
+      customername: 孙浩然
+      customeremail: sun.haoran@zhenhai-hyd.example
+      scheduledat: "2026-12-11T07:00:00Z"
+      durationminutes: 60
+      lead: demo-lead-1
+      meetingnotes: 用振海脱敏后的 20 条真实主机厂跟进记录现场演示防撞单校验与周例会漏斗复盘。
+    then:
+      - {action: verify}
+
+  - type: crm.erp_appointment
+    id: demo-appointment-4
+    values:
+      title: 广州粤芯微电子梁经理初次需求调研连线
+      customername: 梁嘉慧
+      customeremail: liang.jiahui@yuexin-semi.example
+      scheduledat: "2026-12-16T02:00:00Z"
+      durationminutes: 45
+      lead: demo-lead-2
+      meetingnotes: 待客户确认洁净室事业部销售主管共同参会时间。
+
+  # 16. 全渠道客户沟通时间线 (crm.erp_communication — 覆盖 email / call / meeting / sms 与 sent / received / draft)
+  - type: crm.erp_communication
+    id: demo-comm-1
+    values:
+      title: 发送《深圳海辰新能三年期企业版订阅及分期交付商务建议书 V2.1》
+      channel: email
+      direction: outbound
+      contact: demo-contact-2
+      recipient: chen.wanqing@haichen-energy.example
+      content: 陈总您好：根据周三深圳现场终审会意见，已补充海外代表处多时区支持说明及三年续约单价封顶承诺函，详见附件加密 PDF，请查收指正。
+      senton: "2026-12-05"
+
+  - type: crm.erp_communication
+    id: demo-comm-2
+    values:
+      title: 陈婉清回复：技术方案确认通过，请准备下周二商务终审汇报材料
+      channel: email
+      direction: inbound
+      contact: demo-contact-2
+      recipient: chen.wanqing@haichen-energy.example
+      content: 方案收到，数字化中心与网安团队均无异议。已帮你们约好下周二下午与财务招采周副总裁的商务评审，请重点准备同规模制造业投资回报率（ROI）对标数据。
+      senton: "2026-12-06"
+    then:
+      - {action: logreceived}
+
+  - type: crm.erp_communication
+    id: demo-comm-3
+    values:
+      title: 电话回访宁波振海液压孙浩然副总确认选型时间表
+      channel: call
+      direction: outbound
+      lead: demo-lead-1
+      recipient: "+8613857406101"
+      content: 通话 18 分钟：孙总明确表示董事长要求 1 月中旬年终销售大会前上线新系统，本周五下午连线看沙箱实操演示，若匹配下周即走立项签报。
+      senton: "2026-12-07"
+
+  - type: crm.erp_communication
+    id: demo-comm-4
+    values:
+      title: 苏州星瀚精密二期代理商门户需求共创现场纪要
+      channel: meeting
+      direction: inbound
+      contact: demo-contact-9
+      recipient: zheng.min@xinghan-equip.example
+      content: 郑敏总监现场确认三点核心规则：1）代理商报备需上传终端客户营业执照全称校验唯一性；2）60 天内未录入实质拜访自动释放公海；3）特价机申请直连销售价格表。
+      senton: "2026-12-04"
+    then:
+      - {action: logreceived}
+
+  - type: crm.erp_communication
+    id: demo-comm-5
+    values:
+      title: 待发：北京华科智控海光信创环境预检脚本与参数清单（草稿）
+      channel: email
+      direction: outbound
+      contact: demo-contact-5
+      recipient: zhao.mingyuan@huake-control.example
+      content: 赵部长您好：随信附上周一工作坊所需的国产服务器内核参数检查脚本与离线容器镜像校验码，待我方售前总监复核后发出。
+      senton: "2026-12-08"
+
+  # 17. 自动化邮件营销投递计划 (crm.erp_email_campaign — 覆盖 completed / inprogress / scheduled)
+  - type: crm.erp_email_campaign
+    id: demo-ecamp-1
+    values:
+      title: 苏州智造峰会参会高管《装备制造 LTC 白皮书》专递
+      campaign: demo-campaign-1
+      targetkind: emailgroup
+      emailgroup: demo-email-group-1
+      recipientaddress: cxo-list@xinghan-equip.example
+      startdate: "2026-11-26"
+      enddate: "2026-12-05"
+
+  - type: crm.erp_email_campaign
+    id: demo-ecamp-2
+    values:
+      title: 长沙湘江重工招投标项目组信创案例定向培育
+      campaign: demo-campaign-3
+      targetkind: lead
+      lead: demo-lead-5
+      recipientaddress: deng.chaoqun@xiangjiang-hi.example
+      startdate: "2026-12-06"
+      enddate: "2026-12-25"
+
+  - type: crm.erp_email_campaign
+    id: demo-ecamp-3
+    values:
+      title: 2027 一季度华东渠道伙伴新产品返利政策宣贯邮件
+      campaign: demo-campaign-3
+      targetkind: emailgroup
+      emailgroup: demo-email-group-2
+      recipientaddress: partner@yunfan-digital.example
+      startdate: "2026-12-15"
+      enddate: "2026-12-31"
+
+  # 18. 短信回执日志与短信群发中心 (crm.erp_sms_log + crm.erp_sms_center)
+  - type: crm.erp_sms_log
+    id: demo-sms-log-1
+    values:
+      title: 苏州智造峰会嘉宾签到路线与停车指引提醒
+      recipientmobile: "+8613812608101"
+      messagebody: "【长三角智造峰会】尊敬的嘉宾，2026 高端装备制造数字化闭门峰会将于明日 13:30 在苏州工业园区凯宾斯基三楼启幕，凭本手机号即可快速签到入场。"
+      senton: "2026-11-25"
+      recipientcount: 86
+    then:
+      - {action: markdelivered, with: {receiptid: "ALIYUN-HZ-20261125-90812"}}
+
+  - type: crm.erp_sms_log
+    id: demo-sms-log-2
+    values:
+      title: 新能源全球化营销直播开播前 30 分钟提醒批次
+      recipientmobile: "+8613923719202"
+      messagebody: "【智造云CRM】您预约的《新能源与储能企业百亿商机漏斗管理实战》直播将于今日 19:30 开播，点击企微专属卡片即可进入互动领资料。"
+      senton: "2026-12-07"
+      recipientcount: 142
+
+  - type: crm.erp_sms_log
+    id: demo-sms-log-3
+    values:
+      title: 历史展会失效号码清洗测试批次
+      recipientmobile: "+8617000008899"
+      messagebody: "【智造云CRM】冬季产品升级体验邀请，退订回 R。"
+      senton: "2026-12-02"
+      recipientcount: 1
+    then:
+      - {action: markfailed}
+
+  - type: crm.erp_sms_center
+    id: demo-sms-center-1
+    values:
+      title: 苏州峰会高管嘉宾会前一日短信提醒
+      audience: emailgroup
+      emailgroup: demo-email-group-1
+      recipientmobile: "+8613812608101"
+      recipientcount: 86
+      messagebody: "【长三角智造峰会】尊敬的嘉宾，2026 高端装备制造数字化闭门峰会将于明日 13:30 在苏州工业园区凯宾斯基三楼启幕，凭本手机号即可快速签到入场。"
+      senton: "2026-11-25"
+      logentry: demo-sms-log-1
+
+  - type: crm.erp_sms_center
+    id: demo-sms-center-2
+    values:
+      title: 12 月中旬华北信创私享沙龙定向参会提醒（待发草稿）
+      audience: openleads
+      recipientmobile: "+8613574810505"
+      recipientcount: 35
+      messagebody: "【智造云CRM】诚邀您莅临本周五北京中关村软件园《专精特新企业信创 CRM 与业财协同私享会》，席位已为您预留。"
+      senton: "2026-12-11"
+
+  # 19. 日常销售跟进活动日历（锚定 2026 年 12 月当月排期，铺满 call / meeting / demo / email / todo 与完成/待办状态）
   - type: crm.activity
     id: demo-activity-1
     values:
-      subject: Contract review call with Lin Hao
+      subject: 与苏州星瀚林浩副总核对二期补充协议电子盖章版
       kind: call
       deal: demo-deal-1
-      due: "2026-11-26"
+      due: "2026-12-10"
       priority: high
-      details: Walk through final SLA addendum and invoicing milestones.
+      details: 重点确认首批 30 家省级代理商上线名单、首付款开票抬头及法务用印节点。
+
   - type: crm.activity
     id: demo-activity-2
     values:
-      subject: Executive proposal walkthrough
-      kind: demo
+      subject: 深圳海辰新能周振华副总裁三年期商务报价汇报
+      kind: meeting
       deal: demo-deal-2
-      due: "2026-11-29"
+      due: "2026-12-15"
       priority: high
-      details: Demonstrate pipeline forecasting, role scoping, and deal line quoting.
+      details: 准备与销易通行业云的三年 TCO 对比表、席位阶梯折扣测算及分阶段上线验收标准。
+
   - type: crm.activity
     id: demo-activity-3
     values:
-      subject: Qualification discovery call with Eastbridge
-      kind: meeting
+      subject: 宁波振海液压孙总远程沙箱实操与防撞单演示
+      kind: demo
       lead: demo-lead-1
-      due: "2026-11-25"
+      due: "2026-12-11"
+      priority: high
+      details: 演示线索 4 小时首响超时预警、同税号客户唯一性拦截及移动端语音录入拜访纪要。
+
+  - type: crm.activity
+    id: demo-activity-4
+    values:
+      subject: 回收上海云帆数智 2027 年度渠道合作协议双章扫描件
+      kind: todo
+      deal: demo-deal-3
+      due: "2026-12-11"
       priority: normal
-      details: Confirm seat count, migration timeline, and approval stakeholders.
+      details: 收到盖章件后同步在销售合同台账上传履约里程碑并通知渠道赋能经理排课。
+
+  - type: crm.activity
+    id: demo-activity-5
+    values:
+      subject: 向北京华科智控发送信创环境容器部署硬件资源建议书
+      kind: email
+      deal: demo-deal-4
+      due: "2026-12-09"
+      priority: normal
+      details: 按 300 并发销售席位给出海光 8 核 32G 双节点与 PostgreSQL 主从高可用配置单。
+
+  - type: crm.activity
+    id: demo-activity-6
+    values:
+      subject: 成都锦江康泰一期上线满月回访与客户证言采集
+      kind: meeting
+      account: demo-account-5
+      due: "2026-12-05"
+      priority: normal
+      details: 回访唐雪梅总监团队首月省代合同归档效率提升数据。
+    then:
+      - {action: complete, with: {outcome: 客户反馈省代协议审批周期由平均 9 天缩短至 1.5 天，同意授权作为西南医疗器械标杆案例。}}
+
+  # 20. 关键商机与客户深度备忘纪要 (crm.note — 置顶招采红线与实战复盘)
   - type: crm.note
     id: demo-note-1
     values:
-      title: Harborline security & procurement checklist
+      title: "【置顶】深圳海辰新能招采红线与商务决胜要点"
       deal: demo-deal-2
       pinned: true
-      content: Customer confirmed SSO support and audit trail requirements are satisfied. Procurement requires final quote by early December.
+      content: "1. 技术关已由陈婉清 CIO 签字放行，现核心胜负手在周振华副总裁的三年 TCO 评审；2. 竞品销易通报价不含售后维保联动且第二年涨价 15%，我方可承诺三年续费单价零涨幅换取 1 月中旬前签约；3. 合同须附《数据主权与可导出承诺函》。"
   - type: crm.note
     id: demo-note-2
     values:
-      title: Northwind rollout feedback
+      title: "【置顶】北京华科智控信创软硬件环境摸底清单"
+      deal: demo-deal-4
+      pinned: true
+      content: "客户机房基准环境：海光 7380 服务器 + 银河麒麟 V10 SP3 + 达梦/PostgreSQL 16 双栈评估中；硬性要求所有外发短信与邮件调用走内网前置审计网关，现场演示切勿连接公网测试接口。"
+  - type: crm.note
+    id: demo-note-3
+    values:
+      title: 苏州星瀚精密一期投产首月经营成效复盘
       account: demo-account-1
       pinned: false
-      content: Phase 1 team adopted the Kanban pipeline within one week and requested additional seats for APAC distributors.
+      content: "华东 28 名销售工程师全员周活达 98%，新线索平均首次响应时间从 19 小时压缩至 1.4 小时；林总特别表扬看板每笔商机强制填写“下一步动作与到期日”彻底治好了月底拍脑袋报预测的顽疾。"
+  - type: crm.note
+    id: demo-note-4
+    values:
+      title: 武汉楚天智联汽车部件二期重启切入策略
+      deal: demo-deal-7
+      pinned: false
+      content: "切忌纠结去年单部门试点的低价锚点，本次直接围绕其新拿下的三家新势力车企热管理定点项目，演示从主机厂立项（RFQ）、样件送审（OTS）到量产定点（SOP）的长周期干系人协同。"
+  - type: crm.note
+    id: demo-note-5
+    values:
+      title: 长沙湘江重工比选立项前置跟进提示
+      lead: demo-lead-5
+      pinned: false
+      content: "该线索曾因周末留资导致首次响应超时 2 小时，已由华中大区总监亲自致电邓部长致歉并补发全套工程机械行业案例集，目前客户印象已扭转，下周重点跟进技术交流函。"

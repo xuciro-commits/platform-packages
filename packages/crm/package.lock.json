@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "crm",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "requires": [
     "party@^0.2.0",
     "uom@^0.1.3",
@@ -9,10 +9,10 @@
     "call@^0.1.0",
     "messaging-contract@^0.1.0"
   ],
-  "artifact": "sha256:56d7255ed83ed51260686711bd01fac50ca13dbdf3962ab008121bf0d7116ee7",
+  "artifact": "sha256:3c01d81b3b205a4e20dd1d3d6e7d140cc4e7d6833a2872d63003ef0942aa9a55",
   "assets": {
     "app/crm": {
-      "digest": "sha256:3ed4ca41c7ceb6d7cc2af6eb2ed8912721b5770819a0805d71406ab7350aa1e9",
+      "digest": "sha256:d7dec8e56256f3fdcbb7c7084f1e34c982ccb87cf1777f092ad243a86f8da15e",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -71,12 +71,16 @@
       ]
     },
     "object/crm.campaignschedule": {
-      "digest": "sha256:438b1704a6a5d0ea827207ae626312792312b314c736478e9d2f3de4358d2894",
+      "digest": "sha256:68f98dba6ac198b7f7a9c3a989a5662095ea3dc8d433b2d44003c83425450af4",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.63d333f916623ea756268dfba5b2cef86e29a62dc78b3f48ad1817ecc09b0559",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.49485eaaf1b6d5552c487e996055380723ba6f2d46e8e96f01e0d4e93c29cb2b",
           "family": 1
         }
       ]
@@ -161,7 +165,7 @@
       ]
     },
     "object/crm.dealline": {
-      "digest": "sha256:0a0bb1e37c185f66ee3dc19b04e4d957f98e553d9a763a55d6f7a5bfeb86264b",
+      "digest": "sha256:156a47bed1ed8c404397dd3463a7f3857051b58b78f976de31ba0c855cdfce0a",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -175,6 +179,10 @@
         },
         {
           "version": "schema.sha256.ceff71e011b93d1ddaf69af55b2b9bfef84c8ee4d44c088e85e3424a07977a74",
+          "family": 2
+        },
+        {
+          "version": "schema.sha256.dbccdbdafcd75a91e84299c6d8dd79d8bebd044f39017fd1d06fa8d2777bb26a",
           "family": 2
         }
       ]
@@ -206,12 +214,16 @@
       ]
     },
     "object/crm.erp_appointment": {
-      "digest": "sha256:261f50b43cbadcd11eb7b472617d702d2f04e7ace75e9bac3564a2fd130b4868",
+      "digest": "sha256:0cd56d237c9f3989e6f7b078edec816cecf312a6274bacc83f79a455909c1c01",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.32b37e17c9f85f66cb73161c91dc7012a0e2a6318dbdb99e3210554ac31b356a",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.dab720e6f16500b69850926063309dfd970433915dca3f70847db9104eb57e80",
           "family": 1
         }
       ]
@@ -250,34 +262,46 @@
       ]
     },
     "object/crm.erp_crm_settings": {
-      "digest": "sha256:e2b9505139402709396145b343e8023ac46847ede433cf90ab0115680c07cf96",
+      "digest": "sha256:791469ff9de0f0ae0a9d995433cbecbf659a243f23790a8f5aa5b58ca6382b92",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.02f4fdf838b16384e523769ec9bd52ac13b5a67b0aae9c14b415b09444cb3d7c",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.2d875129b1fef7f57341e3fd323eeb11a30884e9548ae2470f951be790c18673",
+          "family": 2
         }
       ]
     },
     "object/crm.erp_email_campaign": {
-      "digest": "sha256:c4df3af235b50f6505a6646746999484c38bf472a7b250d1666b8888f8c04105",
+      "digest": "sha256:0eaf298c07555b16d7d91febfaefbce192d9b59b42e19c3e6d7700997783219c",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.7de632d94e33f1deaffae6f8169370c5f00699032c8e9c1abff5cd9524c87934",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.1ea258751114e509c31af8ef502806b84884c4526fad045e27343a2b2bdd3bdd",
+          "family": 1
         }
       ]
     },
     "object/crm.erp_email_group": {
-      "digest": "sha256:7e6432c43aa914f6c6b96d7df588c1a6bc7893568e4a6aad8bbc5297bdf5c49e",
+      "digest": "sha256:f77f5b2a5d98fc459c31b9c610b5c1bd264b2b42317bcdc859474c4934b3508d",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.e61eb83dfac85f66c67afc8ce75f5865141cfedc380a1e82876a268dc4dfe5bb",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.9b7eb095f86d967a368a8b33b2dbd9d1f7b745ca89f6ba6e6cf1d3929967a01e",
           "family": 1
         }
       ]
@@ -305,24 +329,32 @@
       ]
     },
     "object/crm.erp_sms_log": {
-      "digest": "sha256:37bb91eea6509c895bc8a61070f0ff0f27f962d1857009a19d1d198b5ddfc59d",
+      "digest": "sha256:9d7df001953ded2e298c86f3503781eb3a5304adc0ab1c49f9c32a80e2f8993f",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.d0ab70cc184f6b6b8892833454b57dffdbf1935e7ddb4ab8c9bc4780e0f08fd5",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.4c0415d3d7b3990107b06d7f848ee0c622936446476627cb21405cbc610075a3",
+          "family": 1
         }
       ]
     },
     "object/crm.erp_sms_settings": {
-      "digest": "sha256:91a7a55e3de7bd8238931e5ea4281880bac4ce1ea3f010c08be564725f7f1a36",
+      "digest": "sha256:a6c64450259b77811d125ce031813a652b3f00061e6448af11ebfdc25fe25c1e",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.94586272f238eff5424b21d6dad788d3ee4e52d1aac689f1896f26361506f6ec",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.8b965d71035eaa0d8f08d961988c1dbc6fbb17fdcd79de4fc295751c68758cdf",
+          "family": 2
         }
       ]
     },
@@ -403,7 +435,7 @@
       ]
     },
     "object/crm.source": {
-      "digest": "sha256:a195a7e2fc9ee87a6a9e19fa2c3ad2e63a07b047fec01c717e683fb41cdf01c4",
+      "digest": "sha256:406c0a08a3eb3d6b4d67534e5faba17cb1f2e4f063cd6f1060f79c2334b31f15",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -414,11 +446,15 @@
         {
           "version": "schema.sha256.50fc08b9d65fae8711c224959bbe8709b21549a03f0512812e95db31ea7118e2",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.275c802f5580e49f643c4b025dd583da5182cafaf2e0065a50ddf05f62db659b",
+          "family": 3
         }
       ]
     },
     "object/crm.stage": {
-      "digest": "sha256:9f992b2dd8a82339b81e3332b96dcb807ee888f6e9d8aed5a1c8e9305e0bc73b",
+      "digest": "sha256:b17d86d0cff16ba9d3fe86a6b04045fbc05c58c21299f5d72c2ba3e258ce7cba",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -429,11 +465,15 @@
         {
           "version": "schema.sha256.63b19482c929b6f079adbda47cf25daa281fe29dd5090c812b6ddd60cbe8e814",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.cd984e64e198e0abf3f4942a52a9b02639b81461b193d291a26ac87df49efda1",
+          "family": 3
         }
       ]
     },
     "object/crm.territory": {
-      "digest": "sha256:f77414deb9872b8d75ac4c279e533b267d970d790e0b516bf1bd522496e89e78",
+      "digest": "sha256:f7c823e1c6dc62f35c614eb1cb9b5fd2e835111c67cdea4cb96b8d7101d371c7",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -508,7 +548,7 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_contact": {
-      "digest": "sha256:861b6926e9e2cc48b93a2a92db4b501669ec8b12c73dc85d4e6668199516929d",
+      "digest": "sha256:bc0affaadda1e13043d27965479f4b719b29b75ce6539759a40d737ca7e0f8a4",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -533,7 +573,7 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_lead_source": {
-      "digest": "sha256:83ea1beb00ba97378128d3547cd24c838c9cc94b8e54f23dd1bf642fc227401b",
+      "digest": "sha256:b86abdb2997b15379fd3bc72caa209e49fe8e5882c9edd0905a31fc4338a002e",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -543,7 +583,7 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_sales_stage": {
-      "digest": "sha256:48ec1d8548b525b1b15b2d25ba3833161a077b64f812763cf40a6a8adc092b06",
+      "digest": "sha256:477ff28793f0b2b5da1d93bade60954402db44f9771f4b5543e07223fda77b6f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -563,12 +603,12 @@
       "sourceVersion": "1"
     },
     "page/crm.erp_territory": {
-      "digest": "sha256:97cffb4b26a2f4af686139bada7985e7b7c0d94f6aaa92ffe63cde1a48704f93",
+      "digest": "sha256:9bc906658a046fb08f1c7002fada51dce5677ddc1c3ed5b4231fb5dac2cd84b8",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "page/crm.item": {
-      "digest": "sha256:f9108dcd199e574dd09327e4b80df186af569d40301ba8e991bf940b7ac531e3",
+      "digest": "sha256:e5ba2203690e38933f1f90b36841c169b0bf155ae3c71efd39585665051bb482",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

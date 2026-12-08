@@ -36,7 +36,7 @@ steps:
     refused: true
   - do: crm.lead.create
     on: crm.lead/L4
-    with: {fullname: Gao Yan, company: Northwind Precision Manufacturing, email: gao@northwind.example, budget: {amount: 90000, currency: CNY}}
+    with: {fullname: Gao Yan, company: 苏州星瀚精密装备股份有限公司, email: gao@xinghan-equip.example, budget: {amount: 90000, currency: CNY}}
   - do: crm.lead.convert
     on: crm.lead/L4
     with: {account: demo-account-1, expectedclose: "2026-12-31", nextstep: Book the demo, nextstepdue: "2026-11-30"}
@@ -113,6 +113,28 @@ steps:
   - read: crm.deal/demo-deal-6
     show: [state, lostreason]
     expect: {state: lost, lostreason: competitor}
+  - read: crm.erp_crm_settings/demo-crm-policy-1
+    expect: {code: CRMS-CN-DIRECT, state: active}
+  - read: crm.erp_sms_settings/demo-sms-policy-1
+    expect: {code: SMS-ALIYUN-CN, state: active}
+  - read: crm.erp_campaign/demo-campaign-1
+    expect: {schedulecount: 3, leadcount: 2, dealcount: 1, wondealcount: 1}
+  - read: crm.erp_email_group/demo-email-group-1
+    expect: {code: CN-MFG-CXO, subscribercount: 4}
+  - read: crm.erp_prospect/demo-prospect-3
+    expect: {state: converted, territory: cnsouth}
+  - read: crm.erp_contract/demo-contract-1
+    expect: {state: active, termcount: 2, fulfilledcount: 2}
+  - read: crm.erp_appointment/demo-appointment-1
+    expect: {state: closed}
+  - read: crm.erp_communication/demo-comm-2
+    expect: {state: received, channel: email}
+  - read: crm.erp_sms_log/demo-sms-log-1
+    expect: {state: delivered, recipientcount: 86}
+  - read: crm.activity/demo-activity-6
+    expect: {state: done}
+  - read: crm.note/demo-note-1
+    expect: {pinned: true}
   - do: platform.package.clear-demo
     on: platform.package/crm
     with: {id: crm}
