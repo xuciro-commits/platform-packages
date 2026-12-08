@@ -11,7 +11,7 @@ Account: 客户
 Account owner: 客户负责人
 Accounts: 客户
 Active: 启用
-Activities: 活动
+Activities: 跟进活动
 Activity: 活动
 Address: 地址
 Advertising: 广告
@@ -167,7 +167,7 @@ Normal: 普通
 Not a fit: 不匹配
 Not worth pursuing.: 不值得跟进。
 Note: 备注
-Notes: 备注
+Notes: 跟进备注
 Nurturing: 培育中
 Open: 进行中
 Open leads: 进行中的线索
@@ -195,7 +195,7 @@ Priority: 优先级
 Probability %: 赢率 %
 Product: 产品
 Product fit: 产品不合适
-Products: 产品
+Products: 产品目录
 Products total: 产品合计
 Professional services: 专业服务
 Proposal: 方案报价
@@ -222,7 +222,7 @@ Retail: 零售
 Role: 角色
 Selling: 销售
 Service: 服务
-Settings: 基础字典设置
+Settings: 基础设置
 Software: 软件
 Source: 来源
 Source lead: 来源线索
@@ -297,7 +297,7 @@ salesmanager: 销售主管
 "Not implemented: Campaign Efficiency requires domain modeling, authorization and independent acceptance.": "待实现：营销活动效率，尚需业务建模、授权及独立验收。"
 "[Pending] Lead Owner Efficiency": "【待实现】线索负责人效率"
 "Not implemented: Lead Owner Efficiency requires domain modeling, authorization and independent acceptance.": "待实现：线索负责人效率，尚需业务建模、授权及独立验收。"
-"Maintenance": "售后维保协同"
+"Maintenance": "售后维保"
 "[Pending] Maintenance Schedule": "【待实现】维保计划"
 "Not implemented: Maintenance Schedule requires domain modeling, authorization and independent acceptance.": "待实现：维保计划，尚需业务建模、授权及独立验收。"
 "[Pending] Maintenance Visit": "【待实现】维保访问"
@@ -311,7 +311,7 @@ salesmanager: 销售主管
 "Not implemented: Appointment requires domain modeling, authorization and independent acceptance.": "待实现：预约，尚需业务建模、授权及独立验收。"
 "[Pending] Communication": "【待实现】沟通记录"
 "Not implemented: Communication requires domain modeling, authorization and independent acceptance.": "待实现：沟通记录，尚需业务建模、授权及独立验收。"
-"Campaign": "营销与触达"
+"Campaign": "市场营销"
 "[Pending] Campaign": "【待实现】营销活动"
 "Not implemented: Campaign requires domain modeling, authorization and independent acceptance.": "待实现：营销活动，尚需业务建模、授权及独立验收。"
 "[Pending] Email Campaign": "【待实现】邮件营销"
@@ -341,7 +341,7 @@ salesmanager: 销售主管
 "Pending features": "待实现功能"
 "Reference": "标识"
 "Technical navigation placeholder. No business records or operations.": "技术导航占位，不含业务记录和操作。"
-"Overview": "核心客群与漏斗"
+"Overview": "概览"
 "Archiving moves this record out of active views.": "归档将把这条记录移出活动视图。"
 "Calling dials an external phone number immediately.": "拨打会立即向外部号码发起通话。"
 "Marketing campaign": "市场活动"
@@ -391,7 +391,7 @@ salesmanager: 销售主管
 "Send offset days cannot be negative.": "发送间隔天数不能为负。"
 "Outreach schedule steps can only be added while the campaign is in draft.": "仅草稿态市场活动允许新增触达波次。"
 "Appointment": "预约跟进"
-"Appointments": "预约跟进"
+"Appointments": "预约拜访"
 "Appointment subject": "预约主题"
 "Customer contact name": "客户联系人"
 "Customer email": "客户邮箱"
@@ -455,7 +455,7 @@ salesmanager: 销售主管
 "Sales persons": "销售人员"
 "[Open Sales persons](/sales/sales.sales_person)": "[打开销售人员层级](/sales/sales.sales_person)"
 "Communication": "客户沟通记录"
-"Communications": "全渠道沟通记录"
+"Communications": "沟通记录"
 "Channel": "沟通渠道"
 "SMS": "手机短信"
 "Phone call": "电话通话"
@@ -473,7 +473,7 @@ salesmanager: 销售主管
 "Only inbound communications can be marked received.": "仅客户来信方向的记录可归档为已接收。"
 "Cancel communication": "作废沟通草稿"
 "Email group": "邮件订阅组"
-"Email groups": "邮件订阅受众组"
+"Email groups": "邮件订阅组"
 "Group code": "订阅组编码"
 "Audience group title": "订阅组名称"
 "Active subscribers": "有效订阅人数"
@@ -488,7 +488,7 @@ salesmanager: 销售主管
 "Unsubscribed": "已退订"
 "Subscriber email already exists in this email group.": "该邮箱已存在于当前邮件订阅组中。"
 "Email campaign": "邮件营销计划"
-"Email campaigns": "自动化邮件营销"
+"Email campaigns": "邮件营销"
 "Email campaign title": "邮件计划标题"
 "Parent campaign": "所属市场活动"
 "Recipient type": "目标受众类型"
@@ -504,7 +504,7 @@ salesmanager: 销售主管
 "Mark recipient unsubscribed": "标记受众退订"
 "Cancel email campaign": "取消邮件营销计划"
 "SMS log": "短信发送日志"
-"SMS logs": "短信回执日志"
+"SMS logs": "短信日志"
 "Dispatch reference": "发送批次标识"
 "Recipient mobile": "接收手机号"
 "SMS content": "短信内容"
@@ -518,7 +518,7 @@ salesmanager: 销售主管
 "Confirm SMS delivered": "确认短信送达"
 "Mark SMS failed": "标记发送失败"
 "SMS broadcast": "短信群发批次"
-"SMS center": "短信群发中心"
+"SMS center": "短信群发"
 "Broadcast title": "群发任务标题"
 "Single mobile": "单号码直发"
 "Active contacts": "全部有效联系人"
@@ -571,9 +571,11 @@ Base unit: 基本单位
 "Execution Details": "执行明细台账"
 "Contact directory": "联系人名录"
 "Unified directory of customer contacts and key stakeholders.": "客户联系人与关键决策干系人统一名录。"
-"Sales territories": "销售大区目录"
+"Sales territories": "销售战区"
 "Regional sales hierarchy and territory ownership.": "销售大区层级架构与区域负责人归属。"
 "Pipeline stages": "漏斗阶段目录"
 "Pipeline stage progression, win probabilities, and forecast categories.": "商机漏斗推进阶段、阶段赢率与预测分类定义。"
 "Acquisition channels": "获客渠道目录"
 "Inbound and outbound customer acquisition channels.": "线上线下全渠道客户获取来源目录。"
+"Territory & Prospects": "潜客与战区"
+"Policy Config": "策略配置"

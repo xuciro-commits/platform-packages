@@ -339,11 +339,11 @@
     },
     {
       "id": "crm",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "title": "CRM",
       "description": "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.",
-      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.4.3/crm.json",
-      "sha256": "sha256:3c01d81b3b205a4e20dd1d3d6e7d140cc4e7d6833a2872d63003ef0942aa9a55",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.4.4/crm.json",
+      "sha256": "sha256:9829f9082ade7b253471df401f02dd2ab9de65bad18d980fc559a440752a54c1",
       "listing": {
         "icon": "user-group",
         "industries": [

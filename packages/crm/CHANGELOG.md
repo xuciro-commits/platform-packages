@@ -17,6 +17,10 @@
 
 # Changelog
 
+## 0.4.4 - 2026-12-08
+
+- Streamline CRM sidebar hierarchy and menu labels: remove duplicate Setup alias pages (`crm.erp_contact`, `crm.erp_sales_stage`, `crm.erp_lead_source`) and inline-only child detail line tables (`crm.campaignschedule`, `crm.contractterm`, `crm.email_group_member`) from primary sidebar navigation, and tighten Chinese menu titles into concise 2–4 character enterprise domain nouns.
+
 ## 0.4.3 - 2026-12-08
 
 - Replace legacy Western sample rows in `seed.yaml` with full-coverage Chinese domestic B2B market demo data (100% CNY currency, Chinese provinces/districts, and realistic manufacturing, new-energy, industrial-control, and medtech scenarios spanning all 24 CRM business and policy objects).
