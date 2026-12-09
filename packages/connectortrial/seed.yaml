@@ -1,0 +1,42 @@
+records:
+# === XINGHE UNIFIED SEED START ===
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-01"
+    values:
+      destination: "https://mes-edge-01.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-02"
+    values:
+      destination: "https://mes-edge-02.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-03"
+    values:
+      destination: "https://mes-edge-03.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-04"
+    values:
+      destination: "https://mes-edge-04.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-05"
+    values:
+      destination: "https://mes-edge-05.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-06"
+    values:
+      destination: "https://mes-edge-06.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-07"
+    values:
+      destination: "https://mes-edge-07.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-08"
+    values:
+      destination: "https://mes-edge-08.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-09"
+    values:
+      destination: "https://mes-edge-09.xinghe-mfg.example/webhook"
+  - type: connectortrial.dispatch
+    id: "xh-ct-disp-10"
+    values:
+      destination: "https://mes-edge-10.xinghe-mfg.example/webhook"

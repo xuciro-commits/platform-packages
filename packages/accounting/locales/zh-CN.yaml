@@ -647,5 +647,7 @@
   "Taxation": "税务管理",
   "Budget & Cost": "预算与分摊",
   "Org & Policy": "主体与策略",
-  "[Open Sales invoices](/sales/sales.invoice)": "[打开销售发票工作台](/sales/sales.invoice)"
+  "[Open Sales invoices](/sales/sales.invoice)": "[打开销售发票工作台](/sales/sales.invoice)",
+  "Corporate Cost Centers": "集团成本中心总组",
+  "General Operations": "通用运营中心"
 }

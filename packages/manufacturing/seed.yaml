@@ -22,3 +22,2849 @@ records:
       workstation: demo-mfg-ws-1
       stdminutes: 35
       description: Fictional standard machining operation for routing setup.
+# === XINGHE UNIFIED SEED START ===
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-01"
+    values:
+      code: "XH-MFGCFG-01"
+      title: "星河车间倒冲与有限产能排程策略 01"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 35
+      minsbetweenops: 10
+      overproductionallowance: 0
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-02"
+    values:
+      code: "XH-MFGCFG-02"
+      title: "星河车间倒冲与有限产能排程策略 02"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 40
+      minsbetweenops: 10
+      overproductionallowance: 0
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-03"
+    values:
+      code: "XH-MFGCFG-03"
+      title: "星河车间倒冲与有限产能排程策略 03"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 45
+      minsbetweenops: 10
+      overproductionallowance: 0
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-04"
+    values:
+      code: "XH-MFGCFG-04"
+      title: "星河车间倒冲与有限产能排程策略 04"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 50
+      minsbetweenops: 10
+      overproductionallowance: 0
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-05"
+    values:
+      code: "XH-MFGCFG-05"
+      title: "星河车间倒冲与有限产能排程策略 05"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 55
+      minsbetweenops: 10
+      overproductionallowance: 0
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-06"
+    values:
+      code: "XH-MFGCFG-06"
+      title: "星河车间倒冲与有限产能排程策略 06"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 60
+      minsbetweenops: 10
+      overproductionallowance: 5
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-07"
+    values:
+      code: "XH-MFGCFG-07"
+      title: "星河车间倒冲与有限产能排程策略 07"
+      backflushrawmaterials: "bom"
+      capacityplanning: true
+      capacityplanningdays: 65
+      minsbetweenops: 10
+      overproductionallowance: 5
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-08"
+    values:
+      code: "XH-MFGCFG-08"
+      title: "星河车间倒冲与有限产能排程策略 08"
+      backflushrawmaterials: "materialtransferred"
+      capacityplanning: true
+      capacityplanningdays: 70
+      minsbetweenops: 10
+      overproductionallowance: 5
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-09"
+    values:
+      code: "XH-MFGCFG-09"
+      title: "星河车间倒冲与有限产能排程策略 09"
+      backflushrawmaterials: "materialtransferred"
+      capacityplanning: true
+      capacityplanningdays: 75
+      minsbetweenops: 10
+      overproductionallowance: 5
+  - type: manufacturing.settings
+    id: "xh-mfg-cfg-10"
+    values:
+      code: "XH-MFGCFG-10"
+      title: "星河车间倒冲与有限产能排程策略 10"
+      backflushrawmaterials: "materialtransferred"
+      capacityplanning: true
+      capacityplanningdays: 80
+      minsbetweenops: 10
+      overproductionallowance: 5
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-01"
+    values:
+      code: "XH-FLOOR-01"
+      title: "星河苏州智造基地 01 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-01"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-01"
+    values:
+      code: "XH-WS-01"
+      title: "高速全自动 SMT 贴片产线 A1"
+      hourlyrate: 185
+      capacity: 2
+      plantfloor: "XH-FLOOR-01"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-01"
+    values:
+      title: "驱动控制板双面回流焊贴装"
+      workstation: "xh-mfg-ws-01"
+      stdminutes: 25
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-02"
+    values:
+      code: "XH-FLOOR-02"
+      title: "星河苏州智造基地 02 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-02"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-02"
+    values:
+      code: "XH-WS-02"
+      title: "选择性波峰焊与三防涂覆单元 A2"
+      hourlyrate: 210
+      capacity: 3
+      plantfloor: "XH-FLOOR-02"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-02"
+    values:
+      title: "IGBT功率模块导热压接与焊接"
+      workstation: "xh-mfg-ws-02"
+      stdminutes: 30
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-03"
+    values:
+      code: "XH-FLOOR-03"
+      title: "星河苏州智造基地 03 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-03"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-03"
+    values:
+      code: "XH-WS-03"
+      title: "伺服定子自动绕线真空灌封站 B1"
+      hourlyrate: 235
+      capacity: 1
+      plantfloor: "XH-FLOOR-03"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-03"
+    values:
+      title: "定子铁芯绕线与环氧真空灌封"
+      workstation: "xh-mfg-ws-03"
+      stdminutes: 35
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-04"
+    values:
+      code: "XH-FLOOR-04"
+      title: "星河苏州智造基地 04 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-04"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-04"
+    values:
+      code: "XH-WS-04"
+      title: "五轴车铣复合精密加工中心 C1"
+      hourlyrate: 260
+      capacity: 2
+      plantfloor: "XH-FLOOR-04"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-04"
+    values:
+      title: "主轴外圆精密磨削与动平衡"
+      workstation: "xh-mfg-ws-04"
+      stdminutes: 40
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-05"
+    values:
+      code: "XH-FLOOR-05"
+      title: "星河苏州智造基地 05 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-05"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-05"
+    values:
+      code: "XH-WS-05"
+      title: "谐波柔轮慢走丝与齿形精磨岛 C2"
+      hourlyrate: 285
+      capacity: 3
+      plantfloor: "XH-FLOOR-05"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-05"
+    values:
+      title: "谐波减速器整机跑合与背隙标定"
+      workstation: "xh-mfg-ws-05"
+      stdminutes: 45
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-06"
+    values:
+      code: "XH-FLOOR-06"
+      title: "星河苏州智造基地 06 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-06"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-06"
+    values:
+      code: "XH-WS-06"
+      title: "多圈编码器光学对准标定暗室 D1"
+      hourlyrate: 310
+      capacity: 1
+      plantfloor: "XH-FLOOR-06"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-06"
+    values:
+      title: "23位光电编码器零位偏置写入"
+      workstation: "xh-mfg-ws-06"
+      stdminutes: 50
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-07"
+    values:
+      code: "XH-FLOOR-07"
+      title: "星河苏州智造基地 07 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-07"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-07"
+    values:
+      code: "XH-WS-07"
+      title: "伺服驱动器高温满载老化测试架 E1"
+      hourlyrate: 335
+      capacity: 2
+      plantfloor: "XH-FLOOR-07"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-07"
+    values:
+      title: "驱动整机72小时高低温循环老化"
+      workstation: "xh-mfg-ws-07"
+      stdminutes: 55
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-08"
+    values:
+      code: "XH-FLOOR-08"
+      title: "星河苏州智造基地 08 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-08"
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-08"
+    values:
+      code: "XH-WS-08"
+      title: "激光干涉仪直线模组精度标定台 F1"
+      hourlyrate: 360
+      capacity: 3
+      plantfloor: "XH-FLOOR-08"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+  - type: manufacturing.operation
+    id: "xh-mfg-op-08"
+    values:
+      title: "EtherCAT多轴同步耐压终检"
+      workstation: "xh-mfg-ws-08"
+      stdminutes: 60
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+  - type: manufacturing.plant_floor
+    id: "xh-mfg-flr-09"
+    values:
+      code: "XH-FLOOR-09"
+      title: "星河苏州智造基地 09 号洁净产线车间"
+      warehousecode: "WH-SZ-WIP"
+      supervisor: "车间主任-09"
+    then:
+      - {action: deactivate}
+  - type: manufacturing.workstation
+    id: "xh-mfg-ws-09"
+    values:
+      code: "XH-WS-09"
+      title: "旧版半自动插件老化线（停用备机）"
+      hourlyrate: 385
+      capacity: 1
+      plantfloor: "XH-FLOOR-09"
+      remarks: "接入星河 MDC 设备联网数据采集。"
+    then:
+      - {action: deactivate}
+  - type: manufacturing.operation
+    id: "xh-mfg-op-09"
+    values:
+      title: "旧款脉冲接口人工焊接（停用）"
+      workstation: "xh-mfg-ws-01"
+      stdminutes: 65
+      description: "按星河标准作业指导书（SOP）执行首检与巡检。"
+    then:
+      - {action: deactivate}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-01"
+    values:
+      title: "XH-DT-2612-01"
+      workstation: "xh-mfg-ws-01"
+      reason: "tooling"
+      occurredon: "2026-12-02"
+      minutes: 30
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-02"
+    values:
+      title: "XH-DT-2612-02"
+      workstation: "xh-mfg-ws-02"
+      reason: "breakdown"
+      occurredon: "2026-12-03"
+      minutes: 35
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-03"
+    values:
+      title: "XH-DT-2612-03"
+      workstation: "xh-mfg-ws-03"
+      reason: "material"
+      occurredon: "2026-12-04"
+      minutes: 40
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-04"
+    values:
+      title: "XH-DT-2612-04"
+      workstation: "xh-mfg-ws-04"
+      reason: "maintenance"
+      occurredon: "2026-12-05"
+      minutes: 45
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-05"
+    values:
+      title: "XH-DT-2612-05"
+      workstation: "xh-mfg-ws-05"
+      reason: "tooling"
+      occurredon: "2026-12-06"
+      minutes: 50
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-06"
+    values:
+      title: "XH-DT-2612-06"
+      workstation: "xh-mfg-ws-06"
+      reason: "breakdown"
+      occurredon: "2026-12-07"
+      minutes: 55
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-07"
+    values:
+      title: "XH-DT-2612-07"
+      workstation: "xh-mfg-ws-07"
+      reason: "material"
+      occurredon: "2026-12-01"
+      minutes: 60
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: confirm}
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-08"
+    values:
+      title: "XH-DT-2612-08"
+      workstation: "xh-mfg-ws-08"
+      reason: "maintenance"
+      occurredon: "2026-12-02"
+      minutes: 65
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-09"
+    values:
+      title: "XH-DT-2612-09"
+      workstation: "xh-mfg-ws-01"
+      reason: "tooling"
+      occurredon: "2026-12-03"
+      minutes: 70
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+  - type: manufacturing.downtime_entry
+    id: "xh-mfg-dt-10"
+    values:
+      title: "XH-DT-2612-10"
+      workstation: "xh-mfg-ws-02"
+      reason: "breakdown"
+      occurredon: "2026-12-04"
+      minutes: 75
+      remarks: "班中换型治具校准与吸嘴点检记录。"
+    then:
+      - {action: cancel}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-01"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-01"
+      product: "xh-itm-fg-01"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-01"
+    values:
+      parent: "xh-mfg-rt-01"
+      idx: 1
+      operation: "xh-mfg-op-01"
+      workstation: "xh-mfg-ws-01"
+      timeminutes: 27
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-02"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-02"
+      product: "xh-itm-fg-02"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-02"
+    values:
+      parent: "xh-mfg-rt-02"
+      idx: 1
+      operation: "xh-mfg-op-02"
+      workstation: "xh-mfg-ws-02"
+      timeminutes: 29
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-03"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-03"
+      product: "xh-itm-fg-03"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-03"
+    values:
+      parent: "xh-mfg-rt-03"
+      idx: 1
+      operation: "xh-mfg-op-03"
+      workstation: "xh-mfg-ws-03"
+      timeminutes: 31
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-04"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-04"
+      product: "xh-itm-fg-04"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-04"
+    values:
+      parent: "xh-mfg-rt-04"
+      idx: 1
+      operation: "xh-mfg-op-04"
+      workstation: "xh-mfg-ws-04"
+      timeminutes: 33
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-05"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-05"
+      product: "xh-itm-fg-05"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-05"
+    values:
+      parent: "xh-mfg-rt-05"
+      idx: 1
+      operation: "xh-mfg-op-05"
+      workstation: "xh-mfg-ws-05"
+      timeminutes: 35
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-06"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-06"
+      product: "xh-itm-fg-06"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-06"
+    values:
+      parent: "xh-mfg-rt-06"
+      idx: 1
+      operation: "xh-mfg-op-06"
+      workstation: "xh-mfg-ws-06"
+      timeminutes: 37
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-07"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-07"
+      product: "xh-itm-fg-01"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-07"
+    values:
+      parent: "xh-mfg-rt-07"
+      idx: 1
+      operation: "xh-mfg-op-07"
+      workstation: "xh-mfg-ws-07"
+      timeminutes: 39
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-08"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-08"
+      product: "xh-itm-fg-02"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-08"
+    values:
+      parent: "xh-mfg-rt-08"
+      idx: 1
+      operation: "xh-mfg-op-08"
+      workstation: "xh-mfg-ws-08"
+      timeminutes: 41
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-09"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-09"
+      product: "xh-itm-fg-03"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-09"
+    values:
+      parent: "xh-mfg-rt-09"
+      idx: 1
+      operation: "xh-mfg-op-01"
+      workstation: "xh-mfg-ws-01"
+      timeminutes: 43
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-10"
+    values:
+      title: "星河标准制造工艺路线 RT-2026-10"
+      product: "xh-itm-fg-04"
+      remarks: "标准节拍与工时定额核准版。"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-10"
+    values:
+      parent: "xh-mfg-rt-10"
+      idx: 1
+      operation: "xh-mfg-op-02"
+      workstation: "xh-mfg-ws-02"
+      timeminutes: 45
+      notes: "首件激光扫码绑定序列号后流转下道工序"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-11"
+    values:
+      parent: "xh-mfg-rt-01"
+      idx: 2
+      operation: "xh-mfg-op-07"
+      workstation: "xh-mfg-ws-07"
+      timeminutes: 45
+      notes: "满载高温老化监控"
+  - type: manufacturing.routingstep
+    id: "xh-mfg-rts-12"
+    values:
+      parent: "xh-mfg-rt-02"
+      idx: 2
+      operation: "xh-mfg-op-08"
+      workstation: "xh-mfg-ws-08"
+      timeminutes: 30
+      notes: "总线同步抖动终检"
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-01"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-02"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-03"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-04"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-05"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-06"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-07"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-08"
+    then:
+      - {action: activate}
+  - type: manufacturing.routing
+    id: "xh-mfg-rt-08"
+    then:
+      - {action: deactivate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-01"
+    values:
+      title: "XH-BOM-01（1.0）"
+      product: "xh-itm-fg-01"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-01"
+    values:
+      bom: "xh-mfg-bom-01"
+      component: "xh-itm-raw-01"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-02"
+    values:
+      title: "XH-BOM-02（1.0）"
+      product: "xh-itm-fg-02"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-02"
+    values:
+      bom: "xh-mfg-bom-02"
+      component: "xh-itm-raw-02"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-03"
+    values:
+      title: "XH-BOM-03（1.0）"
+      product: "xh-itm-fg-03"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-03"
+    values:
+      bom: "xh-mfg-bom-03"
+      component: "xh-itm-raw-03"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-04"
+    values:
+      title: "XH-BOM-04（1.0）"
+      product: "xh-itm-fg-04"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-04"
+    values:
+      bom: "xh-mfg-bom-04"
+      component: "xh-itm-raw-01"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-05"
+    values:
+      title: "XH-BOM-05（1.0）"
+      product: "xh-itm-fg-05"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-05"
+    values:
+      bom: "xh-mfg-bom-05"
+      component: "xh-itm-raw-02"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-06"
+    values:
+      title: "XH-BOM-06（1.0）"
+      product: "xh-itm-fg-06"
+      versioncode: "1.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-06"
+    values:
+      bom: "xh-mfg-bom-06"
+      component: "xh-itm-raw-03"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-07"
+    values:
+      title: "XH-BOM-07（2.0）"
+      product: "xh-itm-fg-01"
+      versioncode: "2.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-07"
+    values:
+      bom: "xh-mfg-bom-07"
+      component: "xh-itm-raw-01"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-08"
+    values:
+      title: "XH-BOM-08（2.0）"
+      product: "xh-itm-fg-02"
+      versioncode: "2.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-08"
+    values:
+      bom: "xh-mfg-bom-08"
+      component: "xh-itm-raw-02"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-09"
+    values:
+      title: "XH-BOM-09（2.0）"
+      product: "xh-itm-fg-03"
+      versioncode: "2.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-09"
+    values:
+      bom: "xh-mfg-bom-09"
+      component: "xh-itm-raw-03"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-10"
+    values:
+      title: "XH-BOM-10（2.0）"
+      product: "xh-itm-fg-04"
+      versioncode: "2.0"
+      remarks: "工程研发部 PLM 发布量产 BOM。"
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-10"
+    values:
+      bom: "xh-mfg-bom-10"
+      component: "xh-itm-raw-01"
+      quantity: 2
+      scraprate: 1.5
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-11"
+    values:
+      bom: "xh-mfg-bom-01"
+      component: "xh-itm-sub-01"
+      quantity: 1
+      scraprate: 0
+  - type: manufacturing.bomline
+    id: "xh-mfg-boml-12"
+    values:
+      bom: "xh-mfg-bom-02"
+      component: "xh-itm-sub-03"
+      quantity: 1
+      scraprate: 0
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-01"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-02"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-03"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-04"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-05"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-06"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-07"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-08"
+    then:
+      - {action: activate}
+  - type: manufacturing.bom
+    id: "xh-mfg-bom-08"
+    then:
+      - {action: deactivate}
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-01"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 01"
+      leftbom: "xh-mfg-bom-01"
+      rightbom: "xh-mfg-bom-07"
+      leftcost: 1620
+      rightcost: 1555
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-01"
+    values:
+      title: "ECN 工程变更批量更新任务 01"
+      jobkind: "replacebom"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-01"
+    values:
+      title: "新品多级 BOM 快速建模树 01"
+      product: "xh-itm-fg-01"
+      versioncode: "3.1"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-01"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-01"
+    values:
+      parent: "xh-mfg-bomc-01"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-01"
+      quantity: 1
+      unitrate: 700
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-02"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 02"
+      leftbom: "xh-mfg-bom-02"
+      rightbom: "xh-mfg-bom-08"
+      leftcost: 1660
+      rightcost: 1590
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-02"
+    values:
+      title: "ECN 工程变更批量更新任务 02"
+      jobkind: "updatecost"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-02"
+    values:
+      title: "新品多级 BOM 快速建模树 02"
+      product: "xh-itm-fg-02"
+      versioncode: "3.2"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-02"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-02"
+    values:
+      parent: "xh-mfg-bomc-02"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-02"
+      quantity: 1
+      unitrate: 720
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-03"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 03"
+      leftbom: "xh-mfg-bom-03"
+      rightbom: "xh-mfg-bom-09"
+      leftcost: 1700
+      rightcost: 1625
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-03"
+    values:
+      title: "ECN 工程变更批量更新任务 03"
+      jobkind: "replacebom"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-03"
+    values:
+      title: "新品多级 BOM 快速建模树 03"
+      product: "xh-itm-fg-03"
+      versioncode: "3.3"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-03"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-03"
+    values:
+      parent: "xh-mfg-bomc-03"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-03"
+      quantity: 1
+      unitrate: 740
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-04"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 04"
+      leftbom: "xh-mfg-bom-04"
+      rightbom: "xh-mfg-bom-10"
+      leftcost: 1740
+      rightcost: 1660
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-04"
+    values:
+      title: "ECN 工程变更批量更新任务 04"
+      jobkind: "updatecost"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-04"
+    values:
+      title: "新品多级 BOM 快速建模树 04"
+      product: "xh-itm-fg-04"
+      versioncode: "3.4"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-04"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-04"
+    values:
+      parent: "xh-mfg-bomc-04"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-01"
+      quantity: 1
+      unitrate: 760
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-05"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 05"
+      leftbom: "xh-mfg-bom-01"
+      rightbom: "xh-mfg-bom-07"
+      leftcost: 1780
+      rightcost: 1695
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-05"
+    values:
+      title: "ECN 工程变更批量更新任务 05"
+      jobkind: "replacebom"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-05"
+    values:
+      title: "新品多级 BOM 快速建模树 05"
+      product: "xh-itm-fg-05"
+      versioncode: "3.5"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-05"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-05"
+    values:
+      parent: "xh-mfg-bomc-05"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-02"
+      quantity: 1
+      unitrate: 780
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-06"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 06"
+      leftbom: "xh-mfg-bom-02"
+      rightbom: "xh-mfg-bom-08"
+      leftcost: 1820
+      rightcost: 1730
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-06"
+    values:
+      title: "ECN 工程变更批量更新任务 06"
+      jobkind: "updatecost"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: executejob}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-06"
+    values:
+      title: "新品多级 BOM 快速建模树 06"
+      product: "xh-itm-fg-06"
+      versioncode: "3.6"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-06"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-06"
+    values:
+      parent: "xh-mfg-bomc-06"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-03"
+      quantity: 1
+      unitrate: 800
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-07"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 07"
+      leftbom: "xh-mfg-bom-03"
+      rightbom: "xh-mfg-bom-09"
+      leftcost: 1860
+      rightcost: 1765
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-07"
+    values:
+      title: "ECN 工程变更批量更新任务 07"
+      jobkind: "replacebom"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-07"
+    values:
+      title: "新品多级 BOM 快速建模树 07"
+      product: "xh-itm-fg-01"
+      versioncode: "3.7"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-07"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-07"
+    values:
+      parent: "xh-mfg-bomc-07"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-01"
+      quantity: 1
+      unitrate: 820
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-08"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 08"
+      leftbom: "xh-mfg-bom-04"
+      rightbom: "xh-mfg-bom-10"
+      leftcost: 1900
+      rightcost: 1800
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-08"
+    values:
+      title: "ECN 工程变更批量更新任务 08"
+      jobkind: "updatecost"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-08"
+    values:
+      title: "新品多级 BOM 快速建模树 08"
+      product: "xh-itm-fg-02"
+      versioncode: "3.8"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-01"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-08"
+    values:
+      parent: "xh-mfg-bomc-08"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-02"
+      quantity: 1
+      unitrate: 840
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-09"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 09"
+      leftbom: "xh-mfg-bom-01"
+      rightbom: "xh-mfg-bom-07"
+      leftcost: 1940
+      rightcost: 1835
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-09"
+    values:
+      title: "ECN 工程变更批量更新任务 09"
+      jobkind: "replacebom"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-09"
+    values:
+      title: "新品多级 BOM 快速建模树 09"
+      product: "xh-itm-fg-03"
+      versioncode: "3.9"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-02"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-09"
+    values:
+      parent: "xh-mfg-bomc-09"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-03"
+      quantity: 1
+      unitrate: 860
+      isexpandable: false
+  - type: manufacturing.bom_comparison_tool
+    id: "xh-mfg-bcmp-10"
+    values:
+      title: "BOM 成本与用料版本差异对比报告 10"
+      leftbom: "xh-mfg-bom-02"
+      rightbom: "xh-mfg-bom-08"
+      leftcost: 1980
+      rightcost: 1870
+      findings: "二代国产化 IGBT 功率模块替换后单台直接材料成本下降约 3.8%。"
+  - type: manufacturing.bom_update_tool
+    id: "xh-mfg-bupd-10"
+    values:
+      title: "ECN 工程变更批量更新任务 10"
+      jobkind: "updatecost"
+      currentbom: "xh-mfg-bom-01"
+      newbom: "xh-mfg-bom-07"
+      executedon: "2026-12-04"
+      notes: "同步刷新最新标准采购价与工艺损耗系数。"
+    then:
+      - {action: cancel}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-10"
+    values:
+      title: "新品多级 BOM 快速建模树 10"
+      product: "xh-itm-fg-04"
+      versioncode: "3.10"
+      quantity: 1
+      costbasis: "valuationrate"
+      currency: "CNY"
+      routing: "xh-mfg-rt-03"
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-10"
+    values:
+      parent: "xh-mfg-bomc-10"
+      idx: 1
+      parentrow: 0
+      component: "xh-itm-sub-01"
+      quantity: 1
+      unitrate: 880
+      isexpandable: false
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-11"
+    values:
+      parent: "xh-mfg-bomc-01"
+      idx: 2
+      parentrow: 0
+      component: "xh-itm-raw-01"
+      quantity: 2
+      unitrate: 380
+      isexpandable: false
+  - type: manufacturing.bom_creator_line
+    id: "xh-mfg-bomcl-12"
+    values:
+      parent: "xh-mfg-bomc-02"
+      idx: 2
+      parentrow: 0
+      component: "xh-itm-raw-02"
+      quantity: 2
+      unitrate: 520
+      isexpandable: false
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-01"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-02"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-03"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-04"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-05"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-06"
+    then:
+      - {action: submittree}
+  - type: manufacturing.bom_creator
+    id: "xh-mfg-bomc-10"
+    then:
+      - {action: cancel}
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-01"
+    values:
+      title: "2026年第 45 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-02"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-01"
+    values:
+      mrprun: "xh-mfg-mrp-01"
+      bom: "xh-mfg-bom-01"
+      material: "xh-itm-fg-01"
+      quantity: 14
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-01"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-01"
+    values:
+      mrprun: "xh-mfg-mrp-01"
+      material: "xh-itm-raw-01"
+      quantity: 45
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-01"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-02"
+    values:
+      title: "2026年第 46 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-03"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-02"
+    values:
+      mrprun: "xh-mfg-mrp-02"
+      bom: "xh-mfg-bom-02"
+      material: "xh-itm-fg-02"
+      quantity: 16
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-02"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-02"
+    values:
+      mrprun: "xh-mfg-mrp-02"
+      material: "xh-itm-raw-02"
+      quantity: 50
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-02"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-03"
+    values:
+      title: "2026年第 47 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-04"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-03"
+    values:
+      mrprun: "xh-mfg-mrp-03"
+      bom: "xh-mfg-bom-03"
+      material: "xh-itm-fg-03"
+      quantity: 18
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-03"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-03"
+    values:
+      mrprun: "xh-mfg-mrp-03"
+      material: "xh-itm-raw-03"
+      quantity: 55
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-03"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-04"
+    values:
+      title: "2026年第 48 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-05"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-04"
+    values:
+      mrprun: "xh-mfg-mrp-04"
+      bom: "xh-mfg-bom-04"
+      material: "xh-itm-fg-04"
+      quantity: 20
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-04"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-04"
+    values:
+      mrprun: "xh-mfg-mrp-04"
+      material: "xh-itm-raw-01"
+      quantity: 60
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-04"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-05"
+    values:
+      title: "2026年第 49 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-06"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-05"
+    values:
+      mrprun: "xh-mfg-mrp-05"
+      bom: "xh-mfg-bom-05"
+      material: "xh-itm-fg-05"
+      quantity: 22
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-05"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-05"
+    values:
+      mrprun: "xh-mfg-mrp-05"
+      material: "xh-itm-raw-02"
+      quantity: 65
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-05"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-06"
+    values:
+      title: "2026年第 50 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-07"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-06"
+    values:
+      mrprun: "xh-mfg-mrp-06"
+      bom: "xh-mfg-bom-06"
+      material: "xh-itm-fg-06"
+      quantity: 24
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-06"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-06"
+    values:
+      mrprun: "xh-mfg-mrp-06"
+      material: "xh-itm-raw-03"
+      quantity: 70
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-06"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-07"
+    values:
+      title: "2026年第 51 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-01"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-07"
+    values:
+      mrprun: "xh-mfg-mrp-07"
+      bom: "xh-mfg-bom-01"
+      material: "xh-itm-fg-01"
+      quantity: 26
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-07"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-07"
+    values:
+      mrprun: "xh-mfg-mrp-07"
+      material: "xh-itm-raw-01"
+      quantity: 75
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-07"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-08"
+    values:
+      title: "2026年第 52 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-02"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-08"
+    values:
+      mrprun: "xh-mfg-mrp-08"
+      bom: "xh-mfg-bom-02"
+      material: "xh-itm-fg-02"
+      quantity: 28
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-08"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-08"
+    values:
+      mrprun: "xh-mfg-mrp-08"
+      material: "xh-itm-raw-02"
+      quantity: 80
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-08"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-09"
+    values:
+      title: "2026年第 53 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-03"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-09"
+    values:
+      mrprun: "xh-mfg-mrp-09"
+      bom: "xh-mfg-bom-03"
+      material: "xh-itm-fg-03"
+      quantity: 30
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-09"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+    then:
+      - {action: cancel}
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-09"
+    values:
+      mrprun: "xh-mfg-mrp-09"
+      material: "xh-itm-raw-03"
+      quantity: 85
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-09"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+    then:
+      - {action: cancel}
+  - type: manufacturing.mrprun
+    id: "xh-mfg-mrp-10"
+    values:
+      title: "2026年第 54 周主生产计划 MRP 测算批次"
+      ranon: "2026-12-04"
+      remarks: "滚动4周销售预测与在手订单净需求展算方案。"
+  - type: manufacturing.plannedworkorder
+    id: "xh-mfg-pwo-10"
+    values:
+      mrprun: "xh-mfg-mrp-10"
+      bom: "xh-mfg-bom-04"
+      material: "xh-itm-fg-04"
+      quantity: 32
+      startdate: "2026-12-09"
+      duedate: "2026-12-18"
+      lowlevelcode: 0
+      demandorigin: "sales.order:xh-sal-ord-10"
+      calculation: "毛需求扣除成品可用库存与在制工单后净排产量"
+    then:
+      - {action: cancel}
+  - type: manufacturing.plannedrequisition
+    id: "xh-mfg-preq-10"
+    values:
+      mrprun: "xh-mfg-mrp-10"
+      material: "xh-itm-raw-01"
+      quantity: 90
+      orderdate: "2026-12-05"
+      neededon: "2026-12-15"
+      lowlevelcode: 1
+      demandorigin: "xh-mfg-pwo-10"
+      calculation: "按上层工单 BOM 定额及采购提前期倒排请购建议"
+    then:
+      - {action: cancel}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-01"
+    values:
+      title: "XH-WO-202612-01"
+      bom: "xh-mfg-bom-01"
+      product: "xh-itm-fg-01"
+      quantity: 12
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-13"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-01"
+    values:
+      workorder: "xh-mfg-wo-01"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-WIP"
+      quantity: 24
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-01"
+    values:
+      title: "XH-WOCOST-2612-01"
+      workorder: "xh-mfg-wo-01"
+      postedon: "2026-12-03"
+      quantity: 12
+      amount: 17400
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-01"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-01"
+    values:
+      title: "XH-JC-202612-01"
+      workorder: "xh-mfg-wo-01"
+      operation: "xh-mfg-op-01"
+      workstation: "xh-mfg-ws-01"
+      plannedqty: 12
+      scheduledon: "2026-12-03"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-01"
+    values:
+      title: "XH-STE-202612-01"
+      entrykind: "materialtransfer"
+      workorder: "xh-mfg-wo-01"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-03"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-01"
+    values:
+      parent: "xh-mfg-ste-01"
+      idx: 1
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitcost: 380
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-02"
+    values:
+      title: "XH-WO-202612-02"
+      bom: "xh-mfg-bom-02"
+      product: "xh-itm-fg-02"
+      quantity: 14
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-14"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-02"
+    values:
+      workorder: "xh-mfg-wo-02"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-WIP"
+      quantity: 28
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-02"
+    values:
+      title: "XH-WOCOST-2612-02"
+      workorder: "xh-mfg-wo-02"
+      postedon: "2026-12-04"
+      quantity: 14
+      amount: 20300
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-02"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-02"
+    values:
+      title: "XH-JC-202612-02"
+      workorder: "xh-mfg-wo-02"
+      operation: "xh-mfg-op-02"
+      workstation: "xh-mfg-ws-02"
+      plannedqty: 14
+      scheduledon: "2026-12-04"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-02"
+    values:
+      title: "XH-STE-202612-02"
+      entrykind: "manufacture"
+      workorder: "xh-mfg-wo-02"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-04"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-02"
+    values:
+      parent: "xh-mfg-ste-02"
+      idx: 1
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitcost: 520
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-03"
+    values:
+      title: "XH-WO-202612-03"
+      bom: "xh-mfg-bom-03"
+      product: "xh-itm-fg-03"
+      quantity: 16
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-15"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-03"
+    values:
+      workorder: "xh-mfg-wo-03"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-WIP"
+      quantity: 32
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-03"
+    values:
+      title: "XH-WOCOST-2612-03"
+      workorder: "xh-mfg-wo-03"
+      postedon: "2026-12-05"
+      quantity: 16
+      amount: 23200
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-03"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-03"
+    values:
+      title: "XH-JC-202612-03"
+      workorder: "xh-mfg-wo-03"
+      operation: "xh-mfg-op-03"
+      workstation: "xh-mfg-ws-03"
+      plannedqty: 16
+      scheduledon: "2026-12-05"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-03"
+    values:
+      title: "XH-STE-202612-03"
+      entrykind: "materialreturn"
+      workorder: "xh-mfg-wo-03"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-05"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-03"
+    values:
+      parent: "xh-mfg-ste-03"
+      idx: 1
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitcost: 260
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-04"
+    values:
+      title: "XH-WO-202612-04"
+      bom: "xh-mfg-bom-04"
+      product: "xh-itm-fg-04"
+      quantity: 18
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-16"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-04"
+    values:
+      workorder: "xh-mfg-wo-04"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-WIP"
+      quantity: 36
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-04"
+    values:
+      title: "XH-WOCOST-2612-04"
+      workorder: "xh-mfg-wo-04"
+      postedon: "2026-12-06"
+      quantity: 18
+      amount: 26100
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-04"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-04"
+    values:
+      title: "XH-JC-202612-04"
+      workorder: "xh-mfg-wo-04"
+      operation: "xh-mfg-op-04"
+      workstation: "xh-mfg-ws-04"
+      plannedqty: 18
+      scheduledon: "2026-12-06"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-04"
+    values:
+      title: "XH-STE-202612-04"
+      entrykind: "materialissue"
+      workorder: "xh-mfg-wo-04"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-06"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-04"
+    values:
+      parent: "xh-mfg-ste-04"
+      idx: 1
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitcost: 380
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-05"
+    values:
+      title: "XH-WO-202612-05"
+      bom: "xh-mfg-bom-05"
+      product: "xh-itm-fg-05"
+      quantity: 20
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-17"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-05"
+    values:
+      workorder: "xh-mfg-wo-05"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-WIP"
+      quantity: 40
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-05"
+    values:
+      title: "XH-WOCOST-2612-05"
+      workorder: "xh-mfg-wo-05"
+      postedon: "2026-12-07"
+      quantity: 20
+      amount: 29000
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-05"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-05"
+    values:
+      title: "XH-JC-202612-05"
+      workorder: "xh-mfg-wo-05"
+      operation: "xh-mfg-op-05"
+      workstation: "xh-mfg-ws-05"
+      plannedqty: 20
+      scheduledon: "2026-12-07"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-05"
+    values:
+      title: "XH-STE-202612-05"
+      entrykind: "materialtransfer"
+      workorder: "xh-mfg-wo-05"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-07"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-05"
+    values:
+      parent: "xh-mfg-ste-05"
+      idx: 1
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitcost: 520
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-06"
+    values:
+      title: "XH-WO-202612-06"
+      bom: "xh-mfg-bom-06"
+      product: "xh-itm-fg-06"
+      quantity: 22
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-18"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-06"
+    values:
+      workorder: "xh-mfg-wo-06"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-WIP"
+      quantity: 44
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-06"
+    values:
+      title: "XH-WOCOST-2612-06"
+      workorder: "xh-mfg-wo-06"
+      postedon: "2026-12-02"
+      quantity: 22
+      amount: 31900
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-06"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-06"
+    values:
+      title: "XH-JC-202612-06"
+      workorder: "xh-mfg-wo-06"
+      operation: "xh-mfg-op-06"
+      workstation: "xh-mfg-ws-06"
+      plannedqty: 22
+      scheduledon: "2026-12-02"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-06"
+    values:
+      title: "XH-STE-202612-06"
+      entrykind: "manufacture"
+      workorder: "xh-mfg-wo-06"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-02"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-06"
+    values:
+      parent: "xh-mfg-ste-06"
+      idx: 1
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitcost: 260
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-07"
+    values:
+      title: "XH-WO-202612-07"
+      bom: "xh-mfg-bom-01"
+      product: "xh-itm-fg-01"
+      quantity: 24
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-19"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-07"
+    values:
+      workorder: "xh-mfg-wo-07"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-WIP"
+      quantity: 48
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-07"
+    values:
+      title: "XH-WOCOST-2612-07"
+      workorder: "xh-mfg-wo-07"
+      postedon: "2026-12-03"
+      quantity: 24
+      amount: 34800
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-07"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-07"
+    values:
+      title: "XH-JC-202612-07"
+      workorder: "xh-mfg-wo-07"
+      operation: "xh-mfg-op-07"
+      workstation: "xh-mfg-ws-07"
+      plannedqty: 24
+      scheduledon: "2026-12-03"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-07"
+    values:
+      title: "XH-STE-202612-07"
+      entrykind: "materialreturn"
+      workorder: "xh-mfg-wo-07"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-03"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-07"
+    values:
+      parent: "xh-mfg-ste-07"
+      idx: 1
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitcost: 380
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-08"
+    values:
+      title: "XH-WO-202612-08"
+      bom: "xh-mfg-bom-02"
+      product: "xh-itm-fg-02"
+      quantity: 26
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-20"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-08"
+    values:
+      workorder: "xh-mfg-wo-08"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-WIP"
+      quantity: 52
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-08"
+    values:
+      title: "XH-WOCOST-2612-08"
+      workorder: "xh-mfg-wo-08"
+      postedon: "2026-12-04"
+      quantity: 26
+      amount: 37700
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-08"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-08"
+    values:
+      title: "XH-JC-202612-08"
+      workorder: "xh-mfg-wo-08"
+      operation: "xh-mfg-op-08"
+      workstation: "xh-mfg-ws-08"
+      plannedqty: 26
+      scheduledon: "2026-12-04"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-08"
+    values:
+      title: "XH-STE-202612-08"
+      entrykind: "materialissue"
+      workorder: "xh-mfg-wo-08"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-04"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-08"
+    values:
+      parent: "xh-mfg-ste-08"
+      idx: 1
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitcost: 520
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-09"
+    values:
+      title: "XH-WO-202612-09"
+      bom: "xh-mfg-bom-03"
+      product: "xh-itm-fg-03"
+      quantity: 28
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-21"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-09"
+    values:
+      workorder: "xh-mfg-wo-09"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-WIP"
+      quantity: 56
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-09"
+    values:
+      title: "XH-WOCOST-2612-09"
+      workorder: "xh-mfg-wo-09"
+      postedon: "2026-12-05"
+      quantity: 28
+      amount: 40600
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-09"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-09"
+    values:
+      title: "XH-JC-202612-09"
+      workorder: "xh-mfg-wo-09"
+      operation: "xh-mfg-op-01"
+      workstation: "xh-mfg-ws-01"
+      plannedqty: 28
+      scheduledon: "2026-12-05"
+      remarks: "班组扫码报工派工单。"
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-09"
+    values:
+      title: "XH-STE-202612-09"
+      entrykind: "materialtransfer"
+      workorder: "xh-mfg-wo-09"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-05"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-09"
+    values:
+      parent: "xh-mfg-ste-09"
+      idx: 1
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitcost: 260
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-10"
+    values:
+      title: "XH-WO-202612-10"
+      bom: "xh-mfg-bom-04"
+      product: "xh-itm-fg-04"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      fgwarehouse: "WH-SZ-FG"
+      plannedstart: "2026-12-02"
+      duedate: "2026-12-22"
+      remarks: "苏州基地总装产线标准批次生产工单。"
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-10"
+    values:
+      workorder: "xh-mfg-wo-10"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-WIP"
+      quantity: 60
+  - type: manufacturing.costentry
+    id: "xh-mfg-ce-10"
+    values:
+      title: "XH-WOCOST-2612-10"
+      workorder: "xh-mfg-wo-10"
+      postedon: "2026-12-06"
+      quantity: 30
+      amount: 43500
+      movementtype: "material_issue"
+      movementid: "xh-inv-mov-10"
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-10"
+    values:
+      title: "XH-JC-202612-10"
+      workorder: "xh-mfg-wo-10"
+      operation: "xh-mfg-op-02"
+      workstation: "xh-mfg-ws-02"
+      plannedqty: 30
+      scheduledon: "2026-12-06"
+      remarks: "班组扫码报工派工单。"
+    then:
+      - {action: cancel}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-10"
+    values:
+      title: "XH-STE-202612-10"
+      entrykind: "manufacture"
+      workorder: "xh-mfg-wo-10"
+      sourcewarehouse: "WH-SZ-RAW"
+      targetwarehouse: "WH-SZ-WIP"
+      postedon: "2026-12-06"
+      remarks: "车间工单配套领退料与完工流转单。"
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-10"
+    values:
+      parent: "xh-mfg-ste-10"
+      idx: 1
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitcost: 380
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-11"
+    values:
+      workorder: "xh-mfg-wo-01"
+      material: "xh-itm-sub-01"
+      warehouse: "WH-SZ-WIP"
+      quantity: 12
+  - type: manufacturing.workorderline
+    id: "xh-mfg-wol-12"
+    values:
+      workorder: "xh-mfg-wo-02"
+      material: "xh-itm-sub-02"
+      warehouse: "WH-SZ-WIP"
+      quantity: 14
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-11"
+    values:
+      parent: "xh-mfg-ste-01"
+      idx: 2
+      material: "xh-itm-sub-01"
+      quantity: 10
+      unitcost: 680
+  - type: manufacturing.stock_entry_line
+    id: "xh-mfg-stel-12"
+    values:
+      parent: "xh-mfg-ste-02"
+      idx: 2
+      material: "xh-itm-sub-02"
+      quantity: 10
+      unitcost: 740
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-01"
+    then:
+      - {action: release}
+      - {action: issue, with: {on: "2026-12-03"}}
+      - {action: complete, with: {on: "2026-12-06"}}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-02"
+    then:
+      - {action: release}
+      - {action: issue, with: {on: "2026-12-03"}}
+      - {action: complete, with: {on: "2026-12-06"}}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-03"
+    then:
+      - {action: release}
+      - {action: issue, with: {on: "2026-12-04"}}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-04"
+    then:
+      - {action: release}
+      - {action: issue, with: {on: "2026-12-04"}}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-05"
+    then:
+      - {action: release}
+      - {action: issue, with: {on: "2026-12-04"}}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-06"
+    then:
+      - {action: release}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-07"
+    then:
+      - {action: release}
+  - type: manufacturing.workorder
+    id: "xh-mfg-wo-10"
+    then:
+      - {action: cancel}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-01"
+    then:
+      - {action: start}
+      - {action: completejob, with: {completedqty: 12, actualminutes: 195}}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-02"
+    then:
+      - {action: start}
+      - {action: completejob, with: {completedqty: 14, actualminutes: 210}}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-03"
+    then:
+      - {action: start}
+      - {action: completejob, with: {completedqty: 16, actualminutes: 225}}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-04"
+    then:
+      - {action: start}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-05"
+    then:
+      - {action: start}
+  - type: manufacturing.job_card
+    id: "xh-mfg-jc-06"
+    then:
+      - {action: start}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-01"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-02"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-03"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-04"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-05"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-06"
+    then:
+      - {action: post}
+  - type: manufacturing.stock_entry
+    id: "xh-mfg-ste-10"
+    then:
+      - {action: cancel}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-01"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-01"
+      finisheditem: "xh-itm-sub-01"
+      rawitem: "xh-itm-raw-01"
+      rawqtyperunit: 1
+      servicecharge: 90
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-02"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-02"
+      finisheditem: "xh-itm-sub-02"
+      rawitem: "xh-itm-raw-02"
+      rawqtyperunit: 1
+      servicecharge: 95
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-03"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-03"
+      finisheditem: "xh-itm-sub-03"
+      rawitem: "xh-itm-raw-03"
+      rawqtyperunit: 1
+      servicecharge: 100
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-04"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-04"
+      finisheditem: "xh-itm-sub-01"
+      rawitem: "xh-itm-raw-01"
+      rawqtyperunit: 1
+      servicecharge: 105
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-05"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-05"
+      finisheditem: "xh-itm-sub-02"
+      rawitem: "xh-itm-raw-02"
+      rawqtyperunit: 1
+      servicecharge: 110
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-06"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-06"
+      finisheditem: "xh-itm-sub-03"
+      rawitem: "xh-itm-raw-03"
+      rawqtyperunit: 1
+      servicecharge: 115
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-07"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-07"
+      finisheditem: "xh-itm-sub-01"
+      rawitem: "xh-itm-raw-01"
+      rawqtyperunit: 1
+      servicecharge: 120
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-08"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-08"
+      finisheditem: "xh-itm-sub-02"
+      rawitem: "xh-itm-raw-02"
+      rawqtyperunit: 1
+      servicecharge: 125
+      remarks: "委外真空热处理与超精研磨定额。"
+    then:
+      - {action: activate}
+      - {action: deactivate}
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-09"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-09"
+      finisheditem: "xh-itm-sub-03"
+      rawitem: "xh-itm-raw-03"
+      rawqtyperunit: 1
+      servicecharge: 130
+      remarks: "委外真空热处理与超精研磨定额。"
+  - type: manufacturing.subcontracting_bom
+    id: "xh-mfg-sbom-10"
+    values:
+      title: "星河委外表面处理与精密研磨 BOM-10"
+      finisheditem: "xh-itm-sub-01"
+      rawitem: "xh-itm-raw-01"
+      rawqtyperunit: 1
+      servicecharge: 135
+      remarks: "委外真空热处理与超精研磨定额。"
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-01"
+    values:
+      title: "XH-SCO-202612-01"
+      suppliername: "星河认证外协热处理厂 01"
+      sbom: "xh-mfg-sbom-01"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+      - {action: sendmaterials}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-01"
+    values:
+      title: "XH-SCR-202612-01"
+      suborder: "xh-mfg-sco-01"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-01"
+    values:
+      title: "XH-SCIO-202612-01"
+      customername: "长三角客供料代工客户 01"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 4800
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-01"
+    values:
+      parent: "xh-mfg-scio-01"
+      idx: 1
+      finisheditem: "xh-itm-fg-01"
+      rawmaterial: "xh-itm-raw-01"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 10}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-02"
+    values:
+      title: "XH-SCO-202612-02"
+      suppliername: "星河认证外协热处理厂 02"
+      sbom: "xh-mfg-sbom-02"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+      - {action: sendmaterials}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-02"
+    values:
+      title: "XH-SCR-202612-02"
+      suborder: "xh-mfg-sco-02"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-02"
+    values:
+      title: "XH-SCIO-202612-02"
+      customername: "长三角客供料代工客户 02"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 5100
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-02"
+    values:
+      parent: "xh-mfg-scio-02"
+      idx: 1
+      finisheditem: "xh-itm-fg-02"
+      rawmaterial: "xh-itm-raw-02"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 10}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-03"
+    values:
+      title: "XH-SCO-202612-03"
+      suppliername: "星河认证外协热处理厂 03"
+      sbom: "xh-mfg-sbom-03"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+      - {action: sendmaterials}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-03"
+    values:
+      title: "XH-SCR-202612-03"
+      suborder: "xh-mfg-sco-03"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-03"
+    values:
+      title: "XH-SCIO-202612-03"
+      customername: "长三角客供料代工客户 03"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 5400
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-03"
+    values:
+      parent: "xh-mfg-scio-03"
+      idx: 1
+      finisheditem: "xh-itm-fg-03"
+      rawmaterial: "xh-itm-raw-03"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 10}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-04"
+    values:
+      title: "XH-SCO-202612-04"
+      suppliername: "星河认证外协热处理厂 04"
+      sbom: "xh-mfg-sbom-04"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+      - {action: sendmaterials}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-04"
+    values:
+      title: "XH-SCR-202612-04"
+      suborder: "xh-mfg-sco-04"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-04"
+    values:
+      title: "XH-SCIO-202612-04"
+      customername: "长三角客供料代工客户 04"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 5700
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-04"
+    values:
+      parent: "xh-mfg-scio-04"
+      idx: 1
+      finisheditem: "xh-itm-fg-04"
+      rawmaterial: "xh-itm-raw-01"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 0}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-05"
+    values:
+      title: "XH-SCO-202612-05"
+      suppliername: "星河认证外协热处理厂 05"
+      sbom: "xh-mfg-sbom-05"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+      - {action: sendmaterials}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-05"
+    values:
+      title: "XH-SCR-202612-05"
+      suborder: "xh-mfg-sco-05"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-05"
+    values:
+      title: "XH-SCIO-202612-05"
+      customername: "长三角客供料代工客户 05"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 6000
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-05"
+    values:
+      parent: "xh-mfg-scio-05"
+      idx: 1
+      finisheditem: "xh-itm-fg-05"
+      rawmaterial: "xh-itm-raw-02"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 0}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-06"
+    values:
+      title: "XH-SCO-202612-06"
+      suppliername: "星河认证外协热处理厂 06"
+      sbom: "xh-mfg-sbom-06"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-06"
+    values:
+      title: "XH-SCR-202612-06"
+      suborder: "xh-mfg-sco-01"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: post}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-06"
+    values:
+      title: "XH-SCIO-202612-06"
+      customername: "长三角客供料代工客户 06"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 6300
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-06"
+    values:
+      parent: "xh-mfg-scio-06"
+      idx: 1
+      finisheditem: "xh-itm-fg-06"
+      rawmaterial: "xh-itm-raw-03"
+      fgquantity: 10
+      rmrequiredqty: 20
+    then:
+      - {action: recordprogress, with: {rmreceived: 20, fgdelivered: 0}}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-07"
+    values:
+      title: "XH-SCO-202612-07"
+      suppliername: "星河认证外协热处理厂 07"
+      sbom: "xh-mfg-sbom-07"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: approve}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-07"
+    values:
+      title: "XH-SCR-202612-07"
+      suborder: "xh-mfg-sco-02"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-07"
+    values:
+      title: "XH-SCIO-202612-07"
+      customername: "长三角客供料代工客户 07"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 6600
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-07"
+    values:
+      parent: "xh-mfg-scio-07"
+      idx: 1
+      finisheditem: "xh-itm-fg-01"
+      rawmaterial: "xh-itm-raw-01"
+      fgquantity: 10
+      rmrequiredqty: 20
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-08"
+    values:
+      title: "XH-SCO-202612-08"
+      suppliername: "星河认证外协热处理厂 08"
+      sbom: "xh-mfg-sbom-01"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-08"
+    values:
+      title: "XH-SCR-202612-08"
+      suborder: "xh-mfg-sco-03"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-08"
+    values:
+      title: "XH-SCIO-202612-08"
+      customername: "长三角客供料代工客户 08"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 6900
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-08"
+    values:
+      parent: "xh-mfg-scio-08"
+      idx: 1
+      finisheditem: "xh-itm-fg-02"
+      rawmaterial: "xh-itm-raw-02"
+      fgquantity: 10
+      rmrequiredqty: 20
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-09"
+    values:
+      title: "XH-SCO-202612-09"
+      suppliername: "星河认证外协热处理厂 09"
+      sbom: "xh-mfg-sbom-02"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-09"
+    values:
+      title: "XH-SCR-202612-09"
+      suborder: "xh-mfg-sco-04"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-09"
+    values:
+      title: "XH-SCIO-202612-09"
+      customername: "长三角客供料代工客户 09"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 7200
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-09"
+    values:
+      parent: "xh-mfg-scio-09"
+      idx: 1
+      finisheditem: "xh-itm-fg-03"
+      rawmaterial: "xh-itm-raw-03"
+      fgquantity: 10
+      rmrequiredqty: 20
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-10"
+    values:
+      title: "XH-SCO-202612-10"
+      suppliername: "星河认证外协热处理厂 10"
+      sbom: "xh-mfg-sbom-03"
+      quantity: 30
+      warehouse: "WH-SZ-WIP"
+      orderedon: "2026-12-01"
+      duedate: "2026-12-16"
+      remarks: "带料委外加工订单。"
+    then:
+      - {action: cancel}
+  - type: manufacturing.subcontracting_receipt
+    id: "xh-mfg-scr-10"
+    values:
+      title: "XH-SCR-202612-10"
+      suborder: "xh-mfg-sco-05"
+      quantity: 5
+      warehouse: "WH-SZ-WIP"
+      receivedon: "2026-12-06"
+      remarks: "委外加工合格回厂入库单。"
+    then:
+      - {action: cancel}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-10"
+    values:
+      title: "XH-SCIO-202612-10"
+      customername: "长三角客供料代工客户 10"
+      customerwarehouse: "WH-CUST-CONSIGN"
+      deliverywarehouse: "WH-SZ-FG"
+      orderdate: "2026-12-02"
+      servicefee: 7500
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-10"
+    values:
+      parent: "xh-mfg-scio-10"
+      idx: 1
+      finisheditem: "xh-itm-fg-04"
+      rawmaterial: "xh-itm-raw-01"
+      fgquantity: 10
+      rmrequiredqty: 20
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-11"
+    values:
+      parent: "xh-mfg-scio-07"
+      idx: 2
+      finisheditem: "xh-itm-fg-02"
+      rawmaterial: "xh-itm-raw-02"
+      fgquantity: 8
+      rmrequiredqty: 16
+  - type: manufacturing.inward_order_line
+    id: "xh-mfg-sciol-12"
+    values:
+      parent: "xh-mfg-scio-08"
+      idx: 2
+      finisheditem: "xh-itm-fg-03"
+      rawmaterial: "xh-itm-raw-03"
+      fgquantity: 8
+      rmrequiredqty: 16
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-01"
+    then:
+      - {action: completeorder}
+  - type: manufacturing.subcontracting_order
+    id: "xh-mfg-sco-02"
+    then:
+      - {action: completeorder}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-01"
+    then:
+      - {action: confirmorder}
+      - {action: markproduced}
+      - {action: deliverorder}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-02"
+    then:
+      - {action: confirmorder}
+      - {action: markproduced}
+      - {action: deliverorder}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-03"
+    then:
+      - {action: confirmorder}
+      - {action: markproduced}
+      - {action: deliverorder}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-04"
+    then:
+      - {action: confirmorder}
+      - {action: markproduced}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-05"
+    then:
+      - {action: confirmorder}
+      - {action: markproduced}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-06"
+    then:
+      - {action: confirmorder}
+  - type: manufacturing.subcontracting_inward_order
+    id: "xh-mfg-scio-10"
+    then:
+      - {action: cancel}

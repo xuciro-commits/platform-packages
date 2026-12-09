@@ -3,7 +3,7 @@
   "package": "application.production-provider",
   "version": "0.1.5",
   "requires": [],
-  "artifact": "sha256:1a0e72db0976ccde29b4c7975e4ef294c3d50b32edfcabca8ff0ef862f661fdf",
+  "artifact": "sha256:691079ec35872b62d86eaa55c0d15713fd2a2e96ca96438395d1877bb19df324",
   "assets": {
     "app/productionprovider": {
       "digest": "sha256:bdeadd59c9ad4850a1c481311b809c7ca87f2716eb92bac2682293a130c9d384",

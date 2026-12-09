@@ -1,0 +1,181 @@
+records:
+# === XINGHE UNIFIED SEED START ===
+  - type: phone.trunk
+    id: "xh-phn-trk-01"
+    values:
+      account: "xh-sip-sz-01"
+      password: "XhSip#2026_01"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-01"
+      notes: "星河智造苏州总部 SIP 语音中继 01 号线（0512-68889001）"
+  - type: phone.trunk
+    id: "xh-phn-trk-02"
+    values:
+      account: "xh-sip-sz-02"
+      password: "XhSip#2026_02"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-02"
+      notes: "星河智造苏州总部 SIP 语音中继 02 号线（0512-68889002）"
+  - type: phone.trunk
+    id: "xh-phn-trk-03"
+    values:
+      account: "xh-sip-sz-03"
+      password: "XhSip#2026_03"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-03"
+      notes: "星河智造苏州总部 SIP 语音中继 03 号线（0512-68889003）"
+  - type: phone.trunk
+    id: "xh-phn-trk-04"
+    values:
+      account: "xh-sip-sz-04"
+      password: "XhSip#2026_04"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-04"
+      notes: "星河智造苏州总部 SIP 语音中继 04 号线（0512-68889004）"
+  - type: phone.trunk
+    id: "xh-phn-trk-05"
+    values:
+      account: "xh-sip-sz-05"
+      password: "XhSip#2026_05"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-05"
+      notes: "星河智造苏州总部 SIP 语音中继 05 号线（0512-68889005）"
+  - type: phone.trunk
+    id: "xh-phn-trk-06"
+    values:
+      account: "xh-sip-sz-06"
+      password: "XhSip#2026_06"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-06"
+      notes: "星河智造苏州总部 SIP 语音中继 06 号线（0512-68889006）"
+  - type: phone.trunk
+    id: "xh-phn-trk-07"
+    values:
+      account: "xh-sip-sz-07"
+      password: "XhSip#2026_07"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-07"
+      notes: "星河智造苏州总部 SIP 语音中继 07 号线（0512-68889007）"
+  - type: phone.trunk
+    id: "xh-phn-trk-08"
+    values:
+      account: "xh-sip-sz-08"
+      password: "XhSip#2026_08"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-08"
+      notes: "星河智造苏州总部 SIP 语音中继 08 号线（0512-68889008）"
+  - type: phone.trunk
+    id: "xh-phn-trk-09"
+    values:
+      account: "xh-sip-sz-09"
+      password: "XhSip#2026_09"
+      active: true
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-09"
+      notes: "星河智造苏州总部 SIP 语音中继 09 号线（0512-68889009）"
+  - type: phone.trunk
+    id: "xh-phn-trk-10"
+    values:
+      account: "xh-sip-sz-10"
+      password: "XhSip#2026_10"
+      active: false
+      numberheader: "X-Xinghe-DID"
+      headers: "X-Line-Region: CN-SUZHOU-10"
+      notes: "旧版测试语音网关（备用停用）"
+  - type: phone.call
+    id: "xh-phn-call-01"
+    values:
+      number: "+8613812601101"
+      reference: "sales.order/xh-sal-ord-01"
+  - type: phone.call
+    id: "xh-phn-call-02"
+    values:
+      number: "+8613812601102"
+      reference: "crm.deal/demo-deal-1"
+    then:
+      - {action: receive, with: {line: "xh-sip-sz-01", contact: "xh-con-cust-01", organization: "xh-org-cust-01"}}
+  - type: phone.call
+    id: "xh-phn-call-03"
+    values:
+      number: "+8613812601103"
+      reference: "sales.quotation/xh-sal-qt-02"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-02", contact: "xh-con-cust-03", organization: "xh-org-cust-03", answer: "v=0 s=XingheVoice"}}
+  - type: phone.call
+    id: "xh-phn-call-04"
+    values:
+      number: "+8613812601104"
+      reference: "helpdesk.ticket/demo-ticket-1"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-03", contact: "xh-con-cust-04", organization: "xh-org-cust-04", answer: "v=0 s=XingheVoice"}}
+  - type: phone.call
+    id: "xh-phn-call-05"
+    values:
+      number: "+8613812601105"
+      reference: "sales.order/xh-sal-ord-03"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-01", contact: "xh-con-cust-05", organization: "xh-org-cust-05"}}
+      - {action: finish, with: {seconds: 285}}
+      - {action: note, with: {notes: "客户确认 12 月第二批 40 套总线伺服交期与收货仓位。"}}
+  - type: phone.call
+    id: "xh-phn-call-06"
+    values:
+      number: "+8613812601106"
+      reference: "purchasing.order/xh-pur-ord-02"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-04", contact: "xh-con-supp-01", organization: "xh-org-supp-01"}}
+      - {action: finish, with: {seconds: 196}}
+      - {action: note, with: {notes: "洛轴精密确认 P4 交叉滚子轴承周四专车到厂并附原厂质检单。"}}
+  - type: phone.call
+    id: "xh-phn-call-07"
+    values:
+      number: "+8613812601107"
+      reference: "projects.project/xh-prj-03"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-05", contact: "xh-con-cust-07", organization: "xh-org-cust-07"}}
+      - {action: finish, with: {seconds: 412}}
+      - {action: note, with: {notes: "完成视觉飞拍与 EtherCAT 同步周期参数电话联调。"}}
+  - type: phone.call
+    id: "xh-phn-call-08"
+    values:
+      number: "+8613812601108"
+      reference: "quality.inspection/xh-qlt-insp-02"
+    then:
+      - {action: connect, with: {agent: "$member", line: "xh-sip-sz-06", contact: "xh-con-supp-02", organization: "xh-org-supp-02"}}
+      - {action: finish, with: {seconds: 164}}
+  - type: phone.call
+    id: "xh-phn-call-09"
+    values:
+      number: "+8613812601109"
+      reference: "crm.lead/demo-lead-1"
+    then:
+      - {action: miss, with: {reason: "unanswered"}}
+  - type: phone.call
+    id: "xh-phn-call-10"
+    values:
+      number: "+8613812601110"
+      reference: "crm.lead/demo-lead-2"
+    then:
+      - {action: miss, with: {reason: "busy"}}
+  - type: phone.call
+    id: "xh-phn-call-11"
+    values:
+      number: "+8613915502109"
+      reference: "purchasing.rfq/xh-pur-rfq-04"
+    then:
+      - {action: fail, with: {failure: "远端企业总机 SIP 480 临时不可达"}}
+  - type: phone.call
+    id: "xh-phn-call-12"
+    values:
+      number: "+8613915502110"
+      reference: "helpdesk.ticket/xh-hd-tkt-06"
+    then:
+      - {action: fail, with: {failure: "运营商外呼中继并发占满，自动转工单回访"}}

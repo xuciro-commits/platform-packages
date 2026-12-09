@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "party",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "requires": [
     "geo@^0.1.0"
   ],
-  "artifact": "sha256:d2b968d7e33a5ebd7f12cad6cc9c48fc185db975be07d26c902397caa6100001",
+  "artifact": "sha256:f10425720896f8abd27c1e67e8a75913cc9064afbf20211c30ab8cdf5bd1581e",
   "assets": {
     "app/party": {
       "digest": "sha256:ca938c1c1b4a9be22e5373625958246a296d9f87a134d2b46cd12f8272925aee",

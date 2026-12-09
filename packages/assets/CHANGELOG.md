@@ -2,6 +2,7 @@
 
 ## 0.1.5 - 2026-12-08
 
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Embed inline `view.lines` on depreciation schedules, capitalizations, and maintenance teams; remove duplicate Setup alias pages and child line tables from `Settings`; refine Chinese sidebar group labels.
 ## 0.1.4
 

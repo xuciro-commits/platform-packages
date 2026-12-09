@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "phone",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "requires": [
     "party@^0.2.0",
     "call@^0.1.0"
   ],
-  "artifact": "sha256:37c87b4b0a5bb6ebcfc78a4506f9617946f26923433a704b99c864c99fd22756",
+  "artifact": "sha256:9609082f5d1a95ae356b3f11877ffcb3acce0bb03919702839b5aac597be9b04",
   "assets": {
     "app/phone": {
       "digest": "sha256:b241fed2e5de7b971c9e8640a97d4573801af7256c3b65563ef4f3a8356fbc5a",

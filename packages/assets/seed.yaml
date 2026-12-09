@@ -54,3 +54,1205 @@ records:
       asset: demo-asset-3
       title: No signal on HDMI input 2
       due: "2026-11-27"
+# === XINGHE UNIFIED SEED START ===
+  - type: assets.category
+    id: "xh-ast-cat-01"
+    values:
+      title: "高精度光学与计量仪器"
+      warrantymonths: 36
+  - type: assets.category
+    id: "xh-ast-cat-02"
+    values:
+      title: "SMT与自动化产线专机"
+      warrantymonths: 24
+  - type: assets.category
+    id: "xh-ast-cat-03"
+    values:
+      title: "厂务配电与洁净空调设施"
+      warrantymonths: 60
+  - type: assets.location
+    id: "xh-ast-loc-01"
+    values:
+      title: "苏州一厂SMT洁净车间"
+      parent: "workshop"
+  - type: assets.location
+    id: "xh-ast-loc-02"
+    values:
+      title: "苏州一厂五轴精密机加区"
+      parent: "workshop"
+  - type: assets.location
+    id: "xh-ast-loc-03"
+    values:
+      title: "三坐标恒温计量实验室"
+      parent: "headoffice"
+  - type: assets.location
+    id: "xh-ast-loc-04"
+    values:
+      title: "无锡二厂直线模组总装线"
+      parent: "workshop"
+  - type: assets.location
+    id: "xh-ast-loc-05"
+    values:
+      title: "上海张江运动控制实验室"
+      parent: "headoffice"
+  - type: assets.asset
+    id: "xh-ast-01"
+    values:
+      title: "德国蔡司三坐标测量机 CONTURA"
+      category: "xh-ast-cat-01"
+      serial: "ZEISS-CT-901"
+      model: "CONTURA 9/12/8"
+      supplier: "xh-org-supp-01"
+      purchasedate: "2025-03-15"
+      cost: {amount: 68000000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-03"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-01）。"
+  - type: assets.asset
+    id: "xh-ast-02"
+    values:
+      title: "雷尼绍激光干涉仪 XL-80"
+      category: "xh-ast-cat-01"
+      serial: "REN-XL80-202"
+      model: "XL-80"
+      supplier: "xh-org-supp-02"
+      purchasedate: "2025-03-15"
+      cost: {amount: 24500000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-03"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-02）。"
+  - type: assets.asset
+    id: "xh-ast-03"
+    values:
+      title: "松下高速贴片机 NPM-W2"
+      category: "xh-ast-cat-02"
+      serial: "PANA-NPM-301"
+      model: "NPM-W2"
+      supplier: "xh-org-supp-03"
+      purchasedate: "2025-03-15"
+      cost: {amount: 125000000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-01"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-03）。"
+  - type: assets.asset
+    id: "xh-ast-04"
+    values:
+      title: "德玛吉五轴联动加工中心 DMU50"
+      category: "machinery"
+      serial: "DMG-DMU50-401"
+      model: "DMU 50 3rd"
+      supplier: "xh-org-supp-04"
+      purchasedate: "2025-03-15"
+      cost: {amount: 168000000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-02"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-04）。"
+  - type: assets.asset
+    id: "xh-ast-05"
+    values:
+      title: "伺服电机自动真空灌封线"
+      category: "xh-ast-cat-02"
+      serial: "XH-POTTING-501"
+      model: "VP-800"
+      supplier: "xh-org-supp-05"
+      purchasedate: "2025-03-15"
+      cost: {amount: 42000000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-04"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-05）。"
+  - type: assets.asset
+    id: "xh-ast-06"
+    values:
+      title: "72小时高低温湿热老化试验箱"
+      category: "machinery"
+      serial: "ESPEC-chamber-601"
+      model: "GPL-4"
+      supplier: "xh-org-supp-06"
+      purchasedate: "2025-03-15"
+      cost: {amount: 19500000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-01"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-06）。"
+  - type: assets.asset
+    id: "xh-ast-07"
+    values:
+      title: "是德科技四通道混合信号示波器"
+      category: "xh-ast-cat-01"
+      serial: "KEY-MSO-701"
+      model: "MSO4054A"
+      supplier: "xh-org-supp-07"
+      purchasedate: "2025-03-15"
+      cost: {amount: 9800000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "xh-ast-loc-05"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-07）。"
+  - type: assets.asset
+    id: "xh-ast-08"
+    values:
+      title: "初代手动绕线机（报废退役1）"
+      category: "tooling"
+      serial: "OLD-WND-801"
+      model: "MW-100"
+      supplier: "xh-org-supp-08"
+      purchasedate: "2025-03-15"
+      cost: {amount: 2800000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "storeroom"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-08）。"
+    then:
+      - {action: retire, with: {reason: "产线自动化升级换代，经技术鉴定无改造价值予以退役封存。"}}
+  - type: assets.asset
+    id: "xh-ast-09"
+    values:
+      title: "旧款台式工控测试机（报废退役2）"
+      category: "laptop"
+      serial: "OLD-IPC-901"
+      model: "IPC-610"
+      supplier: "xh-org-supp-01"
+      purchasedate: "2025-03-15"
+      cost: {amount: 1200000, currency: "CNY"}
+      warrantyuntil: "2028-03-15"
+      location: "storeroom"
+      description: "星河智造核心生产与研发固定资产（卡片号 AST-2026-09）。"
+    then:
+      - {action: retire, with: {reason: "产线自动化升级换代，经技术鉴定无改造价值予以退役封存。"}}
+  - type: assets.movement
+    id: "xh-ast-mov-01"
+    values:
+      asset: "xh-ast-01"
+      kind: "checkout"
+      movedon: "2026-12-02"
+      holder: "$member"
+      location: "xh-ast-loc-01"
+      notes: "车间工位与实验室间调拨流转记录 01"
+  - type: assets.movement
+    id: "xh-ast-mov-02"
+    values:
+      asset: "xh-ast-02"
+      kind: "checkin"
+      movedon: "2026-12-03"
+      holder: "$member"
+      location: "xh-ast-loc-02"
+      notes: "车间工位与实验室间调拨流转记录 02"
+  - type: assets.movement
+    id: "xh-ast-mov-03"
+    values:
+      asset: "xh-ast-03"
+      kind: "checkout"
+      movedon: "2026-12-04"
+      holder: "$member"
+      location: "xh-ast-loc-03"
+      notes: "车间工位与实验室间调拨流转记录 03"
+  - type: assets.movement
+    id: "xh-ast-mov-04"
+    values:
+      asset: "xh-ast-04"
+      kind: "checkin"
+      movedon: "2026-12-05"
+      holder: "$member"
+      location: "xh-ast-loc-04"
+      notes: "车间工位与实验室间调拨流转记录 04"
+  - type: assets.movement
+    id: "xh-ast-mov-05"
+    values:
+      asset: "xh-ast-05"
+      kind: "checkout"
+      movedon: "2026-12-06"
+      holder: "$member"
+      location: "xh-ast-loc-05"
+      notes: "车间工位与实验室间调拨流转记录 05"
+  - type: assets.movement
+    id: "xh-ast-mov-06"
+    values:
+      asset: "xh-ast-06"
+      kind: "checkin"
+      movedon: "2026-12-07"
+      holder: "$member"
+      location: "xh-ast-loc-01"
+      notes: "车间工位与实验室间调拨流转记录 06"
+  - type: assets.movement
+    id: "xh-ast-mov-07"
+    values:
+      asset: "xh-ast-07"
+      kind: "checkout"
+      movedon: "2026-12-01"
+      holder: "$member"
+      location: "xh-ast-loc-02"
+      notes: "车间工位与实验室间调拨流转记录 07"
+  - type: assets.movement
+    id: "xh-ast-mov-08"
+    values:
+      asset: "xh-ast-01"
+      kind: "checkin"
+      movedon: "2026-12-02"
+      holder: "$member"
+      location: "xh-ast-loc-03"
+      notes: "车间工位与实验室间调拨流转记录 08"
+  - type: assets.movement
+    id: "xh-ast-mov-09"
+    values:
+      asset: "xh-ast-02"
+      kind: "checkout"
+      movedon: "2026-12-03"
+      holder: "$member"
+      location: "xh-ast-loc-04"
+      notes: "车间工位与实验室间调拨流转记录 09"
+  - type: assets.movement
+    id: "xh-ast-mov-10"
+    values:
+      asset: "xh-ast-03"
+      kind: "checkin"
+      movedon: "2026-12-04"
+      holder: "$member"
+      location: "xh-ast-loc-05"
+      notes: "车间工位与实验室间调拨流转记录 10"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-01"
+    values:
+      title: "星河设备TPM预防性维保班组 01"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-01"
+    values:
+      parent: "xh-ast-team-01"
+      idx: 1
+      technicianname: "高级设备工程师-01"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-02"
+    values:
+      title: "星河设备TPM预防性维保班组 02"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-02"
+    values:
+      parent: "xh-ast-team-02"
+      idx: 1
+      technicianname: "高级设备工程师-02"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-03"
+    values:
+      title: "星河设备TPM预防性维保班组 03"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-03"
+    values:
+      parent: "xh-ast-team-03"
+      idx: 1
+      technicianname: "高级设备工程师-03"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-04"
+    values:
+      title: "星河设备TPM预防性维保班组 04"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-04"
+    values:
+      parent: "xh-ast-team-04"
+      idx: 1
+      technicianname: "高级设备工程师-04"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-05"
+    values:
+      title: "星河设备TPM预防性维保班组 05"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-05"
+    values:
+      parent: "xh-ast-team-05"
+      idx: 1
+      technicianname: "高级设备工程师-05"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-06"
+    values:
+      title: "星河设备TPM预防性维保班组 06"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-06"
+    values:
+      parent: "xh-ast-team-06"
+      idx: 1
+      technicianname: "高级设备工程师-06"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-07"
+    values:
+      title: "星河设备TPM预防性维保班组 07"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-07"
+    values:
+      parent: "xh-ast-team-07"
+      idx: 1
+      technicianname: "高级设备工程师-07"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-08"
+    values:
+      title: "星河设备TPM预防性维保班组 08"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-08"
+    values:
+      parent: "xh-ast-team-08"
+      idx: 1
+      technicianname: "高级设备工程师-08"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-09"
+    values:
+      title: "星河设备TPM预防性维保班组 09"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-09"
+    values:
+      parent: "xh-ast-team-09"
+      idx: 1
+      technicianname: "高级设备工程师-09"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.erp_asset_maintenance_team
+    id: "xh-ast-team-10"
+    values:
+      title: "星河设备TPM预防性维保班组 10"
+      notes: "负责关键CNC、SMT与计量设备周期保养。"
+    then:
+      - {action: deactivate}
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-10"
+    values:
+      parent: "xh-ast-team-10"
+      idx: 1
+      technicianname: "高级设备工程师-10"
+      specialty: "精密主轴动平衡与伺服电气维保"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-11"
+    values:
+      parent: "xh-ast-team-01"
+      idx: 2
+      technicianname: "光学标定技师-张工"
+      specialty: "三坐标与激光干涉仪校准"
+  - type: assets.maintenanceteammember
+    id: "xh-ast-tmem-12"
+    values:
+      parent: "xh-ast-team-02"
+      idx: 2
+      technicianname: "SMT贴片维修技师-李工"
+      specialty: "飞达与真空吸嘴精密保养"
+  - type: assets.maintenance
+    id: "xh-ast-mnt-01"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-01"
+      asset: "xh-ast-01"
+      kind: "preventive"
+      due: "2026-12-11"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+    then:
+      - {action: complete, with: {outcome: "各项精度与温升指标复测优良", cost: 450}}
+  - type: assets.maintenance
+    id: "xh-ast-mnt-02"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-02"
+      asset: "xh-ast-02"
+      kind: "preventive"
+      due: "2026-12-12"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+    then:
+      - {action: complete, with: {outcome: "各项精度与温升指标复测优良", cost: 450}}
+  - type: assets.maintenance
+    id: "xh-ast-mnt-03"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-03"
+      asset: "xh-ast-03"
+      kind: "preventive"
+      due: "2026-12-13"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+    then:
+      - {action: complete, with: {outcome: "各项精度与温升指标复测优良", cost: 450}}
+  - type: assets.maintenance
+    id: "xh-ast-mnt-04"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-04"
+      asset: "xh-ast-04"
+      kind: "preventive"
+      due: "2026-12-14"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+    then:
+      - {action: complete, with: {outcome: "各项精度与温升指标复测优良", cost: 450}}
+  - type: assets.maintenance
+    id: "xh-ast-mnt-05"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-05"
+      asset: "xh-ast-05"
+      kind: "preventive"
+      due: "2026-12-15"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+  - type: assets.maintenance
+    id: "xh-ast-mnt-06"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-06"
+      asset: "xh-ast-06"
+      kind: "preventive"
+      due: "2026-12-16"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+  - type: assets.maintenance
+    id: "xh-ast-mnt-07"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-07"
+      asset: "xh-ast-07"
+      kind: "corrective"
+      due: "2026-12-17"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+  - type: assets.maintenance
+    id: "xh-ast-mnt-08"
+    values:
+      title: "关键产线装备月度TPM预防保养工单 MNT-08"
+      asset: "xh-ast-01"
+      kind: "corrective"
+      due: "2026-12-18"
+      details: "导轨油脂更换、光栅尺无尘清洁及主轴温升点检。"
+    then:
+      - {action: cancel}
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-01"
+    values:
+      title: "XH-MLOG-202612-01"
+      workorder: "xh-ast-mnt-01"
+      team: "xh-ast-team-01"
+      performedon: "2026-12-02"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-01"
+    values:
+      title: "XH-REP-202612-01 设备突发故障抢修单"
+      asset: "xh-ast-01"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 1350
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-01"
+    values:
+      title: "XH-AVA-202612-01 资产价值重估调整单"
+      asset: "xh-ast-01"
+      adjustedon: "2026-12-05"
+      currentvalue: 210000
+      newvalue: 225000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-01"
+    values:
+      title: "XH-CAP-202612-01 技改转固资本化单"
+      targetasset: "xh-ast-01"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-01"
+    values:
+      parent: "xh-ast-cap-01"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 01"
+      costkind: "component"
+      amount: 20000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-02"
+    values:
+      title: "XH-MLOG-202612-02"
+      workorder: "xh-ast-mnt-02"
+      team: "xh-ast-team-02"
+      performedon: "2026-12-03"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-02"
+    values:
+      title: "XH-REP-202612-02 设备突发故障抢修单"
+      asset: "xh-ast-02"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 1500
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-02"
+    values:
+      title: "XH-AVA-202612-02 资产价值重估调整单"
+      asset: "xh-ast-02"
+      adjustedon: "2026-12-05"
+      currentvalue: 220000
+      newvalue: 235000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-02"
+    values:
+      title: "XH-CAP-202612-02 技改转固资本化单"
+      targetasset: "xh-ast-02"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-02"
+    values:
+      parent: "xh-ast-cap-02"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 02"
+      costkind: "service"
+      amount: 22000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-03"
+    values:
+      title: "XH-MLOG-202612-03"
+      workorder: "xh-ast-mnt-03"
+      team: "xh-ast-team-03"
+      performedon: "2026-12-04"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-03"
+    values:
+      title: "XH-REP-202612-03 设备突发故障抢修单"
+      asset: "xh-ast-03"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 1650
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-03"
+    values:
+      title: "XH-AVA-202612-03 资产价值重估调整单"
+      asset: "xh-ast-03"
+      adjustedon: "2026-12-05"
+      currentvalue: 230000
+      newvalue: 245000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-03"
+    values:
+      title: "XH-CAP-202612-03 技改转固资本化单"
+      targetasset: "xh-ast-03"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-03"
+    values:
+      parent: "xh-ast-cap-03"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 03"
+      costkind: "component"
+      amount: 24000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-04"
+    values:
+      title: "XH-MLOG-202612-04"
+      workorder: "xh-ast-mnt-04"
+      team: "xh-ast-team-04"
+      performedon: "2026-12-05"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-04"
+    values:
+      title: "XH-REP-202612-04 设备突发故障抢修单"
+      asset: "xh-ast-04"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 1800
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-04"
+    values:
+      title: "XH-AVA-202612-04 资产价值重估调整单"
+      asset: "xh-ast-04"
+      adjustedon: "2026-12-05"
+      currentvalue: 240000
+      newvalue: 255000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-04"
+    values:
+      title: "XH-CAP-202612-04 技改转固资本化单"
+      targetasset: "xh-ast-04"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-04"
+    values:
+      parent: "xh-ast-cap-04"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 04"
+      costkind: "service"
+      amount: 26000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-05"
+    values:
+      title: "XH-MLOG-202612-05"
+      workorder: "xh-ast-mnt-05"
+      team: "xh-ast-team-05"
+      performedon: "2026-12-06"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-05"
+    values:
+      title: "XH-REP-202612-05 设备突发故障抢修单"
+      asset: "xh-ast-05"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 1950
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-05"
+    values:
+      title: "XH-AVA-202612-05 资产价值重估调整单"
+      asset: "xh-ast-05"
+      adjustedon: "2026-12-05"
+      currentvalue: 250000
+      newvalue: 265000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-05"
+    values:
+      title: "XH-CAP-202612-05 技改转固资本化单"
+      targetasset: "xh-ast-05"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-05"
+    values:
+      parent: "xh-ast-cap-05"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 05"
+      costkind: "component"
+      amount: 28000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-06"
+    values:
+      title: "XH-MLOG-202612-06"
+      workorder: "xh-ast-mnt-06"
+      team: "xh-ast-team-06"
+      performedon: "2026-12-07"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: completelog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-06"
+    values:
+      title: "XH-REP-202612-06 设备突发故障抢修单"
+      asset: "xh-ast-06"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 2100
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: completerepair, with: {actionsperformed: "更换霍尔流量传感器并清理管路滤芯，试机连续运行正常。"}}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-06"
+    values:
+      title: "XH-AVA-202612-06 资产价值重估调整单"
+      asset: "xh-ast-06"
+      adjustedon: "2026-12-05"
+      currentvalue: 260000
+      newvalue: 275000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-06"
+    values:
+      title: "XH-CAP-202612-06 技改转固资本化单"
+      targetasset: "xh-ast-06"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-06"
+    values:
+      parent: "xh-ast-cap-06"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 06"
+      costkind: "service"
+      amount: 30000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-07"
+    values:
+      title: "XH-MLOG-202612-07"
+      workorder: "xh-ast-mnt-07"
+      team: "xh-ast-team-07"
+      performedon: "2026-12-01"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-07"
+    values:
+      title: "XH-REP-202612-07 设备突发故障抢修单"
+      asset: "xh-ast-07"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 2250
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-07"
+    values:
+      title: "XH-AVA-202612-07 资产价值重估调整单"
+      asset: "xh-ast-07"
+      adjustedon: "2026-12-05"
+      currentvalue: 270000
+      newvalue: 285000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-07"
+    values:
+      title: "XH-CAP-202612-07 技改转固资本化单"
+      targetasset: "xh-ast-07"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-07"
+    values:
+      parent: "xh-ast-cap-07"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 07"
+      costkind: "component"
+      amount: 32000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-08"
+    values:
+      title: "XH-MLOG-202612-08"
+      workorder: "xh-ast-mnt-08"
+      team: "xh-ast-team-08"
+      performedon: "2026-12-02"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-08"
+    values:
+      title: "XH-REP-202612-08 设备突发故障抢修单"
+      asset: "xh-ast-01"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 2400
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-08"
+    values:
+      title: "XH-AVA-202612-08 资产价值重估调整单"
+      asset: "xh-ast-01"
+      adjustedon: "2026-12-05"
+      currentvalue: 280000
+      newvalue: 295000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-08"
+    values:
+      title: "XH-CAP-202612-08 技改转固资本化单"
+      targetasset: "xh-ast-01"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-08"
+    values:
+      parent: "xh-ast-cap-08"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 08"
+      costkind: "service"
+      amount: 34000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-09"
+    values:
+      title: "XH-MLOG-202612-09"
+      workorder: "demo-work-1"
+      team: "xh-ast-team-09"
+      performedon: "2026-12-03"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-09"
+    values:
+      title: "XH-REP-202612-09 设备突发故障抢修单"
+      asset: "xh-ast-02"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 2550
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-09"
+    values:
+      title: "XH-AVA-202612-09 资产价值重估调整单"
+      asset: "xh-ast-02"
+      adjustedon: "2026-12-05"
+      currentvalue: 290000
+      newvalue: 305000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-09"
+    values:
+      title: "XH-CAP-202612-09 技改转固资本化单"
+      targetasset: "xh-ast-02"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-09"
+    values:
+      parent: "xh-ast-cap-09"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 09"
+      costkind: "component"
+      amount: 36000
+  - type: assets.erp_asset_maintenance_log
+    id: "xh-ast-mlog-10"
+    values:
+      title: "XH-MLOG-202612-10"
+      workorder: "demo-work-2"
+      team: "xh-ast-team-01"
+      performedon: "2026-12-04"
+      actionsperformed: "完成防尘滤网更换、丝杠反向间隙激光复测与润滑系统压力校准。"
+    then:
+      - {action: cancellog}
+  - type: assets.erp_asset_repair
+    id: "xh-ast-rep-10"
+    values:
+      title: "XH-REP-202612-10 设备突发故障抢修单"
+      asset: "xh-ast-03"
+      failuredate: "2026-12-03"
+      downtimehours: 2.5
+      repaircost: 2700
+      failuredescription: "冷却循环水流量开关偶发误报警导致停机保护。"
+    then:
+      - {action: cancelrepair}
+  - type: assets.erp_asset_value_adjustment
+    id: "xh-ast-ava-10"
+    values:
+      title: "XH-AVA-202612-10 资产价值重估调整单"
+      asset: "xh-ast-03"
+      adjustedon: "2026-12-05"
+      currentvalue: 300000
+      newvalue: 315000
+      reason: "加装高精度光栅闭环升级套件后重新核定账面净值。"
+    then:
+      - {action: approveadjustment}
+      - {action: voidadjustment}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-10"
+    values:
+      title: "XH-CAP-202612-10 技改转固资本化单"
+      targetasset: "xh-ast-03"
+      postedon: "2026-12-04"
+      notes: "产线自动化上下料机械手集成安装转固。"
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-10"
+    values:
+      parent: "xh-ast-cap-10"
+      idx: 1
+      componentdesc: "自动化改造组件及安装调测包 10"
+      costkind: "service"
+      amount: 38000
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-11"
+    values:
+      parent: "xh-ast-cap-01"
+      idx: 2
+      componentdesc: "工业安全光幕与互锁模块"
+      costkind: "component"
+      amount: 6500
+  - type: assets.capitalizationline
+    id: "xh-ast-capl-12"
+    values:
+      parent: "xh-ast-cap-02"
+      idx: 2
+      componentdesc: "驻场安装精度标定服务"
+      costkind: "service"
+      amount: 4800
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-01"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-02"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-03"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-04"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-05"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-06"
+    then:
+      - {action: postcapitalization}
+  - type: assets.erp_asset_capitalization
+    id: "xh-ast-cap-10"
+    then:
+      - {action: postcapitalization}
+      - {action: voidcapitalization}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-01"
+    values:
+      title: "XH-DEP-2026-01 固定资产折旧计划表"
+      asset: "xh-ast-01"
+      method: "straightline"
+      grossvalue: 20000
+      salvagevalue: 2000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-01"
+    values:
+      parent: "xh-ast-dep-01"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 9000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-02"
+    values:
+      title: "XH-DEP-2026-02 固定资产折旧计划表"
+      asset: "xh-ast-02"
+      method: "straightline"
+      grossvalue: 20000
+      salvagevalue: 2000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-02"
+    values:
+      parent: "xh-ast-dep-02"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 9000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-03"
+    values:
+      title: "XH-DEP-2026-03 固定资产折旧计划表"
+      asset: "xh-ast-03"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-03"
+    values:
+      parent: "xh-ast-dep-03"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-04"
+    values:
+      title: "XH-DEP-2026-04 固定资产折旧计划表"
+      asset: "xh-ast-04"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-04"
+    values:
+      parent: "xh-ast-dep-04"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-05"
+    values:
+      title: "XH-DEP-2026-05 固定资产折旧计划表"
+      asset: "xh-ast-05"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-05"
+    values:
+      parent: "xh-ast-dep-05"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-06"
+    values:
+      title: "XH-DEP-2026-06 固定资产折旧计划表"
+      asset: "xh-ast-06"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-06"
+    values:
+      parent: "xh-ast-dep-06"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-07"
+    values:
+      title: "XH-DEP-2026-07 固定资产折旧计划表"
+      asset: "xh-ast-07"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-07"
+    values:
+      parent: "xh-ast-dep-07"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-08"
+    values:
+      title: "XH-DEP-2026-08 固定资产折旧计划表"
+      asset: "xh-ast-01"
+      method: "straightline"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-08"
+    values:
+      parent: "xh-ast-dep-08"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-09"
+    values:
+      title: "XH-DEP-2026-09 固定资产折旧计划表"
+      asset: "xh-ast-02"
+      method: "declining"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-09"
+    values:
+      parent: "xh-ast-dep-09"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-10"
+    values:
+      title: "XH-DEP-2026-10 固定资产折旧计划表"
+      asset: "xh-ast-03"
+      method: "declining"
+      grossvalue: 120000
+      salvagevalue: 12000
+      totalmonths: 36
+  - type: assets.depreciationline
+    id: "xh-ast-depl-10"
+    values:
+      parent: "xh-ast-dep-10"
+      idx: 1
+      scheduledate: "2026-12-01"
+      amount: 3000
+  - type: assets.depreciationline
+    id: "xh-ast-depl-11"
+    values:
+      parent: "xh-ast-dep-01"
+      idx: 2
+      scheduledate: "2026-12-08"
+      amount: 9000
+  - type: assets.depreciationline
+    id: "xh-ast-depl-12"
+    values:
+      parent: "xh-ast-dep-02"
+      idx: 2
+      scheduledate: "2026-12-08"
+      amount: 9000
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-01"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-02"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-03"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-04"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-05"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-06"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-07"
+    then:
+      - {action: activate}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-10"
+    then:
+      - {action: cancel}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-01"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-02"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-03"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-04"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-05"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-11"
+    then:
+      - {action: postentry}
+  - type: assets.depreciationline
+    id: "xh-ast-depl-12"
+    then:
+      - {action: postentry}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-01"
+    then:
+      - {action: completeschedule}
+  - type: assets.erp_depreciation_schedule
+    id: "xh-ast-dep-02"
+    then:
+      - {action: completeschedule}

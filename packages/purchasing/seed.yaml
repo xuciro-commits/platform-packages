@@ -21,3 +21,2152 @@ records:
       requestedon: "2026-12-01"
       neededon: "2026-12-20"
       reason: Fictional draft multi-item requisition. Add item lines, submit, and approve to source quotes.
+# === XINGHE UNIFIED SEED START ===
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-01"
+    values:
+      code: "XH-BUYCFG-01"
+      title: "星河采购寻源与三单匹配策略 01"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 0
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-02"
+    values:
+      code: "XH-BUYCFG-02"
+      title: "星河采购寻源与三单匹配策略 02"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 0
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-03"
+    values:
+      code: "XH-BUYCFG-03"
+      title: "星河采购寻源与三单匹配策略 03"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 0
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-04"
+    values:
+      code: "XH-BUYCFG-04"
+      title: "星河采购寻源与三单匹配策略 04"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 0
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-05"
+    values:
+      code: "XH-BUYCFG-05"
+      title: "星河采购寻源与三单匹配策略 05"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 0
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-06"
+    values:
+      code: "XH-BUYCFG-06"
+      title: "星河采购寻源与三单匹配策略 06"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: true
+      allowmultipleitems: true
+      overreceiptallowance: 3
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-07"
+    values:
+      code: "XH-BUYCFG-07"
+      title: "星河采购寻源与三单匹配策略 07"
+      porequired: "yes"
+      prrequired: "yes"
+      maintainsamerate: false
+      allowmultipleitems: true
+      overreceiptallowance: 3
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-08"
+    values:
+      code: "XH-BUYCFG-08"
+      title: "星河采购寻源与三单匹配策略 08"
+      porequired: "no"
+      prrequired: "no"
+      maintainsamerate: false
+      allowmultipleitems: true
+      overreceiptallowance: 3
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-09"
+    values:
+      code: "XH-BUYCFG-09"
+      title: "星河采购寻源与三单匹配策略 09"
+      porequired: "no"
+      prrequired: "no"
+      maintainsamerate: false
+      allowmultipleitems: true
+      overreceiptallowance: 3
+  - type: purchasing.buying_settings
+    id: "xh-pur-cfg-10"
+    values:
+      code: "XH-BUYCFG-10"
+      title: "星河采购寻源与三单匹配策略 10"
+      porequired: "no"
+      prrequired: "no"
+      maintainsamerate: false
+      allowmultipleitems: true
+      overreceiptallowance: 3
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-01"
+    values:
+      code: "XH-SG-ROOT1"
+      title: "星河核心生产物料供应商总组"
+      nodekind: "group"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-02"
+    values:
+      code: "XH-SG-ROOT2"
+      title: "星河外协与物流服务供应商总组"
+      nodekind: "group"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-03"
+    values:
+      code: "XH-SG-BRG"
+      title: "精密轴承与导轨类供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-04"
+    values:
+      code: "XH-SG-SEMI"
+      title: "功率半导体与IC类供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-05"
+    values:
+      code: "XH-SG-GEAR"
+      title: "谐波与精密齿轮类供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-06"
+    values:
+      code: "XH-SG-METAL"
+      title: "特种合金与机加毛坯供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-07"
+    values:
+      code: "XH-SG-FAST"
+      title: "工业紧固件与标准件供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-08"
+    values:
+      code: "XH-SG-MAG"
+      title: "稀土永磁材料类供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-09"
+    values:
+      code: "XH-SG-SENSOR"
+      title: "光栅与编码器芯片供应商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-01"
+  - type: purchasing.suppliergroup
+    id: "xh-pur-sg-10"
+    values:
+      code: "XH-SG-LOG"
+      title: "干线物流与精密冷链承运商"
+      nodekind: "leaf"
+      parent: "xh-pur-sg-02"
+  - type: purchasing.supplier
+    id: "xh-pur-sup-01"
+    values:
+      base: "xh-org-supp-01"
+      group: "xh-pur-sg-03"
+      alias: "星河供方-01"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-01"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-02"
+    values:
+      base: "xh-org-supp-02"
+      group: "xh-pur-sg-04"
+      alias: "星河供方-02"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-02"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-03"
+    values:
+      base: "xh-org-supp-03"
+      group: "xh-pur-sg-05"
+      alias: "星河供方-03"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-03"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-04"
+    values:
+      base: "xh-org-supp-04"
+      group: "xh-pur-sg-06"
+      alias: "星河供方-04"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-04"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-05"
+    values:
+      base: "xh-org-supp-05"
+      group: "xh-pur-sg-07"
+      alias: "星河供方-05"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-05"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-06"
+    values:
+      base: "xh-org-supp-06"
+      group: "xh-pur-sg-08"
+      alias: "星河供方-06"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-06"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-07"
+    values:
+      base: "xh-org-supp-07"
+      group: "xh-pur-sg-09"
+      alias: "星河供方-07"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-07"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-08"
+    values:
+      base: "xh-org-supp-08"
+      group: "xh-pur-sg-10"
+      alias: "星河供方-08"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-08"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-09"
+    values:
+      base: "xh-org-supp-09"
+      group: "xh-pur-sg-03"
+      alias: "星河供方-09"
+      supplierkind: "company"
+      transporter: false
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-09"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+    then:
+      - {action: qualify}
+      - {action: suspend}
+  - type: purchasing.supplier
+    id: "xh-pur-sup-10"
+    values:
+      base: "xh-org-supp-10"
+      group: "xh-pur-sg-04"
+      alias: "星河供方-10"
+      supplierkind: "company"
+      transporter: true
+      defaultcurrency: "CNY"
+      primarycontact: "xh-con-supp-10"
+      notes: "通过 ISO9001/IATF16949 体系审核的合格工业配套供方。"
+  - type: purchasing.price_list
+    id: "xh-pur-pl-01"
+    values:
+      code: "XH-PPL-26-01"
+      title: "2026 星河年度战略集采协议价目表 01"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-01"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 01"
+      supplier: "xh-pur-sup-01"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 89
+      qualityscore: 91
+      responsivenessscore: 87
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-02"
+    values:
+      code: "XH-PPL-26-02"
+      title: "2026 星河年度战略集采协议价目表 02"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-02"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 02"
+      supplier: "xh-pur-sup-02"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 90
+      qualityscore: 92
+      responsivenessscore: 88
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-03"
+    values:
+      code: "XH-PPL-26-03"
+      title: "2026 星河年度战略集采协议价目表 03"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-03"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 03"
+      supplier: "xh-pur-sup-03"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 91
+      qualityscore: 93
+      responsivenessscore: 89
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-04"
+    values:
+      code: "XH-PPL-26-04"
+      title: "2026 星河年度战略集采协议价目表 04"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-04"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 04"
+      supplier: "xh-pur-sup-04"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 92
+      qualityscore: 94
+      responsivenessscore: 90
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-05"
+    values:
+      code: "XH-PPL-26-05"
+      title: "2026 星河年度战略集采协议价目表 05"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-05"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 05"
+      supplier: "xh-pur-sup-05"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 93
+      qualityscore: 95
+      responsivenessscore: 91
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-06"
+    values:
+      code: "XH-PPL-26-06"
+      title: "2026 星河年度战略集采协议价目表 06"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-06"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 06"
+      supplier: "xh-pur-sup-06"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 94
+      qualityscore: 96
+      responsivenessscore: 92
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-07"
+    values:
+      code: "XH-PPL-26-07"
+      title: "2026 星河年度战略集采协议价目表 07"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-07"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 07"
+      supplier: "xh-pur-sup-07"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 95
+      qualityscore: 97
+      responsivenessscore: 93
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: finalize}
+  - type: purchasing.price_list
+    id: "xh-pur-pl-08"
+    values:
+      code: "XH-PPL-26-08"
+      title: "2026 星河年度战略集采协议价目表 08"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-08"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 08"
+      supplier: "xh-pur-sup-08"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 96
+      qualityscore: 98
+      responsivenessscore: 94
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+  - type: purchasing.price_list
+    id: "xh-pur-pl-09"
+    values:
+      code: "XH-PPL-26-09"
+      title: "2026 星河年度战略集采协议价目表 09"
+      currency: "USD"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-09"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 09"
+      supplier: "xh-pur-sup-01"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 97
+      qualityscore: 90
+      responsivenessscore: 95
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+  - type: purchasing.price_list
+    id: "xh-pur-pl-10"
+    values:
+      code: "XH-PPL-26-10"
+      title: "2026 星河年度战略集采协议价目表 10"
+      currency: "CNY"
+      remarks: "年度锁价协议，按季度铜铝与稀土指数联动复核。"
+    then:
+      - {action: deactivate}
+  - type: purchasing.supplier_scorecard
+    id: "xh-pur-sc-10"
+    values:
+      title: "2026 Q4 供应商季度绩效考评卡 10"
+      supplier: "xh-pur-sup-02"
+      periodstart: "2026-10-01"
+      periodend: "2026-12-31"
+      evaluatedon: "2026-12-05"
+      deliveryscore: 88
+      qualityscore: 91
+      responsivenessscore: 96
+      notes: "结合 IQC 批次一次交检合格率与准时交货率综合评定。"
+    then:
+      - {action: cancel}
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-01"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-01"
+      material: "xh-itm-raw-01"
+      minqty: 20
+      unitprice: 375
+      leadtimedays: 8
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-02"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-02"
+      material: "xh-itm-raw-02"
+      minqty: 20
+      unitprice: 510
+      leadtimedays: 9
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-03"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-03"
+      material: "xh-itm-raw-03"
+      minqty: 20
+      unitprice: 260
+      leadtimedays: 10
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-04"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-04"
+      material: "xh-itm-raw-01"
+      minqty: 20
+      unitprice: 375
+      leadtimedays: 11
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-05"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-05"
+      material: "xh-itm-raw-02"
+      minqty: 20
+      unitprice: 510
+      leadtimedays: 7
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-06"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-06"
+      material: "xh-itm-raw-03"
+      minqty: 20
+      unitprice: 260
+      leadtimedays: 8
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-07"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-07"
+      material: "xh-itm-raw-01"
+      minqty: 20
+      unitprice: 375
+      leadtimedays: 9
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-08"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-08"
+      material: "xh-itm-raw-02"
+      minqty: 20
+      unitprice: 510
+      leadtimedays: 10
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-09"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-01"
+      material: "xh-itm-raw-03"
+      minqty: 20
+      unitprice: 260
+      leadtimedays: 11
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-10"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-02"
+      material: "xh-itm-raw-01"
+      minqty: 20
+      unitprice: 375
+      leadtimedays: 7
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-11"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-03"
+      material: "xh-itm-raw-02"
+      minqty: 20
+      unitprice: 510
+      leadtimedays: 8
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.supplierprice
+    id: "xh-pur-sp-12"
+    values:
+      pricelist: "xh-pur-pl-01"
+      supplier: "xh-pur-sup-04"
+      material: "xh-itm-raw-03"
+      minqty: 20
+      unitprice: 260
+      leadtimedays: 9
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: purchasing.requisition
+    id: "xh-pur-req-01"
+    values:
+      title: "XH-PRQ-2612-01"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-01"
+      quantity: 60
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-02"
+    values:
+      title: "XH-PRQ-2612-02"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-02"
+      quantity: 70
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-03"
+    values:
+      title: "XH-PRQ-2612-03"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-03"
+      quantity: 80
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-04"
+    values:
+      title: "XH-PRQ-2612-04"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-01"
+      quantity: 90
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-05"
+    values:
+      title: "XH-PRQ-2612-05"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-02"
+      quantity: 100
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-06"
+    values:
+      title: "XH-PRQ-2612-06"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-03"
+      quantity: 110
+    then:
+      - {action: submit}
+  - type: purchasing.requisition
+    id: "xh-pur-req-07"
+    values:
+      title: "XH-PRQ-2612-07"
+      mode: "multi"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+  - type: purchasing.requisition
+    id: "xh-pur-req-08"
+    values:
+      title: "XH-PRQ-2612-08"
+      mode: "multi"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+  - type: purchasing.requisition
+    id: "xh-pur-req-09"
+    values:
+      title: "XH-PRQ-2612-09"
+      mode: "multi"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+  - type: purchasing.requisition
+    id: "xh-pur-req-10"
+    values:
+      title: "XH-PRQ-2612-10"
+      mode: "single"
+      requestedon: "2026-11-15"
+      neededon: "2026-12-22"
+      reason: "12月主生产计划（MPS）核心零部件安全备料请购"
+      material: "xh-itm-raw-01"
+      quantity: 150
+    then:
+      - {action: cancel}
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-01"
+    values:
+      request: "xh-pur-req-07"
+      material: "xh-itm-raw-01"
+      quantity: 30
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 01"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-02"
+    values:
+      request: "xh-pur-req-08"
+      material: "xh-itm-raw-02"
+      quantity: 35
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 02"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-03"
+    values:
+      request: "xh-pur-req-09"
+      material: "xh-itm-raw-03"
+      quantity: 40
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 03"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-04"
+    values:
+      request: "xh-pur-req-07"
+      material: "xh-itm-raw-01"
+      quantity: 45
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 04"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-05"
+    values:
+      request: "xh-pur-req-08"
+      material: "xh-itm-raw-02"
+      quantity: 50
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 05"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-06"
+    values:
+      request: "xh-pur-req-09"
+      material: "xh-itm-raw-03"
+      quantity: 55
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 06"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-07"
+    values:
+      request: "xh-pur-req-07"
+      material: "xh-itm-raw-01"
+      quantity: 60
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 07"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-08"
+    values:
+      request: "xh-pur-req-08"
+      material: "xh-itm-raw-02"
+      quantity: 65
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 08"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-09"
+    values:
+      request: "xh-pur-req-09"
+      material: "xh-itm-raw-03"
+      quantity: 70
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 09"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-10"
+    values:
+      request: "xh-pur-req-07"
+      material: "xh-itm-raw-01"
+      quantity: 75
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 10"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-11"
+    values:
+      request: "xh-pur-req-08"
+      material: "xh-itm-raw-02"
+      quantity: 80
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 11"
+  - type: purchasing.requisitionline
+    id: "xh-pur-reql-12"
+    values:
+      request: "xh-pur-req-09"
+      material: "xh-itm-raw-03"
+      quantity: 85
+      neededon: "2026-12-22"
+      description: "多物料集中请购明细行 12"
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-01"
+    values:
+      title: "XH-RFQ-2612-01"
+      request: "xh-pur-req-01"
+      supplier: "xh-pur-sup-01"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 01"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-02"
+    values:
+      title: "XH-RFQ-2612-02"
+      request: "xh-pur-req-02"
+      supplier: "xh-pur-sup-02"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 02"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-03"
+    values:
+      title: "XH-RFQ-2612-03"
+      request: "xh-pur-req-03"
+      supplier: "xh-pur-sup-03"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 03"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-04"
+    values:
+      title: "XH-RFQ-2612-04"
+      request: "xh-pur-req-04"
+      supplier: "xh-pur-sup-04"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 04"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-05"
+    values:
+      title: "XH-RFQ-2612-05"
+      request: "xh-pur-req-05"
+      supplier: "xh-pur-sup-05"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 05"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-06"
+    values:
+      title: "XH-RFQ-2612-06"
+      request: "xh-pur-req-01"
+      supplier: "xh-pur-sup-06"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 06"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-07"
+    values:
+      title: "XH-RFQ-2612-07"
+      request: "xh-pur-req-02"
+      supplier: "xh-pur-sup-07"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 07"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+    then:
+      - {action: open}
+      - {action: close}
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-08"
+    values:
+      title: "XH-RFQ-2612-08"
+      request: "xh-pur-req-07"
+      supplier: "xh-pur-sup-06"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 08"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-09"
+    values:
+      title: "XH-RFQ-2612-09"
+      request: "xh-pur-req-08"
+      supplier: "xh-pur-sup-07"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 09"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+  - type: purchasing.rfq
+    id: "xh-pur-rfq-10"
+    values:
+      title: "XH-RFQ-2612-10"
+      request: "xh-pur-req-09"
+      supplier: "xh-pur-sup-08"
+      issuedon: "2026-11-18"
+      deadline: "2026-12-31"
+      subject: "星河智造 12 月精密核心件询价邀请函 10"
+      message: "请按附件图纸公差要求报出含 13% 增值税到厂价及最短交货周期。"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-01"
+    values:
+      rfq: "xh-pur-rfq-08"
+      source: "xh-pur-reql-01"
+      quantity: 22
+      description: "询价邀请明细行 01"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-02"
+    values:
+      rfq: "xh-pur-rfq-09"
+      source: "xh-pur-reql-02"
+      quantity: 24
+      description: "询价邀请明细行 02"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-03"
+    values:
+      rfq: "xh-pur-rfq-10"
+      source: "xh-pur-reql-03"
+      quantity: 26
+      description: "询价邀请明细行 03"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-04"
+    values:
+      rfq: "xh-pur-rfq-08"
+      source: "xh-pur-reql-04"
+      quantity: 28
+      description: "询价邀请明细行 04"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-05"
+    values:
+      rfq: "xh-pur-rfq-09"
+      source: "xh-pur-reql-05"
+      quantity: 30
+      description: "询价邀请明细行 05"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-06"
+    values:
+      rfq: "xh-pur-rfq-10"
+      source: "xh-pur-reql-06"
+      quantity: 32
+      description: "询价邀请明细行 06"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-07"
+    values:
+      rfq: "xh-pur-rfq-08"
+      source: "xh-pur-reql-07"
+      quantity: 34
+      description: "询价邀请明细行 07"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-08"
+    values:
+      rfq: "xh-pur-rfq-09"
+      source: "xh-pur-reql-08"
+      quantity: 36
+      description: "询价邀请明细行 08"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-09"
+    values:
+      rfq: "xh-pur-rfq-10"
+      source: "xh-pur-reql-09"
+      quantity: 38
+      description: "询价邀请明细行 09"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-10"
+    values:
+      rfq: "xh-pur-rfq-08"
+      source: "xh-pur-reql-10"
+      quantity: 40
+      description: "询价邀请明细行 10"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-11"
+    values:
+      rfq: "xh-pur-rfq-09"
+      source: "xh-pur-reql-11"
+      quantity: 42
+      description: "询价邀请明细行 11"
+  - type: purchasing.rfqline
+    id: "xh-pur-rfql-12"
+    values:
+      rfq: "xh-pur-rfq-10"
+      source: "xh-pur-reql-12"
+      quantity: 44
+      description: "询价邀请明细行 12"
+  - type: purchasing.quotation
+    id: "xh-pur-qt-01"
+    values:
+      title: "XH-VQT-2612-01"
+      rfq: "xh-pur-rfq-01"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-01"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 380
+    then:
+      - {action: record}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-02"
+    values:
+      title: "XH-VQT-2612-02"
+      rfq: "xh-pur-rfq-02"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-02"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 395
+    then:
+      - {action: record}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-03"
+    values:
+      title: "XH-VQT-2612-03"
+      rfq: "xh-pur-rfq-03"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-03"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 410
+    then:
+      - {action: record}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-04"
+    values:
+      title: "XH-VQT-2612-04"
+      rfq: "xh-pur-rfq-04"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-04"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 425
+    then:
+      - {action: record}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-05"
+    values:
+      title: "XH-VQT-2612-05"
+      rfq: "xh-pur-rfq-05"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-05"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 440
+    then:
+      - {action: record}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-06"
+    values:
+      title: "XH-VQT-2612-06"
+      rfq: "xh-pur-rfq-06"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-06"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 455
+    then:
+      - {action: withdraw}
+  - type: purchasing.quotation
+    id: "xh-pur-qt-07"
+    values:
+      title: "XH-VQT-2612-07"
+      rfq: "xh-pur-rfq-06"
+      mode: "single"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-07"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+      quantity: 40
+      unitprice: 470
+  - type: purchasing.quotation
+    id: "xh-pur-qt-08"
+    values:
+      title: "XH-VQT-2612-08"
+      rfq: "xh-pur-rfq-08"
+      mode: "multi"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-08"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+  - type: purchasing.quotation
+    id: "xh-pur-qt-09"
+    values:
+      title: "XH-VQT-2612-09"
+      rfq: "xh-pur-rfq-09"
+      mode: "multi"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-09"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+  - type: purchasing.quotation
+    id: "xh-pur-qt-10"
+    values:
+      title: "XH-VQT-2612-10"
+      rfq: "xh-pur-rfq-10"
+      mode: "multi"
+      currency: "CNY"
+      vendorref: "SUP-Q-202612-10"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      terms: "月结 30 天，原厂质保 18 个月"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-01"
+    values:
+      quotation: "xh-pur-qt-08"
+      invitationline: "xh-pur-rfql-01"
+      quantity: 20
+      unitprice: 360
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-01"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-02"
+    values:
+      quotation: "xh-pur-qt-09"
+      invitationline: "xh-pur-rfql-02"
+      quantity: 20
+      unitprice: 370
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-02"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-03"
+    values:
+      quotation: "xh-pur-qt-10"
+      invitationline: "xh-pur-rfql-03"
+      quantity: 20
+      unitprice: 380
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-03"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-04"
+    values:
+      quotation: "xh-pur-qt-08"
+      invitationline: "xh-pur-rfql-04"
+      quantity: 20
+      unitprice: 390
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-04"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-05"
+    values:
+      quotation: "xh-pur-qt-09"
+      invitationline: "xh-pur-rfql-05"
+      quantity: 20
+      unitprice: 400
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-05"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-06"
+    values:
+      quotation: "xh-pur-qt-10"
+      invitationline: "xh-pur-rfql-06"
+      quantity: 20
+      unitprice: 410
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-06"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-07"
+    values:
+      quotation: "xh-pur-qt-08"
+      invitationline: "xh-pur-rfql-07"
+      quantity: 20
+      unitprice: 420
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-07"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-08"
+    values:
+      quotation: "xh-pur-qt-09"
+      invitationline: "xh-pur-rfql-08"
+      quantity: 20
+      unitprice: 430
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-08"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-09"
+    values:
+      quotation: "xh-pur-qt-10"
+      invitationline: "xh-pur-rfql-09"
+      quantity: 20
+      unitprice: 440
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-09"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-10"
+    values:
+      quotation: "xh-pur-qt-08"
+      invitationline: "xh-pur-rfql-10"
+      quantity: 20
+      unitprice: 450
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-10"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-11"
+    values:
+      quotation: "xh-pur-qt-09"
+      invitationline: "xh-pur-rfql-11"
+      quantity: 20
+      unitprice: 460
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-11"
+  - type: purchasing.quotationline
+    id: "xh-pur-qtl-12"
+    values:
+      quotation: "xh-pur-qt-10"
+      invitationline: "xh-pur-rfql-12"
+      quantity: 20
+      unitprice: 470
+      leadtime: 7
+      expectedon: "2026-12-20"
+      supplierpart: "MPN-XH-12"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-01"
+    values:
+      title: "XH-QCMP-2612-01 双供方比价单"
+      leftquote: "xh-pur-qt-01"
+      rightquote: "xh-pur-qt-02"
+      request: "xh-pur-req-01"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-02"
+    values:
+      title: "XH-QCMP-2612-02 双供方比价单"
+      leftquote: "xh-pur-qt-02"
+      rightquote: "xh-pur-qt-03"
+      request: "xh-pur-req-02"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-03"
+    values:
+      title: "XH-QCMP-2612-03 双供方比价单"
+      leftquote: "xh-pur-qt-03"
+      rightquote: "xh-pur-qt-04"
+      request: "xh-pur-req-03"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-04"
+    values:
+      title: "XH-QCMP-2612-04 双供方比价单"
+      leftquote: "xh-pur-qt-04"
+      rightquote: "xh-pur-qt-05"
+      request: "xh-pur-req-04"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-05"
+    values:
+      title: "XH-QCMP-2612-05 双供方比价单"
+      leftquote: "xh-pur-qt-05"
+      rightquote: "xh-pur-qt-01"
+      request: "xh-pur-req-05"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-06"
+    values:
+      title: "XH-QCMP-2612-06 双供方比价单"
+      leftquote: "xh-pur-qt-01"
+      rightquote: "xh-pur-qt-02"
+      request: "xh-pur-req-01"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-07"
+    values:
+      title: "XH-QCMP-2612-07 双供方比价单"
+      leftquote: "xh-pur-qt-02"
+      rightquote: "xh-pur-qt-03"
+      request: "xh-pur-req-02"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-08"
+    values:
+      title: "XH-QCMP-2612-08 双供方比价单"
+      leftquote: "xh-pur-qt-03"
+      rightquote: "xh-pur-qt-04"
+      request: "xh-pur-req-03"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-09"
+    values:
+      title: "XH-QCMP-2612-09 双供方比价单"
+      leftquote: "xh-pur-qt-04"
+      rightquote: "xh-pur-qt-05"
+      request: "xh-pur-req-04"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.quotecomparison
+    id: "xh-pur-qcmp-10"
+    values:
+      title: "XH-QCMP-2612-10 双供方比价单"
+      leftquote: "xh-pur-qt-05"
+      rightquote: "xh-pur-qt-01"
+      request: "xh-pur-req-05"
+      quantity: 40
+      currency: "CNY"
+      capturedon: "2026-12-03"
+      notes: "综合单价、账期与历史准时交付率推荐主供方授标。"
+  - type: purchasing.order
+    id: "xh-pur-ord-01"
+    values:
+      title: "XH-PO-202612-01"
+      supplier: "xh-pur-sup-01"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-13"
+      confirmationno: "ACK-SUP-2612-01"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-01"
+    values:
+      order: "xh-pur-ord-01"
+      material: "xh-itm-raw-01"
+      expectedon: "2026-12-13"
+      quantity: 35
+      unitprice: 380
+  - type: purchasing.order
+    id: "xh-pur-ord-02"
+    values:
+      title: "XH-PO-202612-02"
+      supplier: "xh-pur-sup-02"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-14"
+      confirmationno: "ACK-SUP-2612-02"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-02"
+    values:
+      order: "xh-pur-ord-02"
+      material: "xh-itm-raw-02"
+      expectedon: "2026-12-14"
+      quantity: 40
+      unitprice: 520
+  - type: purchasing.order
+    id: "xh-pur-ord-03"
+    values:
+      title: "XH-PO-202612-03"
+      supplier: "xh-pur-sup-03"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-15"
+      confirmationno: "ACK-SUP-2612-03"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-03"
+    values:
+      order: "xh-pur-ord-03"
+      material: "xh-itm-raw-03"
+      expectedon: "2026-12-15"
+      quantity: 45
+      unitprice: 260
+  - type: purchasing.order
+    id: "xh-pur-ord-04"
+    values:
+      title: "XH-PO-202612-04"
+      supplier: "xh-pur-sup-04"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-16"
+      confirmationno: "ACK-SUP-2612-04"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-04"
+    values:
+      order: "xh-pur-ord-04"
+      material: "xh-itm-raw-01"
+      expectedon: "2026-12-16"
+      quantity: 50
+      unitprice: 380
+  - type: purchasing.order
+    id: "xh-pur-ord-05"
+    values:
+      title: "XH-PO-202612-05"
+      supplier: "xh-pur-sup-05"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-17"
+      confirmationno: "ACK-SUP-2612-05"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-05"
+    values:
+      order: "xh-pur-ord-05"
+      material: "xh-itm-raw-02"
+      expectedon: "2026-12-17"
+      quantity: 55
+      unitprice: 520
+  - type: purchasing.order
+    id: "xh-pur-ord-06"
+    values:
+      title: "XH-PO-202612-06"
+      supplier: "xh-pur-sup-06"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-18"
+      confirmationno: "ACK-SUP-2612-06"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-06"
+    values:
+      order: "xh-pur-ord-06"
+      material: "xh-itm-raw-03"
+      expectedon: "2026-12-18"
+      quantity: 60
+      unitprice: 260
+  - type: purchasing.order
+    id: "xh-pur-ord-07"
+    values:
+      title: "XH-PO-202612-07"
+      supplier: "xh-pur-sup-07"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-19"
+      confirmationno: "ACK-SUP-2612-07"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-07"
+    values:
+      order: "xh-pur-ord-07"
+      material: "xh-itm-raw-01"
+      expectedon: "2026-12-19"
+      quantity: 65
+      unitprice: 380
+  - type: purchasing.order
+    id: "xh-pur-ord-08"
+    values:
+      title: "XH-PO-202612-08"
+      supplier: "xh-pur-sup-08"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-20"
+      confirmationno: "ACK-SUP-2612-08"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-08"
+    values:
+      order: "xh-pur-ord-08"
+      material: "xh-itm-raw-02"
+      expectedon: "2026-12-20"
+      quantity: 70
+      unitprice: 520
+  - type: purchasing.order
+    id: "xh-pur-ord-09"
+    values:
+      title: "XH-PO-202612-09"
+      supplier: "xh-pur-sup-01"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-21"
+      confirmationno: "ACK-SUP-2612-09"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-09"
+    values:
+      order: "xh-pur-ord-09"
+      material: "xh-itm-raw-03"
+      expectedon: "2026-12-21"
+      quantity: 75
+      unitprice: 260
+  - type: purchasing.order
+    id: "xh-pur-ord-10"
+    values:
+      title: "XH-PO-202612-10"
+      supplier: "xh-pur-sup-02"
+      sourcekind: "manual"
+      currency: "CNY"
+      orderedon: "2026-12-01"
+      expectedon: "2026-12-22"
+      confirmationno: "ACK-SUP-2612-10"
+      confirmationdate: "2026-12-02"
+      terms: "到货验收合格后月结 30 天，随货附材质证明与出厂检测报告。"
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-10"
+    values:
+      order: "xh-pur-ord-10"
+      material: "xh-itm-raw-01"
+      expectedon: "2026-12-22"
+      quantity: 80
+      unitprice: 380
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-11"
+    values:
+      order: "xh-pur-ord-01"
+      material: "xh-itm-raw-02"
+      expectedon: "2026-12-13"
+      quantity: 20
+      unitprice: 520
+  - type: purchasing.orderline
+    id: "xh-pur-ordl-12"
+    values:
+      order: "xh-pur-ord-02"
+      material: "xh-itm-raw-03"
+      expectedon: "2026-12-14"
+      quantity: 25
+      unitprice: 260
+  - type: purchasing.order
+    id: "xh-pur-ord-01"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-02"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-03"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-04"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-05"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-06"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-07"
+    then:
+      - {action: approve}
+  - type: purchasing.order
+    id: "xh-pur-ord-10"
+    then:
+      - {action: cancel}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-01"
+    values:
+      title: "XH-PR-202612-01"
+      supplier: "xh-pur-sup-01"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-03"
+      deliverynote: "DN-SUP-2612-01"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-01"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-01"
+    values:
+      receipt: "xh-pur-rcp-01"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 380
+      orderline: "xh-pur-ordl-01"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-02"
+    values:
+      title: "XH-PR-202612-02"
+      supplier: "xh-pur-sup-02"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-04"
+      deliverynote: "DN-SUP-2612-02"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-02"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-02"
+    values:
+      receipt: "xh-pur-rcp-02"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 520
+      orderline: "xh-pur-ordl-02"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-03"
+    values:
+      title: "XH-PR-202612-03"
+      supplier: "xh-pur-sup-03"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-05"
+      deliverynote: "DN-SUP-2612-03"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-03"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-03"
+    values:
+      receipt: "xh-pur-rcp-03"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 260
+      orderline: "xh-pur-ordl-03"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-04"
+    values:
+      title: "XH-PR-202612-04"
+      supplier: "xh-pur-sup-04"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-06"
+      deliverynote: "DN-SUP-2612-04"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-04"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-04"
+    values:
+      receipt: "xh-pur-rcp-04"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 380
+      orderline: "xh-pur-ordl-04"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-05"
+    values:
+      title: "XH-PR-202612-05"
+      supplier: "xh-pur-sup-05"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-07"
+      deliverynote: "DN-SUP-2612-05"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-05"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-05"
+    values:
+      receipt: "xh-pur-rcp-05"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 520
+      orderline: "xh-pur-ordl-05"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-06"
+    values:
+      title: "XH-PR-202612-06"
+      supplier: "xh-pur-sup-06"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-02"
+      deliverynote: "DN-SUP-2612-06"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-06"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-06"
+    values:
+      receipt: "xh-pur-rcp-06"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 260
+      orderline: "xh-pur-ordl-06"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-07"
+    values:
+      title: "XH-PR-202612-07"
+      supplier: "xh-pur-sup-07"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-03"
+      deliverynote: "DN-SUP-2612-07"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+      order: "xh-pur-ord-07"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-07"
+    values:
+      receipt: "xh-pur-rcp-07"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 380
+      orderline: "xh-pur-ordl-07"
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-08"
+    values:
+      title: "XH-PR-202612-08"
+      supplier: "xh-pur-sup-08"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-04"
+      deliverynote: "DN-SUP-2612-08"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-08"
+    values:
+      receipt: "xh-pur-rcp-08"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 520
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-09"
+    values:
+      title: "XH-PR-202612-09"
+      supplier: "xh-pur-sup-01"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-05"
+      deliverynote: "DN-SUP-2612-09"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-09"
+    values:
+      receipt: "xh-pur-rcp-09"
+      material: "xh-itm-raw-03"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 260
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-10"
+    values:
+      title: "XH-PR-202612-10"
+      supplier: "xh-pur-sup-02"
+      warehouse: "WH-SZ-RAW"
+      receivedon: "2026-12-06"
+      deliverynote: "DN-SUP-2612-10"
+      remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-10"
+    values:
+      receipt: "xh-pur-rcp-10"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-RAW"
+      quantity: 20
+      unitprice: 380
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-11"
+    values:
+      receipt: "xh-pur-rcp-08"
+      material: "xh-itm-raw-01"
+      warehouse: "WH-SZ-RAW"
+      quantity: 10
+      unitprice: 380
+  - type: purchasing.receiptline
+    id: "xh-pur-rcpl-12"
+    values:
+      receipt: "xh-pur-rcp-09"
+      material: "xh-itm-raw-02"
+      warehouse: "WH-SZ-RAW"
+      quantity: 10
+      unitprice: 520
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-01"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-02"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-03"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-04"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-05"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-06"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-07"
+    then:
+      - {action: post}
+  - type: purchasing.receipt
+    id: "xh-pur-rcp-07"
+    then:
+      - {action: void, with: {on: "2026-12-08"}}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-01"
+    values:
+      title: "XH-PINV-202612-01"
+      supplier: "xh-pur-sup-01"
+      supplierinvoice: "VAT-IN-202612-5001"
+      postedon: "2026-12-04"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-01"
+      receipt: "xh-pur-rcp-01"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-01"
+    values:
+      invoice: "xh-pur-inv-01"
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitprice: 380
+      taxrate: 13
+      orderline: "xh-pur-ordl-01"
+      receiptline: "xh-pur-rcpl-01"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-02"
+    values:
+      title: "XH-PINV-202612-02"
+      supplier: "xh-pur-sup-02"
+      supplierinvoice: "VAT-IN-202612-5002"
+      postedon: "2026-12-05"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-02"
+      receipt: "xh-pur-rcp-02"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-02"
+    values:
+      invoice: "xh-pur-inv-02"
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitprice: 520
+      taxrate: 13
+      orderline: "xh-pur-ordl-02"
+      receiptline: "xh-pur-rcpl-02"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-03"
+    values:
+      title: "XH-PINV-202612-03"
+      supplier: "xh-pur-sup-03"
+      supplierinvoice: "VAT-IN-202612-5003"
+      postedon: "2026-12-06"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-03"
+      receipt: "xh-pur-rcp-03"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-03"
+    values:
+      invoice: "xh-pur-inv-03"
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitprice: 260
+      taxrate: 13
+      orderline: "xh-pur-ordl-03"
+      receiptline: "xh-pur-rcpl-03"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-04"
+    values:
+      title: "XH-PINV-202612-04"
+      supplier: "xh-pur-sup-04"
+      supplierinvoice: "VAT-IN-202612-5004"
+      postedon: "2026-12-07"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-04"
+      receipt: "xh-pur-rcp-04"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-04"
+    values:
+      invoice: "xh-pur-inv-04"
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitprice: 380
+      taxrate: 13
+      orderline: "xh-pur-ordl-04"
+      receiptline: "xh-pur-rcpl-04"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-05"
+    values:
+      title: "XH-PINV-202612-05"
+      supplier: "xh-pur-sup-05"
+      supplierinvoice: "VAT-IN-202612-5005"
+      postedon: "2026-12-08"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-05"
+      receipt: "xh-pur-rcp-05"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-05"
+    values:
+      invoice: "xh-pur-inv-05"
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitprice: 520
+      taxrate: 13
+      orderline: "xh-pur-ordl-05"
+      receiptline: "xh-pur-rcpl-05"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-06"
+    values:
+      title: "XH-PINV-202612-06"
+      supplier: "xh-pur-sup-06"
+      supplierinvoice: "VAT-IN-202612-5006"
+      postedon: "2026-12-03"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+      order: "xh-pur-ord-06"
+      receipt: "xh-pur-rcp-06"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-06"
+    values:
+      invoice: "xh-pur-inv-06"
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitprice: 260
+      taxrate: 13
+      orderline: "xh-pur-ordl-06"
+      receiptline: "xh-pur-rcpl-06"
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-07"
+    values:
+      title: "XH-PINV-202612-07"
+      supplier: "xh-pur-sup-07"
+      supplierinvoice: "VAT-IN-202612-5007"
+      postedon: "2026-12-04"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-07"
+    values:
+      invoice: "xh-pur-inv-07"
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitprice: 380
+      taxrate: 13
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-08"
+    values:
+      title: "XH-PINV-202612-08"
+      supplier: "xh-pur-sup-08"
+      supplierinvoice: "VAT-IN-202612-5008"
+      postedon: "2026-12-05"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-08"
+    values:
+      invoice: "xh-pur-inv-08"
+      material: "xh-itm-raw-02"
+      quantity: 20
+      unitprice: 520
+      taxrate: 13
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-09"
+    values:
+      title: "XH-PINV-202612-09"
+      supplier: "xh-pur-sup-01"
+      supplierinvoice: "VAT-IN-202612-5009"
+      postedon: "2026-12-06"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-09"
+    values:
+      invoice: "xh-pur-inv-09"
+      material: "xh-itm-raw-03"
+      quantity: 20
+      unitprice: 260
+      taxrate: 13
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-10"
+    values:
+      title: "XH-PINV-202612-10"
+      supplier: "xh-pur-sup-02"
+      supplierinvoice: "VAT-IN-202612-5010"
+      postedon: "2026-12-07"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 进项增值税专用发票三单匹配入账。"
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-10"
+    values:
+      invoice: "xh-pur-inv-10"
+      material: "xh-itm-raw-01"
+      quantity: 20
+      unitprice: 380
+      taxrate: 13
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-11"
+    values:
+      invoice: "xh-pur-inv-09"
+      material: "xh-itm-raw-01"
+      quantity: 10
+      unitprice: 380
+      taxrate: 13
+  - type: purchasing.invoiceline
+    id: "xh-pur-invl-12"
+    values:
+      invoice: "xh-pur-inv-10"
+      material: "xh-itm-raw-02"
+      quantity: 10
+      unitprice: 520
+      taxrate: 13
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-01"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-02"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-03"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-04"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-05"
+    then:
+      - {action: post}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-06"
+    then:
+      - {action: post}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-07"
+    then:
+      - {action: post}
+  - type: purchasing.purchase_invoice
+    id: "xh-pur-inv-08"
+    then:
+      - {action: post}
+      - {action: void, with: {on: "2026-12-08"}}

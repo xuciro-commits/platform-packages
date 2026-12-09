@@ -34,3 +34,516 @@ records:
       safetystock: 0
       leadtimedays: 5
       description: Fictional M8 fastener kit shared across Purchasing, Quality, and Manufacturing.
+# === XINGHE UNIFIED SEED START ===
+  - type: item.category
+    id: "xh-itm-cat-01"
+    values:
+      code: "XH-CAT-SERVO"
+      title: "总线伺服驱动整机"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-02"
+    values:
+      code: "XH-CAT-LINEAR"
+      title: "精密直线电机模组"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-03"
+    values:
+      code: "XH-CAT-REDUCER"
+      title: "谐波与行星减速机"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-04"
+    values:
+      code: "XH-CAT-MOTION"
+      title: "多轴运动控制器"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-05"
+    values:
+      code: "XH-CAT-MOTOR"
+      title: "永磁同步伺服电机"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-06"
+    values:
+      code: "XH-CAT-ACTUATOR"
+      title: "电动缸与精密推杆"
+      valuation: "fifo"
+  - type: item.category
+    id: "xh-itm-cat-07"
+    values:
+      code: "XH-CAT-BEARING"
+      title: "P4级精密交叉滚子轴承"
+      valuation: "moving_average"
+  - type: item.category
+    id: "xh-itm-cat-08"
+    values:
+      code: "XH-CAT-IGBT"
+      title: "工业IGBT功率模块与PCBA"
+      valuation: "moving_average"
+  - type: item.category
+    id: "xh-itm-cat-09"
+    values:
+      code: "XH-CAT-ALLOY"
+      title: "特种合金轴芯与壳体毛坯"
+      valuation: "moving_average"
+  - type: item.category
+    id: "xh-itm-cat-10"
+    values:
+      code: "XH-CAT-SERVICE"
+      title: "现场调试与维保工程服务"
+      valuation: "moving_average"
+  - type: item.brand
+    id: "xh-itm-brd-01"
+    values:
+      code: "XH-STAR"
+      title: "星河智动"
+      description: "星河智造高端总线伺服与多轴控制主力品牌"
+  - type: item.brand
+    id: "xh-itm-brd-02"
+    values:
+      code: "XH-KUNLUN"
+      title: "昆仑精密"
+      description: "重载电动缸与精密直线传动产线品牌"
+  - type: item.brand
+    id: "xh-itm-brd-03"
+    values:
+      code: "XH-TAIHU"
+      title: "太湖智控"
+      description: "工业以太网运动控制器与边缘算力系列"
+  - type: item.brand
+    id: "xh-itm-brd-04"
+    values:
+      code: "XH-LINGYUN"
+      title: "凌云谐波"
+      description: "高刚性精密谐波与行星减速器系列"
+  - type: item.brand
+    id: "xh-itm-brd-05"
+    values:
+      code: "XH-HUACHIP"
+      title: "华芯微驱"
+      description: "车规与工业级功率驱动模块配套品牌"
+  - type: item.brand
+    id: "xh-itm-brd-06"
+    values:
+      code: "XH-JIANGNAN"
+      title: "江南精工"
+      description: "精密机械轴系与轴承组件配套品牌"
+  - type: item.brand
+    id: "xh-itm-brd-07"
+    values:
+      code: "XH-ZHENZE"
+      title: "震泽光栅"
+      description: "绝对值光电与磁编反馈传感器系列"
+  - type: item.brand
+    id: "xh-itm-brd-08"
+    values:
+      code: "XH-SUDONG"
+      title: "苏动永磁"
+      description: "低齿槽转矩稀土永磁伺服电机系列"
+  - type: item.brand
+    id: "xh-itm-brd-09"
+    values:
+      code: "XH-CHANGSAN"
+      title: "长三角智联"
+      description: "高柔拖链工业线束与连接器品牌"
+  - type: item.brand
+    id: "xh-itm-brd-10"
+    values:
+      code: "XH-GONGJIANG"
+      title: "星河工匠"
+      description: "驻场工艺联调与年度预防性维保服务品牌"
+  - type: item.attribute
+    id: "xh-itm-attr-01"
+    values:
+      code: "XH-ATTR-PWR"
+      title: "额定功率"
+      description: "电机或驱动器持续额定输出功率档位"
+  - type: item.option
+    id: "xh-itm-opt-01"
+    values:
+      title: "750W"
+      code: "XH-ATTR-PWR-O1"
+      attribute: "xh-itm-attr-01"
+  - type: item.option
+    id: "xh-itm-opt-02"
+    values:
+      title: "1.5kW"
+      code: "XH-ATTR-PWR-O2"
+      attribute: "xh-itm-attr-01"
+  - type: item.option
+    id: "xh-itm-opt-03"
+    values:
+      title: "3.0kW"
+      code: "XH-ATTR-PWR-O3"
+      attribute: "xh-itm-attr-01"
+  - type: item.attribute
+    id: "xh-itm-attr-02"
+    values:
+      code: "XH-ATTR-BUS"
+      title: "总线协议"
+      description: "工业实时现场总线接口协议"
+  - type: item.option
+    id: "xh-itm-opt-04"
+    values:
+      title: "EtherCAT"
+      code: "XH-ATTR-BUS-O1"
+      attribute: "xh-itm-attr-02"
+  - type: item.option
+    id: "xh-itm-opt-05"
+    values:
+      title: "PROFINET"
+      code: "XH-ATTR-BUS-O2"
+      attribute: "xh-itm-attr-02"
+  - type: item.attribute
+    id: "xh-itm-attr-03"
+    values:
+      code: "XH-ATTR-IP"
+      title: "防护等级"
+      description: "外壳防尘防水工业防护等级"
+  - type: item.option
+    id: "xh-itm-opt-06"
+    values:
+      title: "IP65"
+      code: "XH-ATTR-IP-O1"
+      attribute: "xh-itm-attr-03"
+  - type: item.attribute
+    id: "xh-itm-attr-04"
+    values:
+      code: "XH-ATTR-FLG"
+      title: "机座法兰"
+      description: "安装法兰盘标准边长规格"
+  - type: item.option
+    id: "xh-itm-opt-07"
+    values:
+      title: "80mm"
+      code: "XH-ATTR-FLG-O1"
+      attribute: "xh-itm-attr-04"
+  - type: item.attribute
+    id: "xh-itm-attr-05"
+    values:
+      code: "XH-ATTR-ENC"
+      title: "编码器分辨率"
+      description: "多圈绝对值编码器位数"
+  - type: item.option
+    id: "xh-itm-opt-08"
+    values:
+      title: "23-bit"
+      code: "XH-ATTR-ENC-O1"
+      attribute: "xh-itm-attr-05"
+  - type: item.attribute
+    id: "xh-itm-attr-06"
+    values:
+      code: "XH-ATTR-VOLT"
+      title: "供电电压"
+      description: "主回路额定交流输入电压"
+  - type: item.option
+    id: "xh-itm-opt-09"
+    values:
+      title: "AC380V"
+      code: "XH-ATTR-VOLT-O1"
+      attribute: "xh-itm-attr-06"
+  - type: item.attribute
+    id: "xh-itm-attr-07"
+    values:
+      code: "XH-ATTR-RATIO"
+      title: "减速比"
+      description: "精密减速器标准传动速比"
+  - type: item.option
+    id: "xh-itm-opt-10"
+    values:
+      title: "1:50"
+      code: "XH-ATTR-RATIO-O1"
+      attribute: "xh-itm-attr-07"
+  - type: item.attribute
+    id: "xh-itm-attr-08"
+    values:
+      code: "XH-ATTR-REP"
+      title: "重复定位精度"
+      description: "直线模组往复定位精度等级"
+  - type: item.option
+    id: "xh-itm-opt-11"
+    values:
+      title: "±0.005mm"
+      code: "XH-ATTR-REP-O1"
+      attribute: "xh-itm-attr-08"
+  - type: item.attribute
+    id: "xh-itm-attr-09"
+    values:
+      code: "XH-ATTR-COAT"
+      title: "表面处理"
+      description: "铝合金或合金钢表面防腐工艺"
+  - type: item.option
+    id: "xh-itm-opt-12"
+    values:
+      title: "硬质阳极氧化"
+      code: "XH-ATTR-COAT-O1"
+      attribute: "xh-itm-attr-09"
+  - type: item.attribute
+    id: "xh-itm-attr-10"
+    values:
+      code: "XH-ATTR-COOL"
+      title: "冷却方式"
+      description: "持续运行散热设计方式"
+  - type: item.option
+    id: "xh-itm-opt-13"
+    values:
+      title: "自然风冷"
+      code: "XH-ATTR-COOL-O1"
+      attribute: "xh-itm-attr-10"
+  - type: item.master
+    id: "xh-itm-fg-01"
+    values:
+      title: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      code: "XH-SV660N-1R5"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-01"
+      brand: "xh-itm-brd-01"
+      safetystock: 0
+      leadtimedays: 7
+      description: "星河智造统一主数据物料：星河 EtherCAT 总线伺服驱动器 1.5kW（XH-SV660N-1R5）。"
+  - type: item.master
+    id: "xh-itm-fg-02"
+    values:
+      title: "星河 EtherCAT 总线伺服驱动器 3.0kW"
+      code: "XH-SV660N-3R0"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-01"
+      brand: "xh-itm-brd-01"
+      safetystock: 0
+      leadtimedays: 7
+      description: "星河智造统一主数据物料：星河 EtherCAT 总线伺服驱动器 3.0kW（XH-SV660N-3R0）。"
+  - type: item.master
+    id: "xh-itm-fg-03"
+    values:
+      title: "昆仑精密无铁芯直线电机模组 800mm"
+      code: "XH-LM120-800"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-02"
+      brand: "xh-itm-brd-02"
+      safetystock: 0
+      leadtimedays: 10
+      description: "星河智造统一主数据物料：昆仑精密无铁芯直线电机模组 800mm（XH-LM120-800）。"
+  - type: item.master
+    id: "xh-itm-fg-04"
+    values:
+      title: "凌云高刚性谐波减速机 25型 1:50"
+      code: "XH-HD25-50"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-03"
+      brand: "xh-itm-brd-04"
+      safetystock: 0
+      leadtimedays: 12
+      description: "星河智造统一主数据物料：凌云高刚性谐波减速机 25型 1:50（XH-HD25-50）。"
+  - type: item.master
+    id: "xh-itm-fg-05"
+    values:
+      title: "太湖 32轴 EtherCAT 运动控制器"
+      code: "XH-MC800-32AX"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-04"
+      brand: "xh-itm-brd-03"
+      safetystock: 0
+      leadtimedays: 10
+      description: "星河智造统一主数据物料：太湖 32轴 EtherCAT 运动控制器（XH-MC800-32AX）。"
+  - type: item.master
+    id: "xh-itm-fg-06"
+    values:
+      title: "苏动 80法兰永磁同步伺服电机 750W"
+      code: "XH-MS80-750W"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-05"
+      brand: "xh-itm-brd-08"
+      safetystock: 0
+      leadtimedays: 6
+      description: "星河智造统一主数据物料：苏动 80法兰永磁同步伺服电机 750W（XH-MS80-750W）。"
+  - type: item.master
+    id: "xh-itm-sub-01"
+    values:
+      title: "SV660 控制与功率驱动 PCBA 总成"
+      code: "XH-SUB-PCBA660"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-08"
+      brand: "xh-itm-brd-05"
+      safetystock: 0
+      leadtimedays: 5
+      description: "星河智造统一主数据物料：SV660 控制与功率驱动 PCBA 总成（XH-SUB-PCBA660）。"
+  - type: item.master
+    id: "xh-itm-sub-02"
+    values:
+      title: "80法兰伺服定子绕组灌封组件"
+      code: "XH-SUB-STATOR80"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-05"
+      brand: "xh-itm-brd-08"
+      safetystock: 0
+      leadtimedays: 5
+      description: "星河智造统一主数据物料：80法兰伺服定子绕组灌封组件（XH-SUB-STATOR80）。"
+  - type: item.master
+    id: "xh-itm-sub-03"
+    values:
+      title: "23位多圈绝对值光电编码器模组"
+      code: "XH-SUB-ENC23"
+      kind: "goods"
+      unit: "pcs"
+      category: "xh-itm-cat-04"
+      brand: "xh-itm-brd-07"
+      safetystock: 0
+      leadtimedays: 8
+      description: "星河智造统一主数据物料：23位多圈绝对值光电编码器模组（XH-SUB-ENC23）。"
+  - type: item.master
+    id: "xh-itm-raw-01"
+    values:
+      title: "P4级精密交叉滚子轴承 RB4010"
+      code: "XH-RAW-BRG-P4"
+      kind: "material"
+      unit: "pcs"
+      category: "xh-itm-cat-07"
+      brand: "xh-itm-brd-06"
+      safetystock: 0
+      leadtimedays: 14
+      description: "星河智造统一主数据物料：P4级精密交叉滚子轴承 RB4010（XH-RAW-BRG-P4）。"
+  - type: item.master
+    id: "xh-itm-raw-02"
+    values:
+      title: "工业级 1200V/50A IGBT 功率模块"
+      code: "XH-RAW-IGBT-50A"
+      kind: "material"
+      unit: "pcs"
+      category: "xh-itm-cat-08"
+      brand: "xh-itm-brd-05"
+      safetystock: 0
+      leadtimedays: 15
+      description: "星河智造统一主数据物料：工业级 1200V/50A IGBT 功率模块（XH-RAW-IGBT-50A）。"
+  - type: item.master
+    id: "xh-itm-raw-03"
+    values:
+      title: "42CrMo 调质精密研磨主轴毛坯"
+      code: "XH-RAW-SHAFT42"
+      kind: "material"
+      unit: "pcs"
+      category: "xh-itm-cat-09"
+      brand: "xh-itm-brd-06"
+      safetystock: 0
+      leadtimedays: 7
+      description: "星河智造统一主数据物料：42CrMo 调质精密研磨主轴毛坯（XH-RAW-SHAFT42）。"
+  - type: item.master
+    id: "xh-itm-srv-01"
+    values:
+      title: "多轴联动产线驻场工艺联调服务（人天）"
+      code: "XH-SRV-COMM"
+      kind: "service"
+      unit: "d"
+      category: "xh-itm-cat-10"
+      brand: "xh-itm-brd-10"
+      safetystock: 0
+      leadtimedays: 1
+      description: "星河智造统一主数据物料：多轴联动产线驻场工艺联调服务（人天）（XH-SRV-COMM）。"
+  - type: item.master
+    id: "xh-itm-old-01"
+    values:
+      title: "初代脉冲型驱动器壳体（停产归档）"
+      code: "XH-OLD-PLS200"
+      kind: "material"
+      unit: "pcs"
+      category: "xh-itm-cat-09"
+      brand: "xh-itm-brd-06"
+      safetystock: 0
+      leadtimedays: 0
+      description: "星河智造统一主数据物料：初代脉冲型驱动器壳体（停产归档）（XH-OLD-PLS200）。"
+    then:
+      - {action: deactivate}
+  - type: item.assignment
+    id: "xh-itm-asgn-01"
+    values:
+      title: "规格绑定-01"
+      material: "xh-itm-fg-01"
+      attribute: "xh-itm-attr-01"
+      option: "xh-itm-opt-01"
+  - type: item.assignment
+    id: "xh-itm-asgn-02"
+    values:
+      title: "规格绑定-02"
+      material: "xh-itm-fg-02"
+      attribute: "xh-itm-attr-02"
+      option: "xh-itm-opt-04"
+  - type: item.assignment
+    id: "xh-itm-asgn-03"
+    values:
+      title: "规格绑定-03"
+      material: "xh-itm-fg-03"
+      attribute: "xh-itm-attr-03"
+      option: "xh-itm-opt-06"
+  - type: item.assignment
+    id: "xh-itm-asgn-04"
+    values:
+      title: "规格绑定-04"
+      material: "xh-itm-fg-04"
+      attribute: "xh-itm-attr-04"
+      option: "xh-itm-opt-07"
+  - type: item.assignment
+    id: "xh-itm-asgn-05"
+    values:
+      title: "规格绑定-05"
+      material: "xh-itm-fg-05"
+      attribute: "xh-itm-attr-05"
+      option: "xh-itm-opt-08"
+  - type: item.assignment
+    id: "xh-itm-asgn-06"
+    values:
+      title: "规格绑定-06"
+      material: "xh-itm-fg-06"
+      attribute: "xh-itm-attr-06"
+      option: "xh-itm-opt-09"
+  - type: item.assignment
+    id: "xh-itm-asgn-07"
+    values:
+      title: "规格绑定-07"
+      material: "xh-itm-sub-01"
+      attribute: "xh-itm-attr-07"
+      option: "xh-itm-opt-10"
+  - type: item.assignment
+    id: "xh-itm-asgn-08"
+    values:
+      title: "规格绑定-08"
+      material: "xh-itm-sub-02"
+      attribute: "xh-itm-attr-08"
+      option: "xh-itm-opt-11"
+  - type: item.assignment
+    id: "xh-itm-asgn-09"
+    values:
+      title: "规格绑定-09"
+      material: "xh-itm-sub-03"
+      attribute: "xh-itm-attr-09"
+      option: "xh-itm-opt-12"
+  - type: item.assignment
+    id: "xh-itm-asgn-10"
+    values:
+      title: "规格绑定-10"
+      material: "xh-itm-raw-01"
+      attribute: "xh-itm-attr-10"
+      option: "xh-itm-opt-13"
+  - type: item.assignment
+    id: "xh-itm-asgn-11"
+    values:
+      title: "规格绑定-11"
+      material: "xh-itm-raw-02"
+      attribute: "xh-itm-attr-01"
+      option: "xh-itm-opt-01"
+  - type: item.assignment
+    id: "xh-itm-asgn-12"
+    values:
+      title: "规格绑定-12"
+      material: "xh-itm-raw-03"
+      attribute: "xh-itm-attr-02"
+      option: "xh-itm-opt-04"

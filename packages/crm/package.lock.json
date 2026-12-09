@@ -9,7 +9,7 @@
     "call@^0.1.0",
     "messaging-contract@^0.1.0"
   ],
-  "artifact": "sha256:392cd6d06b066301a1a3f0db8d967ccde75369cea81aa502d2c39a32df5843c2",
+  "artifact": "sha256:a768aea045b91092aad90dced3819cb56c99b9c865a6c150973c1470dd9aba15",
   "assets": {
     "app/crm": {
       "digest": "sha256:78ed7f145723ad388b3219bdb5f7a125fa0d8313d44438cfb9131a14407d15a9",

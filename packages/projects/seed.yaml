@@ -121,3 +121,967 @@ records:
       activity: management
       billable: false
       notes: Internal review of the sitemap.
+# === XINGHE UNIFIED SEED START ===
+  - type: projects.activity
+    id: "xh-prj-act-01"
+    values:
+      title: "驻场机械与电气联调"
+  - type: projects.activity
+    id: "xh-prj-act-02"
+    values:
+      title: "PLC与EtherCAT运动编程"
+  - type: projects.activity
+    id: "xh-prj-act-03"
+    values:
+      title: "激光干涉仪精度标定"
+  - type: projects.activity
+    id: "xh-prj-act-04"
+    values:
+      title: "客户操作工培训与陪产"
+  - type: projects.projecttype
+    id: "xh-prj-pt-01"
+    values:
+      title: "新能源电驱整线交付"
+  - type: projects.projecttype
+    id: "xh-prj-pt-02"
+    values:
+      title: "光伏晶硅装备电控配套"
+  - type: projects.projecttype
+    id: "xh-prj-pt-03"
+    values:
+      title: "半导体固晶机高速模组定制"
+  - type: projects.projecttype
+    id: "xh-prj-pt-04"
+    values:
+      title: "核心算法平台预研专项"
+  - type: projects.projecttype
+    id: "xh-prj-pt-05"
+    values:
+      title: "车间产线精益技改项目"
+  - type: projects.projecttype
+    id: "xh-prj-pt-06"
+    values:
+      title: "存量机台国产化替代改造"
+  - type: projects.projecttype
+    id: "xh-prj-pt-07"
+    values:
+      title: "年度战略客户驻场维保专项"
+  - type: projects.stage
+    id: "xh-prj-stg-01"
+    values:
+      title: "方案冻结"
+      position: 4
+      color: "cyan"
+  - type: projects.stage
+    id: "xh-prj-stg-02"
+    values:
+      title: "电控柜备料组装"
+      position: 5
+      color: "blue"
+  - type: projects.stage
+    id: "xh-prj-stg-03"
+    values:
+      title: "厂内FAT联调"
+      position: 6
+      color: "purple"
+  - type: projects.stage
+    id: "xh-prj-stg-04"
+    values:
+      title: "发运到厂安装"
+      position: 7
+      color: "amber"
+  - type: projects.stage
+    id: "xh-prj-stg-05"
+    values:
+      title: "现场SAT终验"
+      position: 8
+      color: "orange"
+  - type: projects.stage
+    id: "xh-prj-stg-06"
+    values:
+      title: "小批陪产爬坡"
+      position: 9
+      color: "green"
+  - type: projects.stage
+    id: "xh-prj-stg-07"
+    values:
+      title: "质保移交归档"
+      position: 10
+      color: "gray"
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-01"
+    values:
+      code: "XH-PRJCFG-01"
+      title: "星河工程项目工时与物料核算策略 01"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-01"
+    values:
+      title: "电气原理图与BOM设计"
+      defaultweight: 2
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-01"
+    values:
+      title: "星河工程服务标准人天费率档 01"
+      activity: "design"
+      rolename: "L4 交付专家"
+      billingrate: 1350
+      costingrate: 730
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-01"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-01"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-01"
+    values:
+      parent: "xh-prj-tpl-01"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-01"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-02"
+    values:
+      code: "XH-PRJCFG-02"
+      title: "星河工程项目工时与物料核算策略 02"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-02"
+    values:
+      title: "EtherCAT多轴同步算法开发"
+      defaultweight: 3
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-02"
+    values:
+      title: "星河工程服务标准人天费率档 02"
+      activity: "support"
+      rolename: "L5 交付专家"
+      billingrate: 1500
+      costingrate: 810
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-02"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-02"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-02"
+    values:
+      parent: "xh-prj-tpl-02"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-02"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-03"
+    values:
+      code: "XH-PRJCFG-03"
+      title: "星河工程项目工时与物料核算策略 03"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-03"
+    values:
+      title: "厂内测试台FAT验证"
+      defaultweight: 4
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-03"
+    values:
+      title: "星河工程服务标准人天费率档 03"
+      activity: "management"
+      rolename: "L6 交付专家"
+      billingrate: 1650
+      costingrate: 890
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-03"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-03"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-03"
+    values:
+      parent: "xh-prj-tpl-03"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-03"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-04"
+    values:
+      code: "XH-PRJCFG-04"
+      title: "星河工程项目工时与物料核算策略 04"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-04"
+    values:
+      title: "客户现场机械安装指导"
+      defaultweight: 1
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-04"
+    values:
+      title: "星河工程服务标准人天费率档 04"
+      activity: "xh-prj-act-01"
+      rolename: "L7 交付专家"
+      billingrate: 1800
+      costingrate: 970
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-04"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-04"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-04"
+    values:
+      parent: "xh-prj-tpl-04"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-04"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-05"
+    values:
+      code: "XH-PRJCFG-05"
+      title: "星河工程项目工时与物料核算策略 05"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-05"
+    values:
+      title: "运动轨迹优化与节拍冲刺"
+      defaultweight: 2
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-05"
+    values:
+      title: "星河工程服务标准人天费率档 05"
+      activity: "development"
+      rolename: "L3 交付专家"
+      billingrate: 1950
+      costingrate: 1050
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-05"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-05"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-05"
+    values:
+      parent: "xh-prj-tpl-05"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-05"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-06"
+    values:
+      code: "XH-PRJCFG-06"
+      title: "星河工程项目工时与物料核算策略 06"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-06"
+    values:
+      title: "现场终验报告SAT签字"
+      defaultweight: 3
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-06"
+    values:
+      title: "星河工程服务标准人天费率档 06"
+      activity: "design"
+      rolename: "L4 交付专家"
+      billingrate: 2100
+      costingrate: 1130
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-06"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-06"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-06"
+    values:
+      parent: "xh-prj-tpl-06"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-06"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-07"
+    values:
+      code: "XH-PRJCFG-07"
+      title: "星河工程项目工时与物料核算策略 07"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-07"
+    values:
+      title: "客户维护工程师实操培训"
+      defaultweight: 4
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-07"
+    values:
+      title: "星河工程服务标准人天费率档 07"
+      activity: "support"
+      rolename: "L5 交付专家"
+      billingrate: 2250
+      costingrate: 1210
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-07"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-07"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-07"
+    values:
+      parent: "xh-prj-tpl-07"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-07"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-08"
+    values:
+      code: "XH-PRJCFG-08"
+      title: "星河工程项目工时与物料核算策略 08"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-08"
+    values:
+      title: "EMC电磁兼容整改测试"
+      defaultweight: 1
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-08"
+    values:
+      title: "星河工程服务标准人天费率档 08"
+      activity: "management"
+      rolename: "L6 交付专家"
+      billingrate: 2400
+      costingrate: 1290
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-08"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-08"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-08"
+    values:
+      parent: "xh-prj-tpl-08"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-08"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-09"
+    values:
+      code: "XH-PRJCFG-09"
+      title: "星河工程项目工时与物料核算策略 09"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-09"
+    values:
+      title: "固件OTA远程升级包验证"
+      defaultweight: 2
+      description: "星河项目交付标准WBS工作包类型。"
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-09"
+    values:
+      title: "星河工程服务标准人天费率档 09"
+      activity: "xh-prj-act-01"
+      rolename: "L7 交付专家"
+      billingrate: 2550
+      costingrate: 1370
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-09"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-09"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-09"
+    values:
+      parent: "xh-prj-tpl-09"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-09"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.erp_settings
+    id: "xh-prj-cfg-10"
+    values:
+      code: "XH-PRJCFG-10"
+      title: "星河工程项目工时与物料核算策略 10"
+      ignoreworkstationtime: false
+      ignoreemployeetimeoverlap: false
+      fetchtimesheetinvoicerate: true
+  - type: projects.erp_task_type
+    id: "xh-prj-tt-10"
+    values:
+      title: "旧版脉冲调试任务（停用）"
+      defaultweight: 3
+      description: "星河项目交付标准WBS工作包类型。"
+    then:
+      - {action: deactivate}
+  - type: projects.erp_activity_cost
+    id: "xh-prj-ac-10"
+    values:
+      title: "星河工程服务标准人天费率档 10"
+      activity: "development"
+      rolename: "L3 交付专家"
+      billingrate: 2700
+      costingrate: 1450
+    then:
+      - {action: deactivate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-10"
+    values:
+      title: "星河智能装备标准交付模板 PTPL-10"
+      projecttype: "client"
+      description: "涵盖方案设计、FAT、到厂安装、SAT验收全生命周期里程碑。"
+  - type: projects.templatetask
+    id: "xh-prj-tplt-10"
+    values:
+      parent: "xh-prj-tpl-10"
+      idx: 1
+      tasksubject: "阶段一：机械负载惯量核验与电气图纸会签"
+      tasktype: "xh-prj-tt-01"
+      startoffsetdays: 0
+      durationdays: 5
+      estimatedhours: 32
+  - type: projects.templatetask
+    id: "xh-prj-tplt-11"
+    values:
+      parent: "xh-prj-tpl-01"
+      idx: 2
+      tasksubject: "阶段二：厂内多轴电子凸轮FAT联调"
+      tasktype: "xh-prj-tt-03"
+      startoffsetdays: 5
+      durationdays: 7
+      estimatedhours: 48
+  - type: projects.templatetask
+    id: "xh-prj-tplt-12"
+    values:
+      parent: "xh-prj-tpl-02"
+      idx: 2
+      tasksubject: "阶段二：客户现场SAT连续72小时节拍考核"
+      tasktype: "xh-prj-tt-06"
+      startoffsetdays: 6
+      durationdays: 6
+      estimatedhours: 40
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-01"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-02"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-03"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-04"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-05"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-06"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-07"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-08"
+    then:
+      - {action: activate}
+  - type: projects.erp_project_template
+    id: "xh-prj-tpl-08"
+    then:
+      - {action: deactivate}
+  - type: projects.project
+    id: "xh-prj-01"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-01"
+      projecttype: "client"
+      customer: "xh-org-cust-01"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 180
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-02"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-02"
+      projecttype: "client"
+      customer: "xh-org-cust-02"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 200
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-03"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-03"
+      projecttype: "client"
+      customer: "xh-org-cust-03"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 220
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-04"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-04"
+      projecttype: "client"
+      customer: "xh-org-cust-04"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 240
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-05"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-05"
+      projecttype: "client"
+      customer: "xh-org-cust-05"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 260
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-06"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-06"
+      projecttype: "client"
+      customer: "xh-org-cust-06"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 280
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-07"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-07"
+      projecttype: "client"
+      customer: "xh-org-cust-07"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 300
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+  - type: projects.project
+    id: "xh-prj-08"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-08"
+      projecttype: "client"
+      customer: "xh-org-cust-08"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 320
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: start}
+      - {action: hold}
+  - type: projects.project
+    id: "xh-prj-09"
+    values:
+      title: "星河 32轴高速装备电控交付项目 PRJ-2026-09"
+      projecttype: "client"
+      customer: "xh-org-cust-09"
+      startdate: "2026-11-10"
+      enddate: "2026-12-28"
+      estimate: 340
+      description: "为战略大客户新建智能产线提供全套 EtherCAT 伺服与运动控制器驻场交付。"
+    then:
+      - {action: cancel}
+  - type: projects.task
+    id: "xh-prj-tsk-01"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-01"
+      project: "xh-prj-01"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+  - type: projects.task
+    id: "xh-prj-tsk-02"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-02"
+      project: "xh-prj-02"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+  - type: projects.task
+    id: "xh-prj-tsk-03"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-03"
+      project: "xh-prj-03"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+  - type: projects.task
+    id: "xh-prj-tsk-04"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-04"
+      project: "xh-prj-04"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+  - type: projects.task
+    id: "xh-prj-tsk-05"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-05"
+      project: "xh-prj-07"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+    then:
+      - {action: complete}
+  - type: projects.task
+    id: "xh-prj-tsk-06"
+    values:
+      title: "现场多轴EtherCAT同步联调任务 TSK-06"
+      project: "xh-prj-08"
+      startdate: "2026-11-15"
+      enddate: "2026-12-15"
+      estimate: 24
+      stage: "inprogress"
+      priority: "high"
+    then:
+      - {action: cancel}
+  - type: projects.project
+    id: "xh-prj-06"
+    then:
+      - {action: complete}
+  - type: projects.project
+    id: "xh-prj-07"
+    then:
+      - {action: complete}
+  - type: projects.timelog
+    id: "xh-prj-time-01"
+    values:
+      task: "xh-prj-tsk-01"
+      workdate: "2026-11-20"
+      hours: 7
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-02"
+    values:
+      task: "xh-prj-tsk-02"
+      workdate: "2026-11-20"
+      hours: 8
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-03"
+    values:
+      task: "xh-prj-tsk-03"
+      workdate: "2026-11-20"
+      hours: 6
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-04"
+    values:
+      task: "xh-prj-tsk-04"
+      workdate: "2026-11-20"
+      hours: 7
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-05"
+    values:
+      task: "xh-prj-tsk-05"
+      workdate: "2026-11-20"
+      hours: 8
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-06"
+    values:
+      task: "xh-prj-tsk-01"
+      workdate: "2026-11-20"
+      hours: 6
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-07"
+    values:
+      task: "xh-prj-tsk-02"
+      workdate: "2026-11-20"
+      hours: 7
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.timelog
+    id: "xh-prj-time-08"
+    values:
+      task: "xh-prj-tsk-03"
+      workdate: "2026-11-20"
+      hours: 8
+      activity: "xh-prj-act-01"
+      billable: true
+      notes: "驻场完成电子凸轮曲线平滑优化与振动抑制整定。"
+  - type: projects.projectupdate
+    id: "xh-prj-upd-01"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-01"
+      project: "xh-prj-01"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-01"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-01"
+      project: "xh-prj-01"
+      itemcode: "XH-SV660N-01"
+      quantity: 5
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-02"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-02"
+      project: "xh-prj-02"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-02"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-02"
+      project: "xh-prj-02"
+      itemcode: "XH-SV660N-02"
+      quantity: 6
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-03"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-03"
+      project: "xh-prj-03"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-03"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-03"
+      project: "xh-prj-03"
+      itemcode: "XH-SV660N-03"
+      quantity: 7
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-04"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-04"
+      project: "xh-prj-04"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-04"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-04"
+      project: "xh-prj-04"
+      itemcode: "XH-SV660N-04"
+      quantity: 4
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-05"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-05"
+      project: "xh-prj-05"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-05"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-05"
+      project: "xh-prj-05"
+      itemcode: "XH-SV660N-05"
+      quantity: 5
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-06"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-06"
+      project: "xh-prj-01"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-06"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-06"
+      project: "xh-prj-01"
+      itemcode: "XH-SV660N-06"
+      quantity: 6
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: recordconsumption}
+  - type: projects.projectupdate
+    id: "xh-prj-upd-07"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-07"
+      project: "xh-prj-02"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-07"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-07"
+      project: "xh-prj-02"
+      itemcode: "XH-SV660N-01"
+      quantity: 7
+      unitcost: 1650
+      usedon: "2026-12-04"
+  - type: projects.projectupdate
+    id: "xh-prj-upd-08"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-08"
+      project: "xh-prj-03"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-08"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-08"
+      project: "xh-prj-03"
+      itemcode: "XH-SV660N-02"
+      quantity: 4
+      unitcost: 1650
+      usedon: "2026-12-04"
+  - type: projects.projectupdate
+    id: "xh-prj-upd-09"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-09"
+      project: "xh-prj-04"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-09"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-09"
+      project: "xh-prj-04"
+      itemcode: "XH-SV660N-03"
+      quantity: 5
+      unitcost: 1650
+      usedon: "2026-12-04"
+  - type: projects.projectupdate
+    id: "xh-prj-upd-10"
+    values:
+      title: "项目周报与现场联调里程碑通报 UPD-10"
+      project: "xh-prj-05"
+      on: "2026-11-20"
+      summary: "现场32轴总线通信零丢包，往复定位精度实测 ±0.003mm 优于协议指标。"
+      nextsteps: "本周完成连续72小时满载拷机并安排客户设备部SAT终验签字。"
+  - type: projects.erp_project_wise_stock_tracking
+    id: "xh-prj-mat-10"
+    values:
+      title: "项目专属备件与线束领用追踪 PMAT-10"
+      project: "xh-prj-05"
+      itemcode: "XH-SV660N-04"
+      quantity: 6
+      unitcost: 1650
+      usedon: "2026-12-04"
+    then:
+      - {action: cancel}

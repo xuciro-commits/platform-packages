@@ -1,0 +1,352 @@
+records:
+# === XINGHE UNIFIED SEED START ===
+  - type: build.batchproviderorder
+    id: "xh-bpo-01"
+    values:
+      number: "BPO-2026-01"
+      product: "XH-SV660N-01"
+      quantity: 25
+      yield: 23
+      scrap: 2
+      remaining: 0
+      unitcost: 1270
+      firstshop: "SHOP-SZ-2"
+  - type: build.stockreceipt
+    id: "xh-bsr-01"
+    values:
+      order: "xh-bpo-01"
+      batch: "LOT-202612-01"
+      product: "XH-SV660N-01"
+      quantity: 23
+      value: 29210
+  - type: build.batchproviderbatch
+    id: "xh-bpb-01"
+    values:
+      order: "xh-bpo-01"
+      shoporder: "SO-MES-01"
+      batch: "LOT-202612-01"
+      yield: 23
+      scrap: 2
+      final: false
+      status: "running"
+      receipt: "xh-bsr-01"
+  - type: build.finishedstock
+    id: "xh-bfs-01"
+    values:
+      product: "XH-SV660N-01"
+      quantity: 115
+  - type: build.batchproviderorder
+    id: "xh-bpo-02"
+    values:
+      number: "BPO-2026-02"
+      product: "XH-SV660N-02"
+      quantity: 30
+      yield: 28
+      scrap: 2
+      remaining: 0
+      unitcost: 1290
+      firstshop: "SHOP-SZ-3"
+  - type: build.stockreceipt
+    id: "xh-bsr-02"
+    values:
+      order: "xh-bpo-02"
+      batch: "LOT-202612-02"
+      product: "XH-SV660N-02"
+      quantity: 28
+      value: 36120
+  - type: build.batchproviderbatch
+    id: "xh-bpb-02"
+    values:
+      order: "xh-bpo-02"
+      shoporder: "SO-MES-02"
+      batch: "LOT-202612-02"
+      yield: 28
+      scrap: 2
+      final: true
+      status: "completed"
+      receipt: "xh-bsr-02"
+  - type: build.finishedstock
+    id: "xh-bfs-02"
+    values:
+      product: "XH-SV660N-02"
+      quantity: 130
+  - type: build.batchproviderorder
+    id: "xh-bpo-03"
+    values:
+      number: "BPO-2026-03"
+      product: "XH-SV660N-03"
+      quantity: 35
+      yield: 33
+      scrap: 2
+      remaining: 0
+      unitcost: 1310
+      firstshop: "SHOP-SZ-1"
+  - type: build.stockreceipt
+    id: "xh-bsr-03"
+    values:
+      order: "xh-bpo-03"
+      batch: "LOT-202612-03"
+      product: "XH-SV660N-03"
+      quantity: 33
+      value: 43230
+  - type: build.batchproviderbatch
+    id: "xh-bpb-03"
+    values:
+      order: "xh-bpo-03"
+      shoporder: "SO-MES-03"
+      batch: "LOT-202612-03"
+      yield: 33
+      scrap: 2
+      final: false
+      status: "running"
+      receipt: "xh-bsr-03"
+  - type: build.finishedstock
+    id: "xh-bfs-03"
+    values:
+      product: "XH-SV660N-03"
+      quantity: 145
+  - type: build.batchproviderorder
+    id: "xh-bpo-04"
+    values:
+      number: "BPO-2026-04"
+      product: "XH-SV660N-04"
+      quantity: 40
+      yield: 38
+      scrap: 2
+      remaining: 0
+      unitcost: 1330
+      firstshop: "SHOP-SZ-2"
+  - type: build.stockreceipt
+    id: "xh-bsr-04"
+    values:
+      order: "xh-bpo-04"
+      batch: "LOT-202612-04"
+      product: "XH-SV660N-04"
+      quantity: 38
+      value: 50540
+  - type: build.batchproviderbatch
+    id: "xh-bpb-04"
+    values:
+      order: "xh-bpo-04"
+      shoporder: "SO-MES-04"
+      batch: "LOT-202612-04"
+      yield: 38
+      scrap: 2
+      final: true
+      status: "completed"
+      receipt: "xh-bsr-04"
+  - type: build.finishedstock
+    id: "xh-bfs-04"
+    values:
+      product: "XH-SV660N-04"
+      quantity: 160
+  - type: build.batchproviderorder
+    id: "xh-bpo-05"
+    values:
+      number: "BPO-2026-05"
+      product: "XH-SV660N-05"
+      quantity: 45
+      yield: 43
+      scrap: 2
+      remaining: 0
+      unitcost: 1350
+      firstshop: "SHOP-SZ-3"
+  - type: build.stockreceipt
+    id: "xh-bsr-05"
+    values:
+      order: "xh-bpo-05"
+      batch: "LOT-202612-05"
+      product: "XH-SV660N-05"
+      quantity: 43
+      value: 58050
+  - type: build.batchproviderbatch
+    id: "xh-bpb-05"
+    values:
+      order: "xh-bpo-05"
+      shoporder: "SO-MES-05"
+      batch: "LOT-202612-05"
+      yield: 43
+      scrap: 2
+      final: false
+      status: "running"
+      receipt: "xh-bsr-05"
+  - type: build.finishedstock
+    id: "xh-bfs-05"
+    values:
+      product: "XH-SV660N-05"
+      quantity: 175
+  - type: build.batchproviderorder
+    id: "xh-bpo-06"
+    values:
+      number: "BPO-2026-06"
+      product: "XH-SV660N-06"
+      quantity: 50
+      yield: 48
+      scrap: 2
+      remaining: 0
+      unitcost: 1370
+      firstshop: "SHOP-SZ-1"
+  - type: build.stockreceipt
+    id: "xh-bsr-06"
+    values:
+      order: "xh-bpo-06"
+      batch: "LOT-202612-06"
+      product: "XH-SV660N-06"
+      quantity: 48
+      value: 65760
+  - type: build.batchproviderbatch
+    id: "xh-bpb-06"
+    values:
+      order: "xh-bpo-06"
+      shoporder: "SO-MES-06"
+      batch: "LOT-202612-06"
+      yield: 48
+      scrap: 2
+      final: true
+      status: "completed"
+      receipt: "xh-bsr-06"
+  - type: build.finishedstock
+    id: "xh-bfs-06"
+    values:
+      product: "XH-SV660N-06"
+      quantity: 190
+  - type: build.batchproviderorder
+    id: "xh-bpo-07"
+    values:
+      number: "BPO-2026-07"
+      product: "XH-SV660N-07"
+      quantity: 55
+      yield: 53
+      scrap: 2
+      remaining: 0
+      unitcost: 1390
+      firstshop: "SHOP-SZ-2"
+  - type: build.stockreceipt
+    id: "xh-bsr-07"
+    values:
+      order: "xh-bpo-07"
+      batch: "LOT-202612-07"
+      product: "XH-SV660N-07"
+      quantity: 53
+      value: 73670
+  - type: build.batchproviderbatch
+    id: "xh-bpb-07"
+    values:
+      order: "xh-bpo-07"
+      shoporder: "SO-MES-07"
+      batch: "LOT-202612-07"
+      yield: 53
+      scrap: 2
+      final: false
+      status: "running"
+      receipt: "xh-bsr-07"
+  - type: build.finishedstock
+    id: "xh-bfs-07"
+    values:
+      product: "XH-SV660N-07"
+      quantity: 205
+  - type: build.batchproviderorder
+    id: "xh-bpo-08"
+    values:
+      number: "BPO-2026-08"
+      product: "XH-SV660N-08"
+      quantity: 60
+      yield: 58
+      scrap: 2
+      remaining: 0
+      unitcost: 1410
+      firstshop: "SHOP-SZ-3"
+  - type: build.stockreceipt
+    id: "xh-bsr-08"
+    values:
+      order: "xh-bpo-08"
+      batch: "LOT-202612-08"
+      product: "XH-SV660N-08"
+      quantity: 58
+      value: 81780
+  - type: build.batchproviderbatch
+    id: "xh-bpb-08"
+    values:
+      order: "xh-bpo-08"
+      shoporder: "SO-MES-08"
+      batch: "LOT-202612-08"
+      yield: 58
+      scrap: 2
+      final: true
+      status: "completed"
+      receipt: "xh-bsr-08"
+  - type: build.finishedstock
+    id: "xh-bfs-08"
+    values:
+      product: "XH-SV660N-08"
+      quantity: 220
+  - type: build.batchproviderorder
+    id: "xh-bpo-09"
+    values:
+      number: "BPO-2026-09"
+      product: "XH-SV660N-09"
+      quantity: 65
+      yield: 63
+      scrap: 2
+      remaining: 0
+      unitcost: 1430
+      firstshop: "SHOP-SZ-1"
+  - type: build.stockreceipt
+    id: "xh-bsr-09"
+    values:
+      order: "xh-bpo-09"
+      batch: "LOT-202612-09"
+      product: "XH-SV660N-09"
+      quantity: 63
+      value: 90090
+  - type: build.batchproviderbatch
+    id: "xh-bpb-09"
+    values:
+      order: "xh-bpo-09"
+      shoporder: "SO-MES-09"
+      batch: "LOT-202612-09"
+      yield: 63
+      scrap: 2
+      final: false
+      status: "running"
+      receipt: "xh-bsr-09"
+  - type: build.finishedstock
+    id: "xh-bfs-09"
+    values:
+      product: "XH-SV660N-09"
+      quantity: 235
+  - type: build.batchproviderorder
+    id: "xh-bpo-10"
+    values:
+      number: "BPO-2026-10"
+      product: "XH-SV660N-10"
+      quantity: 70
+      yield: 68
+      scrap: 2
+      remaining: 0
+      unitcost: 1450
+      firstshop: "SHOP-SZ-2"
+  - type: build.stockreceipt
+    id: "xh-bsr-10"
+    values:
+      order: "xh-bpo-10"
+      batch: "LOT-202612-10"
+      product: "XH-SV660N-10"
+      quantity: 68
+      value: 98600
+  - type: build.batchproviderbatch
+    id: "xh-bpb-10"
+    values:
+      order: "xh-bpo-10"
+      shoporder: "SO-MES-10"
+      batch: "LOT-202612-10"
+      yield: 68
+      scrap: 2
+      final: true
+      status: "completed"
+      receipt: "xh-bsr-10"
+  - type: build.finishedstock
+    id: "xh-bfs-10"
+    values:
+      product: "XH-SV660N-10"
+      quantity: 250

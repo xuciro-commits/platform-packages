@@ -5,6 +5,7 @@
 
 ## 0.3.8 - 2026-12-08
 
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Embed master-detail inline `view.lines` across pick lists, packing slips, landed cost vouchers, and serial/batch bundles; group valuation layers and stockbooks under `Ledger & Valuation`; eliminate `Additional operations`.
 
 ## 0.3.6

@@ -5,6 +5,7 @@
 
 ## 0.3.3 - 2026-12-08
 
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Embed master-detail inline `view.lines` across BOM, work order, routing, stock entry, subcontracting inward order, and BOM creator objects; eliminate `Additional operations` and duplicate `Reports` group.
 
 ## 0.3.1

@@ -3,7 +3,7 @@
   "package": "hr-core",
   "version": "0.2.3",
   "requires": [],
-  "artifact": "sha256:7ffe08284a55d9fe235087f4a4c4cb5275abe915345ac5686e9151fd650ad978",
+  "artifact": "sha256:83ca747a2124550682500d3e9720a37df69d0d964ea9389066fc3c492605c891",
   "assets": {
     "app/hr": {
       "digest": "sha256:768bc5c8a83c259fd0e1342bab63a09381bbe5a55fba71ad4d00c2c631e4d742",

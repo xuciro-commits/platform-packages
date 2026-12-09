@@ -20,3 +20,3515 @@ records:
       account: ACC-1405
       debit: 0
       credit: 125
+# === XINGHE UNIFIED SEED START ===
+  - type: accounting.book
+    id: "xh-acc-book-01"
+    values:
+      title: "星河无锡精密模组分厂法定账簿"
+      code: "XH-BK-01"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-02"
+    values:
+      title: "星河上海张江研发中心核算账簿"
+      code: "XH-BK-02"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-03"
+    values:
+      title: "星河深圳华南营销中心管理账簿"
+      code: "XH-BK-03"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-04"
+    values:
+      title: "星河集团合并抵销专用账簿"
+      code: "XH-BK-04"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-05"
+    values:
+      title: "星河阿米巴经营责任考核账簿"
+      code: "XH-BK-05"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-06"
+    values:
+      title: "星河高企研发加计扣除辅助账簿"
+      code: "XH-BK-06"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-07"
+    values:
+      title: "星河跨境出口美元外币核算账簿"
+      code: "XH-BK-07"
+      currency: "USD"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-08"
+    values:
+      title: "星河欧洲备件中心欧元核算账簿"
+      code: "XH-BK-08"
+      currency: "EUR"
+      closedbefore: "1970-01-01"
+  - type: accounting.book
+    id: "xh-acc-book-09"
+    values:
+      title: "星河技改在建工程专项管理账簿"
+      code: "XH-BK-09"
+      currency: "CNY"
+      closedbefore: "1970-01-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-01"
+    values:
+      book: "DEFAULT"
+      title: "2026-01"
+      year: 2026
+      month: 1
+      startdate: "2026-01-01"
+      enddate: "2026-01-31"
+      nextperiodstart: "2026-02-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-02"
+    values:
+      book: "DEFAULT"
+      title: "2026-02"
+      year: 2026
+      month: 2
+      startdate: "2026-02-01"
+      enddate: "2026-02-28"
+      nextperiodstart: "2026-03-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-03"
+    values:
+      book: "DEFAULT"
+      title: "2026-03"
+      year: 2026
+      month: 3
+      startdate: "2026-03-01"
+      enddate: "2026-03-31"
+      nextperiodstart: "2026-04-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-04"
+    values:
+      book: "DEFAULT"
+      title: "2026-04"
+      year: 2026
+      month: 4
+      startdate: "2026-04-01"
+      enddate: "2026-04-30"
+      nextperiodstart: "2026-05-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-05"
+    values:
+      book: "DEFAULT"
+      title: "2026-05"
+      year: 2026
+      month: 5
+      startdate: "2026-05-01"
+      enddate: "2026-05-31"
+      nextperiodstart: "2026-06-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-06"
+    values:
+      book: "DEFAULT"
+      title: "2026-06"
+      year: 2026
+      month: 6
+      startdate: "2026-06-01"
+      enddate: "2026-06-30"
+      nextperiodstart: "2026-07-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-07"
+    values:
+      book: "DEFAULT"
+      title: "2026-07"
+      year: 2026
+      month: 7
+      startdate: "2026-07-01"
+      enddate: "2026-07-31"
+      nextperiodstart: "2026-08-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-08"
+    values:
+      book: "DEFAULT"
+      title: "2026-08"
+      year: 2026
+      month: 8
+      startdate: "2026-08-01"
+      enddate: "2026-08-31"
+      nextperiodstart: "2026-09-01"
+  - type: accounting.period
+    id: "xh-acc-per-2026-09"
+    values:
+      book: "DEFAULT"
+      title: "2026-09"
+      year: 2026
+      month: 9
+      startdate: "2026-09-01"
+      enddate: "2026-09-30"
+      nextperiodstart: "2026-10-01"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-01"
+    values:
+      title: "2025财年"
+      book: "DEFAULT"
+      startdate: "2025-01-01"
+      enddate: "2025-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-02"
+    values:
+      title: "2026财年"
+      book: "DEFAULT"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-03"
+    values:
+      title: "2027财年"
+      book: "DEFAULT"
+      startdate: "2027-01-01"
+      enddate: "2027-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-04"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-01"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-05"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-02"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-06"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-03"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-07"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-04"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-08"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-05"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-09"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-06"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+  - type: accounting.fiscal_year
+    id: "xh-acc-fy-10"
+    values:
+      title: "2026财年"
+      book: "xh-acc-book-07"
+      startdate: "2026-01-01"
+      enddate: "2026-12-31"
+    then:
+      - {action: closeyear}
+  - type: accounting.company
+    id: "xh-acc-comp-01"
+    values:
+      code: "XHG"
+      title: "星河智造控股集团有限公司"
+      isgroup: true
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "fifo"
+      taxid: "91320594MA1XHG0001"
+  - type: accounting.company
+    id: "xh-acc-comp-02"
+    values:
+      code: "XHSZ"
+      title: "星河智造科技（苏州）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "fifo"
+      taxid: "91320594MA1XHG0102"
+  - type: accounting.company
+    id: "xh-acc-comp-03"
+    values:
+      code: "XHWX"
+      title: "星河精密传动（无锡）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "fifo"
+      taxid: "91320594MA1XHG0103"
+  - type: accounting.company
+    id: "xh-acc-comp-04"
+    values:
+      code: "XHSH"
+      title: "星河运动控制软件（上海）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0104"
+  - type: accounting.company
+    id: "xh-acc-comp-05"
+    values:
+      code: "XHSZS"
+      title: "星河自动化销售（深圳）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0105"
+  - type: accounting.company
+    id: "xh-acc-comp-06"
+    values:
+      code: "XHWH"
+      title: "星河智能装备服务（武汉）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0106"
+  - type: accounting.company
+    id: "xh-acc-comp-07"
+    values:
+      code: "XHCD"
+      title: "星河西部工业技术（成都）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0107"
+  - type: accounting.company
+    id: "xh-acc-comp-08"
+    values:
+      code: "XHTJ"
+      title: "星河北方传动科技（天津）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0108"
+  - type: accounting.company
+    id: "xh-acc-comp-09"
+    values:
+      code: "XHNB"
+      title: "星河电驱精密部件（宁波）有限公司"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "fifo"
+      taxid: "91320594MA1XHG0109"
+  - type: accounting.company
+    id: "xh-acc-comp-10"
+    values:
+      code: "XHHK"
+      title: "星河国际贸易（香港）有限公司（停用）"
+      isgroup: false
+      parent: "xh-acc-comp-01"
+      book: "DEFAULT"
+      currency: "CNY"
+      country: "CN"
+      valuationmethod: "movingaverage"
+      taxid: "91320594MA1XHG0110"
+    then:
+      - {action: deactivate}
+  - type: accounting.account_category
+    id: "xh-acc-cat-01"
+    values:
+      code: "XH-ACAT-01"
+      title: "货币资金与银行存款"
+      statement: "balancesheet"
+      rootkind: "asset"
+      displayorder: 10
+  - type: accounting.account_category
+    id: "xh-acc-cat-02"
+    values:
+      code: "XH-ACAT-02"
+      title: "应收票据及应收账款"
+      statement: "balancesheet"
+      rootkind: "asset"
+      displayorder: 20
+  - type: accounting.account_category
+    id: "xh-acc-cat-03"
+    values:
+      code: "XH-ACAT-03"
+      title: "存货与合同履约成本"
+      statement: "balancesheet"
+      rootkind: "asset"
+      displayorder: 30
+  - type: accounting.account_category
+    id: "xh-acc-cat-04"
+    values:
+      code: "XH-ACAT-04"
+      title: "固定资产及在建工程"
+      statement: "balancesheet"
+      rootkind: "asset"
+      displayorder: 40
+  - type: accounting.account_category
+    id: "xh-acc-cat-05"
+    values:
+      code: "XH-ACAT-05"
+      title: "应付票据及应付账款"
+      statement: "balancesheet"
+      rootkind: "liability"
+      displayorder: 50
+  - type: accounting.account_category
+    id: "xh-acc-cat-06"
+    values:
+      code: "XH-ACAT-06"
+      title: "应付职工薪酬与应交税费"
+      statement: "balancesheet"
+      rootkind: "liability"
+      displayorder: 60
+  - type: accounting.account_category
+    id: "xh-acc-cat-07"
+    values:
+      code: "XH-ACAT-07"
+      title: "实收资本与未分配利润"
+      statement: "balancesheet"
+      rootkind: "equity"
+      displayorder: 70
+  - type: accounting.account_category
+    id: "xh-acc-cat-08"
+    values:
+      code: "XH-ACAT-08"
+      title: "主营工业装备销售收入"
+      statement: "profitloss"
+      rootkind: "income"
+      displayorder: 80
+  - type: accounting.account_category
+    id: "xh-acc-cat-09"
+    values:
+      code: "XH-ACAT-09"
+      title: "主营业务直接制造成本"
+      statement: "profitloss"
+      rootkind: "expense"
+      displayorder: 90
+  - type: accounting.account_category
+    id: "xh-acc-cat-10"
+    values:
+      code: "XH-ACAT-10"
+      title: "期间研发销售与管理费用"
+      statement: "profitloss"
+      rootkind: "expense"
+      displayorder: 100
+    then:
+      - {action: deactivate}
+  - type: accounting.account
+    id: "xh-acc-100201"
+    values:
+      book: "DEFAULT"
+      code: "100201"
+      title: "银行存款-工行苏州园区基本户"
+      rootkind: "asset"
+      nodekind: "ledger"
+      parent: "GRP-ASSET"
+      category: "xh-acc-cat-01"
+      inventorycontrol: false
+      cashaccount: true
+      cashflowsection: "operating"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-100202"
+    values:
+      book: "DEFAULT"
+      code: "100202"
+      title: "银行存款-招行苏州高新一般户"
+      rootkind: "asset"
+      nodekind: "ledger"
+      parent: "GRP-ASSET"
+      category: "xh-acc-cat-01"
+      inventorycontrol: false
+      cashaccount: true
+      cashflowsection: "operating"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-112201"
+    values:
+      book: "DEFAULT"
+      code: "112201"
+      title: "应收账款-国内工业装备客户"
+      rootkind: "asset"
+      nodekind: "ledger"
+      parent: "GRP-ASSET"
+      category: "xh-acc-cat-02"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "receivable"
+  - type: accounting.account
+    id: "xh-acc-160101"
+    values:
+      book: "DEFAULT"
+      code: "160101"
+      title: "固定资产-精密加工与测试设备"
+      rootkind: "asset"
+      nodekind: "ledger"
+      parent: "GRP-ASSET"
+      category: "xh-acc-cat-04"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "investing"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-220201"
+    values:
+      book: "DEFAULT"
+      code: "220201"
+      title: "应付账款-国内核心零部件供方"
+      rootkind: "liability"
+      nodekind: "ledger"
+      parent: "GRP-LIAB"
+      category: "xh-acc-cat-05"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "payable"
+  - type: accounting.account
+    id: "xh-acc-221101"
+    values:
+      book: "DEFAULT"
+      code: "221101"
+      title: "应付职工薪酬-工资及绩效奖金"
+      rootkind: "liability"
+      nodekind: "ledger"
+      parent: "GRP-LIAB"
+      category: "xh-acc-cat-06"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "operating"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-400101"
+    values:
+      book: "DEFAULT"
+      code: "400101"
+      title: "实收资本-星河控股出资"
+      rootkind: "equity"
+      nodekind: "ledger"
+      parent: "GRP-EQUITY"
+      category: "xh-acc-cat-07"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "financing"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-600101"
+    values:
+      book: "DEFAULT"
+      code: "600101"
+      title: "主营业务收入-总线伺服与模组"
+      rootkind: "income"
+      nodekind: "ledger"
+      parent: "GRP-INC"
+      category: "xh-acc-cat-08"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-660101"
+    values:
+      book: "DEFAULT"
+      code: "660101"
+      title: "销售费用-巡展及驻场差旅费"
+      rootkind: "expense"
+      nodekind: "ledger"
+      parent: "GRP-EXP"
+      category: "xh-acc-cat-09"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-660201"
+    values:
+      book: "DEFAULT"
+      code: "660201"
+      title: "管理费用-园区物业及办公折旧"
+      rootkind: "expense"
+      nodekind: "ledger"
+      parent: "GRP-EXP"
+      category: "xh-acc-cat-09"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-660301"
+    values:
+      book: "DEFAULT"
+      code: "660301"
+      title: "研发费用-多轴控制算法研发"
+      rootkind: "expense"
+      nodekind: "ledger"
+      parent: "GRP-EXP"
+      category: "xh-acc-cat-09"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "none"
+  - type: accounting.account
+    id: "xh-acc-669999"
+    values:
+      book: "DEFAULT"
+      code: "669999"
+      title: "历史过渡费用科目（停用归档）"
+      rootkind: "expense"
+      nodekind: "ledger"
+      parent: "GRP-EXP"
+      category: "xh-acc-cat-09"
+      inventorycontrol: false
+      cashaccount: false
+      cashflowsection: "none"
+      partytype: "none"
+    then:
+      - {action: disableaccount}
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-01"
+    values:
+      book: "DEFAULT"
+      code: "CC-2000"
+      title: "星河苏州智造基地成本中心总组"
+      nodekind: "group"
+      parent: "CC-ROOT"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-02"
+    values:
+      book: "DEFAULT"
+      code: "CC-2101"
+      title: "SMT电子贴装车间成本中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-03"
+    values:
+      book: "DEFAULT"
+      code: "CC-2102"
+      title: "五轴精密机加车间成本中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-04"
+    values:
+      book: "DEFAULT"
+      code: "CC-2103"
+      title: "伺服驱动总装测试成本中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-05"
+    values:
+      book: "DEFAULT"
+      code: "CC-2201"
+      title: "多轴运动控制研发中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-06"
+    values:
+      book: "DEFAULT"
+      code: "CC-2202"
+      title: "三坐标质量计量检测中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-07"
+    values:
+      book: "DEFAULT"
+      code: "CC-2301"
+      title: "华东直营大客户营销中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-08"
+    values:
+      book: "DEFAULT"
+      code: "CC-2401"
+      title: "智能立体仓储物流中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-09"
+    values:
+      book: "DEFAULT"
+      code: "CC-2501"
+      title: "驻场工程交付与维保中心"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+  - type: accounting.chart_of_cost_centers
+    id: "xh-acc-cc-10"
+    values:
+      book: "DEFAULT"
+      code: "CC-2999"
+      title: "旧版试制车间成本中心（停用）"
+      nodekind: "ledger"
+      parent: "xh-acc-cc-01"
+    then:
+      - {action: deactivate}
+  - type: accounting.postingrule
+    id: "xh-acc-pr-01"
+    values:
+      book: "DEFAULT"
+      code: "XH_RND_EXP"
+      title: "研发样机领用与测试费用过账规则"
+      debitaccount: "xh-acc-660301"
+      creditaccount: "xh-acc-220201"
+  - type: accounting.postingrule
+    id: "xh-acc-pr-02"
+    values:
+      book: "DEFAULT"
+      code: "XH_SALES_EXP"
+      title: "行业展会与技术推广费用过账规则"
+      debitaccount: "xh-acc-660101"
+      creditaccount: "xh-acc-100201"
+  - type: accounting.postingrule
+    id: "xh-acc-pr-03"
+    values:
+      book: "DEFAULT"
+      code: "XH_ADMIN_EXP"
+      title: "园区物业能耗与行政费用过账规则"
+      debitaccount: "xh-acc-660201"
+      creditaccount: "xh-acc-100202"
+  - type: accounting.postingrule
+    id: "xh-acc-pr-04"
+    values:
+      book: "DEFAULT"
+      code: "XH_PAYROLL_ACC"
+      title: "月度研发与制造薪酬计提过账规则"
+      debitaccount: "xh-acc-660301"
+      creditaccount: "xh-acc-221101"
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-01"
+    values:
+      code: "XH-ADIM-01"
+      title: "产品线核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: true
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-02"
+    values:
+      code: "XH-ADIM-02"
+      title: "研发项目核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: true
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-03"
+    values:
+      code: "XH-ADIM-03"
+      title: "销售战区核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: true
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-04"
+    values:
+      code: "XH-ADIM-04"
+      title: "制造车间核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-05"
+    values:
+      code: "XH-ADIM-05"
+      title: "客户行业群维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-06"
+    values:
+      code: "XH-ADIM-06"
+      title: "渠道来源核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-07"
+    values:
+      code: "XH-ADIM-07"
+      title: "服务合同核算维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-08"
+    values:
+      code: "XH-ADIM-08"
+      title: "资产技改专项维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-09"
+    values:
+      code: "XH-ADIM-09"
+      title: "交付工程师维度"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+  - type: accounting.accounting_dimension
+    id: "xh-acc-dim-10"
+    values:
+      code: "XH-ADIM-10"
+      title: "历史旧版部门维度（停用）"
+      targetobject: "projects.project"
+      mandatorybs: false
+      mandatorypl: false
+    then:
+      - {action: disable}
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-01"
+    values:
+      parent: "xh-acc-dim-01"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-01"
+      mandatory: true
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-02"
+    values:
+      parent: "xh-acc-dim-02"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-02"
+      mandatory: true
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-03"
+    values:
+      parent: "xh-acc-dim-03"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-03"
+      mandatory: true
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-04"
+    values:
+      parent: "xh-acc-dim-04"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-04"
+      mandatory: true
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-05"
+    values:
+      parent: "xh-acc-dim-05"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-05"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-06"
+    values:
+      parent: "xh-acc-dim-06"
+      idx: 1
+      company: "xh-acc-comp-02"
+      defaultvalue: "DIM-DEF-06"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-07"
+    values:
+      parent: "xh-acc-dim-01"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-07"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-08"
+    values:
+      parent: "xh-acc-dim-02"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-08"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-09"
+    values:
+      parent: "xh-acc-dim-03"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-09"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-10"
+    values:
+      parent: "xh-acc-dim-04"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-10"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-11"
+    values:
+      parent: "xh-acc-dim-05"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-11"
+      mandatory: false
+  - type: accounting.dimension_default
+    id: "xh-acc-dimd-12"
+    values:
+      parent: "xh-acc-dim-06"
+      idx: 2
+      company: "xh-acc-comp-03"
+      defaultvalue: "DIM-DEF-12"
+      mandatory: false
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-01"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 01"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-02"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-01"
+    values:
+      parent: "xh-acc-cca-01"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 60
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-02"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 02"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-03"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-02"
+    values:
+      parent: "xh-acc-cca-02"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 60
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-03"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 03"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-04"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-03"
+    values:
+      parent: "xh-acc-cca-03"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-04"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 04"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-05"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-04"
+    values:
+      parent: "xh-acc-cca-04"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-05"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 05"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-02"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-05"
+    values:
+      parent: "xh-acc-cca-05"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-06"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 06"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-03"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-06"
+    values:
+      parent: "xh-acc-cca-06"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-07"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 07"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-04"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-07"
+    values:
+      parent: "xh-acc-cca-07"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-08"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 08"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-05"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-08"
+    values:
+      parent: "xh-acc-cca-08"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-09"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 09"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-02"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-09"
+    values:
+      parent: "xh-acc-cca-09"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-10"
+    values:
+      title: "2026年12月公共能耗与制造辅助费用分摊方案 10"
+      book: "DEFAULT"
+      maincostcenter: "xh-acc-cc-03"
+      validfrom: "2026-12-01"
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-10"
+    values:
+      parent: "xh-acc-cca-10"
+      idx: 1
+      targetcostcenter: "xh-acc-cc-06"
+      percentage: 100
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-11"
+    values:
+      parent: "xh-acc-cca-01"
+      idx: 2
+      targetcostcenter: "xh-acc-cc-07"
+      percentage: 40
+  - type: accounting.allocation_percentage
+    id: "xh-acc-ccap-12"
+    values:
+      parent: "xh-acc-cca-02"
+      idx: 2
+      targetcostcenter: "xh-acc-cc-08"
+      percentage: 40
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-01"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-02"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-03"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-04"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-05"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-06"
+    then:
+      - {action: approve}
+  - type: accounting.cost_center_allocation
+    id: "xh-acc-cca-10"
+    then:
+      - {action: cancel}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-01"
+    values:
+      code: "XH-MD-2026-01"
+      title: "星河年度预算季节性分摊曲线 01"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-01"
+    values:
+      parent: "xh-acc-md-01"
+      idx: 1
+      monthno: 6
+      percentage: 45
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-02"
+    values:
+      code: "XH-MD-2026-02"
+      title: "星河年度预算季节性分摊曲线 02"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-02"
+    values:
+      parent: "xh-acc-md-02"
+      idx: 1
+      monthno: 6
+      percentage: 45
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-03"
+    values:
+      code: "XH-MD-2026-03"
+      title: "星河年度预算季节性分摊曲线 03"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-03"
+    values:
+      parent: "xh-acc-md-03"
+      idx: 1
+      monthno: 6
+      percentage: 45
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-04"
+    values:
+      code: "XH-MD-2026-04"
+      title: "星河年度预算季节性分摊曲线 04"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-04"
+    values:
+      parent: "xh-acc-md-04"
+      idx: 1
+      monthno: 6
+      percentage: 45
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-05"
+    values:
+      code: "XH-MD-2026-05"
+      title: "星河年度预算季节性分摊曲线 05"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-05"
+    values:
+      parent: "xh-acc-md-05"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-06"
+    values:
+      code: "XH-MD-2026-06"
+      title: "星河年度预算季节性分摊曲线 06"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-06"
+    values:
+      parent: "xh-acc-md-06"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-07"
+    values:
+      code: "XH-MD-2026-07"
+      title: "星河年度预算季节性分摊曲线 07"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-07"
+    values:
+      parent: "xh-acc-md-07"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-08"
+    values:
+      code: "XH-MD-2026-08"
+      title: "星河年度预算季节性分摊曲线 08"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-08"
+    values:
+      parent: "xh-acc-md-08"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-09"
+    values:
+      code: "XH-MD-2026-09"
+      title: "星河年度预算季节性分摊曲线 09"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-09"
+    values:
+      parent: "xh-acc-md-09"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-10"
+    values:
+      code: "XH-MD-2026-10"
+      title: "星河年度预算季节性分摊曲线 10"
+      fiscalyear: "xh-acc-fy-02"
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-10"
+    values:
+      parent: "xh-acc-md-10"
+      idx: 1
+      monthno: 6
+      percentage: 100
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-11"
+    values:
+      parent: "xh-acc-md-01"
+      idx: 2
+      monthno: 12
+      percentage: 55
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-12"
+    values:
+      parent: "xh-acc-md-02"
+      idx: 2
+      monthno: 12
+      percentage: 55
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-13"
+    values:
+      parent: "xh-acc-md-03"
+      idx: 2
+      monthno: 12
+      percentage: 55
+  - type: accounting.distribution_percentage
+    id: "xh-acc-mdp-14"
+    values:
+      parent: "xh-acc-md-04"
+      idx: 2
+      monthno: 12
+      percentage: 55
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-01"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-02"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-03"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-04"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-05"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-06"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-07"
+    then:
+      - {action: activate}
+  - type: accounting.monthly_distribution
+    id: "xh-acc-md-07"
+    then:
+      - {action: deactivate}
+  - type: accounting.budget
+    id: "xh-acc-bdg-01"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-01"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-02"
+      expenseaccount: "xh-acc-660201"
+      budgetamount: 250000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-01"
+    values:
+      code: "XH-FRT-01"
+      title: "星河企业会计准则标准财务报表模板 01"
+      reportkind: "profitloss"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-01"
+    values:
+      parent: "xh-acc-frt-01"
+      idx: 1
+      rowcode: "R-0101"
+      label: "核心报表汇总行项目 01"
+      rowkind: "category"
+      category: "xh-acc-cat-01"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-02"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-02"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-03"
+      expenseaccount: "xh-acc-660301"
+      budgetamount: 300000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-02"
+    values:
+      code: "XH-FRT-02"
+      title: "星河企业会计准则标准财务报表模板 02"
+      reportkind: "cashflow"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-02"
+    values:
+      parent: "xh-acc-frt-02"
+      idx: 1
+      rowcode: "R-0201"
+      label: "核心报表汇总行项目 02"
+      rowkind: "category"
+      category: "xh-acc-cat-02"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-03"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-03"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-04"
+      expenseaccount: "xh-acc-660101"
+      budgetamount: 350000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-03"
+    values:
+      code: "XH-FRT-03"
+      title: "星河企业会计准则标准财务报表模板 03"
+      reportkind: "custom"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-03"
+    values:
+      parent: "xh-acc-frt-03"
+      idx: 1
+      rowcode: "R-0301"
+      label: "核心报表汇总行项目 03"
+      rowkind: "category"
+      category: "xh-acc-cat-03"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-04"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-04"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-05"
+      expenseaccount: "xh-acc-660201"
+      budgetamount: 400000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-04"
+    values:
+      code: "XH-FRT-04"
+      title: "星河企业会计准则标准财务报表模板 04"
+      reportkind: "balancesheet"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-04"
+    values:
+      parent: "xh-acc-frt-04"
+      idx: 1
+      rowcode: "R-0401"
+      label: "核心报表汇总行项目 04"
+      rowkind: "category"
+      category: "xh-acc-cat-04"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-05"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-05"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-06"
+      expenseaccount: "xh-acc-660301"
+      budgetamount: 450000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-05"
+    values:
+      code: "XH-FRT-05"
+      title: "星河企业会计准则标准财务报表模板 05"
+      reportkind: "profitloss"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-05"
+    values:
+      parent: "xh-acc-frt-05"
+      idx: 1
+      rowcode: "R-0501"
+      label: "核心报表汇总行项目 05"
+      rowkind: "category"
+      category: "xh-acc-cat-05"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-06"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-06"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-07"
+      expenseaccount: "xh-acc-660101"
+      budgetamount: 500000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: approve}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-06"
+    values:
+      code: "XH-FRT-06"
+      title: "星河企业会计准则标准财务报表模板 06"
+      reportkind: "cashflow"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-06"
+    values:
+      parent: "xh-acc-frt-06"
+      idx: 1
+      rowcode: "R-0601"
+      label: "核心报表汇总行项目 06"
+      rowkind: "category"
+      category: "xh-acc-cat-06"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-07"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-07"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-08"
+      expenseaccount: "xh-acc-660201"
+      budgetamount: 550000
+      remarks: "经星河全面预算管理委员会审议下达。"
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-07"
+    values:
+      code: "XH-FRT-07"
+      title: "星河企业会计准则标准财务报表模板 07"
+      reportkind: "custom"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-07"
+    values:
+      parent: "xh-acc-frt-07"
+      idx: 1
+      rowcode: "R-0701"
+      label: "核心报表汇总行项目 07"
+      rowkind: "category"
+      category: "xh-acc-cat-07"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-08"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-08"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-09"
+      expenseaccount: "xh-acc-660301"
+      budgetamount: 600000
+      remarks: "经星河全面预算管理委员会审议下达。"
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-08"
+    values:
+      code: "XH-FRT-08"
+      title: "星河企业会计准则标准财务报表模板 08"
+      reportkind: "balancesheet"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-08"
+    values:
+      parent: "xh-acc-frt-08"
+      idx: 1
+      rowcode: "R-0801"
+      label: "核心报表汇总行项目 08"
+      rowkind: "category"
+      category: "xh-acc-cat-08"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-09"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-09"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-02"
+      expenseaccount: "xh-acc-660101"
+      budgetamount: 650000
+      remarks: "经星河全面预算管理委员会审议下达。"
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-09"
+    values:
+      code: "XH-FRT-09"
+      title: "星河企业会计准则标准财务报表模板 09"
+      reportkind: "profitloss"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-09"
+    values:
+      parent: "xh-acc-frt-09"
+      idx: 1
+      rowcode: "R-0901"
+      label: "核心报表汇总行项目 09"
+      rowkind: "category"
+      category: "xh-acc-cat-09"
+      signmode: "normal"
+  - type: accounting.budget
+    id: "xh-acc-bdg-10"
+    values:
+      title: "2026 星河成本中心年度费用预算 BDG-10"
+      book: "DEFAULT"
+      fiscalyear: "xh-acc-fy-02"
+      costcenter: "xh-acc-cc-03"
+      expenseaccount: "xh-acc-660201"
+      budgetamount: 700000
+      remarks: "经星河全面预算管理委员会审议下达。"
+    then:
+      - {action: cancel}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-10"
+    values:
+      code: "XH-FRT-10"
+      title: "星河企业会计准则标准财务报表模板 10"
+      reportkind: "cashflow"
+      book: "DEFAULT"
+  - type: accounting.report_row
+    id: "xh-acc-frr-10"
+    values:
+      parent: "xh-acc-frt-10"
+      idx: 1
+      rowcode: "R-1001"
+      label: "核心报表汇总行项目 10"
+      rowkind: "category"
+      category: "xh-acc-cat-01"
+      signmode: "normal"
+  - type: accounting.report_row
+    id: "xh-acc-frr-11"
+    values:
+      parent: "xh-acc-frt-01"
+      idx: 2
+      rowcode: "R-102"
+      label: "经营利润小计行"
+      rowkind: "formula"
+      formulaexpr: "R-101"
+  - type: accounting.report_row
+    id: "xh-acc-frr-12"
+    values:
+      parent: "xh-acc-frt-02"
+      idx: 2
+      rowcode: "R-202"
+      label: "流动资产合计标题"
+      rowkind: "heading"
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-01"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-02"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-03"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-04"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-05"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-06"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-07"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-08"
+    then:
+      - {action: activate}
+  - type: accounting.financial_report_template
+    id: "xh-acc-frt-08"
+    then:
+      - {action: deactivate}
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-01"
+    values:
+      title: "企业网银公对公电汇"
+      kind: "bank"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100201"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-01"
+    values:
+      title: "月结30天（2/10现金折扣）"
+      duedays: 15
+      discountpct: 2
+      discountdays: 10
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-01"
+    values:
+      title: "星河智造企业银行账户 01"
+      bankname: "招商银行苏州高新支行"
+      accountno: "622848051200991001"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100201"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-02"
+    values:
+      title: "银企直联实时转账"
+      kind: "wire"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100202"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-02"
+    values:
+      title: "月结60天标准工业账期"
+      duedays: 30
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-02"
+    values:
+      title: "星河智造企业银行账户 02"
+      bankname: "建设银行苏州科技城支行"
+      accountno: "622848051200991002"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100202"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-03"
+    values:
+      title: "电子银行承兑汇票（6个月）"
+      kind: "bank"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100201"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-03"
+    values:
+      title: "月结90天战略大客户账期"
+      duedays: 45
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-03"
+    values:
+      title: "星河智造企业银行账户 03"
+      bankname: "中国银行苏州分行营业部"
+      accountno: "622848051200991003"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100201"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-04"
+    values:
+      title: "供应链云信数字债权凭证"
+      kind: "wire"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100202"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-04"
+    values:
+      title: "款到发货（100%预付）"
+      duedays: 0
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-04"
+    values:
+      title: "星河智造企业银行账户 04"
+      bankname: "农业银行无锡新区支行"
+      accountno: "622848051200991004"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100202"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-05"
+    values:
+      title: "国内信用证结算"
+      kind: "bank"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100201"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-05"
+    values:
+      title: "3-6-1装备验收分期付款"
+      duedays: 75
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-05"
+    values:
+      title: "星河智造企业银行账户 05"
+      bankname: "工商银行苏州工业园区支行"
+      accountno: "622848051200991005"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100201"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-06"
+    values:
+      title: "法人公务卡报销"
+      kind: "wire"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100202"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-06"
+    values:
+      title: "5-4-1非标定制分期账期"
+      duedays: 90
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-06"
+    values:
+      title: "星河智造企业银行账户 06"
+      bankname: "招商银行苏州高新支行"
+      accountno: "622848051200991006"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100202"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-07"
+    values:
+      title: "企业微信/支付宝商户收款"
+      kind: "bank"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100201"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-07"
+    values:
+      title: "货到验收合格15日内付清"
+      duedays: 105
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-07"
+    values:
+      title: "星河智造企业银行账户 07"
+      bankname: "建设银行苏州科技城支行"
+      accountno: "622848051200991007"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100201"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-08"
+    values:
+      title: "银联商务POS结算"
+      kind: "wire"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100202"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-08"
+    values:
+      title: "见票即付45天"
+      duedays: 120
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-08"
+    values:
+      title: "星河智造企业银行账户 08"
+      bankname: "中国银行苏州分行营业部"
+      accountno: "622848051200991008"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100202"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-09"
+    values:
+      title: "备用金现金结算"
+      kind: "cash"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100201"
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-09"
+    values:
+      title: "季度集中滚动结算"
+      duedays: 135
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+  - type: accounting.bank_account
+    id: "xh-acc-ba-09"
+    values:
+      title: "星河智造企业银行账户 09"
+      bankname: "农业银行无锡新区支行"
+      accountno: "622848051200991009"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100201"
+  - type: accounting.mode_of_payment
+    id: "xh-acc-mop-10"
+    values:
+      title: "纸质商业承兑汇票（停用）"
+      kind: "wire"
+      book: "DEFAULT"
+      defaultaccount: "xh-acc-100202"
+    then:
+      - {action: deactivate}
+  - type: accounting.payment_terms_template
+    id: "xh-acc-ptt-10"
+    values:
+      title: "旧版180天长账期（停用）"
+      duedays: 150
+      discountpct: 0
+      discountdays: 0
+      remarks: "星河智造标准信用结算条款。"
+    then:
+      - {action: deactivate}
+  - type: accounting.bank_account
+    id: "xh-acc-ba-10"
+    values:
+      title: "星河智造企业银行账户 10"
+      bankname: "工商银行苏州工业园区支行"
+      accountno: "622848051200991010"
+      book: "DEFAULT"
+      glaccount: "xh-acc-100202"
+    then:
+      - {action: deactivate}
+  - type: accounting.journal
+    id: "xh-acc-jv-01"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-01 总账记账凭证"
+      on: "2026-12-01"
+      costcenter: "xh-acc-cc-02"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-01"
+    values:
+      journal: "xh-acc-jv-01"
+      account: "xh-acc-112201"
+      party: "苏州汇川智能装备有限公司"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "none"
+      debit: 53600
+      credit: 0
+      remarks: "苏州汇川智能装备有限公司借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-02"
+    values:
+      journal: "xh-acc-jv-01"
+      account: "xh-acc-600101"
+      party: "苏州汇川智能装备有限公司"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "none"
+      debit: 0
+      credit: 53600
+      remarks: "苏州汇川智能装备有限公司贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-02"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-02 总账记账凭证"
+      on: "2026-12-02"
+      costcenter: "xh-acc-cc-03"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-03"
+    values:
+      journal: "xh-acc-jv-02"
+      account: "xh-acc-112201"
+      party: "无锡先导自动化股份有限公司"
+      costcenter: "xh-acc-cc-03"
+      cashflowsection: "none"
+      debit: 79000
+      credit: 0
+      remarks: "无锡先导自动化股份有限公司借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-04"
+    values:
+      journal: "xh-acc-jv-02"
+      account: "xh-acc-600101"
+      party: "无锡先导自动化股份有限公司"
+      costcenter: "xh-acc-cc-03"
+      cashflowsection: "none"
+      debit: 0
+      credit: 79000
+      remarks: "无锡先导自动化股份有限公司贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-03"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-03 总账记账凭证"
+      on: "2026-12-03"
+      costcenter: "xh-acc-cc-04"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-05"
+    values:
+      journal: "xh-acc-jv-03"
+      account: "xh-acc-100201"
+      party: "苏州汇川智能装备有限公司"
+      costcenter: "xh-acc-cc-04"
+      cashflowsection: "operating"
+      debit: 53600
+      credit: 0
+      remarks: "苏州汇川智能装备有限公司借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-06"
+    values:
+      journal: "xh-acc-jv-03"
+      account: "xh-acc-112201"
+      party: "苏州汇川智能装备有限公司"
+      costcenter: "xh-acc-cc-04"
+      cashflowsection: "operating"
+      debit: 0
+      credit: 53600
+      remarks: "苏州汇川智能装备有限公司贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-04"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-04 总账记账凭证"
+      on: "2026-12-04"
+      costcenter: "xh-acc-cc-05"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-07"
+    values:
+      journal: "xh-acc-jv-04"
+      account: "xh-acc-660301"
+      party: "星河多轴研发组"
+      costcenter: "xh-acc-cc-05"
+      cashflowsection: "none"
+      debit: 68000
+      credit: 0
+      remarks: "星河多轴研发组借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-08"
+    values:
+      journal: "xh-acc-jv-04"
+      account: "xh-acc-221101"
+      party: "星河多轴研发组"
+      costcenter: "xh-acc-cc-05"
+      cashflowsection: "none"
+      debit: 0
+      credit: 68000
+      remarks: "星河多轴研发组贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-05"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-05 总账记账凭证"
+      on: "2026-12-05"
+      costcenter: "xh-acc-cc-06"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-09"
+    values:
+      journal: "xh-acc-jv-05"
+      account: "xh-acc-660101"
+      party: "长三角智造峰会组委会"
+      costcenter: "xh-acc-cc-06"
+      cashflowsection: "operating"
+      debit: 18500
+      credit: 0
+      remarks: "长三角智造峰会组委会借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-10"
+    values:
+      journal: "xh-acc-jv-05"
+      account: "xh-acc-100201"
+      party: "长三角智造峰会组委会"
+      costcenter: "xh-acc-cc-06"
+      cashflowsection: "operating"
+      debit: 0
+      credit: 18500
+      remarks: "长三角智造峰会组委会贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-06"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-06 总账记账凭证"
+      on: "2026-12-06"
+      costcenter: "xh-acc-cc-07"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-11"
+    values:
+      journal: "xh-acc-jv-06"
+      account: "xh-acc-660201"
+      party: "苏州工业园科技物业"
+      costcenter: "xh-acc-cc-07"
+      cashflowsection: "operating"
+      debit: 24000
+      credit: 0
+      remarks: "苏州工业园科技物业借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-12"
+    values:
+      journal: "xh-acc-jv-06"
+      account: "xh-acc-100202"
+      party: "苏州工业园科技物业"
+      costcenter: "xh-acc-cc-07"
+      cashflowsection: "operating"
+      debit: 0
+      credit: 24000
+      remarks: "苏州工业园科技物业贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-07"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-07 总账记账凭证"
+      on: "2026-12-01"
+      costcenter: "xh-acc-cc-08"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-13"
+    values:
+      journal: "xh-acc-jv-07"
+      account: "xh-acc-660101"
+      party: "展会搭建暂估冲回"
+      costcenter: "xh-acc-cc-08"
+      cashflowsection: "none"
+      debit: 12000
+      credit: 0
+      remarks: "展会搭建暂估冲回借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-14"
+    values:
+      journal: "xh-acc-jv-07"
+      account: "xh-acc-220201"
+      party: "展会搭建暂估冲回"
+      costcenter: "xh-acc-cc-08"
+      cashflowsection: "none"
+      debit: 0
+      credit: 12000
+      remarks: "展会搭建暂估冲回贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-08"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-08 总账记账凭证"
+      on: "2026-12-02"
+      costcenter: "xh-acc-cc-09"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-15"
+    values:
+      journal: "xh-acc-jv-08"
+      account: "xh-acc-660301"
+      party: "样机测试备付草稿1"
+      costcenter: "xh-acc-cc-09"
+      cashflowsection: "none"
+      debit: 31000
+      credit: 0
+      remarks: "样机测试备付草稿1借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-16"
+    values:
+      journal: "xh-acc-jv-08"
+      account: "xh-acc-220201"
+      party: "样机测试备付草稿1"
+      costcenter: "xh-acc-cc-09"
+      cashflowsection: "none"
+      debit: 0
+      credit: 31000
+      remarks: "样机测试备付草稿1贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-09"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-09 总账记账凭证"
+      on: "2026-12-03"
+      costcenter: "xh-acc-cc-02"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-17"
+    values:
+      journal: "xh-acc-jv-09"
+      account: "xh-acc-660201"
+      party: "年末办公耗材草稿2"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "none"
+      debit: 15000
+      credit: 0
+      remarks: "年末办公耗材草稿2借方分录"
+  - type: accounting.entryline
+    id: "xh-acc-jvl-18"
+    values:
+      journal: "xh-acc-jv-09"
+      account: "xh-acc-220201"
+      party: "年末办公耗材草稿2"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "none"
+      debit: 0
+      credit: 15000
+      remarks: "年末办公耗材草稿2贷方分录"
+  - type: accounting.journal
+    id: "xh-acc-jv-10"
+    values:
+      book: "DEFAULT"
+      title: "XH-JV-202612-10 总账记账凭证"
+      on: "2026-12-04"
+      costcenter: "xh-acc-cc-03"
+      remarks: "2026年12月星河智造日常经营核算凭证。"
+    then:
+      - {action: cancel}
+  - type: accounting.journal
+    id: "xh-acc-jv-01"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-02"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-03"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-04"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-05"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-06"
+    then:
+      - {action: post}
+  - type: accounting.journal
+    id: "xh-acc-jv-07"
+    then:
+      - {action: post}
+      - {action: voidvoucher, with: {on: "2026-12-07"}}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-01"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-01"
+      direction: "receive"
+      partyname: "装备客户-01"
+      party: "xh-org-cust-01"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 22000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-02"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-02"
+      direction: "receive"
+      partyname: "装备客户-02"
+      party: "xh-org-cust-02"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 24000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-03"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-03"
+      direction: "receive"
+      partyname: "装备客户-03"
+      party: "xh-org-cust-03"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 26000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-04"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-04"
+      direction: "receive"
+      partyname: "装备客户-04"
+      party: "xh-org-cust-04"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 28000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-05"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-05"
+      direction: "receive"
+      partyname: "装备客户-05"
+      party: "xh-org-cust-05"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 30000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-06"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-06"
+      direction: "receive"
+      partyname: "装备客户-06"
+      party: "xh-org-cust-06"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-112201"
+      amount: 32000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-07"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-07"
+      direction: "pay"
+      partyname: "核心供方-07"
+      party: "xh-org-supp-01"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-220201"
+      amount: 34000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-08"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-08"
+      direction: "pay"
+      partyname: "核心供方-08"
+      party: "xh-org-supp-02"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-220201"
+      amount: 36000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: post}
+      - {action: voidpayment, with: {on: "2026-12-07"}}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-09"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-09"
+      direction: "pay"
+      partyname: "核心供方-09"
+      party: "xh-org-supp-03"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-220201"
+      amount: 38000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-10"
+    values:
+      book: "DEFAULT"
+      title: "XH-PAY-202612-10"
+      direction: "pay"
+      partyname: "核心供方-10"
+      party: "xh-org-supp-04"
+      costcenter: "xh-acc-cc-02"
+      cashflowsection: "operating"
+      mode: "xh-acc-mop-01"
+      bankaccount: "xh-acc-ba-01"
+      counteraccount: "xh-acc-220201"
+      amount: 40000
+      paidon: "2026-12-03"
+      remarks: "银企直联收付款结算单。"
+    then:
+      - {action: cancel}
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-01"
+    values:
+      title: "XH-BCL-202612-01"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-01"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-901"
+      remarks: "工行电子回单清账记录。"
+    then:
+      - {action: reconcile}
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-02"
+    values:
+      title: "XH-BCL-202612-02"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-02"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-902"
+      remarks: "工行电子回单清账记录。"
+    then:
+      - {action: reconcile}
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-03"
+    values:
+      title: "XH-BCL-202612-03"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-03"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-903"
+      remarks: "工行电子回单清账记录。"
+    then:
+      - {action: reconcile}
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-04"
+    values:
+      title: "XH-BCL-202612-04"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-04"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-904"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-05"
+    values:
+      title: "XH-BCL-202612-05"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-05"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-905"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-06"
+    values:
+      title: "XH-BCL-202612-06"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-06"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-906"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-07"
+    values:
+      title: "XH-BCL-202612-07"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-07"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-907"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-08"
+    values:
+      title: "XH-BCL-202612-08"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-01"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-908"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-09"
+    values:
+      title: "XH-BCL-202612-09"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-02"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-909"
+      remarks: "工行电子回单清账记录。"
+  - type: accounting.bank_clearance
+    id: "xh-acc-bcl-10"
+    values:
+      title: "XH-BCL-202612-10"
+      bankaccount: "xh-acc-ba-01"
+      payment: "xh-acc-pay-03"
+      statementdate: "2026-12-05"
+      statementref: "ICBC-STMT-2612-910"
+      remarks: "工行电子回单清账记录。"
+    then:
+      - {action: cancel}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-01"
+    then:
+      - {action: markreconciled}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-02"
+    then:
+      - {action: markreconciled}
+  - type: accounting.payment_entry
+    id: "xh-acc-pay-03"
+    then:
+      - {action: markreconciled}
+  - type: accounting.banking
+    id: "xh-acc-btn-01"
+    values:
+      title: "XH-STMT-202612-01"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "deposit"
+      counterparty: "银企直联对手方 01"
+      amount: 28000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-02"
+    values:
+      title: "XH-STMT-202612-02"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "deposit"
+      counterparty: "银企直联对手方 02"
+      amount: 30000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-03"
+    values:
+      title: "XH-STMT-202612-03"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "withdrawal"
+      counterparty: "银企直联对手方 03"
+      amount: 34000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-04"
+    values:
+      title: "XH-STMT-202612-04"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "deposit"
+      counterparty: "银企直联对手方 04"
+      amount: 19000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-05"
+    values:
+      title: "XH-STMT-202612-05"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "deposit"
+      counterparty: "银企直联对手方 05"
+      amount: 20000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-06"
+    values:
+      title: "XH-STMT-202612-06"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "deposit"
+      counterparty: "银企直联对手方 06"
+      amount: 21000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-07"
+    values:
+      title: "XH-STMT-202612-07"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "withdrawal"
+      counterparty: "银企直联对手方 07"
+      amount: 22000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: confirmstatement}
+  - type: accounting.banking
+    id: "xh-acc-btn-08"
+    values:
+      title: "XH-STMT-202612-08"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "withdrawal"
+      counterparty: "银企直联对手方 08"
+      amount: 23000
+      remarks: "银行电子对账单导入流水。"
+  - type: accounting.banking
+    id: "xh-acc-btn-09"
+    values:
+      title: "XH-STMT-202612-09"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "withdrawal"
+      counterparty: "银企直联对手方 09"
+      amount: 24000
+      remarks: "银行电子对账单导入流水。"
+  - type: accounting.banking
+    id: "xh-acc-btn-10"
+    values:
+      title: "XH-STMT-202612-10"
+      bankaccount: "xh-acc-ba-01"
+      txndate: "2026-12-06"
+      direction: "withdrawal"
+      counterparty: "银企直联对手方 10"
+      amount: 25000
+      remarks: "银行电子对账单导入流水。"
+    then:
+      - {action: cancel}
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-01"
+    values:
+      parent: "xh-acc-btn-01"
+      idx: 1
+      payment: "xh-acc-pay-04"
+      matchrule: "exactref"
+      allocatedamount: 28000
+      remarks: "银行流水核销分配明细 1"
+    then:
+      - {action: matchpayment}
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-02"
+    values:
+      parent: "xh-acc-btn-02"
+      idx: 1
+      payment: "xh-acc-pay-05"
+      matchrule: "exactref"
+      allocatedamount: 30000
+      remarks: "银行流水核销分配明细 2"
+    then:
+      - {action: matchpayment}
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-03"
+    values:
+      parent: "xh-acc-btn-03"
+      idx: 1
+      payment: "xh-acc-pay-07"
+      matchrule: "exactref"
+      allocatedamount: 34000
+      remarks: "银行流水核销分配明细 3"
+    then:
+      - {action: matchpayment}
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-04"
+    values:
+      parent: "xh-acc-btn-04"
+      idx: 1
+      payment: "xh-acc-pay-06"
+      matchrule: "exactref"
+      allocatedamount: 10000
+      remarks: "银行流水核销分配明细 4"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-05"
+    values:
+      parent: "xh-acc-btn-05"
+      idx: 1
+      payment: "xh-acc-pay-06"
+      matchrule: "exactref"
+      allocatedamount: 8000
+      remarks: "银行流水核销分配明细 5"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-06"
+    values:
+      parent: "xh-acc-btn-06"
+      idx: 1
+      payment: "xh-acc-pay-06"
+      matchrule: "exactref"
+      allocatedamount: 6000
+      remarks: "银行流水核销分配明细 6"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-07"
+    values:
+      parent: "xh-acc-btn-07"
+      idx: 1
+      payment: "xh-acc-pay-07"
+      matchrule: "exactref"
+      allocatedamount: 5000
+      remarks: "银行流水核销分配明细 7"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-08"
+    values:
+      parent: "xh-acc-btn-08"
+      idx: 1
+      payment: "xh-acc-pay-06"
+      matchrule: "exactref"
+      allocatedamount: 4000
+      remarks: "银行流水核销分配明细 8"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-09"
+    values:
+      parent: "xh-acc-btn-09"
+      idx: 1
+      payment: "xh-acc-pay-06"
+      matchrule: "exactref"
+      allocatedamount: 3000
+      remarks: "银行流水核销分配明细 9"
+  - type: accounting.bank_allocation
+    id: "xh-acc-bal-10"
+    values:
+      parent: "xh-acc-btn-09"
+      idx: 2
+      payment: "xh-acc-pay-07"
+      matchrule: "exactref"
+      allocatedamount: 2000
+      remarks: "银行流水核销分配明细 10"
+    then:
+      - {action: cancel}
+  - type: accounting.banking
+    id: "xh-acc-btn-01"
+    then:
+      - {action: markreconciled}
+  - type: accounting.banking
+    id: "xh-acc-btn-02"
+    then:
+      - {action: markreconciled}
+  - type: accounting.banking
+    id: "xh-acc-btn-03"
+    then:
+      - {action: markreconciled}
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-01"
+    values:
+      title: "星河销项增值税模板 STAX-01（13%）"
+      book: "DEFAULT"
+      taxrate: 13
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-01"
+    values:
+      title: "星河进项增值税模板 PTAX-01（13%）"
+      book: "DEFAULT"
+      taxrate: 13
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-01"
+    values:
+      code: "XH-ITT-01"
+      title: "物料分类专项税率模板 01"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-01"
+    values:
+      parent: "xh-acc-itt-01"
+      idx: 1
+      taxaccount: "ACC-2221"
+      taxrate: 13
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-02"
+    values:
+      title: "星河销项增值税模板 STAX-02（9%）"
+      book: "DEFAULT"
+      taxrate: 9
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-02"
+    values:
+      title: "星河进项增值税模板 PTAX-02（9%）"
+      book: "DEFAULT"
+      taxrate: 9
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-02"
+    values:
+      code: "XH-ITT-02"
+      title: "物料分类专项税率模板 02"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-02"
+    values:
+      parent: "xh-acc-itt-02"
+      idx: 1
+      taxaccount: "ACC-2222"
+      taxrate: 9
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-03"
+    values:
+      title: "星河销项增值税模板 STAX-03（6%）"
+      book: "DEFAULT"
+      taxrate: 6
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-03"
+    values:
+      title: "星河进项增值税模板 PTAX-03（6%）"
+      book: "DEFAULT"
+      taxrate: 6
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-03"
+    values:
+      code: "XH-ITT-03"
+      title: "物料分类专项税率模板 03"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-03"
+    values:
+      parent: "xh-acc-itt-03"
+      idx: 1
+      taxaccount: "ACC-2221"
+      taxrate: 6
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-04"
+    values:
+      title: "星河销项增值税模板 STAX-04（3%）"
+      book: "DEFAULT"
+      taxrate: 3
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-04"
+    values:
+      title: "星河进项增值税模板 PTAX-04（3%）"
+      book: "DEFAULT"
+      taxrate: 3
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-04"
+    values:
+      code: "XH-ITT-04"
+      title: "物料分类专项税率模板 04"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-04"
+    values:
+      parent: "xh-acc-itt-04"
+      idx: 1
+      taxaccount: "ACC-2222"
+      taxrate: 3
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-05"
+    values:
+      title: "星河销项增值税模板 STAX-05（1%）"
+      book: "DEFAULT"
+      taxrate: 1
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-05"
+    values:
+      title: "星河进项增值税模板 PTAX-05（1%）"
+      book: "DEFAULT"
+      taxrate: 1
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-05"
+    values:
+      code: "XH-ITT-05"
+      title: "物料分类专项税率模板 05"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-05"
+    values:
+      parent: "xh-acc-itt-05"
+      idx: 1
+      taxaccount: "ACC-2221"
+      taxrate: 1
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-06"
+    values:
+      title: "星河销项增值税模板 STAX-06（0%）"
+      book: "DEFAULT"
+      taxrate: 0
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-06"
+    values:
+      title: "星河进项增值税模板 PTAX-06（0%）"
+      book: "DEFAULT"
+      taxrate: 0
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-06"
+    values:
+      code: "XH-ITT-06"
+      title: "物料分类专项税率模板 06"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-06"
+    values:
+      parent: "xh-acc-itt-06"
+      idx: 1
+      taxaccount: "ACC-2222"
+      taxrate: 0
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-07"
+    values:
+      title: "星河销项增值税模板 STAX-07（13%）"
+      book: "DEFAULT"
+      taxrate: 13
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-07"
+    values:
+      title: "星河进项增值税模板 PTAX-07（13%）"
+      book: "DEFAULT"
+      taxrate: 13
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-07"
+    values:
+      code: "XH-ITT-07"
+      title: "物料分类专项税率模板 07"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-07"
+    values:
+      parent: "xh-acc-itt-07"
+      idx: 1
+      taxaccount: "ACC-2221"
+      taxrate: 13
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-08"
+    values:
+      title: "星河销项增值税模板 STAX-08（9%）"
+      book: "DEFAULT"
+      taxrate: 9
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-08"
+    values:
+      title: "星河进项增值税模板 PTAX-08（9%）"
+      book: "DEFAULT"
+      taxrate: 9
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-08"
+    values:
+      code: "XH-ITT-08"
+      title: "物料分类专项税率模板 08"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-08"
+    values:
+      parent: "xh-acc-itt-08"
+      idx: 1
+      taxaccount: "ACC-2222"
+      taxrate: 9
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-09"
+    values:
+      title: "星河销项增值税模板 STAX-09（6%）"
+      book: "DEFAULT"
+      taxrate: 6
+      taxaccount: "ACC-2221"
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-09"
+    values:
+      title: "星河进项增值税模板 PTAX-09（6%）"
+      book: "DEFAULT"
+      taxrate: 6
+      taxaccount: "ACC-2222"
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-09"
+    values:
+      code: "XH-ITT-09"
+      title: "物料分类专项税率模板 09"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-09"
+    values:
+      parent: "xh-acc-itt-09"
+      idx: 1
+      taxaccount: "ACC-2221"
+      taxrate: 6
+  - type: accounting.sales_tax_template
+    id: "xh-acc-stax-10"
+    values:
+      title: "星河销项增值税模板 STAX-10（5%）"
+      book: "DEFAULT"
+      taxrate: 5
+      taxaccount: "ACC-2221"
+    then:
+      - {action: deactivate}
+  - type: accounting.purchase_tax_template
+    id: "xh-acc-ptax-10"
+    values:
+      title: "星河进项增值税模板 PTAX-10（5%）"
+      book: "DEFAULT"
+      taxrate: 5
+      taxaccount: "ACC-2222"
+    then:
+      - {action: deactivate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-10"
+    values:
+      code: "XH-ITT-10"
+      title: "物料分类专项税率模板 10"
+      book: "DEFAULT"
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-10"
+    values:
+      parent: "xh-acc-itt-10"
+      idx: 1
+      taxaccount: "ACC-2222"
+      taxrate: 5
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-11"
+    values:
+      parent: "xh-acc-itt-01"
+      idx: 2
+      taxaccount: "ACC-2222"
+      taxrate: 13
+  - type: accounting.item_tax_rate
+    id: "xh-acc-itr-12"
+    values:
+      parent: "xh-acc-itt-02"
+      idx: 2
+      taxaccount: "ACC-2221"
+      taxrate: 9
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-01"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-02"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-03"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-04"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-05"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-06"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-07"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-08"
+    then:
+      - {action: activate}
+  - type: accounting.item_tax_template
+    id: "xh-acc-itt-08"
+    then:
+      - {action: deactivate}
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-01"
+    values:
+      title: "星河自动计税匹配规则 TXR-01"
+      taxkind: "sales"
+      country: "CN"
+      priority: 1
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      salestemplate: "xh-acc-stax-01"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-01"
+    values:
+      code: "XH-TWC-01"
+      title: "专家技术咨询与特许权代扣税种 01"
+      basis: "net"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-01"
+    values:
+      parent: "xh-acc-twc-01"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 7
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-01"
+    values:
+      title: "2026-12-01 USD/CNY 记账中间价"
+      fromcurrency: "USD"
+      tocurrency: "CNY"
+      effectiveon: "2026-12-01"
+      rate: 7.246
+  - type: accounting.settings
+    id: "xh-acc-cfg-01"
+    values:
+      code: "XH-ACCCFG-01"
+      title: "星河财务信控与账簿结账策略 01"
+      booklockdate: "2025-12-31"
+      creditcontroller: "block"
+      staledays: 1
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: true
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-02"
+    values:
+      title: "星河自动计税匹配规则 TXR-02"
+      taxkind: "sales"
+      country: "CN"
+      priority: 2
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      salestemplate: "xh-acc-stax-02"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-02"
+    values:
+      code: "XH-TWC-02"
+      title: "专家技术咨询与特许权代扣税种 02"
+      basis: "gross"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-02"
+    values:
+      parent: "xh-acc-twc-02"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 8
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-02"
+    values:
+      title: "2026-12-02 EUR/CNY 记账中间价"
+      fromcurrency: "EUR"
+      tocurrency: "CNY"
+      effectiveon: "2026-12-02"
+      rate: 7.814
+  - type: accounting.settings
+    id: "xh-acc-cfg-02"
+    values:
+      code: "XH-ACCCFG-02"
+      title: "星河财务信控与账簿结账策略 02"
+      booklockdate: "2025-12-31"
+      creditcontroller: "block"
+      staledays: 2
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: true
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-03"
+    values:
+      title: "星河自动计税匹配规则 TXR-03"
+      taxkind: "sales"
+      country: "CN"
+      priority: 3
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      salestemplate: "xh-acc-stax-03"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-03"
+    values:
+      code: "XH-TWC-03"
+      title: "专家技术咨询与特许权代扣税种 03"
+      basis: "net"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-03"
+    values:
+      parent: "xh-acc-twc-03"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 9
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-03"
+    values:
+      title: "2026-12-03 CNY/USD 记账中间价"
+      fromcurrency: "CNY"
+      tocurrency: "USD"
+      effectiveon: "2026-12-03"
+      rate: 0.141
+  - type: accounting.settings
+    id: "xh-acc-cfg-03"
+    values:
+      code: "XH-ACCCFG-03"
+      title: "星河财务信控与账簿结账策略 03"
+      booklockdate: "2025-12-31"
+      creditcontroller: "block"
+      staledays: 3
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: true
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-04"
+    values:
+      title: "星河自动计税匹配规则 TXR-04"
+      taxkind: "sales"
+      country: "CN"
+      priority: 4
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      salestemplate: "xh-acc-stax-04"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-04"
+    values:
+      code: "XH-TWC-04"
+      title: "专家技术咨询与特许权代扣税种 04"
+      basis: "gross"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-04"
+    values:
+      parent: "xh-acc-twc-04"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 10
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-04"
+    values:
+      title: "2026-12-04 CNY/EUR 记账中间价"
+      fromcurrency: "CNY"
+      tocurrency: "EUR"
+      effectiveon: "2026-12-04"
+      rate: 0.132
+  - type: accounting.settings
+    id: "xh-acc-cfg-04"
+    values:
+      code: "XH-ACCCFG-04"
+      title: "星河财务信控与账簿结账策略 04"
+      booklockdate: "2025-12-31"
+      creditcontroller: "block"
+      staledays: 4
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: true
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-05"
+    values:
+      title: "星河自动计税匹配规则 TXR-05"
+      taxkind: "sales"
+      country: "CN"
+      priority: 5
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      salestemplate: "xh-acc-stax-05"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-05"
+    values:
+      code: "XH-TWC-05"
+      title: "专家技术咨询与特许权代扣税种 05"
+      basis: "net"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-05"
+    values:
+      parent: "xh-acc-twc-05"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 6
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-05"
+    values:
+      title: "2026-12-05 EUR/USD 记账中间价"
+      fromcurrency: "EUR"
+      tocurrency: "USD"
+      effectiveon: "2026-12-05"
+      rate: 1.083
+  - type: accounting.settings
+    id: "xh-acc-cfg-05"
+    values:
+      code: "XH-ACCCFG-05"
+      title: "星河财务信控与账簿结账策略 05"
+      booklockdate: "2025-12-31"
+      creditcontroller: "block"
+      staledays: 5
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-06"
+    values:
+      title: "星河自动计税匹配规则 TXR-06"
+      taxkind: "purchase"
+      country: "CN"
+      priority: 6
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      purchasetemplate: "xh-acc-ptax-01"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-06"
+    values:
+      code: "XH-TWC-06"
+      title: "专家技术咨询与特许权代扣税种 06"
+      basis: "gross"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-06"
+    values:
+      parent: "xh-acc-twc-06"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 7
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-06"
+    values:
+      title: "2026-12-06 USD/EUR 记账中间价"
+      fromcurrency: "USD"
+      tocurrency: "EUR"
+      effectiveon: "2026-12-06"
+      rate: 0.933
+  - type: accounting.settings
+    id: "xh-acc-cfg-06"
+    values:
+      code: "XH-ACCCFG-06"
+      title: "星河财务信控与账簿结账策略 06"
+      booklockdate: "2025-12-31"
+      creditcontroller: "warn"
+      staledays: 6
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-07"
+    values:
+      title: "星河自动计税匹配规则 TXR-07"
+      taxkind: "purchase"
+      country: "CN"
+      priority: 7
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      purchasetemplate: "xh-acc-ptax-02"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-07"
+    values:
+      code: "XH-TWC-07"
+      title: "专家技术咨询与特许权代扣税种 07"
+      basis: "net"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-07"
+    values:
+      parent: "xh-acc-twc-07"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 8
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-07"
+    values:
+      title: "2026-12-07 USD/CNY 记账中间价"
+      fromcurrency: "USD"
+      tocurrency: "CNY"
+      effectiveon: "2026-12-07"
+      rate: 7.252
+  - type: accounting.settings
+    id: "xh-acc-cfg-07"
+    values:
+      code: "XH-ACCCFG-07"
+      title: "星河财务信控与账簿结账策略 07"
+      booklockdate: "2025-12-31"
+      creditcontroller: "warn"
+      staledays: 7
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-08"
+    values:
+      title: "星河自动计税匹配规则 TXR-08"
+      taxkind: "purchase"
+      country: "CN"
+      priority: 8
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      purchasetemplate: "xh-acc-ptax-03"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-08"
+    values:
+      code: "XH-TWC-08"
+      title: "专家技术咨询与特许权代扣税种 08"
+      basis: "gross"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-08"
+    values:
+      parent: "xh-acc-twc-08"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 9
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-08"
+    values:
+      title: "2026-12-08 EUR/CNY 记账中间价"
+      fromcurrency: "EUR"
+      tocurrency: "CNY"
+      effectiveon: "2026-12-08"
+      rate: 7.82
+  - type: accounting.settings
+    id: "xh-acc-cfg-08"
+    values:
+      code: "XH-ACCCFG-08"
+      title: "星河财务信控与账簿结账策略 08"
+      booklockdate: "2025-12-31"
+      creditcontroller: "warn"
+      staledays: 8
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-09"
+    values:
+      title: "星河自动计税匹配规则 TXR-09"
+      taxkind: "purchase"
+      country: "CN"
+      priority: 9
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      purchasetemplate: "xh-acc-ptax-04"
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-09"
+    values:
+      code: "XH-TWC-09"
+      title: "专家技术咨询与特许权代扣税种 09"
+      basis: "net"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-09"
+    values:
+      parent: "xh-acc-twc-09"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 10
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-09"
+    values:
+      title: "2026-12-09 CNY/USD 记账中间价"
+      fromcurrency: "CNY"
+      tocurrency: "USD"
+      effectiveon: "2026-12-08"
+      rate: 0.147
+  - type: accounting.settings
+    id: "xh-acc-cfg-09"
+    values:
+      code: "XH-ACCCFG-09"
+      title: "星河财务信控与账簿结账策略 09"
+      booklockdate: "2025-12-31"
+      creditcontroller: "allow"
+      staledays: 9
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.tax_rule
+    id: "xh-acc-txr-10"
+    values:
+      title: "星河自动计税匹配规则 TXR-10"
+      taxkind: "purchase"
+      country: "CN"
+      priority: 10
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      purchasetemplate: "xh-acc-ptax-05"
+    then:
+      - {action: deactivate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-10"
+    values:
+      code: "XH-TWC-10"
+      title: "专家技术咨询与特许权代扣税种 10"
+      basis: "gross"
+      book: "DEFAULT"
+      withholdingaccount: "ACC-2221"
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-10"
+    values:
+      parent: "xh-acc-twc-10"
+      idx: 1
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      taxrate: 6
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.currency_exchange
+    id: "xh-acc-fx-10"
+    values:
+      title: "2026-12-10 CNY/EUR 记账中间价"
+      fromcurrency: "CNY"
+      tocurrency: "EUR"
+      effectiveon: "2026-12-08"
+      rate: 0.138
+  - type: accounting.settings
+    id: "xh-acc-cfg-10"
+    values:
+      code: "XH-ACCCFG-10"
+      title: "星河财务信控与账簿结账策略 10"
+      booklockdate: "2025-12-31"
+      creditcontroller: "allow"
+      staledays: 10
+      overbillingallowance: 0
+      unlinkpaymentoncancel: true
+      autoreconcilepayments: false
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-11"
+    values:
+      parent: "xh-acc-twc-01"
+      idx: 2
+      fromdate: "2027-01-01"
+      todate: "2027-12-31"
+      taxrate: 6
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.withholding_rate
+    id: "xh-acc-twr-12"
+    values:
+      parent: "xh-acc-twc-02"
+      idx: 2
+      fromdate: "2027-01-01"
+      todate: "2027-12-31"
+      taxrate: 10
+      singlethreshold: 800
+      cumulativethreshold: 50000
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-01"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-02"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-03"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-04"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-05"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-06"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-07"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-08"
+    then:
+      - {action: activate}
+  - type: accounting.tax_withholding_category
+    id: "xh-acc-twc-08"
+    then:
+      - {action: deactivate}

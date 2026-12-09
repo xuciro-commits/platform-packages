@@ -22,3 +22,2034 @@ records:
       applyto: all
       mandatory: false
       allownegative: false
+# === XINGHE UNIFIED SEED START ===
+  - type: inventory.stockbook
+    id: "xh-inv-sb-01"
+    values:
+      title: "星河智造分厂库存核算账簿 01"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-02"
+    values:
+      title: "星河智造分厂库存核算账簿 02"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-03"
+    values:
+      title: "星河智造分厂库存核算账簿 03"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-04"
+    values:
+      title: "星河智造分厂库存核算账簿 04"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-05"
+    values:
+      title: "星河智造分厂库存核算账簿 05"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-06"
+    values:
+      title: "星河智造分厂库存核算账簿 06"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-07"
+    values:
+      title: "星河智造分厂库存核算账簿 07"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-08"
+    values:
+      title: "星河智造分厂库存核算账簿 08"
+      closedbefore: "1970-01-01"
+  - type: inventory.stockbook
+    id: "xh-inv-sb-09"
+    values:
+      title: "星河智造分厂库存核算账簿 09"
+      closedbefore: "1970-01-01"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-grp-01"
+    values:
+      title: "星河苏州与无锡智造总仓群"
+      code: "WH-GRP-EAST"
+      nodekind: "group"
+      address: "江苏省苏州市工业园区星河路 88 号"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-grp-02"
+    values:
+      title: "星河全国区域备件分拨仓群"
+      code: "WH-GRP-DC"
+      nodekind: "group"
+      address: "上海市浦东新区张江集散中心"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-01"
+    values:
+      code: "WH-SZ-FG"
+      title: "苏州总部成品立体一仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部成品立体一仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-02"
+    values:
+      code: "WH-SZ-RAW"
+      title: "苏州总部精密原材料恒温仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部精密原材料恒温仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-03"
+    values:
+      code: "WH-SZ-WIP"
+      title: "苏州总部SMT与总装线边仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部SMT与总装线边仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-04"
+    values:
+      code: "WH-SZ-QA"
+      title: "苏州总部IQC待检隔离仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部IQC待检隔离仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-05"
+    values:
+      code: "WH-WX-SUB"
+      title: "无锡分厂直线模组半成品仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "无锡分厂直线模组半成品仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-06"
+    values:
+      code: "WH-SH-DC"
+      title: "上海浦东华东快发分拨仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "上海浦东华东快发分拨仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-07"
+    values:
+      code: "WH-SZS-DC"
+      title: "深圳宝安华南备件中心仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "深圳宝安华南备件中心仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.warehouse
+    id: "xh-inv-wh-08"
+    values:
+      code: "WH-WH-DC"
+      title: "武汉光谷华中备件中心仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "武汉光谷华中备件中心仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-01"
+    values:
+      code: "XH-STCFG-01"
+      title: "星河仓储计价与负库存阻断策略 01"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 0
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-01"
+    values:
+      code: "XH-DLCFG-01"
+      title: "星河装车发运通知与电子回单策略 01"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-01"
+      stopdelayminutes: 15
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-01"
+    values:
+      code: "XH-RPCFG-01"
+      title: "星河存货成本夜间重算窗口配置 01"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 2
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-01"
+    values:
+      code: "XH-VRCFG-01"
+      title: "星河多规格伺服变体属性继承策略 01"
+      donotupdatevariants: false
+      allowrenameattribute: true
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-02"
+    values:
+      code: "XH-STCFG-02"
+      title: "星河仓储计价与负库存阻断策略 02"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 0
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-02"
+    values:
+      code: "XH-DLCFG-02"
+      title: "星河装车发运通知与电子回单策略 02"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-02"
+      stopdelayminutes: 30
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-02"
+    values:
+      code: "XH-RPCFG-02"
+      title: "星河存货成本夜间重算窗口配置 02"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 4
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-02"
+    values:
+      code: "XH-VRCFG-02"
+      title: "星河多规格伺服变体属性继承策略 02"
+      donotupdatevariants: false
+      allowrenameattribute: true
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-03"
+    values:
+      code: "XH-STCFG-03"
+      title: "星河仓储计价与负库存阻断策略 03"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 0
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-03"
+    values:
+      code: "XH-DLCFG-03"
+      title: "星河装车发运通知与电子回单策略 03"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-03"
+      stopdelayminutes: 45
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-03"
+    values:
+      code: "XH-RPCFG-03"
+      title: "星河存货成本夜间重算窗口配置 03"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 6
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-03"
+    values:
+      code: "XH-VRCFG-03"
+      title: "星河多规格伺服变体属性继承策略 03"
+      donotupdatevariants: false
+      allowrenameattribute: true
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-04"
+    values:
+      code: "XH-STCFG-04"
+      title: "星河仓储计价与负库存阻断策略 04"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 0
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-04"
+    values:
+      code: "XH-DLCFG-04"
+      title: "星河装车发运通知与电子回单策略 04"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-04"
+      stopdelayminutes: 0
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-04"
+    values:
+      code: "XH-RPCFG-04"
+      title: "星河存货成本夜间重算窗口配置 04"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 8
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-04"
+    values:
+      code: "XH-VRCFG-04"
+      title: "星河多规格伺服变体属性继承策略 04"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-05"
+    values:
+      code: "XH-STCFG-05"
+      title: "星河仓储计价与负库存阻断策略 05"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 0
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-05"
+    values:
+      code: "XH-DLCFG-05"
+      title: "星河装车发运通知与电子回单策略 05"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-05"
+      stopdelayminutes: 15
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-05"
+    values:
+      code: "XH-RPCFG-05"
+      title: "星河存货成本夜间重算窗口配置 05"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 10
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-05"
+    values:
+      code: "XH-VRCFG-05"
+      title: "星河多规格伺服变体属性继承策略 05"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-06"
+    values:
+      code: "XH-STCFG-06"
+      title: "星河仓储计价与负库存阻断策略 06"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 2
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-06"
+    values:
+      code: "XH-DLCFG-06"
+      title: "星河装车发运通知与电子回单策略 06"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-06"
+      stopdelayminutes: 30
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-06"
+    values:
+      code: "XH-RPCFG-06"
+      title: "星河存货成本夜间重算窗口配置 06"
+      itembasedreposting: true
+      limitreposttimeslot: true
+      windowstarthour: 12
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-06"
+    values:
+      code: "XH-VRCFG-06"
+      title: "星河多规格伺服变体属性继承策略 06"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-07"
+    values:
+      code: "XH-STCFG-07"
+      title: "星河仓储计价与负库存阻断策略 07"
+      valuationmethod: "fifo"
+      allownegativestock: false
+      overdeliveryallowance: 2
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-07"
+    values:
+      code: "XH-DLCFG-07"
+      title: "星河装车发运通知与电子回单策略 07"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-07"
+      stopdelayminutes: 45
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-07"
+    values:
+      code: "XH-RPCFG-07"
+      title: "星河存货成本夜间重算窗口配置 07"
+      itembasedreposting: true
+      limitreposttimeslot: false
+      windowstarthour: 14
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-07"
+    values:
+      code: "XH-VRCFG-07"
+      title: "星河多规格伺服变体属性继承策略 07"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-08"
+    values:
+      code: "XH-STCFG-08"
+      title: "星河仓储计价与负库存阻断策略 08"
+      valuationmethod: "movingaverage"
+      allownegativestock: false
+      overdeliveryallowance: 2
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-08"
+    values:
+      code: "XH-DLCFG-08"
+      title: "星河装车发运通知与电子回单策略 08"
+      senddispatchnotification: true
+      dispatchtemplate: "TPL-DISPATCH-CN-08"
+      stopdelayminutes: 0
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-08"
+    values:
+      code: "XH-RPCFG-08"
+      title: "星河存货成本夜间重算窗口配置 08"
+      itembasedreposting: true
+      limitreposttimeslot: false
+      windowstarthour: 16
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-08"
+    values:
+      code: "XH-VRCFG-08"
+      title: "星河多规格伺服变体属性继承策略 08"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-09"
+    values:
+      code: "XH-STCFG-09"
+      title: "星河仓储计价与负库存阻断策略 09"
+      valuationmethod: "movingaverage"
+      allownegativestock: false
+      overdeliveryallowance: 2
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-09"
+    values:
+      code: "XH-DLCFG-09"
+      title: "星河装车发运通知与电子回单策略 09"
+      senddispatchnotification: false
+      dispatchtemplate: "TPL-DISPATCH-CN-09"
+      stopdelayminutes: 15
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-09"
+    values:
+      code: "XH-RPCFG-09"
+      title: "星河存货成本夜间重算窗口配置 09"
+      itembasedreposting: true
+      limitreposttimeslot: false
+      windowstarthour: 18
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-09"
+    values:
+      code: "XH-VRCFG-09"
+      title: "星河多规格伺服变体属性继承策略 09"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.stock_settings
+    id: "xh-inv-stcfg-10"
+    values:
+      code: "XH-STCFG-10"
+      title: "星河仓储计价与负库存阻断策略 10"
+      valuationmethod: "movingaverage"
+      allownegativestock: false
+      overdeliveryallowance: 2
+      autocreateserialbatch: true
+      enabletrackingreservation: true
+  - type: inventory.delivery_settings
+    id: "xh-inv-dlcfg-10"
+    values:
+      code: "XH-DLCFG-10"
+      title: "星河装车发运通知与电子回单策略 10"
+      senddispatchnotification: false
+      dispatchtemplate: "TPL-DISPATCH-CN-10"
+      stopdelayminutes: 30
+  - type: inventory.stock_reposting_settings
+    id: "xh-inv-rpcfg-10"
+    values:
+      code: "XH-RPCFG-10"
+      title: "星河存货成本夜间重算窗口配置 10"
+      itembasedreposting: true
+      limitreposttimeslot: false
+      windowstarthour: 20
+      notifyerrorrole: "keeper"
+  - type: inventory.variant_settings
+    id: "xh-inv-vrcfg-10"
+    values:
+      code: "XH-VRCFG-10"
+      title: "星河多规格伺服变体属性继承策略 10"
+      donotupdatevariants: false
+      allowrenameattribute: false
+      copiedfieldlist: "description,brand,uom"
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-01"
+    values:
+      code: "XH-IDIM-01"
+      title: "星河库存辅助追踪维度 01（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "all"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-02"
+    values:
+      code: "XH-IDIM-02"
+      title: "星河库存辅助追踪维度 02（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "inward"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-03"
+    values:
+      code: "XH-IDIM-03"
+      title: "星河库存辅助追踪维度 03（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "outward"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-04"
+    values:
+      code: "XH-IDIM-04"
+      title: "星河库存辅助追踪维度 04（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "inward"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-05"
+    values:
+      code: "XH-IDIM-05"
+      title: "星河库存辅助追踪维度 05（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "all"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-06"
+    values:
+      code: "XH-IDIM-06"
+      title: "星河库存辅助追踪维度 06（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "outward"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-07"
+    values:
+      code: "XH-IDIM-07"
+      title: "星河库存辅助追踪维度 07（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "all"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-08"
+    values:
+      code: "XH-IDIM-08"
+      title: "星河库存辅助追踪维度 08（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "inward"
+      mandatory: false
+      allownegative: false
+  - type: inventory.inventory_dimension
+    id: "xh-inv-dim-09"
+    values:
+      code: "XH-IDIM-09"
+      title: "星河库存辅助追踪维度 09（产线/工位/客户专供）"
+      referencedoctype: "item.master"
+      applyto: "outward"
+      mandatory: false
+      allownegative: false
+    then:
+      - {action: disable}
+  - type: inventory.movement
+    id: "xh-inv-mov-01"
+    values:
+      title: "XH-IN-202612-01"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      quantity: 25
+      amount: 41250
+      on: "2026-12-01"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-02"
+    values:
+      title: "XH-IN-202612-02"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-02"
+      quantity: 30
+      amount: 72600
+      on: "2026-12-02"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-03"
+    values:
+      title: "XH-IN-202612-03"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 35
+      amount: 311500
+      on: "2026-12-03"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-03"
+  - type: inventory.movement
+    id: "xh-inv-mov-04"
+    values:
+      title: "XH-IN-202612-04"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-04"
+      quantity: 20
+      amount: 63000
+      on: "2026-12-04"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-04"
+  - type: inventory.movement
+    id: "xh-inv-mov-05"
+    values:
+      title: "XH-IN-202612-05"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-05"
+      quantity: 25
+      amount: 280000
+      on: "2026-12-05"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-05"
+  - type: inventory.movement
+    id: "xh-inv-mov-06"
+    values:
+      title: "XH-IN-202612-06"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-06"
+      quantity: 30
+      amount: 32400
+      on: "2026-12-06"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-06"
+  - type: inventory.movement
+    id: "xh-inv-mov-07"
+    values:
+      title: "XH-IN-202612-07"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      quantity: 35
+      amount: 57750
+      on: "2026-12-01"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-07"
+  - type: inventory.movement
+    id: "xh-inv-mov-08"
+    values:
+      title: "XH-IN-202612-08"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-02"
+      quantity: 20
+      amount: 48400
+      on: "2026-12-02"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-08"
+  - type: inventory.movement
+    id: "xh-inv-mov-09"
+    values:
+      title: "XH-IN-202612-09"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 25
+      amount: 222500
+      on: "2026-12-03"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-09"
+  - type: inventory.movement
+    id: "xh-inv-mov-10"
+    values:
+      title: "XH-IN-202612-10"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-04"
+      quantity: 30
+      amount: 94500
+      on: "2026-12-04"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-10"
+  - type: inventory.movement
+    id: "xh-inv-mov-11"
+    values:
+      title: "XH-IN-202612-11"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-05"
+      quantity: 35
+      amount: 392000
+      on: "2026-12-05"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-12"
+    values:
+      title: "XH-IN-202612-12"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-06"
+      quantity: 20
+      amount: 21600
+      on: "2026-12-06"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-13"
+    values:
+      title: "XH-OUT-202612-13"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      quantity: -5
+      on: "2026-12-07"
+      sourcetype: "sales.delivery"
+      sourceid: "xh-sal-dn-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-14"
+    values:
+      title: "XH-OUT-202612-14"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-02"
+      quantity: -4
+      on: "2026-12-07"
+      sourcetype: "sales.delivery"
+      sourceid: "xh-sal-dn-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-15"
+    values:
+      title: "XH-IN-RAW-202612-15"
+      material: "xh-itm-raw-01"
+      warehouse: "xh-inv-wh-02"
+      quantity: 100
+      amount: 38000
+      on: "2026-12-03"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-16"
+    values:
+      title: "XH-IN-RAW-202612-16"
+      material: "xh-itm-raw-02"
+      warehouse: "xh-inv-wh-02"
+      quantity: 80
+      amount: 41600
+      on: "2026-12-04"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-02"
+  - type: inventory.batch
+    id: "xh-inv-lot-01"
+    values:
+      title: "XH-LOT-2611-01"
+      material: "xh-itm-fg-01"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-02"
+    values:
+      title: "XH-LOT-2611-02"
+      material: "xh-itm-fg-02"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-03"
+    values:
+      title: "XH-LOT-2611-03"
+      material: "xh-itm-fg-03"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-04"
+    values:
+      title: "XH-LOT-2611-04"
+      material: "xh-itm-fg-04"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-05"
+    values:
+      title: "XH-LOT-2611-05"
+      material: "xh-itm-fg-05"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-06"
+    values:
+      title: "XH-LOT-2611-06"
+      material: "xh-itm-fg-06"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-07"
+    values:
+      title: "XH-LOT-2611-07"
+      material: "xh-itm-fg-01"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-08"
+    values:
+      title: "XH-LOT-2611-08"
+      material: "xh-itm-fg-02"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-09"
+    values:
+      title: "XH-LOT-2611-09"
+      material: "xh-itm-fg-03"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.batch
+    id: "xh-inv-lot-10"
+    values:
+      title: "XH-LOT-2611-10"
+      material: "xh-itm-fg-04"
+      manufacturedon: "2026-11-10"
+      expireson: "2029-11-10"
+  - type: inventory.serial
+    id: "xh-inv-sn-01"
+    values:
+      title: "XH-SN-202612-8001"
+      material: "xh-itm-fg-01"
+      batch: "xh-inv-lot-01"
+  - type: inventory.serial
+    id: "xh-inv-sn-02"
+    values:
+      title: "XH-SN-202612-8002"
+      material: "xh-itm-fg-02"
+      batch: "xh-inv-lot-02"
+  - type: inventory.serial
+    id: "xh-inv-sn-03"
+    values:
+      title: "XH-SN-202612-8003"
+      material: "xh-itm-fg-03"
+      batch: "xh-inv-lot-03"
+  - type: inventory.serial
+    id: "xh-inv-sn-04"
+    values:
+      title: "XH-SN-202612-8004"
+      material: "xh-itm-fg-04"
+      batch: "xh-inv-lot-04"
+  - type: inventory.serial
+    id: "xh-inv-sn-05"
+    values:
+      title: "XH-SN-202612-8005"
+      material: "xh-itm-fg-05"
+      batch: "xh-inv-lot-05"
+  - type: inventory.serial
+    id: "xh-inv-sn-06"
+    values:
+      title: "XH-SN-202612-8006"
+      material: "xh-itm-fg-06"
+      batch: "xh-inv-lot-06"
+  - type: inventory.serial
+    id: "xh-inv-sn-07"
+    values:
+      title: "XH-SN-202612-8007"
+      material: "xh-itm-fg-01"
+      batch: "xh-inv-lot-07"
+  - type: inventory.serial
+    id: "xh-inv-sn-08"
+    values:
+      title: "XH-SN-202612-8008"
+      material: "xh-itm-fg-02"
+      batch: "xh-inv-lot-08"
+  - type: inventory.serial
+    id: "xh-inv-sn-09"
+    values:
+      title: "XH-SN-202612-8009"
+      material: "xh-itm-fg-03"
+      batch: "xh-inv-lot-09"
+  - type: inventory.serial
+    id: "xh-inv-sn-10"
+    values:
+      title: "XH-SN-202612-8010"
+      material: "xh-itm-fg-04"
+      batch: "xh-inv-lot-10"
+  - type: inventory.serial
+    id: "xh-inv-sn-11"
+    values:
+      title: "XH-SN-202612-8011"
+      material: "xh-itm-fg-01"
+      batch: "xh-inv-lot-01"
+  - type: inventory.serial
+    id: "xh-inv-sn-12"
+    values:
+      title: "XH-SN-202612-8012"
+      material: "xh-itm-fg-02"
+      batch: "xh-inv-lot-02"
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-01"
+    values:
+      title: "XH-SBB-2612-01"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      direction: "inbound"
+      sourcedocument: "XH-DN-202612-01"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-01"
+    values:
+      bundle: "xh-inv-sbb-01"
+      batch: "xh-inv-lot-01"
+      serial: "xh-inv-sn-01"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-02"
+    values:
+      title: "XH-SBB-2612-02"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-01"
+      direction: "outbound"
+      sourcedocument: "XH-DN-202612-02"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-02"
+    values:
+      bundle: "xh-inv-sbb-02"
+      batch: "xh-inv-lot-02"
+      serial: "xh-inv-sn-02"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-03"
+    values:
+      title: "XH-SBB-2612-03"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-01"
+      direction: "inbound"
+      sourcedocument: "XH-DN-202612-03"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-03"
+    values:
+      bundle: "xh-inv-sbb-03"
+      batch: "xh-inv-lot-03"
+      serial: "xh-inv-sn-03"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-04"
+    values:
+      title: "XH-SBB-2612-04"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-01"
+      direction: "outbound"
+      sourcedocument: "XH-DN-202612-04"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-04"
+    values:
+      bundle: "xh-inv-sbb-04"
+      batch: "xh-inv-lot-04"
+      serial: "xh-inv-sn-04"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-05"
+    values:
+      title: "XH-SBB-2612-05"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-01"
+      direction: "inbound"
+      sourcedocument: "XH-DN-202612-05"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-05"
+    values:
+      bundle: "xh-inv-sbb-05"
+      batch: "xh-inv-lot-05"
+      serial: "xh-inv-sn-05"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-06"
+    values:
+      title: "XH-SBB-2612-06"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-01"
+      direction: "outbound"
+      sourcedocument: "XH-DN-202612-06"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-06"
+    values:
+      bundle: "xh-inv-sbb-06"
+      batch: "xh-inv-lot-06"
+      serial: "xh-inv-sn-06"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-07"
+    values:
+      title: "XH-SBB-2612-07"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      direction: "inbound"
+      sourcedocument: "XH-DN-202612-07"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-07"
+    values:
+      bundle: "xh-inv-sbb-07"
+      batch: "xh-inv-lot-07"
+      serial: "xh-inv-sn-07"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-08"
+    values:
+      title: "XH-SBB-2612-08"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-01"
+      direction: "outbound"
+      sourcedocument: "XH-DN-202612-08"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-08"
+    values:
+      bundle: "xh-inv-sbb-08"
+      batch: "xh-inv-lot-08"
+      serial: "xh-inv-sn-08"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-09"
+    values:
+      title: "XH-SBB-2612-09"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-01"
+      direction: "inbound"
+      sourcedocument: "XH-DN-202612-09"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-09"
+    values:
+      bundle: "xh-inv-sbb-09"
+      batch: "xh-inv-lot-09"
+      serial: "xh-inv-sn-09"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-10"
+    values:
+      title: "XH-SBB-2612-10"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-01"
+      direction: "outbound"
+      sourcedocument: "XH-DN-202612-10"
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-10"
+    values:
+      bundle: "xh-inv-sbb-10"
+      batch: "xh-inv-lot-10"
+      serial: "xh-inv-sn-10"
+      quantity: 1
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-11"
+    values:
+      bundle: "xh-inv-sbb-01"
+      batch: "xh-inv-lot-01"
+      serial: "xh-inv-sn-11"
+      quantity: 1
+  - type: inventory.bundleline
+    id: "xh-inv-sbbl-12"
+    values:
+      bundle: "xh-inv-sbb-02"
+      batch: "xh-inv-lot-02"
+      serial: "xh-inv-sn-12"
+      quantity: 1
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-01"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-02"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-03"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-04"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-05"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-06"
+    then:
+      - {action: commit}
+  - type: inventory.serial_batch_bundle
+    id: "xh-inv-sbb-10"
+    then:
+      - {action: cancel}
+  - type: inventory.request
+    id: "xh-inv-req-01"
+    values:
+      title: "XH-MREQ-2612-01"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-03"
+      quantity: 12
+      neededon: "2026-12-15"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-01"
+    values:
+      title: "XH-RSV-2612-01"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      quantity: 5
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-01"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-01"
+    values:
+      title: "XH-CNT-2611-01"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      counted: 21
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 21}}
+  - type: inventory.request
+    id: "xh-inv-req-02"
+    values:
+      title: "XH-MREQ-2612-02"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-03"
+      quantity: 14
+      neededon: "2026-12-16"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-02"
+    values:
+      title: "XH-RSV-2612-02"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-01"
+      quantity: 6
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-02"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-02"
+    values:
+      title: "XH-CNT-2611-02"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-02"
+      counted: 22
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 22}}
+  - type: inventory.request
+    id: "xh-inv-req-03"
+    values:
+      title: "XH-MREQ-2612-03"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 16
+      neededon: "2026-12-17"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-03"
+    values:
+      title: "XH-RSV-2612-03"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-01"
+      quantity: 7
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-03"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-03"
+    values:
+      title: "XH-CNT-2611-03"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      counted: 23
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 23}}
+  - type: inventory.request
+    id: "xh-inv-req-04"
+    values:
+      title: "XH-MREQ-2612-04"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-03"
+      quantity: 18
+      neededon: "2026-12-18"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-04"
+    values:
+      title: "XH-RSV-2612-04"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-01"
+      quantity: 4
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-04"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-04"
+    values:
+      title: "XH-CNT-2611-04"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-04"
+      counted: 24
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 24}}
+  - type: inventory.request
+    id: "xh-inv-req-05"
+    values:
+      title: "XH-MREQ-2612-05"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-03"
+      quantity: 20
+      neededon: "2026-12-19"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-05"
+    values:
+      title: "XH-RSV-2612-05"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-01"
+      quantity: 5
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-05"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-05"
+    values:
+      title: "XH-CNT-2611-05"
+      material: "xh-itm-fg-05"
+      warehouse: "xh-inv-wh-05"
+      counted: 25
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 25}}
+  - type: inventory.request
+    id: "xh-inv-req-06"
+    values:
+      title: "XH-MREQ-2612-06"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-03"
+      quantity: 22
+      neededon: "2026-12-20"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: submit}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-06"
+    values:
+      title: "XH-RSV-2612-06"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-01"
+      quantity: 6
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-06"
+    then:
+      - {action: reserve}
+  - type: inventory.count
+    id: "xh-inv-cnt-06"
+    values:
+      title: "XH-CNT-2611-06"
+      material: "xh-itm-fg-06"
+      warehouse: "xh-inv-wh-06"
+      counted: 26
+      countedon: "2026-11-18"
+    then:
+      - {action: review, with: {bookqty: 26}}
+  - type: inventory.request
+    id: "xh-inv-req-07"
+    values:
+      title: "XH-MREQ-2612-07"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-03"
+      quantity: 24
+      neededon: "2026-12-21"
+      reason: "苏州总装车间周滚动排产领料申请"
+  - type: inventory.reservation
+    id: "xh-inv-rsv-07"
+    values:
+      title: "XH-RSV-2612-07"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      quantity: 7
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-07"
+    then:
+      - {action: reserve}
+      - {action: release}
+  - type: inventory.count
+    id: "xh-inv-cnt-07"
+    values:
+      title: "XH-CNT-2611-07"
+      material: "xh-itm-fg-01"
+      warehouse: "xh-inv-wh-01"
+      counted: 27
+      countedon: "2026-11-18"
+  - type: inventory.request
+    id: "xh-inv-req-08"
+    values:
+      title: "XH-MREQ-2612-08"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-03"
+      quantity: 26
+      neededon: "2026-12-22"
+      reason: "苏州总装车间周滚动排产领料申请"
+  - type: inventory.reservation
+    id: "xh-inv-rsv-08"
+    values:
+      title: "XH-RSV-2612-08"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-01"
+      quantity: 4
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-08"
+    then:
+      - {action: reserve}
+      - {action: release}
+  - type: inventory.count
+    id: "xh-inv-cnt-08"
+    values:
+      title: "XH-CNT-2611-08"
+      material: "xh-itm-fg-02"
+      warehouse: "xh-inv-wh-02"
+      counted: 28
+      countedon: "2026-11-18"
+  - type: inventory.request
+    id: "xh-inv-req-09"
+    values:
+      title: "XH-MREQ-2612-09"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 28
+      neededon: "2026-12-23"
+      reason: "苏州总装车间周滚动排产领料申请"
+  - type: inventory.reservation
+    id: "xh-inv-rsv-09"
+    values:
+      title: "XH-RSV-2612-09"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-01"
+      quantity: 5
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-09"
+  - type: inventory.count
+    id: "xh-inv-cnt-09"
+    values:
+      title: "XH-CNT-2611-09"
+      material: "xh-itm-fg-03"
+      warehouse: "xh-inv-wh-03"
+      counted: 29
+      countedon: "2026-11-18"
+  - type: inventory.request
+    id: "xh-inv-req-10"
+    values:
+      title: "XH-MREQ-2612-10"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-03"
+      quantity: 30
+      neededon: "2026-12-24"
+      reason: "苏州总装车间周滚动排产领料申请"
+    then:
+      - {action: cancel}
+  - type: inventory.reservation
+    id: "xh-inv-rsv-10"
+    values:
+      title: "XH-RSV-2612-10"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-01"
+      quantity: 6
+      sourcetype: "sales.order"
+      sourceid: "xh-sal-ord-10"
+  - type: inventory.count
+    id: "xh-inv-cnt-10"
+    values:
+      title: "XH-CNT-2611-10"
+      material: "xh-itm-fg-04"
+      warehouse: "xh-inv-wh-04"
+      counted: 30
+      countedon: "2026-11-18"
+    then:
+      - {action: cancel}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-01"
+    values:
+      title: "XH-PICK-2612-01"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-01"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-01"
+    values:
+      picklist: "xh-inv-pick-01"
+      material: "xh-itm-fg-01"
+      binlocation: "A-02-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-02-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-02"
+    values:
+      title: "XH-PICK-2612-02"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-02"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-02"
+    values:
+      picklist: "xh-inv-pick-02"
+      material: "xh-itm-fg-02"
+      binlocation: "A-03-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-03-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-03"
+    values:
+      title: "XH-PICK-2612-03"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-03"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-03"
+    values:
+      picklist: "xh-inv-pick-03"
+      material: "xh-itm-fg-03"
+      binlocation: "A-04-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-04-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-04"
+    values:
+      title: "XH-PICK-2612-04"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-04"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-04"
+    values:
+      picklist: "xh-inv-pick-04"
+      material: "xh-itm-fg-04"
+      binlocation: "A-05-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-05-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-05"
+    values:
+      title: "XH-PICK-2612-05"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-05"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-05"
+    values:
+      picklist: "xh-inv-pick-05"
+      material: "xh-itm-fg-05"
+      binlocation: "A-01-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-01-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-06"
+    values:
+      title: "XH-PICK-2612-06"
+      warehouse: "xh-inv-wh-01"
+      purpose: "delivery"
+      sourcedocument: "XH-SO-202612-06"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-06"
+    values:
+      picklist: "xh-inv-pick-06"
+      material: "xh-itm-fg-06"
+      binlocation: "A-02-12"
+      requestedqty: 6
+    then:
+      - {action: recordpick, with: {pickedqty: 6, binlocation: "A-02-12"}}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-07"
+    values:
+      title: "XH-PICK-2612-07"
+      warehouse: "xh-inv-wh-01"
+      purpose: "production"
+      sourcedocument: "XH-SO-202612-07"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-07"
+    values:
+      picklist: "xh-inv-pick-07"
+      material: "xh-itm-fg-01"
+      binlocation: "A-03-12"
+      requestedqty: 6
+  - type: inventory.pick_list
+    id: "xh-inv-pick-08"
+    values:
+      title: "XH-PICK-2612-08"
+      warehouse: "xh-inv-wh-01"
+      purpose: "production"
+      sourcedocument: "XH-SO-202612-08"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-08"
+    values:
+      picklist: "xh-inv-pick-08"
+      material: "xh-itm-fg-02"
+      binlocation: "A-04-12"
+      requestedqty: 6
+  - type: inventory.pick_list
+    id: "xh-inv-pick-09"
+    values:
+      title: "XH-PICK-2612-09"
+      warehouse: "xh-inv-wh-01"
+      purpose: "transfer"
+      sourcedocument: "XH-SO-202612-09"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-09"
+    values:
+      picklist: "xh-inv-pick-09"
+      material: "xh-itm-fg-03"
+      binlocation: "A-05-12"
+      requestedqty: 6
+  - type: inventory.pick_list
+    id: "xh-inv-pick-10"
+    values:
+      title: "XH-PICK-2612-10"
+      warehouse: "xh-inv-wh-01"
+      purpose: "transfer"
+      sourcedocument: "XH-SO-202612-10"
+      scheduledon: "2026-12-05"
+      notes: "PDA波次扫码拣货单"
+  - type: inventory.pickline
+    id: "xh-inv-pickl-10"
+    values:
+      picklist: "xh-inv-pick-10"
+      material: "xh-itm-fg-04"
+      binlocation: "A-01-12"
+      requestedqty: 6
+  - type: inventory.pickline
+    id: "xh-inv-pickl-11"
+    values:
+      picklist: "xh-inv-pick-07"
+      material: "xh-itm-fg-02"
+      binlocation: "B-02-01"
+      requestedqty: 4
+  - type: inventory.pickline
+    id: "xh-inv-pickl-12"
+    values:
+      picklist: "xh-inv-pick-08"
+      material: "xh-itm-fg-03"
+      binlocation: "B-02-03"
+      requestedqty: 4
+  - type: inventory.pick_list
+    id: "xh-inv-pick-01"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-02"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-03"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-04"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-05"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-06"
+    then:
+      - {action: complete}
+  - type: inventory.pick_list
+    id: "xh-inv-pick-10"
+    then:
+      - {action: cancel}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-01"
+    values:
+      title: "XH-PACK-2612-01"
+      deliveryreference: "XH-DN-202612-01"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-01"
+    values:
+      packingslip: "xh-inv-pack-01"
+      material: "xh-itm-fg-01"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-02"
+    values:
+      title: "XH-PACK-2612-02"
+      deliveryreference: "XH-DN-202612-02"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-02"
+    values:
+      packingslip: "xh-inv-pack-02"
+      material: "xh-itm-fg-02"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-03"
+    values:
+      title: "XH-PACK-2612-03"
+      deliveryreference: "XH-DN-202612-03"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-03"
+    values:
+      packingslip: "xh-inv-pack-03"
+      material: "xh-itm-fg-03"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-04"
+    values:
+      title: "XH-PACK-2612-04"
+      deliveryreference: "XH-DN-202612-04"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-04"
+    values:
+      packingslip: "xh-inv-pack-04"
+      material: "xh-itm-fg-04"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-05"
+    values:
+      title: "XH-PACK-2612-05"
+      deliveryreference: "XH-DN-202612-05"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-05"
+    values:
+      packingslip: "xh-inv-pack-05"
+      material: "xh-itm-fg-05"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-06"
+    values:
+      title: "XH-PACK-2612-06"
+      deliveryreference: "XH-DN-202612-06"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-06"
+    values:
+      packingslip: "xh-inv-pack-06"
+      material: "xh-itm-fg-06"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-07"
+    values:
+      title: "XH-PACK-2612-07"
+      deliveryreference: "XH-DN-202612-07"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-07"
+    values:
+      packingslip: "xh-inv-pack-07"
+      material: "xh-itm-fg-01"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-08"
+    values:
+      title: "XH-PACK-2612-08"
+      deliveryreference: "XH-DN-202612-08"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-08"
+    values:
+      packingslip: "xh-inv-pack-08"
+      material: "xh-itm-fg-02"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-09"
+    values:
+      title: "XH-PACK-2612-09"
+      deliveryreference: "XH-DN-202612-09"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-09"
+    values:
+      packingslip: "xh-inv-pack-09"
+      material: "xh-itm-fg-03"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-10"
+    values:
+      title: "XH-PACK-2612-10"
+      deliveryreference: "XH-DN-202612-10"
+      warehouse: "xh-inv-wh-01"
+      fromcase: 1
+      tocase: 2
+      packedon: "2026-12-06"
+      grossweight: 56
+  - type: inventory.packingline
+    id: "xh-inv-packl-10"
+    values:
+      packingslip: "xh-inv-pack-10"
+      material: "xh-itm-fg-04"
+      caseno: 1
+      quantity: 4
+      netweight: 22
+  - type: inventory.packingline
+    id: "xh-inv-packl-11"
+    values:
+      packingslip: "xh-inv-pack-01"
+      material: "xh-itm-fg-02"
+      caseno: 2
+      quantity: 2
+      netweight: 16
+  - type: inventory.packingline
+    id: "xh-inv-packl-12"
+    values:
+      packingslip: "xh-inv-pack-02"
+      material: "xh-itm-fg-03"
+      caseno: 2
+      quantity: 2
+      netweight: 18
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-01"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-02"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-03"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-04"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-05"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-06"
+    then:
+      - {action: seal}
+  - type: inventory.packing_slip
+    id: "xh-inv-pack-10"
+    then:
+      - {action: cancel}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-01"
+    values:
+      title: "XH-LCV-2612-01"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-01"
+      basis: "amount"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-01"
+    values:
+      voucher: "xh-inv-lcv-01"
+      material: "xh-itm-raw-01"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 600
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-02"
+    values:
+      title: "XH-LCV-2612-02"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-02"
+      basis: "quantity"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-02"
+    values:
+      voucher: "xh-inv-lcv-02"
+      material: "xh-itm-raw-02"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 600
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-03"
+    values:
+      title: "XH-LCV-2612-03"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-03"
+      basis: "amount"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-03"
+    values:
+      voucher: "xh-inv-lcv-03"
+      material: "xh-itm-raw-03"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-04"
+    values:
+      title: "XH-LCV-2612-04"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-04"
+      basis: "quantity"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-04"
+    values:
+      voucher: "xh-inv-lcv-04"
+      material: "xh-itm-raw-01"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-05"
+    values:
+      title: "XH-LCV-2612-05"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-05"
+      basis: "amount"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-05"
+    values:
+      voucher: "xh-inv-lcv-05"
+      material: "xh-itm-raw-02"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-06"
+    values:
+      title: "XH-LCV-2612-06"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-06"
+      basis: "quantity"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-06"
+    values:
+      voucher: "xh-inv-lcv-06"
+      material: "xh-itm-raw-03"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-07"
+    values:
+      title: "XH-LCV-2612-07"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-07"
+      basis: "amount"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-07"
+    values:
+      voucher: "xh-inv-lcv-07"
+      material: "xh-itm-raw-01"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-08"
+    values:
+      title: "XH-LCV-2612-08"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-08"
+      basis: "quantity"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-08"
+    values:
+      voucher: "xh-inv-lcv-08"
+      material: "xh-itm-raw-02"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-09"
+    values:
+      title: "XH-LCV-2612-09"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-09"
+      basis: "amount"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-09"
+    values:
+      voucher: "xh-inv-lcv-09"
+      material: "xh-itm-raw-03"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-10"
+    values:
+      title: "XH-LCV-2612-10"
+      warehouse: "xh-inv-wh-02"
+      receiptreference: "XH-PR-202612-10"
+      basis: "quantity"
+      freightamount: 1200
+      postedon: "2026-12-06"
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-10"
+    values:
+      voucher: "xh-inv-lcv-10"
+      material: "xh-itm-raw-01"
+      basequantity: 50
+      baseamount: 24000
+      allocatedcharge: 1200
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-11"
+    values:
+      voucher: "xh-inv-lcv-01"
+      material: "xh-itm-raw-02"
+      basequantity: 40
+      baseamount: 20000
+      allocatedcharge: 600
+  - type: inventory.landedcostline
+    id: "xh-inv-lcvl-12"
+    values:
+      voucher: "xh-inv-lcv-02"
+      material: "xh-itm-raw-03"
+      basequantity: 40
+      baseamount: 18000
+      allocatedcharge: 600
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-01"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-02"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-03"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-04"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-05"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-06"
+    then:
+      - {action: apply}
+  - type: inventory.landed_cost
+    id: "xh-inv-lcv-10"
+    then:
+      - {action: cancel}

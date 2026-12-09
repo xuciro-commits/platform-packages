@@ -30,3 +30,2502 @@ records:
       currency: CNY
       warehouse: MAIN
       remarks: Fictional draft quotation. Add shared items, issue, and convert to a sales order.
+# === XINGHE UNIFIED SEED START ===
+  - type: sales.settings
+    id: "xh-sal-cfg-01"
+    values:
+      code: "XH-SALCFG-01"
+      title: "星河销售事业部接单与发运管控策略 01"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "transaction"
+      alloweditrate: true
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-02"
+    values:
+      code: "XH-SALCFG-02"
+      title: "星河销售事业部接单与发运管控策略 02"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "daily"
+      alloweditrate: true
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-03"
+    values:
+      code: "XH-SALCFG-03"
+      title: "星河销售事业部接单与发运管控策略 03"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "monthly"
+      alloweditrate: true
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-04"
+    values:
+      code: "XH-SALCFG-04"
+      title: "星河销售事业部接单与发运管控策略 04"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "daily"
+      alloweditrate: true
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-05"
+    values:
+      code: "XH-SALCFG-05"
+      title: "星河销售事业部接单与发运管控策略 05"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "transaction"
+      alloweditrate: true
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-06"
+    values:
+      code: "XH-SALCFG-06"
+      title: "星河销售事业部接单与发运管控策略 06"
+      sorequired: "yes"
+      dnrequired: "yes"
+      updatefrequency: "monthly"
+      alloweditrate: false
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-07"
+    values:
+      code: "XH-SALCFG-07"
+      title: "星河销售事业部接单与发运管控策略 07"
+      sorequired: "no"
+      dnrequired: "no"
+      updatefrequency: "transaction"
+      alloweditrate: false
+      validateminmargin: true
+  - type: sales.settings
+    id: "xh-sal-cfg-08"
+    values:
+      code: "XH-SALCFG-08"
+      title: "星河销售事业部接单与发运管控策略 08"
+      sorequired: "no"
+      dnrequired: "no"
+      updatefrequency: "daily"
+      alloweditrate: false
+      validateminmargin: false
+  - type: sales.settings
+    id: "xh-sal-cfg-09"
+    values:
+      code: "XH-SALCFG-09"
+      title: "星河销售事业部接单与发运管控策略 09"
+      sorequired: "no"
+      dnrequired: "no"
+      updatefrequency: "monthly"
+      alloweditrate: false
+      validateminmargin: false
+  - type: sales.settings
+    id: "xh-sal-cfg-10"
+    values:
+      code: "XH-SALCFG-10"
+      title: "星河销售事业部接单与发运管控策略 10"
+      sorequired: "no"
+      dnrequired: "no"
+      updatefrequency: "daily"
+      alloweditrate: false
+      validateminmargin: false
+  - type: sales.customergroup
+    id: "xh-sal-cg-01"
+    values:
+      code: "XH-CG-ROOT"
+      title: "星河全国工业客户总组"
+      nodekind: "group"
+  - type: sales.customergroup
+    id: "xh-sal-cg-02"
+    values:
+      code: "XH-CG-LITHIUM"
+      title: "锂电新能源装备客户组"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-03"
+    values:
+      code: "XH-CG-PV"
+      title: "光伏晶硅装备客户组"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-04"
+    values:
+      code: "XH-CG-SEMI"
+      title: "半导体封装测试设备组"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-05"
+    values:
+      code: "XH-CG-ROBOT"
+      title: "工业机器人本体集成商"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-06"
+    values:
+      code: "XH-CG-CNC"
+      title: "精密数控机床制造商"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-07"
+    values:
+      code: "XH-CG-LASER"
+      title: "激光加工装备客户组"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-08"
+    values:
+      code: "XH-CG-PACK"
+      title: "高速包装与医疗自动化组"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-09"
+    values:
+      code: "XH-CG-DIST"
+      title: "授权核心系统分销商"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.customergroup
+    id: "xh-sal-cg-10"
+    values:
+      code: "XH-CG-AFTER"
+      title: "存量产线备件直采客户"
+      nodekind: "leaf"
+      parent: "xh-sal-cg-01"
+  - type: sales.territory
+    id: "xh-sal-ter-01"
+    values:
+      code: "XH-TER-CN"
+      title: "中国大陆总区"
+  - type: sales.territory
+    id: "xh-sal-ter-02"
+    values:
+      code: "XH-TER-SUZHOU"
+      title: "苏锡常核心智造区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-03"
+    values:
+      code: "XH-TER-SHANGHAI"
+      title: "上海及嘉昆太片区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-04"
+    values:
+      code: "XH-TER-ZHEJIANG"
+      title: "浙江宁波杭嘉湖区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-05"
+    values:
+      code: "XH-TER-ANHUI"
+      title: "安徽合肥芜湖片区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-06"
+    values:
+      code: "XH-TER-SOUTH"
+      title: "粤港澳大湾区装备区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-07"
+    values:
+      code: "XH-TER-CENTRAL"
+      title: "华中武汉长株潭片区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-08"
+    values:
+      code: "XH-TER-NORTH"
+      title: "京津冀环渤海片区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-09"
+    values:
+      code: "XH-TER-SHANDONG"
+      title: "山东胶东智能制造区"
+      parent: "xh-sal-ter-01"
+  - type: sales.territory
+    id: "xh-sal-ter-10"
+    values:
+      code: "XH-TER-WEST"
+      title: "成渝西南电子装备区"
+      parent: "xh-sal-ter-01"
+  - type: sales.sales_person
+    id: "xh-sal-sp-01"
+    values:
+      title: "华东直营大客户战区"
+      code: "XH-SP-TEAM01"
+      nodekind: "group"
+      territory: "xh-sal-ter-02"
+      commissionrate: 0
+  - type: sales.sales_person
+    id: "xh-sal-sp-02"
+    values:
+      title: "陆泽宇"
+      code: "XH-SP-02"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-02"
+      commissionrate: 2.5
+  - type: sales.sales_person
+    id: "xh-sal-sp-03"
+    values:
+      title: "顾佳宁"
+      code: "XH-SP-03"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-03"
+      commissionrate: 3
+  - type: sales.sales_person
+    id: "xh-sal-sp-04"
+    values:
+      title: "沈亦舟"
+      code: "XH-SP-04"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-04"
+      commissionrate: 3.5
+  - type: sales.sales_person
+    id: "xh-sal-sp-05"
+    values:
+      title: "周清源"
+      code: "XH-SP-05"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-05"
+      commissionrate: 4
+  - type: sales.sales_person
+    id: "xh-sal-sp-06"
+    values:
+      title: "陈书恒"
+      code: "XH-SP-06"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-06"
+      commissionrate: 2.5
+  - type: sales.sales_person
+    id: "xh-sal-sp-07"
+    values:
+      title: "林牧野"
+      code: "XH-SP-07"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-07"
+      commissionrate: 3
+  - type: sales.sales_person
+    id: "xh-sal-sp-08"
+    values:
+      title: "唐语桐"
+      code: "XH-SP-08"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-08"
+      commissionrate: 3.5
+  - type: sales.sales_person
+    id: "xh-sal-sp-09"
+    values:
+      title: "许知远"
+      code: "XH-SP-09"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-09"
+      commissionrate: 4
+  - type: sales.sales_person
+    id: "xh-sal-sp-10"
+    values:
+      title: "韩明朗"
+      code: "XH-SP-10"
+      nodekind: "leaf"
+      parent: "xh-sal-sp-01"
+      territory: "xh-sal-ter-10"
+      commissionrate: 2.5
+    then:
+      - {action: deactivate}
+  - type: sales.customer
+    id: "xh-sal-cust-01"
+    values:
+      base: "xh-org-cust-01"
+      customerkind: "company"
+      group: "xh-sal-cg-03"
+      territory: "xh-sal-ter-03"
+      primarycontact: "xh-con-cust-01"
+      defaultcurrency: "CNY"
+      creditlimit: 600000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-02"
+    values:
+      base: "xh-org-cust-02"
+      customerkind: "company"
+      group: "xh-sal-cg-04"
+      territory: "xh-sal-ter-04"
+      primarycontact: "xh-con-cust-02"
+      defaultcurrency: "CNY"
+      creditlimit: 700000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-03"
+    values:
+      base: "xh-org-cust-03"
+      customerkind: "company"
+      group: "xh-sal-cg-05"
+      territory: "xh-sal-ter-05"
+      primarycontact: "xh-con-cust-03"
+      defaultcurrency: "CNY"
+      creditlimit: 800000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-04"
+    values:
+      base: "xh-org-cust-04"
+      customerkind: "company"
+      group: "xh-sal-cg-06"
+      territory: "xh-sal-ter-06"
+      primarycontact: "xh-con-cust-04"
+      defaultcurrency: "CNY"
+      creditlimit: 900000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-05"
+    values:
+      base: "xh-org-cust-05"
+      customerkind: "company"
+      group: "xh-sal-cg-07"
+      territory: "xh-sal-ter-07"
+      primarycontact: "xh-con-cust-05"
+      defaultcurrency: "CNY"
+      creditlimit: 1000000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-06"
+    values:
+      base: "xh-org-cust-06"
+      customerkind: "company"
+      group: "xh-sal-cg-08"
+      territory: "xh-sal-ter-08"
+      primarycontact: "xh-con-cust-06"
+      defaultcurrency: "CNY"
+      creditlimit: 1100000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-07"
+    values:
+      base: "xh-org-cust-07"
+      customerkind: "company"
+      group: "xh-sal-cg-09"
+      territory: "xh-sal-ter-09"
+      primarycontact: "xh-con-cust-07"
+      defaultcurrency: "CNY"
+      creditlimit: 1200000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-08"
+    values:
+      base: "xh-org-cust-08"
+      customerkind: "company"
+      group: "xh-sal-cg-10"
+      territory: "xh-sal-ter-10"
+      primarycontact: "xh-con-cust-08"
+      defaultcurrency: "CNY"
+      creditlimit: 1300000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+  - type: sales.customer
+    id: "xh-sal-cust-09"
+    values:
+      base: "xh-org-cust-09"
+      customerkind: "company"
+      group: "xh-sal-cg-02"
+      territory: "xh-sal-ter-02"
+      primarycontact: "xh-con-cust-09"
+      defaultcurrency: "CNY"
+      creditlimit: 1400000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+    then:
+      - {action: activate}
+      - {action: hold}
+  - type: sales.customer
+    id: "xh-sal-cust-10"
+    values:
+      base: "xh-org-cust-10"
+      customerkind: "company"
+      group: "xh-sal-cg-03"
+      territory: "xh-sal-ter-03"
+      primarycontact: "xh-con-cust-10"
+      defaultcurrency: "CNY"
+      creditlimit: 1500000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+  - type: sales.customer
+    id: "xh-sal-cust-11"
+    values:
+      base: "xh-org-cust-11"
+      customerkind: "company"
+      group: "xh-sal-cg-04"
+      territory: "xh-sal-ter-04"
+      primarycontact: "xh-con-cust-11"
+      defaultcurrency: "CNY"
+      creditlimit: 1600000
+      notes: "年度框架签约工业装备客户，按月度滚动交期执行发货与开票。"
+  - type: sales.price_list
+    id: "xh-sal-pl-01"
+    values:
+      code: "XH-SPL-2026-01"
+      title: "2026 国内标准目录人民币价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-02"
+    values:
+      code: "XH-SPL-2026-02"
+      title: "2026 战略 OEM 大客户协议价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-03"
+    values:
+      code: "XH-SPL-2026-03"
+      title: "2026 核心渠道商阶梯结算价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-04"
+    values:
+      code: "XH-SPL-2026-04"
+      title: "2026 锂电行业专项集采价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-05"
+    values:
+      code: "XH-SPL-2026-05"
+      title: "2026 光伏晶硅产线框采价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-06"
+    values:
+      code: "XH-SPL-2026-06"
+      title: "2026 半导体精密模组专项价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-07"
+    values:
+      code: "XH-SPL-2026-07"
+      title: "2026 售后维保备件直供价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-08"
+    values:
+      code: "XH-SPL-2026-08"
+      title: "2026 华南展厅快装套餐价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-09"
+    values:
+      code: "XH-SPL-2026-09"
+      title: "2026 跨境出口美元 FOB 价目表"
+      currency: "USD"
+      remarks: "星河智造商务管理部核准发布。"
+  - type: sales.price_list
+    id: "xh-sal-pl-10"
+    values:
+      code: "XH-SPL-2026-10"
+      title: "2025 历史归档人民币价目表"
+      currency: "CNY"
+      remarks: "星河智造商务管理部核准发布。"
+    then:
+      - {action: deactivate}
+  - type: sales.itemprice
+    id: "xh-sal-ip-01"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-01"
+      minqty: 1
+      unitprice: 2680
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-02"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-02"
+      minqty: 1
+      unitprice: 3950
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-03"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-03"
+      minqty: 1
+      unitprice: 14800
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-04"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-04"
+      minqty: 1
+      unitprice: 5200
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-05"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-05"
+      minqty: 1
+      unitprice: 18600
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-06"
+    values:
+      pricelist: "xh-sal-pl-01"
+      material: "xh-itm-fg-06"
+      minqty: 1
+      unitprice: 1750
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-07"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-01"
+      minqty: 10
+      unitprice: 2466
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-08"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-02"
+      minqty: 10
+      unitprice: 3634
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-09"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-03"
+      minqty: 10
+      unitprice: 13616
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-10"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-04"
+      minqty: 10
+      unitprice: 4784
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-11"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-05"
+      minqty: 10
+      unitprice: 17112
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.itemprice
+    id: "xh-sal-ip-12"
+    values:
+      pricelist: "xh-sal-pl-02"
+      material: "xh-itm-fg-06"
+      minqty: 10
+      unitprice: 1610
+      validfrom: "2026-01-01"
+      validuntil: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-01"
+    values:
+      code: "XH-PROMO-26-01"
+      title: "2026 年末整线配套批量阶梯返利规则 01"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-03"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 7
+      maxqty: 0
+      discountpct: 4
+      priority: 1
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-02"
+    values:
+      code: "XH-PROMO-26-02"
+      title: "2026 年末整线配套批量阶梯返利规则 02"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-04"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 9
+      maxqty: 0
+      discountpct: 5
+      priority: 2
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-03"
+    values:
+      code: "XH-PROMO-26-03"
+      title: "2026 年末整线配套批量阶梯返利规则 03"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-05"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 11
+      maxqty: 0
+      discountpct: 6
+      priority: 3
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-04"
+    values:
+      code: "XH-PROMO-26-04"
+      title: "2026 年末整线配套批量阶梯返利规则 04"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-06"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 13
+      maxqty: 0
+      discountpct: 7
+      priority: 4
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-05"
+    values:
+      code: "XH-PROMO-26-05"
+      title: "2026 年末整线配套批量阶梯返利规则 05"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-07"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 15
+      maxqty: 0
+      discountpct: 8
+      priority: 5
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-06"
+    values:
+      code: "XH-PROMO-26-06"
+      title: "2026 年末整线配套批量阶梯返利规则 06"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-08"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 17
+      maxqty: 0
+      discountpct: 3
+      priority: 6
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-07"
+    values:
+      code: "XH-PROMO-26-07"
+      title: "2026 年末整线配套批量阶梯返利规则 07"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-09"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 19
+      maxqty: 0
+      discountpct: 4
+      priority: 7
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-08"
+    values:
+      code: "XH-PROMO-26-08"
+      title: "2026 年末整线配套批量阶梯返利规则 08"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-02"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 21
+      maxqty: 0
+      discountpct: 5
+      priority: 8
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-09"
+    values:
+      code: "XH-PROMO-26-09"
+      title: "2026 年末整线配套批量阶梯返利规则 09"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-03"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 23
+      maxqty: 0
+      discountpct: 6
+      priority: 9
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-10"
+    values:
+      code: "XH-PROMO-26-10"
+      title: "2026 年末整线配套批量阶梯返利规则 10"
+      applyon: "itemcode"
+      discountkind: "discountpct"
+      customergroup: "xh-sal-cg-04"
+      pricelist: "xh-sal-pl-01"
+      currency: "CNY"
+      minqty: 25
+      maxqty: 0
+      discountpct: 7
+      priority: 10
+      validfrom: "2026-11-01"
+      validto: "2026-12-31"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-01"
+    values:
+      parent: "xh-sal-pr-01"
+      idx: 1
+      material: "xh-itm-fg-01"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-02"
+    values:
+      parent: "xh-sal-pr-02"
+      idx: 1
+      material: "xh-itm-fg-02"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-03"
+    values:
+      parent: "xh-sal-pr-03"
+      idx: 1
+      material: "xh-itm-fg-03"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-04"
+    values:
+      parent: "xh-sal-pr-04"
+      idx: 1
+      material: "xh-itm-fg-04"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-05"
+    values:
+      parent: "xh-sal-pr-05"
+      idx: 1
+      material: "xh-itm-fg-05"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-06"
+    values:
+      parent: "xh-sal-pr-06"
+      idx: 1
+      material: "xh-itm-fg-06"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-07"
+    values:
+      parent: "xh-sal-pr-07"
+      idx: 1
+      material: "xh-itm-fg-01"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-08"
+    values:
+      parent: "xh-sal-pr-08"
+      idx: 1
+      material: "xh-itm-fg-02"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-09"
+    values:
+      parent: "xh-sal-pr-09"
+      idx: 1
+      material: "xh-itm-fg-03"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-10"
+    values:
+      parent: "xh-sal-pr-10"
+      idx: 1
+      material: "xh-itm-fg-04"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-11"
+    values:
+      parent: "xh-sal-pr-01"
+      idx: 2
+      material: "xh-itm-fg-06"
+      uom: "pcs"
+  - type: sales.pricing_rule_item
+    id: "xh-sal-pri-12"
+    values:
+      parent: "xh-sal-pr-02"
+      idx: 2
+      material: "xh-itm-fg-01"
+      uom: "pcs"
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-01"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-02"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-03"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-04"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-05"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-06"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-07"
+    then:
+      - {action: activate}
+  - type: sales.pricing_rule
+    id: "xh-sal-pr-08"
+    then:
+      - {action: activate}
+      - {action: deactivate}
+  - type: sales.quotation
+    id: "xh-sal-qt-01"
+    values:
+      title: "XH-QT-202612-01 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-01"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-02"
+    values:
+      title: "XH-QT-202612-02 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-02"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-03"
+    values:
+      title: "XH-QT-202612-03 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-03"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-04"
+    values:
+      title: "XH-QT-202612-04 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-04"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-05"
+    values:
+      title: "XH-QT-202612-05 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-05"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-06"
+    values:
+      title: "XH-QT-202612-06 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-06"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-07"
+    values:
+      title: "XH-QT-202612-07 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-07"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-08"
+    values:
+      title: "XH-QT-202612-08 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-08"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-09"
+    values:
+      title: "XH-QT-202612-09 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-01"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotation
+    id: "xh-sal-qt-10"
+    values:
+      title: "XH-QT-202612-10 多轴伺服系统商务报价单"
+      customer: "xh-sal-cust-02"
+      quotedon: "2026-11-18"
+      validuntil: "2026-12-31"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      remarks: "含 13% 增值税与华东到厂专车运费。"
+  - type: sales.quotationline
+    id: "xh-sal-qtl-01"
+    values:
+      quotation: "xh-sal-qt-01"
+      material: "xh-itm-fg-01"
+      quantity: 6
+      unitprice: 2680
+  - type: sales.quotationline
+    id: "xh-sal-qtl-02"
+    values:
+      quotation: "xh-sal-qt-02"
+      material: "xh-itm-fg-02"
+      quantity: 8
+      unitprice: 3950
+  - type: sales.quotationline
+    id: "xh-sal-qtl-03"
+    values:
+      quotation: "xh-sal-qt-03"
+      material: "xh-itm-fg-03"
+      quantity: 10
+      unitprice: 14800
+  - type: sales.quotationline
+    id: "xh-sal-qtl-04"
+    values:
+      quotation: "xh-sal-qt-04"
+      material: "xh-itm-fg-04"
+      quantity: 12
+      unitprice: 5200
+  - type: sales.quotationline
+    id: "xh-sal-qtl-05"
+    values:
+      quotation: "xh-sal-qt-05"
+      material: "xh-itm-fg-05"
+      quantity: 4
+      unitprice: 18600
+  - type: sales.quotationline
+    id: "xh-sal-qtl-06"
+    values:
+      quotation: "xh-sal-qt-06"
+      material: "xh-itm-fg-06"
+      quantity: 6
+      unitprice: 1750
+  - type: sales.quotationline
+    id: "xh-sal-qtl-07"
+    values:
+      quotation: "xh-sal-qt-07"
+      material: "xh-itm-fg-01"
+      quantity: 8
+      unitprice: 2680
+  - type: sales.quotationline
+    id: "xh-sal-qtl-08"
+    values:
+      quotation: "xh-sal-qt-08"
+      material: "xh-itm-fg-02"
+      quantity: 10
+      unitprice: 3950
+  - type: sales.quotationline
+    id: "xh-sal-qtl-09"
+    values:
+      quotation: "xh-sal-qt-09"
+      material: "xh-itm-fg-03"
+      quantity: 12
+      unitprice: 14800
+  - type: sales.quotationline
+    id: "xh-sal-qtl-10"
+    values:
+      quotation: "xh-sal-qt-10"
+      material: "xh-itm-fg-04"
+      quantity: 4
+      unitprice: 5200
+  - type: sales.quotationline
+    id: "xh-sal-qtl-11"
+    values:
+      quotation: "xh-sal-qt-01"
+      material: "xh-itm-fg-05"
+      quantity: 6
+      unitprice: 18600
+  - type: sales.quotationline
+    id: "xh-sal-qtl-12"
+    values:
+      quotation: "xh-sal-qt-02"
+      material: "xh-itm-fg-06"
+      quantity: 8
+      unitprice: 1750
+  - type: sales.quotation
+    id: "xh-sal-qt-01"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-02"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-03"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-04"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-05"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-06"
+    then:
+      - {action: issue}
+  - type: sales.quotation
+    id: "xh-sal-qt-10"
+    then:
+      - {action: cancel}
+  - type: sales.order
+    id: "xh-sal-ord-01"
+    values:
+      title: "XH-SO-202612-01"
+      customer: "xh-sal-cust-01"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-13"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-01"
+      salesperson: "xh-sal-sp-02"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-02"
+    values:
+      title: "XH-SO-202612-02"
+      customer: "xh-sal-cust-02"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-14"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-02"
+      salesperson: "xh-sal-sp-03"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-03"
+    values:
+      title: "XH-SO-202612-03"
+      customer: "xh-sal-cust-03"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-15"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-03"
+      salesperson: "xh-sal-sp-04"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-04"
+    values:
+      title: "XH-SO-202612-04"
+      customer: "xh-sal-cust-04"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-16"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-04"
+      salesperson: "xh-sal-sp-05"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-05"
+    values:
+      title: "XH-SO-202612-05"
+      customer: "xh-sal-cust-05"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-17"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-05"
+      salesperson: "xh-sal-sp-06"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-06"
+    values:
+      title: "XH-SO-202612-06"
+      customer: "xh-sal-cust-06"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-18"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-06"
+      salesperson: "xh-sal-sp-07"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-07"
+    values:
+      title: "XH-SO-202612-07"
+      customer: "xh-sal-cust-07"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-19"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-07"
+      salesperson: "xh-sal-sp-08"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-08"
+    values:
+      title: "XH-SO-202612-08"
+      customer: "xh-sal-cust-08"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-20"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-08"
+      salesperson: "xh-sal-sp-09"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-09"
+    values:
+      title: "XH-SO-202612-09"
+      customer: "xh-sal-cust-01"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-21"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-09"
+      salesperson: "xh-sal-sp-02"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.order
+    id: "xh-sal-ord-10"
+    values:
+      title: "XH-SO-202612-10"
+      customer: "xh-sal-cust-02"
+      orderedon: "2026-12-01"
+      deliverydate: "2026-12-22"
+      currency: "CNY"
+      warehouse: "WH-SZ-FG"
+      customerpo: "CUST-PO-2612-10"
+      salesperson: "xh-sal-sp-03"
+      remarks: "星河苏州成品一仓标准木箱防震包装发运。"
+  - type: sales.orderline
+    id: "xh-sal-ordl-01"
+    values:
+      order: "xh-sal-ord-01"
+      material: "xh-itm-fg-01"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-13"
+      quantity: 8
+      unitprice: 2680
+  - type: sales.orderline
+    id: "xh-sal-ordl-02"
+    values:
+      order: "xh-sal-ord-02"
+      material: "xh-itm-fg-02"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-14"
+      quantity: 10
+      unitprice: 3950
+  - type: sales.orderline
+    id: "xh-sal-ordl-03"
+    values:
+      order: "xh-sal-ord-03"
+      material: "xh-itm-fg-03"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-15"
+      quantity: 12
+      unitprice: 14800
+  - type: sales.orderline
+    id: "xh-sal-ordl-04"
+    values:
+      order: "xh-sal-ord-04"
+      material: "xh-itm-fg-04"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-16"
+      quantity: 6
+      unitprice: 5200
+  - type: sales.orderline
+    id: "xh-sal-ordl-05"
+    values:
+      order: "xh-sal-ord-05"
+      material: "xh-itm-fg-05"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-17"
+      quantity: 8
+      unitprice: 18600
+  - type: sales.orderline
+    id: "xh-sal-ordl-06"
+    values:
+      order: "xh-sal-ord-06"
+      material: "xh-itm-fg-06"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-18"
+      quantity: 10
+      unitprice: 1750
+  - type: sales.orderline
+    id: "xh-sal-ordl-07"
+    values:
+      order: "xh-sal-ord-07"
+      material: "xh-itm-fg-01"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-19"
+      quantity: 12
+      unitprice: 2680
+  - type: sales.orderline
+    id: "xh-sal-ordl-08"
+    values:
+      order: "xh-sal-ord-08"
+      material: "xh-itm-fg-02"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-20"
+      quantity: 6
+      unitprice: 3950
+  - type: sales.orderline
+    id: "xh-sal-ordl-09"
+    values:
+      order: "xh-sal-ord-09"
+      material: "xh-itm-fg-03"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-21"
+      quantity: 8
+      unitprice: 14800
+  - type: sales.orderline
+    id: "xh-sal-ordl-10"
+    values:
+      order: "xh-sal-ord-10"
+      material: "xh-itm-fg-04"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-22"
+      quantity: 10
+      unitprice: 5200
+  - type: sales.orderline
+    id: "xh-sal-ordl-11"
+    values:
+      order: "xh-sal-ord-01"
+      material: "xh-itm-fg-05"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-13"
+      quantity: 12
+      unitprice: 18600
+  - type: sales.orderline
+    id: "xh-sal-ordl-12"
+    values:
+      order: "xh-sal-ord-02"
+      material: "xh-itm-fg-06"
+      warehouse: "WH-SZ-FG"
+      deliverydate: "2026-12-14"
+      quantity: 6
+      unitprice: 1750
+  - type: sales.order
+    id: "xh-sal-ord-01"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-02"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-03"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-04"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-05"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-06"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-07"
+    then:
+      - {action: confirm}
+  - type: sales.order
+    id: "xh-sal-ord-10"
+    then:
+      - {action: cancel}
+  - type: sales.delivery
+    id: "xh-sal-dn-01"
+    values:
+      title: "XH-DN-202612-01"
+      customer: "xh-sal-cust-01"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-03"
+      currency: "CNY"
+      carrier: "跨越速运工业件专车"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-01"
+  - type: sales.delivery
+    id: "xh-sal-dn-02"
+    values:
+      title: "XH-DN-202612-02"
+      customer: "xh-sal-cust-02"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-04"
+      currency: "CNY"
+      carrier: "顺丰快运重货专线"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-02"
+  - type: sales.delivery
+    id: "xh-sal-dn-03"
+    values:
+      title: "XH-DN-202612-03"
+      customer: "xh-sal-cust-03"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-05"
+      currency: "CNY"
+      carrier: "跨越速运工业件专车"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-03"
+  - type: sales.delivery
+    id: "xh-sal-dn-04"
+    values:
+      title: "XH-DN-202612-04"
+      customer: "xh-sal-cust-04"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-06"
+      currency: "CNY"
+      carrier: "顺丰快运重货专线"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-04"
+  - type: sales.delivery
+    id: "xh-sal-dn-05"
+    values:
+      title: "XH-DN-202612-05"
+      customer: "xh-sal-cust-05"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-07"
+      currency: "CNY"
+      carrier: "跨越速运工业件专车"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-05"
+  - type: sales.delivery
+    id: "xh-sal-dn-06"
+    values:
+      title: "XH-DN-202612-06"
+      customer: "xh-sal-cust-06"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-08"
+      currency: "CNY"
+      carrier: "顺丰快运重货专线"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-06"
+  - type: sales.delivery
+    id: "xh-sal-dn-07"
+    values:
+      title: "XH-DN-202612-07"
+      customer: "xh-sal-cust-07"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-02"
+      currency: "CNY"
+      carrier: "跨越速运工业件专车"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+      order: "xh-sal-ord-07"
+  - type: sales.delivery
+    id: "xh-sal-dn-08"
+    values:
+      title: "XH-DN-202612-08"
+      customer: "xh-sal-cust-08"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-03"
+      currency: "CNY"
+      carrier: "顺丰快运重货专线"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+  - type: sales.delivery
+    id: "xh-sal-dn-09"
+    values:
+      title: "XH-DN-202612-09"
+      customer: "xh-sal-cust-01"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-04"
+      currency: "CNY"
+      carrier: "跨越速运工业件专车"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+  - type: sales.delivery
+    id: "xh-sal-dn-10"
+    values:
+      title: "XH-DN-202612-10"
+      customer: "xh-sal-cust-02"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-05"
+      currency: "CNY"
+      carrier: "顺丰快运重货专线"
+      remarks: "随箱附出厂检验合格证与激光干涉仪精度曲线单。"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-01"
+    values:
+      delivery: "xh-sal-dn-01"
+      material: "xh-itm-fg-01"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 2680
+      orderline: "xh-sal-ordl-01"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-02"
+    values:
+      delivery: "xh-sal-dn-02"
+      material: "xh-itm-fg-02"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 3950
+      orderline: "xh-sal-ordl-02"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-03"
+    values:
+      delivery: "xh-sal-dn-03"
+      material: "xh-itm-fg-03"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 14800
+      orderline: "xh-sal-ordl-03"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-04"
+    values:
+      delivery: "xh-sal-dn-04"
+      material: "xh-itm-fg-04"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 5200
+      orderline: "xh-sal-ordl-04"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-05"
+    values:
+      delivery: "xh-sal-dn-05"
+      material: "xh-itm-fg-05"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 18600
+      orderline: "xh-sal-ordl-05"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-06"
+    values:
+      delivery: "xh-sal-dn-06"
+      material: "xh-itm-fg-06"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 1750
+      orderline: "xh-sal-ordl-06"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-07"
+    values:
+      delivery: "xh-sal-dn-07"
+      material: "xh-itm-fg-01"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 2680
+      orderline: "xh-sal-ordl-07"
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-08"
+    values:
+      delivery: "xh-sal-dn-08"
+      material: "xh-itm-fg-02"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 3950
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-09"
+    values:
+      delivery: "xh-sal-dn-09"
+      material: "xh-itm-fg-03"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 14800
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-10"
+    values:
+      delivery: "xh-sal-dn-10"
+      material: "xh-itm-fg-04"
+      warehouse: "WH-SZ-FG"
+      quantity: 4
+      unitprice: 5200
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-11"
+    values:
+      delivery: "xh-sal-dn-08"
+      material: "xh-itm-fg-03"
+      warehouse: "WH-SZ-FG"
+      quantity: 2
+      unitprice: 14800
+  - type: sales.deliveryline
+    id: "xh-sal-dnl-12"
+    values:
+      delivery: "xh-sal-dn-09"
+      material: "xh-itm-fg-04"
+      warehouse: "WH-SZ-FG"
+      quantity: 3
+      unitprice: 5200
+  - type: sales.delivery
+    id: "xh-sal-dn-01"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-02"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-03"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-04"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-05"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-06"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-07"
+    then:
+      - {action: post}
+  - type: sales.delivery
+    id: "xh-sal-dn-07"
+    then:
+      - {action: void, with: {on: "2026-12-08"}}
+  - type: sales.invoice
+    id: "xh-sal-inv-01"
+    values:
+      title: "XH-SINV-202612-01"
+      customer: "xh-sal-cust-01"
+      postedon: "2026-12-03"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-01"
+      delivery: "xh-sal-dn-01"
+  - type: sales.invoice
+    id: "xh-sal-inv-02"
+    values:
+      title: "XH-SINV-202612-02"
+      customer: "xh-sal-cust-02"
+      postedon: "2026-12-04"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-02"
+      delivery: "xh-sal-dn-02"
+  - type: sales.invoice
+    id: "xh-sal-inv-03"
+    values:
+      title: "XH-SINV-202612-03"
+      customer: "xh-sal-cust-03"
+      postedon: "2026-12-05"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-03"
+      delivery: "xh-sal-dn-03"
+  - type: sales.invoice
+    id: "xh-sal-inv-04"
+    values:
+      title: "XH-SINV-202612-04"
+      customer: "xh-sal-cust-04"
+      postedon: "2026-12-06"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-04"
+      delivery: "xh-sal-dn-04"
+  - type: sales.invoice
+    id: "xh-sal-inv-05"
+    values:
+      title: "XH-SINV-202612-05"
+      customer: "xh-sal-cust-05"
+      postedon: "2026-12-07"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-05"
+      delivery: "xh-sal-dn-05"
+  - type: sales.invoice
+    id: "xh-sal-inv-06"
+    values:
+      title: "XH-SINV-202612-06"
+      customer: "xh-sal-cust-06"
+      postedon: "2026-12-02"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+      order: "xh-sal-ord-06"
+      delivery: "xh-sal-dn-06"
+  - type: sales.invoice
+    id: "xh-sal-inv-07"
+    values:
+      title: "XH-SINV-202612-07"
+      customer: "xh-sal-cust-07"
+      postedon: "2026-12-03"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+  - type: sales.invoice
+    id: "xh-sal-inv-08"
+    values:
+      title: "XH-SINV-202612-08"
+      customer: "xh-sal-cust-08"
+      postedon: "2026-12-04"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+  - type: sales.invoice
+    id: "xh-sal-inv-09"
+    values:
+      title: "XH-SINV-202612-09"
+      customer: "xh-sal-cust-01"
+      postedon: "2026-12-05"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+  - type: sales.invoice
+    id: "xh-sal-inv-10"
+    values:
+      title: "XH-SINV-202612-10"
+      customer: "xh-sal-cust-02"
+      postedon: "2026-12-06"
+      duedate: "2027-01-05"
+      currency: "CNY"
+      remarks: "13% 增值税专用发票（数电票直连开具）。"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-01"
+    values:
+      invoice: "xh-sal-inv-01"
+      material: "xh-itm-fg-01"
+      quantity: 4
+      unitprice: 2680
+      taxrate: 13
+      orderline: "xh-sal-ordl-01"
+      deliveryline: "xh-sal-dnl-01"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-02"
+    values:
+      invoice: "xh-sal-inv-02"
+      material: "xh-itm-fg-02"
+      quantity: 4
+      unitprice: 3950
+      taxrate: 13
+      orderline: "xh-sal-ordl-02"
+      deliveryline: "xh-sal-dnl-02"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-03"
+    values:
+      invoice: "xh-sal-inv-03"
+      material: "xh-itm-fg-03"
+      quantity: 4
+      unitprice: 14800
+      taxrate: 13
+      orderline: "xh-sal-ordl-03"
+      deliveryline: "xh-sal-dnl-03"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-04"
+    values:
+      invoice: "xh-sal-inv-04"
+      material: "xh-itm-fg-04"
+      quantity: 4
+      unitprice: 5200
+      taxrate: 13
+      orderline: "xh-sal-ordl-04"
+      deliveryline: "xh-sal-dnl-04"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-05"
+    values:
+      invoice: "xh-sal-inv-05"
+      material: "xh-itm-fg-05"
+      quantity: 4
+      unitprice: 18600
+      taxrate: 13
+      orderline: "xh-sal-ordl-05"
+      deliveryline: "xh-sal-dnl-05"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-06"
+    values:
+      invoice: "xh-sal-inv-06"
+      material: "xh-itm-fg-06"
+      quantity: 4
+      unitprice: 1750
+      taxrate: 13
+      orderline: "xh-sal-ordl-06"
+      deliveryline: "xh-sal-dnl-06"
+  - type: sales.invoiceline
+    id: "xh-sal-invl-07"
+    values:
+      invoice: "xh-sal-inv-07"
+      material: "xh-itm-fg-01"
+      quantity: 4
+      unitprice: 2680
+      taxrate: 13
+  - type: sales.invoiceline
+    id: "xh-sal-invl-08"
+    values:
+      invoice: "xh-sal-inv-08"
+      material: "xh-itm-fg-02"
+      quantity: 4
+      unitprice: 3950
+      taxrate: 13
+  - type: sales.invoiceline
+    id: "xh-sal-invl-09"
+    values:
+      invoice: "xh-sal-inv-09"
+      material: "xh-itm-fg-03"
+      quantity: 4
+      unitprice: 14800
+      taxrate: 13
+  - type: sales.invoiceline
+    id: "xh-sal-invl-10"
+    values:
+      invoice: "xh-sal-inv-10"
+      material: "xh-itm-fg-04"
+      quantity: 4
+      unitprice: 5200
+      taxrate: 13
+  - type: sales.invoiceline
+    id: "xh-sal-invl-11"
+    values:
+      invoice: "xh-sal-inv-09"
+      material: "xh-itm-fg-01"
+      quantity: 2
+      unitprice: 2680
+      taxrate: 13
+  - type: sales.invoiceline
+    id: "xh-sal-invl-12"
+    values:
+      invoice: "xh-sal-inv-10"
+      material: "xh-itm-fg-02"
+      quantity: 2
+      unitprice: 3950
+      taxrate: 13
+  - type: sales.invoice
+    id: "xh-sal-inv-01"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: sales.invoice
+    id: "xh-sal-inv-02"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: sales.invoice
+    id: "xh-sal-inv-03"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: sales.invoice
+    id: "xh-sal-inv-04"
+    then:
+      - {action: post}
+      - {action: markpaid}
+  - type: sales.invoice
+    id: "xh-sal-inv-05"
+    then:
+      - {action: post}
+  - type: sales.invoice
+    id: "xh-sal-inv-06"
+    then:
+      - {action: post}
+  - type: sales.invoice
+    id: "xh-sal-inv-07"
+    then:
+      - {action: post}
+  - type: sales.invoice
+    id: "xh-sal-inv-08"
+    then:
+      - {action: post}
+      - {action: void, with: {on: "2026-12-08"}}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-01"
+    values:
+      code: "XH-POS-01"
+      title: "星河智造备件直售中心柜台 01"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-01"
+    values:
+      parent: "xh-sal-posp-01"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-02"
+    values:
+      code: "XH-POS-02"
+      title: "星河智造备件直售中心柜台 02"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-02"
+    values:
+      parent: "xh-sal-posp-02"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-03"
+    values:
+      code: "XH-POS-03"
+      title: "星河智造备件直售中心柜台 03"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-03"
+    values:
+      parent: "xh-sal-posp-03"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-04"
+    values:
+      code: "XH-POS-04"
+      title: "星河智造备件直售中心柜台 04"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-04"
+    values:
+      parent: "xh-sal-posp-04"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-05"
+    values:
+      code: "XH-POS-05"
+      title: "星河智造备件直售中心柜台 05"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-05"
+    values:
+      parent: "xh-sal-posp-05"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-06"
+    values:
+      code: "XH-POS-06"
+      title: "星河智造备件直售中心柜台 06"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-06"
+    values:
+      parent: "xh-sal-posp-06"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-07"
+    values:
+      code: "XH-POS-07"
+      title: "星河智造备件直售中心柜台 07"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-07"
+    values:
+      parent: "xh-sal-posp-07"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-08"
+    values:
+      code: "XH-POS-08"
+      title: "星河智造备件直售中心柜台 08"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-08"
+    values:
+      parent: "xh-sal-posp-08"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-09"
+    values:
+      code: "XH-POS-09"
+      title: "星河智造备件直售中心柜台 09"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-09"
+    values:
+      parent: "xh-sal-posp-09"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-10"
+    values:
+      code: "XH-POS-10"
+      title: "星河智造备件直售中心柜台 10"
+      warehouse: "WH-SZ-FG"
+      pricelist: "xh-sal-pl-07"
+      defaultcustomer: "xh-sal-cust-01"
+      currency: "CNY"
+      writeofflimit: 5
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-10"
+    values:
+      parent: "xh-sal-posp-10"
+      idx: 1
+      methodcode: "CORP_QR"
+      methodtitle: "企业聚合扫码收款"
+      isdefault: true
+      allowreturns: true
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-11"
+    values:
+      parent: "xh-sal-posp-01"
+      idx: 2
+      methodcode: "UNIONPAY"
+      methodtitle: "银联商务POS刷卡"
+      isdefault: false
+      allowreturns: true
+  - type: sales.pos_payment_method
+    id: "xh-sal-posm-12"
+    values:
+      parent: "xh-sal-posp-02"
+      idx: 2
+      methodcode: "CASH"
+      methodtitle: "人民币现金"
+      isdefault: false
+      allowreturns: true
+  - type: sales.pos_profile
+    id: "xh-sal-posp-01"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-02"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-03"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-04"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-05"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-06"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-07"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-08"
+    then:
+      - {action: activate}
+  - type: sales.pos_profile
+    id: "xh-sal-posp-09"
+    then:
+      - {action: activate}
+      - {action: deactivate}
+  - type: sales.pos
+    id: "xh-sal-poss-01"
+    values:
+      title: "XH-SHIFT-202612-01"
+      profile: "xh-sal-posp-01"
+      cashier: "备件专员-01"
+      shiftdate: "2026-12-02"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-01"
+    values:
+      title: "XH-POSINV-2612-01"
+      profile: "xh-sal-posp-01"
+      session: "xh-sal-poss-01"
+      customer: "xh-sal-cust-01"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-02"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-01"
+    values:
+      parent: "xh-sal-psinv-01"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-02"
+    values:
+      title: "XH-SHIFT-202612-02"
+      profile: "xh-sal-posp-02"
+      cashier: "备件专员-02"
+      shiftdate: "2026-12-03"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-02"
+    values:
+      title: "XH-POSINV-2612-02"
+      profile: "xh-sal-posp-02"
+      session: "xh-sal-poss-02"
+      customer: "xh-sal-cust-02"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-03"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-02"
+    values:
+      parent: "xh-sal-psinv-02"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-03"
+    values:
+      title: "XH-SHIFT-202612-03"
+      profile: "xh-sal-posp-03"
+      cashier: "备件专员-03"
+      shiftdate: "2026-12-04"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-03"
+    values:
+      title: "XH-POSINV-2612-03"
+      profile: "xh-sal-posp-03"
+      session: "xh-sal-poss-03"
+      customer: "xh-sal-cust-03"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-04"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-03"
+    values:
+      parent: "xh-sal-psinv-03"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-04"
+    values:
+      title: "XH-SHIFT-202612-04"
+      profile: "xh-sal-posp-04"
+      cashier: "备件专员-04"
+      shiftdate: "2026-12-05"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-04"
+    values:
+      title: "XH-POSINV-2612-04"
+      profile: "xh-sal-posp-04"
+      session: "xh-sal-poss-04"
+      customer: "xh-sal-cust-04"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-05"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-04"
+    values:
+      parent: "xh-sal-psinv-04"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-05"
+    values:
+      title: "XH-SHIFT-202612-05"
+      profile: "xh-sal-posp-05"
+      cashier: "备件专员-05"
+      shiftdate: "2026-12-06"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-05"
+    values:
+      title: "XH-POSINV-2612-05"
+      profile: "xh-sal-posp-05"
+      session: "xh-sal-poss-05"
+      customer: "xh-sal-cust-05"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-06"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-05"
+    values:
+      parent: "xh-sal-psinv-05"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-06"
+    values:
+      title: "XH-SHIFT-202612-06"
+      profile: "xh-sal-posp-06"
+      cashier: "备件专员-06"
+      shiftdate: "2026-12-07"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-06"
+    values:
+      title: "XH-POSINV-2612-06"
+      profile: "xh-sal-posp-06"
+      session: "xh-sal-poss-06"
+      customer: "xh-sal-cust-06"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-07"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-06"
+    values:
+      parent: "xh-sal-psinv-06"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-07"
+    values:
+      title: "XH-SHIFT-202612-07"
+      profile: "xh-sal-posp-07"
+      cashier: "备件专员-07"
+      shiftdate: "2026-12-01"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-07"
+    values:
+      title: "XH-POSINV-2612-07"
+      profile: "xh-sal-posp-07"
+      session: "xh-sal-poss-07"
+      customer: "xh-sal-cust-07"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-01"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-07"
+    values:
+      parent: "xh-sal-psinv-07"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-08"
+    values:
+      title: "XH-SHIFT-202612-08"
+      profile: "xh-sal-posp-08"
+      cashier: "备件专员-08"
+      shiftdate: "2026-12-02"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-08"
+    values:
+      title: "XH-POSINV-2612-08"
+      profile: "xh-sal-posp-08"
+      session: "xh-sal-poss-07"
+      customer: "xh-sal-cust-08"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-02"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-08"
+    values:
+      parent: "xh-sal-psinv-08"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-09"
+    values:
+      title: "XH-SHIFT-202612-09"
+      profile: "xh-sal-posp-01"
+      cashier: "备件专员-09"
+      shiftdate: "2026-12-03"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-09"
+    values:
+      title: "XH-POSINV-2612-09"
+      profile: "xh-sal-posp-01"
+      session: "xh-sal-poss-09"
+      customer: "xh-sal-cust-01"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-03"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-09"
+    values:
+      parent: "xh-sal-psinv-09"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos
+    id: "xh-sal-poss-10"
+    values:
+      title: "XH-SHIFT-202612-10"
+      profile: "xh-sal-posp-02"
+      cashier: "备件专员-10"
+      shiftdate: "2026-12-04"
+      openingcash: 1000
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-10"
+    values:
+      title: "XH-POSINV-2612-10"
+      profile: "xh-sal-posp-02"
+      session: "xh-sal-poss-10"
+      customer: "xh-sal-cust-02"
+      warehouse: "WH-SZ-FG"
+      postedon: "2026-12-04"
+      currency: "CNY"
+      paymentmode: "CORP_QR"
+      paidamount: 5000
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-10"
+    values:
+      parent: "xh-sal-psinv-10"
+      idx: 1
+      material: "xh-itm-fg-06"
+      quantity: 2
+      unitprice: 1750
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-11"
+    values:
+      parent: "xh-sal-psinv-09"
+      idx: 2
+      material: "xh-itm-fg-01"
+      quantity: 1
+      unitprice: 2680
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos_invoice_line
+    id: "xh-sal-psil-12"
+    values:
+      parent: "xh-sal-psinv-10"
+      idx: 2
+      material: "xh-itm-fg-01"
+      quantity: 1
+      unitprice: 2680
+      discountpct: 0
+      taxrate: 13
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-01"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-02"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-03"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-04"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-05"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-06"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-07"
+    then:
+      - {action: completepos}
+  - type: sales.pos_invoice
+    id: "xh-sal-psinv-08"
+    then:
+      - {action: cancel}
+  - type: sales.pos
+    id: "xh-sal-poss-01"
+    then:
+      - {action: closeshift, with: {countedcash: 4955}}
+  - type: sales.pos
+    id: "xh-sal-poss-02"
+    then:
+      - {action: closeshift, with: {countedcash: 4955}}
+  - type: sales.pos
+    id: "xh-sal-poss-03"
+    then:
+      - {action: closeshift, with: {countedcash: 4955}}
+  - type: sales.pos
+    id: "xh-sal-poss-04"
+    then:
+      - {action: closeshift, with: {countedcash: 4955}}
+  - type: sales.pos
+    id: "xh-sal-poss-05"
+    then:
+      - {action: closeshift, with: {countedcash: 4955}}
+  - type: sales.pos
+    id: "xh-sal-poss-08"
+    then:
+      - {action: cancel}

@@ -34,3 +34,909 @@ records:
       basedon: grandtotal
       thresholdvalue: 50000
       approverrole: manager
+# === XINGHE UNIFIED SEED START ===
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-01"
+    values:
+      code: "XH-GDEF-01"
+      title: "星河智造核算单元默认配置 01"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-02"
+    values:
+      code: "XH-GDEF-02"
+      title: "星河智造核算单元默认配置 02"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-03"
+    values:
+      code: "XH-GDEF-03"
+      title: "星河智造核算单元默认配置 03"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-04"
+    values:
+      code: "XH-GDEF-04"
+      title: "星河智造核算单元默认配置 04"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-05"
+    values:
+      code: "XH-GDEF-05"
+      title: "星河智造核算单元默认配置 05"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-06"
+    values:
+      code: "XH-GDEF-06"
+      title: "星河智造核算单元默认配置 06"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-07"
+    values:
+      code: "XH-GDEF-07"
+      title: "星河智造核算单元默认配置 07"
+      defaultcurrency: "CNY"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-08"
+    values:
+      code: "XH-GDEF-08"
+      title: "星河智造核算单元默认配置 08"
+      defaultcurrency: "USD"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.global_defaults
+    id: "xh-cfg-gdef-09"
+    values:
+      code: "XH-GDEF-09"
+      title: "星河智造核算单元默认配置 09"
+      defaultcurrency: "EUR"
+      defaultcountry: "CN"
+      currentfiscalyear: "2026"
+      distanceunit: "km"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-01"
+    values:
+      code: "XH-BR-SZHQ"
+      title: "星河苏州工业园总部基地"
+      city: "苏州"
+      timezone: "Asia/Shanghai"
+      managername: "沈清晏"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-02"
+    values:
+      code: "XH-BR-WX"
+      title: "星河无锡精密模组分厂"
+      city: "无锡"
+      timezone: "Asia/Shanghai"
+      managername: "周明远"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-03"
+    values:
+      code: "XH-BR-SH"
+      title: "星河上海张江研发中心"
+      city: "上海"
+      timezone: "Asia/Shanghai"
+      managername: "林知行"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-04"
+    values:
+      code: "XH-BR-SZS"
+      title: "星河深圳华南营销服务中心"
+      city: "深圳"
+      timezone: "Asia/Shanghai"
+      managername: "陈嘉树"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-05"
+    values:
+      code: "XH-BR-WH"
+      title: "星河武汉华中应用技术中心"
+      city: "武汉"
+      timezone: "Asia/Shanghai"
+      managername: "顾言蹊"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-06"
+    values:
+      code: "XH-BR-CD"
+      title: "星河成都西南交付中心"
+      city: "成都"
+      timezone: "Asia/Shanghai"
+      managername: "唐景明"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-07"
+    values:
+      code: "XH-BR-TJ"
+      title: "星河天津华北备件中心"
+      city: "天津"
+      timezone: "Asia/Shanghai"
+      managername: "许泽楷"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-08"
+    values:
+      code: "XH-BR-NB"
+      title: "星河宁波注塑装备行业办"
+      city: "宁波"
+      timezone: "Asia/Shanghai"
+      managername: "陆清源"
+  - type: erpsettings.branch
+    id: "xh-cfg-brn-09"
+    values:
+      code: "XH-BR-HF"
+      title: "星河合肥新能源电驱服务站"
+      city: "合肥"
+      timezone: "Asia/Shanghai"
+      managername: "苏明哲"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-01"
+    values:
+      code: "XH-HLD-2026-HQ"
+      title: "星河 2026 总部行政法定日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "weekend"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-02"
+    values:
+      code: "XH-HLD-2026-MFG1"
+      title: "星河 2026 苏州一厂单休排产日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "sunday"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-03"
+    values:
+      code: "XH-HLD-2026-MFG2"
+      title: "星河 2026 无锡二厂单休排产日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "sunday"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-04"
+    values:
+      code: "XH-HLD-2026-RND"
+      title: "星河 2026 研发中心双休研发日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "weekend"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-05"
+    values:
+      code: "XH-HLD-2026-WH"
+      title: "星河 2026 仓储物流轮值日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "sunday"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-06"
+    values:
+      code: "XH-HLD-2026-CS"
+      title: "星河 2026 7x24 售后值守日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "none"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-07"
+    values:
+      code: "XH-HLD-2026-QA"
+      title: "星河 2026 计量实验室工作日程"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "weekend"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-08"
+    values:
+      code: "XH-HLD-2026-SOUTH"
+      title: "星河 2026 华南交付中心日历"
+      fromdate: "2026-01-01"
+      todate: "2026-12-31"
+      weeklyoff: "weekend"
+      country: "CN"
+  - type: erpsettings.holiday_list
+    id: "xh-cfg-hld-09"
+    values:
+      code: "XH-HLD-2027-PRE"
+      title: "星河 2027 预排法定节假日历"
+      fromdate: "2027-01-01"
+      todate: "2027-12-31"
+      weeklyoff: "weekend"
+      country: "CN"
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-01"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 1
+      holidaydate: "2026-01-01"
+      description: "元旦法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-02"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 2
+      holidaydate: "2026-02-17"
+      description: "春节正月初一法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-03"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 3
+      holidaydate: "2026-02-18"
+      description: "春节正月初二法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-04"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 4
+      holidaydate: "2026-02-19"
+      description: "春节正月初三法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-05"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 5
+      holidaydate: "2026-04-05"
+      description: "清明节法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-06"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 6
+      holidaydate: "2026-05-01"
+      description: "劳动节法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-07"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 7
+      holidaydate: "2026-05-02"
+      description: "劳动节调休假期"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-08"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 8
+      holidaydate: "2026-06-19"
+      description: "端午节法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-09"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 9
+      holidaydate: "2026-09-25"
+      description: "中秋节法定休假"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-10"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 10
+      holidaydate: "2026-10-01"
+      description: "国庆节法定休假（首日）"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-11"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 11
+      holidaydate: "2026-10-02"
+      description: "国庆节法定休假（次日）"
+      isweeklyoff: false
+  - type: erpsettings.holiday_entry
+    id: "xh-cfg-hle-12"
+    values:
+      parent: "xh-cfg-hld-01"
+      idx: 12
+      holidaydate: "2026-10-03"
+      description: "国庆节法定休假（第三日）"
+      isweeklyoff: false
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-01"
+    values:
+      code: "XH-ARU-SO-100K"
+      title: "销售订单满 10 万需销售总监审批"
+      transactiontype: "salesorder"
+      basedon: "grandtotal"
+      thresholdvalue: 100000
+      approverrole: "sales_director"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-02"
+    values:
+      code: "XH-ARU-SO-DISC10"
+      title: "销售整单折扣超 10% 需商务总监审批"
+      transactiontype: "salesorder"
+      basedon: "averagediscount"
+      thresholdvalue: 10
+      approverrole: "commercial_lead"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-03"
+    values:
+      code: "XH-ARU-QT-DISC15"
+      title: "报价单行折扣超 15% 需总经理审批"
+      transactiontype: "quotation"
+      basedon: "itemdiscount"
+      thresholdvalue: 15
+      approverrole: "general_manager"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-04"
+    values:
+      code: "XH-ARU-PO-200K"
+      title: "采购订单满 20 万需供应链副总审批"
+      transactiontype: "purchaseorder"
+      basedon: "grandtotal"
+      thresholdvalue: 200000
+      approverrole: "vp_supplychain"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-05"
+    values:
+      code: "XH-ARU-DN-500K"
+      title: "大额发货单满 50 万需财务信控复核"
+      transactiontype: "deliverynote"
+      basedon: "grandtotal"
+      thresholdvalue: 500000
+      approverrole: "credit_controller"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-06"
+    values:
+      code: "XH-ARU-SINV-300K"
+      title: "销项发票满 30 万需税务主管复核"
+      transactiontype: "salesinvoice"
+      basedon: "grandtotal"
+      thresholdvalue: 300000
+      approverrole: "tax_supervisor"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-07"
+    values:
+      code: "XH-ARU-PINV-150K"
+      title: "采购发票满 15 万需应付会计主管审批"
+      transactiontype: "purchaseinvoice"
+      basedon: "grandtotal"
+      thresholdvalue: 150000
+      approverrole: "ap_supervisor"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-08"
+    values:
+      code: "XH-ARU-PR-80K"
+      title: "大宗原材料入库满 8 万需质检放行签批"
+      transactiontype: "purchasereceipt"
+      basedon: "grandtotal"
+      thresholdvalue: 80000
+      approverrole: "qa_lead"
+  - type: erpsettings.authorization_rule
+    id: "xh-cfg-aru-09"
+    values:
+      code: "XH-ARU-SO-VIP"
+      title: "战略大客户特批通道直通备案"
+      transactiontype: "salesorder"
+      basedon: "notapplicable"
+      thresholdvalue: 0
+      approverrole: "key_account_mgr"
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-01"
+    values:
+      code: "XH-APB-01"
+      title: "星河展厅与测试台预约时段规则 01"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 60
+      advancebookingdays: 9
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-01"
+    values:
+      code: "XH-CDL-01"
+      title: "贸易交付术语集 Incoterms"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/01"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-01"
+    values:
+      code: "XH-FXP-01"
+      title: "外汇牌价同步通道 01"
+      serviceprovider: "frankfurter"
+      apiendpoint: "https://fx-gw-01.xinghe-mfg.example/v1/rates"
+      allowstale: true
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-01"
+    values:
+      code: "XH-POSCFG-01"
+      title: "备件柜台直售终端策略 01"
+      invoicetype: "posinvoice"
+      allowdiscountchange: true
+      allowratechange: true
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-01"
+    values:
+      code: "XH-SUBCFG-01"
+      title: "设备远程运维云订阅计费策略 01"
+      graceperioddays: 5
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-02"
+    values:
+      code: "XH-APB-02"
+      title: "星河展厅与测试台预约时段规则 02"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 90
+      advancebookingdays: 11
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-02"
+    values:
+      code: "XH-CDL-02"
+      title: "国内货运承运商编码表"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/02"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-02"
+    values:
+      code: "XH-FXP-02"
+      title: "外汇牌价同步通道 02"
+      serviceprovider: "exchangeratehost"
+      apiendpoint: "https://fx-gw-02.xinghe-mfg.example/v1/rates"
+      allowstale: false
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-02"
+    values:
+      code: "XH-POSCFG-02"
+      title: "备件柜台直售终端策略 02"
+      invoicetype: "posinvoice"
+      allowdiscountchange: true
+      allowratechange: true
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-02"
+    values:
+      code: "XH-SUBCFG-02"
+      title: "设备远程运维云订阅计费策略 02"
+      graceperioddays: 10
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-03"
+    values:
+      code: "XH-APB-03"
+      title: "星河展厅与测试台预约时段规则 03"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 30
+      advancebookingdays: 13
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-03"
+    values:
+      code: "XH-CDL-03"
+      title: "工业质检缺陷等级代码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/03"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-03"
+    values:
+      code: "XH-FXP-03"
+      title: "外汇牌价同步通道 03"
+      serviceprovider: "custom"
+      apiendpoint: "https://fx-gw-03.xinghe-mfg.example/v1/rates"
+      allowstale: true
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-03"
+    values:
+      code: "XH-POSCFG-03"
+      title: "备件柜台直售终端策略 03"
+      invoicetype: "posinvoice"
+      allowdiscountchange: true
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-03"
+    values:
+      code: "XH-SUBCFG-03"
+      title: "设备远程运维云订阅计费策略 03"
+      graceperioddays: 15
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-04"
+    values:
+      code: "XH-APB-04"
+      title: "星河展厅与测试台预约时段规则 04"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 60
+      advancebookingdays: 15
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-04"
+    values:
+      code: "XH-CDL-04"
+      title: "设备停机原因分类标准"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/04"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-04"
+    values:
+      code: "XH-FXP-04"
+      title: "外汇牌价同步通道 04"
+      serviceprovider: "frankfurter"
+      apiendpoint: "https://fx-gw-04.xinghe-mfg.example/v1/rates"
+      allowstale: false
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-04"
+    values:
+      code: "XH-POSCFG-04"
+      title: "备件柜台直售终端策略 04"
+      invoicetype: "posinvoice"
+      allowdiscountchange: true
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-04"
+    values:
+      code: "XH-SUBCFG-04"
+      title: "设备远程运维云订阅计费策略 04"
+      graceperioddays: 0
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-05"
+    values:
+      code: "XH-APB-05"
+      title: "星河展厅与测试台预约时段规则 05"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 90
+      advancebookingdays: 17
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-05"
+    values:
+      code: "XH-CDL-05"
+      title: "客户信用评级字典"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/05"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-05"
+    values:
+      code: "XH-FXP-05"
+      title: "外汇牌价同步通道 05"
+      serviceprovider: "exchangeratehost"
+      apiendpoint: "https://fx-gw-05.xinghe-mfg.example/v1/rates"
+      allowstale: true
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-05"
+    values:
+      code: "XH-POSCFG-05"
+      title: "备件柜台直售终端策略 05"
+      invoicetype: "posinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-05"
+    values:
+      code: "XH-SUBCFG-05"
+      title: "设备远程运维云订阅计费策略 05"
+      graceperioddays: 5
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-06"
+    values:
+      code: "XH-APB-06"
+      title: "星河展厅与测试台预约时段规则 06"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 30
+      advancebookingdays: 19
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-06"
+    values:
+      code: "XH-CDL-06"
+      title: "供应商准入等级代码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/06"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-06"
+    values:
+      code: "XH-FXP-06"
+      title: "外汇牌价同步通道 06"
+      serviceprovider: "custom"
+      apiendpoint: "https://fx-gw-06.xinghe-mfg.example/v1/rates"
+      allowstale: false
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-06"
+    values:
+      code: "XH-POSCFG-06"
+      title: "备件柜台直售终端策略 06"
+      invoicetype: "posinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-06"
+    values:
+      code: "XH-SUBCFG-06"
+      title: "设备远程运维云订阅计费策略 06"
+      graceperioddays: 10
+      cancelaftergrace: false
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-07"
+    values:
+      code: "XH-APB-07"
+      title: "星河展厅与测试台预约时段规则 07"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 60
+      advancebookingdays: 21
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-07"
+    values:
+      code: "XH-CDL-07"
+      title: "包装箱规与托盘标准码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/07"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-07"
+    values:
+      code: "XH-FXP-07"
+      title: "外汇牌价同步通道 07"
+      serviceprovider: "frankfurter"
+      apiendpoint: "https://fx-gw-07.xinghe-mfg.example/v1/rates"
+      allowstale: true
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-07"
+    values:
+      code: "XH-POSCFG-07"
+      title: "备件柜台直售终端策略 07"
+      invoicetype: "posinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-07"
+    values:
+      code: "XH-SUBCFG-07"
+      title: "设备远程运维云订阅计费策略 07"
+      graceperioddays: 15
+      cancelaftergrace: true
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-08"
+    values:
+      code: "XH-APB-08"
+      title: "星河展厅与测试台预约时段规则 08"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 90
+      advancebookingdays: 23
+      enableportalbooking: true
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-08"
+    values:
+      code: "XH-CDL-08"
+      title: "售后故障现象分类码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/08"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-08"
+    values:
+      code: "XH-FXP-08"
+      title: "外汇牌价同步通道 08"
+      serviceprovider: "exchangeratehost"
+      apiendpoint: "https://fx-gw-08.xinghe-mfg.example/v1/rates"
+      allowstale: false
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-08"
+    values:
+      code: "XH-POSCFG-08"
+      title: "备件柜台直售终端策略 08"
+      invoicetype: "salesinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-08"
+    values:
+      code: "XH-SUBCFG-08"
+      title: "设备远程运维云订阅计费策略 08"
+      graceperioddays: 0
+      cancelaftergrace: true
+      prorate: true
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-09"
+    values:
+      code: "XH-APB-09"
+      title: "星河展厅与测试台预约时段规则 09"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 30
+      advancebookingdays: 25
+      enableportalbooking: false
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-09"
+    values:
+      code: "XH-CDL-09"
+      title: "研发变更原因 ECN 代码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/09"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-09"
+    values:
+      code: "XH-FXP-09"
+      title: "外汇牌价同步通道 09"
+      serviceprovider: "custom"
+      apiendpoint: "https://fx-gw-09.xinghe-mfg.example/v1/rates"
+      allowstale: true
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-09"
+    values:
+      code: "XH-POSCFG-09"
+      title: "备件柜台直售终端策略 09"
+      invoicetype: "salesinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-09"
+    values:
+      code: "XH-SUBCFG-09"
+      title: "设备远程运维云订阅计费策略 09"
+      graceperioddays: 5
+      cancelaftergrace: true
+      prorate: false
+  - type: erpsettings.appointment_booking
+    id: "xh-cfg-apb-10"
+    values:
+      code: "XH-APB-10"
+      title: "星河展厅与测试台预约时段规则 10"
+      holidaylist: "xh-cfg-hld-01"
+      durationminutes: 60
+      advancebookingdays: 27
+      enableportalbooking: false
+  - type: erpsettings.code_list
+    id: "xh-cfg-cdl-10"
+    values:
+      code: "XH-CDL-10"
+      title: "安全生产防护等级代码"
+      canonicaluri: "https://standards.xinghe-mfg.example/codelist/10"
+      listversion: "2026.1"
+      publisher: "星河智造数据治理委员会"
+  - type: erpsettings.currency_exchange
+    id: "xh-cfg-fxp-10"
+    values:
+      code: "XH-FXP-10"
+      title: "外汇牌价同步通道 10"
+      serviceprovider: "frankfurter"
+      apiendpoint: "https://fx-gw-10.xinghe-mfg.example/v1/rates"
+      allowstale: false
+  - type: erpsettings.pos
+    id: "xh-cfg-pos-10"
+    values:
+      code: "XH-POSCFG-10"
+      title: "备件柜台直售终端策略 10"
+      invoicetype: "salesinvoice"
+      allowdiscountchange: false
+      allowratechange: false
+  - type: erpsettings.subscription
+    id: "xh-cfg-sub-10"
+    values:
+      code: "XH-SUBCFG-10"
+      title: "设备远程运维云订阅计费策略 10"
+      graceperioddays: 10
+      cancelaftergrace: true
+      prorate: false
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-01"
+    values:
+      codelist: "xh-cfg-cdl-01"
+      commoncode: "CODE-01"
+      title: "标准业务枚举项 01"
+      description: "归属标准代码表 XH-CDL-01 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-02"
+    values:
+      codelist: "xh-cfg-cdl-02"
+      commoncode: "CODE-02"
+      title: "标准业务枚举项 02"
+      description: "归属标准代码表 XH-CDL-02 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-03"
+    values:
+      codelist: "xh-cfg-cdl-03"
+      commoncode: "CODE-03"
+      title: "标准业务枚举项 03"
+      description: "归属标准代码表 XH-CDL-03 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-04"
+    values:
+      codelist: "xh-cfg-cdl-04"
+      commoncode: "CODE-04"
+      title: "标准业务枚举项 04"
+      description: "归属标准代码表 XH-CDL-04 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-05"
+    values:
+      codelist: "xh-cfg-cdl-05"
+      commoncode: "CODE-05"
+      title: "标准业务枚举项 05"
+      description: "归属标准代码表 XH-CDL-05 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-06"
+    values:
+      codelist: "xh-cfg-cdl-06"
+      commoncode: "CODE-06"
+      title: "标准业务枚举项 06"
+      description: "归属标准代码表 XH-CDL-06 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-07"
+    values:
+      codelist: "xh-cfg-cdl-01"
+      commoncode: "CODE-07"
+      title: "标准业务枚举项 07"
+      description: "归属标准代码表 XH-CDL-01 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-08"
+    values:
+      codelist: "xh-cfg-cdl-02"
+      commoncode: "CODE-08"
+      title: "标准业务枚举项 08"
+      description: "归属标准代码表 XH-CDL-02 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-09"
+    values:
+      codelist: "xh-cfg-cdl-03"
+      commoncode: "CODE-09"
+      title: "标准业务枚举项 09"
+      description: "归属标准代码表 XH-CDL-03 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-10"
+    values:
+      codelist: "xh-cfg-cdl-04"
+      commoncode: "CODE-10"
+      title: "标准业务枚举项 10"
+      description: "归属标准代码表 XH-CDL-04 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-11"
+    values:
+      codelist: "xh-cfg-cdl-05"
+      commoncode: "CODE-11"
+      title: "标准业务枚举项 11"
+      description: "归属标准代码表 XH-CDL-05 的企业级公共参数条目。"
+  - type: erpsettings.common_code
+    id: "xh-cfg-ccd-12"
+    values:
+      codelist: "xh-cfg-cdl-06"
+      commoncode: "CODE-12"
+      title: "标准业务枚举项 12"
+      description: "归属标准代码表 XH-CDL-06 的企业级公共参数条目。"

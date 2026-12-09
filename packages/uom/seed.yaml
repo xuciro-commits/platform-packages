@@ -1,0 +1,80 @@
+records:
+# === XINGHE UNIFIED SEED START ===
+  - type: uom.dimension
+    id: "xh-dim-power"
+    values:
+      title: "功率"
+      description: "工业驱动与电机额定输出功率量纲"
+  - type: uom.dimension
+    id: "xh-dim-pressure"
+    values:
+      title: "压强"
+      description: "气动与液压回路工作压强量纲"
+  - type: uom.dimension
+    id: "xh-dim-temperature"
+    values:
+      title: "温度"
+      description: "温控腔体与热处理工艺温度量纲"
+  - type: uom.dimension
+    id: "xh-dim-current"
+    values:
+      title: "电流"
+      description: "伺服驱动器母线与相电流强度量纲"
+  - type: uom.dimension
+    id: "xh-dim-voltage"
+    values:
+      title: "电压"
+      description: "工业供电与控制回路电压量纲"
+  - type: uom.dimension
+    id: "xh-dim-torque"
+    values:
+      title: "扭矩"
+      description: "精密减速机与伺服轴输出扭矩量纲"
+  - type: uom.unit
+    id: "xh-unit-kw"
+    values:
+      title: "千瓦"
+      symbol: "kW"
+      dimension: "xh-dim-power"
+      factor: 1000
+      base: false
+  - type: uom.unit
+    id: "xh-unit-w"
+    values:
+      title: "瓦特"
+      symbol: "W"
+      dimension: "xh-dim-power"
+      factor: 1
+      base: true
+  - type: uom.unit
+    id: "xh-unit-mpa"
+    values:
+      title: "兆帕"
+      symbol: "MPa"
+      dimension: "xh-dim-pressure"
+      factor: 1000000
+      base: false
+  - type: uom.unit
+    id: "xh-unit-amp"
+    values:
+      title: "安培"
+      symbol: "A"
+      dimension: "xh-dim-current"
+      factor: 1
+      base: true
+  - type: uom.unit
+    id: "xh-unit-volt"
+    values:
+      title: "伏特"
+      symbol: "V"
+      dimension: "xh-dim-voltage"
+      factor: 1
+      base: true
+  - type: uom.unit
+    id: "xh-unit-nm"
+    values:
+      title: "牛米"
+      symbol: "N·m"
+      dimension: "xh-dim-torque"
+      factor: 1
+      base: true

@@ -11,7 +11,7 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:4c85f0b595d755c2584d7db36238928bc25f7076dadf1ceca5ce3b4bf51570c4",
+  "artifact": "sha256:398922f547ccc5fb44a896f30b1c103dfc1b96fc2b6f0d36bf74cb2add0d8823",
   "assets": {
     "app/sales": {
       "digest": "sha256:63e8ebeb135485dc91fa180cb17be06944f7e39de9bd8ace9799b4f78c1d5ab9",

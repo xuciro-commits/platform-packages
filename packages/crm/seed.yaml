@@ -1479,3 +1479,1474 @@ records:
       lead: demo-lead-5
       pinned: false
       content: "该线索曾因周末留资导致首次响应超时 2 小时，已由华中大区总监亲自致电邓部长致歉并补发全套工程机械行业案例集，目前客户印象已扭转，下周重点跟进技术交流函。"
+# === XINGHE UNIFIED SEED START ===
+  - type: crm.stage
+    id: "xh-crm-stg-01"
+    values:
+      title: "技术选型验证"
+      position: 6
+      probability: 35
+      forecast: "pipeline"
+      color: "cyan"
+      exit: "完成样机测试报告签字"
+  - type: crm.stage
+    id: "xh-crm-stg-02"
+    values:
+      title: "产线样机联调"
+      position: 7
+      probability: 55
+      forecast: "bestcase"
+      color: "blue"
+      exit: "现场节拍与定位精度达标"
+  - type: crm.stage
+    id: "xh-crm-stg-03"
+    values:
+      title: "招投标技术评标"
+      position: 8
+      probability: 70
+      forecast: "bestcase"
+      color: "purple"
+      exit: "进入商务短名单"
+  - type: crm.stage
+    id: "xh-crm-stg-04"
+    values:
+      title: "法务合同会签"
+      position: 9
+      probability: 88
+      forecast: "commit"
+      color: "amber"
+      exit: "双方完成技术协议与合同盖章"
+  - type: crm.stage
+    id: "xh-crm-stg-05"
+    values:
+      title: "首付款到账待排产"
+      position: 10
+      probability: 95
+      forecast: "commit"
+      color: "green"
+      exit: "预付款入账并下达销售订单"
+  - type: crm.disqualifyreason
+    id: "xh-crm-dqr-01"
+    values:
+      title: "产线电压与现场安装空间不匹配"
+      position: 8
+  - type: crm.disqualifyreason
+    id: "xh-crm-dqr-02"
+    values:
+      title: "终端项目延期至下一财年立项"
+      position: 9
+  - type: crm.disqualifyreason
+    id: "xh-crm-dqr-03"
+    values:
+      title: "代理商跨区域重复报备冲突"
+      position: 10
+  - type: crm.lostreason
+    id: "xh-crm-lstr-01"
+    values:
+      title: "进口品牌存量设备整线绑定"
+      position: 8
+  - type: crm.lostreason
+    id: "xh-crm-lstr-02"
+    values:
+      title: "特种防爆认证周期超出交期窗口"
+      position: 9
+  - type: crm.lostreason
+    id: "xh-crm-lstr-03"
+    values:
+      title: "终端业主技改预算年中削减"
+      position: 10
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-01"
+    values:
+      code: "XH-CRMS-01"
+      title: "星河行业事业部商机跟进策略 01"
+      campaignnamingby: "name"
+      defaultvalidtilldays: 20
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-01"
+    values:
+      code: "XH-SMS-01"
+      title: "星河营销与展会通知短信通道 01"
+      gatewayurl: "https://sms-cn-01.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造01】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-02"
+    values:
+      code: "XH-CRMS-02"
+      title: "星河行业事业部商机跟进策略 02"
+      campaignnamingby: "series"
+      defaultvalidtilldays: 25
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-02"
+    values:
+      code: "XH-SMS-02"
+      title: "星河营销与展会通知短信通道 02"
+      gatewayurl: "https://sms-cn-02.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造02】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-03"
+    values:
+      code: "XH-CRMS-03"
+      title: "星河行业事业部商机跟进策略 03"
+      campaignnamingby: "name"
+      defaultvalidtilldays: 30
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-03"
+    values:
+      code: "XH-SMS-03"
+      title: "星河营销与展会通知短信通道 03"
+      gatewayurl: "https://sms-cn-03.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造03】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-04"
+    values:
+      code: "XH-CRMS-04"
+      title: "星河行业事业部商机跟进策略 04"
+      campaignnamingby: "series"
+      defaultvalidtilldays: 35
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-04"
+    values:
+      code: "XH-SMS-04"
+      title: "星河营销与展会通知短信通道 04"
+      gatewayurl: "https://sms-cn-04.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造04】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-05"
+    values:
+      code: "XH-CRMS-05"
+      title: "星河行业事业部商机跟进策略 05"
+      campaignnamingby: "name"
+      defaultvalidtilldays: 40
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-05"
+    values:
+      code: "XH-SMS-05"
+      title: "星河营销与展会通知短信通道 05"
+      gatewayurl: "https://sms-cn-05.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造05】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-06"
+    values:
+      code: "XH-CRMS-06"
+      title: "星河行业事业部商机跟进策略 06"
+      campaignnamingby: "series"
+      defaultvalidtilldays: 45
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-06"
+    values:
+      code: "XH-SMS-06"
+      title: "星河营销与展会通知短信通道 06"
+      gatewayurl: "https://sms-cn-06.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造06】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-07"
+    values:
+      code: "XH-CRMS-07"
+      title: "星河行业事业部商机跟进策略 07"
+      campaignnamingby: "name"
+      defaultvalidtilldays: 50
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-07"
+    values:
+      code: "XH-SMS-07"
+      title: "星河营销与展会通知短信通道 07"
+      gatewayurl: "https://sms-cn-07.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造07】"
+      usepost: true
+  - type: crm.erp_crm_settings
+    id: "xh-crm-cfg-08"
+    values:
+      code: "XH-CRMS-08"
+      title: "星河行业事业部商机跟进策略 08"
+      campaignnamingby: "series"
+      defaultvalidtilldays: 55
+      allowleadduplication: false
+      autocreatecontact: true
+      carryforwardcommunication: true
+  - type: crm.erp_sms_settings
+    id: "xh-crm-smscfg-08"
+    values:
+      code: "XH-SMS-08"
+      title: "星河营销与展会通知短信通道 08"
+      gatewayurl: "https://sms-cn-08.xinghe-mfg.example/v2/send"
+      messageparameter: "content"
+      receiverparameter: "mobile"
+      senderid: "【星河智造08】"
+      usepost: true
+  - type: crm.competitor
+    id: "xh-crm-comp-01"
+    values:
+      title: "川崎工业传动"
+      website: "https://comp-01.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.competitor
+    id: "xh-crm-comp-02"
+    values:
+      title: "安川华东渠道商"
+      website: "https://comp-02.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.competitor
+    id: "xh-crm-comp-03"
+    values:
+      title: "台达自动化方案部"
+      website: "https://comp-03.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.competitor
+    id: "xh-crm-comp-04"
+    values:
+      title: "松下机电工业组"
+      website: "https://comp-04.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.competitor
+    id: "xh-crm-comp-05"
+    values:
+      title: "倍福运动控制中国区"
+      website: "https://comp-05.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.competitor
+    id: "xh-crm-comp-06"
+    values:
+      title: "禾川精密制造"
+      website: "https://comp-06.industrial.example"
+      strengths: "存量OEM客户基数较大，标准机型现货库存充足。"
+      weaknesses: "非标总线工艺定制响应慢，与国产MES/ERP主数据协同割裂。"
+      howtowin: "以星河 EtherCAT 高速同步 + 驻场48小时联调 + 本土备件直供胜出。"
+  - type: crm.account
+    id: "xh-crm-acc-01"
+    values:
+      base: "xh-org-cust-07"
+      territory: "cneast"
+      revenue: {amount: 430000000, currency: "CNY"}
+      relationship: "customer"
+  - type: crm.product
+    id: "xh-crm-prod-01"
+    values:
+      title: "星河多轴伺服标准包套餐 01"
+      code: "XH-BUNDLE-01"
+      material: "xh-itm-fg-01"
+      category: "product"
+      price: {amount: 1630000, currency: "CNY"}
+      description: "面向锂电、光伏与半导体封装产线的标准化运动控制交付包。"
+      active: true
+  - type: crm.account
+    id: "xh-crm-acc-02"
+    values:
+      base: "xh-org-cust-08"
+      territory: "cneast"
+      revenue: {amount: 510000000, currency: "CNY"}
+      relationship: "customer"
+  - type: crm.product
+    id: "xh-crm-prod-02"
+    values:
+      title: "星河多轴伺服标准包套餐 02"
+      code: "XH-BUNDLE-02"
+      material: "xh-itm-fg-02"
+      category: "product"
+      price: {amount: 1980000, currency: "CNY"}
+      description: "面向锂电、光伏与半导体封装产线的标准化运动控制交付包。"
+      active: true
+  - type: crm.account
+    id: "xh-crm-acc-03"
+    values:
+      base: "xh-org-cust-09"
+      territory: "cneast"
+      revenue: {amount: 590000000, currency: "CNY"}
+      relationship: "customer"
+  - type: crm.product
+    id: "xh-crm-prod-03"
+    values:
+      title: "星河多轴伺服标准包套餐 03"
+      code: "XH-BUNDLE-03"
+      material: "xh-itm-fg-03"
+      category: "product"
+      price: {amount: 2330000, currency: "CNY"}
+      description: "面向锂电、光伏与半导体封装产线的标准化运动控制交付包。"
+      active: true
+  - type: crm.account
+    id: "xh-crm-acc-04"
+    values:
+      base: "xh-org-cust-10"
+      territory: "cneast"
+      revenue: {amount: 670000000, currency: "CNY"}
+      relationship: "prospect"
+  - type: crm.product
+    id: "xh-crm-prod-04"
+    values:
+      title: "星河多轴伺服标准包套餐 04"
+      code: "XH-BUNDLE-04"
+      material: "xh-itm-fg-04"
+      category: "product"
+      price: {amount: 2680000, currency: "CNY"}
+      description: "面向锂电、光伏与半导体封装产线的标准化运动控制交付包。"
+      active: true
+  - type: crm.account
+    id: "xh-crm-acc-05"
+    values:
+      base: "xh-org-cust-11"
+      territory: "cneast"
+      revenue: {amount: 750000000, currency: "CNY"}
+      relationship: "prospect"
+  - type: crm.product
+    id: "xh-crm-prod-05"
+    values:
+      title: "星河多轴伺服标准包套餐 05"
+      code: "XH-BUNDLE-05"
+      material: "xh-itm-fg-05"
+      category: "service"
+      price: {amount: 3030000, currency: "CNY"}
+      description: "面向锂电、光伏与半导体封装产线的标准化运动控制交付包。"
+      active: true
+  - type: crm.contact
+    id: "xh-crm-con-01"
+    values:
+      base: "xh-con-cust-07"
+      account: "xh-crm-acc-01"
+      background: "负责新产线电控选型与年度框架集采评审。"
+  - type: crm.contact
+    id: "xh-crm-con-02"
+    values:
+      base: "xh-con-cust-08"
+      account: "xh-crm-acc-02"
+      background: "负责新产线电控选型与年度框架集采评审。"
+  - type: crm.contact
+    id: "xh-crm-con-03"
+    values:
+      base: "xh-con-cust-09"
+      account: "xh-crm-acc-03"
+      background: "负责新产线电控选型与年度框架集采评审。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-01"
+    values:
+      title: "2026 星河智造长三角行业巡展第 01 站"
+      channel: "email"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 50000
+      actualcost: 18000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-02"
+    values:
+      title: "2026 星河智造长三角行业巡展第 02 站"
+      channel: "partner"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 60000
+      actualcost: 21000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-03"
+    values:
+      title: "2026 星河智造长三角行业巡展第 03 站"
+      channel: "social"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 70000
+      actualcost: 24000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-04"
+    values:
+      title: "2026 星河智造长三角行业巡展第 04 站"
+      channel: "event"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 80000
+      actualcost: 27000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-05"
+    values:
+      title: "2026 星河智造长三角行业巡展第 05 站"
+      channel: "email"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 90000
+      actualcost: 30000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-06"
+    values:
+      title: "2026 星河智造长三角行业巡展第 06 站"
+      channel: "partner"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 100000
+      actualcost: 33000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-07"
+    values:
+      title: "2026 星河智造长三角行业巡展第 07 站"
+      channel: "social"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 110000
+      actualcost: 36000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+    then:
+      - {action: cancel}
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-08"
+    values:
+      title: "2026 星河智造长三角行业巡展第 08 站"
+      channel: "event"
+      startdate: "2026-11-15"
+      enddate: "2026-12-28"
+      budgetamount: 120000
+      actualcost: 39000
+      description: "聚焦精密电子组装与新能源电驱产线升级的专题技术交流活动。"
+  - type: crm.campaignschedule
+    id: "xh-crm-csch-01"
+    values:
+      parent: "xh-crm-camp-01"
+      idx: 1
+      subjectline: "星河智造技术峰会会前议程与样机体验邀请（波次 1）"
+      sendafterdays: 2
+      recipientsegment: "华东装备制造研发总监与采购负责人"
+      bodysummary: "发送多轴联动现场实测白皮书及一对一工艺诊断预约链接。"
+  - type: crm.campaignschedule
+    id: "xh-crm-csch-02"
+    values:
+      parent: "xh-crm-camp-02"
+      idx: 2
+      subjectline: "星河智造技术峰会会前议程与样机体验邀请（波次 2）"
+      sendafterdays: 4
+      recipientsegment: "华东装备制造研发总监与采购负责人"
+      bodysummary: "发送多轴联动现场实测白皮书及一对一工艺诊断预约链接。"
+  - type: crm.campaignschedule
+    id: "xh-crm-csch-03"
+    values:
+      parent: "xh-crm-camp-01"
+      idx: 3
+      subjectline: "星河智造技术峰会会前议程与样机体验邀请（波次 3）"
+      sendafterdays: 6
+      recipientsegment: "华东装备制造研发总监与采购负责人"
+      bodysummary: "发送多轴联动现场实测白皮书及一对一工艺诊断预约链接。"
+  - type: crm.campaignschedule
+    id: "xh-crm-csch-04"
+    values:
+      parent: "xh-crm-camp-02"
+      idx: 4
+      subjectline: "星河智造技术峰会会前议程与样机体验邀请（波次 4）"
+      sendafterdays: 8
+      recipientsegment: "华东装备制造研发总监与采购负责人"
+      bodysummary: "发送多轴联动现场实测白皮书及一对一工艺诊断预约链接。"
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-01"
+    then:
+      - {action: launch}
+  - type: crm.erp_campaign
+    id: "xh-crm-camp-02"
+    then:
+      - {action: launch}
+      - {action: completecampaign}
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-01"
+    values:
+      code: "XH-EGRP-01"
+      title: "星河智造行业技术周报订阅组 01"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-02"
+    values:
+      code: "XH-EGRP-02"
+      title: "星河智造行业技术周报订阅组 02"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-03"
+    values:
+      code: "XH-EGRP-03"
+      title: "星河智造行业技术周报订阅组 03"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-04"
+    values:
+      code: "XH-EGRP-04"
+      title: "星河智造行业技术周报订阅组 04"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-05"
+    values:
+      code: "XH-EGRP-05"
+      title: "星河智造行业技术周报订阅组 05"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-06"
+    values:
+      code: "XH-EGRP-06"
+      title: "星河智造行业技术周报订阅组 06"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-07"
+    values:
+      code: "XH-EGRP-07"
+      title: "星河智造行业技术周报订阅组 07"
+  - type: crm.erp_email_group
+    id: "xh-crm-egrp-08"
+    values:
+      code: "XH-EGRP-08"
+      title: "星河智造行业技术周报订阅组 08"
+    then:
+      - {action: deactivate}
+  - type: crm.email_group_member
+    id: "xh-crm-egm-01"
+    values:
+      parent: "xh-crm-egrp-01"
+      idx: 1
+      email: "vip.sub1@xinghe-partner.example"
+      contact: "xh-crm-con-01"
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: "xh-crm-egm-02"
+    values:
+      parent: "xh-crm-egrp-01"
+      idx: 2
+      email: "vip.sub2@xinghe-partner.example"
+      contact: "xh-crm-con-02"
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: "xh-crm-egm-03"
+    values:
+      parent: "xh-crm-egrp-01"
+      idx: 3
+      email: "vip.sub3@xinghe-partner.example"
+      contact: "xh-crm-con-03"
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: "xh-crm-egm-04"
+    values:
+      parent: "xh-crm-egrp-01"
+      idx: 4
+      email: "vip.sub4@xinghe-partner.example"
+      contact: "xh-crm-con-01"
+      unsubscribed: false
+  - type: crm.email_group_member
+    id: "xh-crm-egm-05"
+    values:
+      parent: "xh-crm-egrp-01"
+      idx: 5
+      email: "vip.sub5@xinghe-partner.example"
+      contact: "xh-crm-con-02"
+      unsubscribed: true
+  - type: crm.lead
+    id: "xh-crm-lead-01"
+    values:
+      fullname: "沈博文"
+      company: "长三角精密智能设备厂 01 分部"
+      jobtitle: "自动化研发经理"
+      email: "lead.xh01@intelligent-equip.example"
+      mobile: "13776003101"
+      source: "event"
+      campaign: "xh-crm-camp-03"
+      industry: "manufacturing"
+      territory: "cneast"
+      employees: "201-500"
+      need: "计划在 2027 Q1 新建两条高速点胶与视觉检测产线，需 24 轴 EtherCAT 伺服方案。"
+      budget: {amount: 57000000, currency: "CNY"}
+      timeframe: "quarter"
+      authority: "decisionmaker"
+      stage: "connected"
+      sla: "met"
+  - type: crm.lead
+    id: "xh-crm-lead-02"
+    values:
+      fullname: "周语嫣"
+      company: "长三角精密智能设备厂 02 分部"
+      jobtitle: "自动化研发经理"
+      email: "lead.xh02@intelligent-equip.example"
+      mobile: "13776003102"
+      source: "event"
+      campaign: "xh-crm-camp-03"
+      industry: "manufacturing"
+      territory: "cneast"
+      employees: "201-500"
+      need: "计划在 2027 Q1 新建两条高速点胶与视觉检测产线，需 24 轴 EtherCAT 伺服方案。"
+      budget: {amount: 69000000, currency: "CNY"}
+      timeframe: "quarter"
+      authority: "decisionmaker"
+      stage: "connected"
+      sla: "met"
+  - type: crm.lead
+    id: "xh-crm-lead-03"
+    values:
+      fullname: "陆星辰"
+      company: "长三角精密智能设备厂 03 分部"
+      jobtitle: "自动化研发经理"
+      email: "lead.xh03@intelligent-equip.example"
+      mobile: "13776003103"
+      source: "event"
+      campaign: "xh-crm-camp-03"
+      industry: "manufacturing"
+      territory: "cneast"
+      employees: "201-500"
+      need: "计划在 2027 Q1 新建两条高速点胶与视觉检测产线，需 24 轴 EtherCAT 伺服方案。"
+      budget: {amount: 81000000, currency: "CNY"}
+      timeframe: "quarter"
+      authority: "decisionmaker"
+      stage: "connected"
+      sla: "met"
+  - type: crm.lead
+    id: "xh-crm-lead-04"
+    values:
+      fullname: "顾清扬"
+      company: "长三角精密智能设备厂 04 分部"
+      jobtitle: "自动化研发经理"
+      email: "lead.xh04@intelligent-equip.example"
+      mobile: "13776003104"
+      source: "event"
+      campaign: "xh-crm-camp-03"
+      industry: "manufacturing"
+      territory: "cneast"
+      employees: "201-500"
+      need: "计划在 2027 Q1 新建两条高速点胶与视觉检测产线，需 24 轴 EtherCAT 伺服方案。"
+      budget: {amount: 93000000, currency: "CNY"}
+      timeframe: "quarter"
+      authority: "decisionmaker"
+      stage: "connected"
+      sla: "met"
+    then:
+      - {action: disqualify, with: {reason: "xh-crm-dqr-02", notes: "客户技改排期顺延至下季度复盘"}}
+  - type: crm.deal
+    id: "xh-crm-deal-01"
+    values:
+      title: "星河高速多轴伺服年度框采商机 01"
+      account: "xh-crm-acc-01"
+      contact: "xh-crm-con-01"
+      amount: {amount: 83000000, currency: "CNY"}
+      expectedclose: "2026-12-25"
+      source: "tender"
+      campaign: "xh-crm-camp-03"
+      competitor: "xh-crm-comp-01"
+      nextstep: "完成技术协议终稿会签"
+      nextstepdue: "2026-12-18"
+      stage: "negotiation"
+  - type: crm.dealcontact
+    id: "xh-crm-dcon-01"
+    values:
+      deal: "xh-crm-deal-01"
+      contact: "xh-crm-con-01"
+      role: "decisionmaker"
+      notes: "全程参与样机节拍对标测试与商务议价。"
+  - type: crm.deal
+    id: "xh-crm-deal-02"
+    values:
+      title: "星河高速多轴伺服年度框采商机 02"
+      account: "xh-crm-acc-02"
+      contact: "xh-crm-con-02"
+      amount: {amount: 98000000, currency: "CNY"}
+      expectedclose: "2026-12-25"
+      source: "tender"
+      campaign: "xh-crm-camp-03"
+      competitor: "xh-crm-comp-02"
+      nextstep: "完成技术协议终稿会签"
+      nextstepdue: "2026-12-18"
+      stage: "negotiation"
+    then:
+      - {action: win, with: {closedate: "2026-12-06", notes: "技术评分第一名中标并签署年度供货框架"}}
+  - type: crm.dealcontact
+    id: "xh-crm-dcon-02"
+    values:
+      deal: "xh-crm-deal-02"
+      contact: "xh-crm-con-02"
+      role: "champion"
+      notes: "全程参与样机节拍对标测试与商务议价。"
+  - type: crm.deal
+    id: "xh-crm-deal-03"
+    values:
+      title: "星河高速多轴伺服年度框采商机 03"
+      account: "xh-crm-acc-03"
+      contact: "xh-crm-con-03"
+      amount: {amount: 113000000, currency: "CNY"}
+      expectedclose: "2026-12-25"
+      source: "tender"
+      campaign: "xh-crm-camp-03"
+      competitor: "xh-crm-comp-03"
+      nextstep: "完成技术协议终稿会签"
+      nextstepdue: "2026-12-18"
+      stage: "negotiation"
+    then:
+      - {action: lose, with: {reason: "price", competitor: "xh-crm-comp-01", notes: "二线老产线改造采用低配脉冲方案"}}
+  - type: crm.dealcontact
+    id: "xh-crm-dcon-03"
+    values:
+      deal: "xh-crm-deal-03"
+      contact: "xh-crm-con-03"
+      role: "influencer"
+      notes: "全程参与样机节拍对标测试与商务议价。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-01"
+    values:
+      title: "华东新能源智能装备重点潜客 01"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-01"
+      primarydeal: "xh-crm-deal-01"
+      estimatedemployees: 380
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-02"
+    values:
+      title: "华东新能源智能装备重点潜客 02"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-02"
+      primarydeal: "xh-crm-deal-02"
+      estimatedemployees: 460
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-03"
+    values:
+      title: "华东新能源智能装备重点潜客 03"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-03"
+      primarydeal: "xh-crm-deal-03"
+      estimatedemployees: 540
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-04"
+    values:
+      title: "华东新能源智能装备重点潜客 04"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-01"
+      primarydeal: "xh-crm-deal-01"
+      estimatedemployees: 620
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-05"
+    values:
+      title: "华东新能源智能装备重点潜客 05"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-02"
+      primarydeal: "xh-crm-deal-02"
+      estimatedemployees: 700
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-06"
+    values:
+      title: "华东新能源智能装备重点潜客 06"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-03"
+      primarydeal: "xh-crm-deal-03"
+      estimatedemployees: 780
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+    then:
+      - {action: markconverted}
+  - type: crm.erp_prospect
+    id: "xh-crm-pros-07"
+    values:
+      title: "华东新能源智能装备重点潜客 07"
+      industry: "manufacturing"
+      territory: "cneast"
+      primarylead: "xh-crm-lead-01"
+      primarydeal: "xh-crm-deal-01"
+      estimatedemployees: 860
+      notes: "具备年度百套以上多轴电控柜配套潜力。"
+    then:
+      - {action: disqualifyprospect}
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-01"
+    values:
+      title: "XH-CON-2026-01 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-01"
+      deal: "xh-crm-deal-01"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-02"
+    values:
+      title: "XH-CON-2026-02 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-02"
+      deal: "xh-crm-deal-02"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-03"
+    values:
+      title: "XH-CON-2026-03 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-03"
+      deal: "xh-crm-deal-03"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-04"
+    values:
+      title: "XH-CON-2026-04 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-04"
+      deal: "xh-crm-deal-01"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-05"
+    values:
+      title: "XH-CON-2026-05 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-05"
+      deal: "xh-crm-deal-02"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-06"
+    values:
+      title: "XH-CON-2026-06 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-01"
+      deal: "xh-crm-deal-03"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-07"
+    values:
+      title: "XH-CON-2026-07 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-02"
+      deal: "xh-crm-deal-01"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-08"
+    values:
+      title: "XH-CON-2026-08 年度伺服配套供货框架协议"
+      account: "xh-crm-acc-03"
+      deal: "xh-crm-deal-02"
+      startdate: "2026-12-01"
+      enddate: "2027-11-30"
+      contractterms: "按月滚动预测备货，质保 24 个月，华东现场 24 小时驻场响应。"
+    then:
+      - {action: cancel}
+  - type: crm.contractterm
+    id: "xh-crm-cterm-01"
+    values:
+      parent: "xh-crm-cnt-01"
+      idx: 1
+      requirement: "里程碑条款 1：首批样机通过 72 小时连续满载温升考核"
+      notes: "由双方质量工程师联合签字确认"
+  - type: crm.contractterm
+    id: "xh-crm-cterm-02"
+    values:
+      parent: "xh-crm-cnt-02"
+      idx: 2
+      requirement: "里程碑条款 2：首批样机通过 72 小时连续满载温升考核"
+      notes: "由双方质量工程师联合签字确认"
+  - type: crm.contractterm
+    id: "xh-crm-cterm-03"
+    values:
+      parent: "xh-crm-cnt-01"
+      idx: 3
+      requirement: "里程碑条款 3：首批样机通过 72 小时连续满载温升考核"
+      notes: "由双方质量工程师联合签字确认"
+  - type: crm.contractterm
+    id: "xh-crm-cterm-04"
+    values:
+      parent: "xh-crm-cnt-02"
+      idx: 4
+      requirement: "里程碑条款 4：首批样机通过 72 小时连续满载温升考核"
+      notes: "由双方质量工程师联合签字确认"
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-01"
+    then:
+      - {action: sign, with: {signedby: "林志远"}}
+  - type: crm.contractterm
+    id: "xh-crm-cterm-01"
+    then:
+      - {action: completecheck}
+  - type: crm.contractterm
+    id: "xh-crm-cterm-03"
+    then:
+      - {action: completecheck}
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-02"
+    then:
+      - {action: sign, with: {signedby: "周明轩"}}
+  - type: crm.contractterm
+    id: "xh-crm-cterm-02"
+    then:
+      - {action: completecheck}
+  - type: crm.contractterm
+    id: "xh-crm-cterm-04"
+    then:
+      - {action: completecheck}
+  - type: crm.erp_contract
+    id: "xh-crm-cnt-02"
+    then:
+      - {action: markfulfilled}
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-01"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 01"
+      customername: "客户技术专家组 01"
+      customeremail: "tech.visit01@xinghe-partner.example"
+      scheduledat: "2026-12-11T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-01"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+    then:
+      - {action: verify}
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-02"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 02"
+      customername: "客户技术专家组 02"
+      customeremail: "tech.visit02@xinghe-partner.example"
+      scheduledat: "2026-12-12T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-02"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+    then:
+      - {action: verify}
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-03"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 03"
+      customername: "客户技术专家组 03"
+      customeremail: "tech.visit03@xinghe-partner.example"
+      scheduledat: "2026-12-13T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-03"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+    then:
+      - {action: verify}
+      - {action: completeappointment, with: {outcome: "客户确认动态跟随误差优于指标 30%，进入商务报价"}}
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-04"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 04"
+      customername: "客户技术专家组 04"
+      customeremail: "tech.visit04@xinghe-partner.example"
+      scheduledat: "2026-12-14T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-01"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+    then:
+      - {action: verify}
+      - {action: completeappointment, with: {outcome: "客户确认动态跟随误差优于指标 30%，进入商务报价"}}
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-05"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 05"
+      customername: "客户技术专家组 05"
+      customeremail: "tech.visit05@xinghe-partner.example"
+      scheduledat: "2026-12-15T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-02"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-06"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 06"
+      customername: "客户技术专家组 06"
+      customeremail: "tech.visit06@xinghe-partner.example"
+      scheduledat: "2026-12-16T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-03"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+  - type: crm.erp_appointment
+    id: "xh-crm-apmt-07"
+    values:
+      title: "苏州总部多轴联动测试台现场演示预约 07"
+      customername: "客户技术专家组 07"
+      customeremail: "tech.visit07@xinghe-partner.example"
+      scheduledat: "2026-12-17T09:30:00Z"
+      durationminutes: 90
+      lead: "xh-crm-lead-01"
+      meetingnotes: "准备直线电机高速往复与电子凸轮同步测试工装。"
+    then:
+      - {action: cancel}
+  - type: crm.erp_communication
+    id: "xh-crm-comm-01"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 01"
+      channel: "call"
+      direction: "outbound"
+      contact: "xh-crm-con-01"
+      recipient: "contact.c07@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-02"
+    then:
+      - {action: dispatchmessage}
+  - type: crm.erp_communication
+    id: "xh-crm-comm-02"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 02"
+      channel: "meeting"
+      direction: "inbound"
+      contact: "xh-crm-con-02"
+      recipient: "contact.c08@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-03"
+    then:
+      - {action: logreceived}
+  - type: crm.erp_communication
+    id: "xh-crm-comm-03"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 03"
+      channel: "sms"
+      direction: "outbound"
+      contact: "xh-crm-con-03"
+      recipient: "contact.c09@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-04"
+    then:
+      - {action: dispatchmessage}
+  - type: crm.erp_communication
+    id: "xh-crm-comm-04"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 04"
+      channel: "email"
+      direction: "inbound"
+      contact: "xh-crm-con-01"
+      recipient: "contact.c10@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-05"
+    then:
+      - {action: logreceived}
+  - type: crm.erp_communication
+    id: "xh-crm-comm-05"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 05"
+      channel: "call"
+      direction: "outbound"
+      contact: "xh-crm-con-02"
+      recipient: "contact.c11@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-06"
+  - type: crm.erp_communication
+    id: "xh-crm-comm-06"
+    values:
+      title: "技术方案澄清与选型计算书往来记录 06"
+      channel: "meeting"
+      direction: "inbound"
+      contact: "xh-crm-con-03"
+      recipient: "contact.c12@xinghe-partner.example"
+      content: "已附上转动惯量匹配计算书与 EtherCAT ESI 设备描述文件。"
+      senton: "2026-12-01"
+    then:
+      - {action: cancel}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-01"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 01"
+      campaign: "xh-crm-camp-01"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-01@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: launchdispatch}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-02"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 02"
+      campaign: "xh-crm-camp-02"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-02@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: launchdispatch}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-03"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 03"
+      campaign: "xh-crm-camp-03"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-03@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: launchdispatch}
+      - {action: completecampaign}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-04"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 04"
+      campaign: "xh-crm-camp-04"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-04@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: launchdispatch}
+      - {action: completecampaign}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-05"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 05"
+      campaign: "xh-crm-camp-05"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-05@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: launchdispatch}
+      - {action: unsubscribe}
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-06"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 06"
+      campaign: "xh-crm-camp-06"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-06@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-07"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 07"
+      campaign: "xh-crm-camp-01"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-07@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+  - type: crm.erp_email_campaign
+    id: "xh-crm-ecamp-08"
+    values:
+      title: "2026 冬季新品 SV660N 技术白皮书定向投递 08"
+      campaign: "xh-crm-camp-02"
+      targetkind: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientaddress: "group-list-08@xinghe-partner.example"
+      startdate: "2026-12-01"
+      enddate: "2026-12-20"
+    then:
+      - {action: cancel}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-01"
+    values:
+      title: "XH-SMS-LOG-202612-01"
+      recipientmobile: "13812601201"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 01 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-02"
+      recipientcount: 40
+    then:
+      - {action: markdelivered, with: {receiptid: "ALI-MSG-202612-01"}}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-02"
+    values:
+      title: "XH-SMS-LOG-202612-02"
+      recipientmobile: "13812601202"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 02 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-03"
+      recipientcount: 45
+    then:
+      - {action: markdelivered, with: {receiptid: "ALI-MSG-202612-02"}}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-03"
+    values:
+      title: "XH-SMS-LOG-202612-03"
+      recipientmobile: "13812601203"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 03 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-04"
+      recipientcount: 50
+    then:
+      - {action: markdelivered, with: {receiptid: "ALI-MSG-202612-03"}}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-04"
+    values:
+      title: "XH-SMS-LOG-202612-04"
+      recipientmobile: "13812601204"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 04 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-05"
+      recipientcount: 55
+    then:
+      - {action: markdelivered, with: {receiptid: "ALI-MSG-202612-04"}}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-05"
+    values:
+      title: "XH-SMS-LOG-202612-05"
+      recipientmobile: "13812601205"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 05 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-06"
+      recipientcount: 60
+    then:
+      - {action: markdelivered, with: {receiptid: "ALI-MSG-202612-05"}}
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-06"
+    values:
+      title: "XH-SMS-LOG-202612-06"
+      recipientmobile: "13812601206"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 06 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-07"
+      recipientcount: 65
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-07"
+    values:
+      title: "XH-SMS-LOG-202612-07"
+      recipientmobile: "13812601207"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 07 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-01"
+      recipientcount: 70
+  - type: crm.erp_sms_log
+    id: "xh-crm-smsl-08"
+    values:
+      title: "XH-SMS-LOG-202612-08"
+      recipientmobile: "13812601208"
+      messagebody: "【星河智造】尊敬的合作伙伴，第 08 期多轴运动控制实训营签到码已发送。"
+      senton: "2026-12-02"
+      recipientcount: 75
+    then:
+      - {action: markfailed}
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-01"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 01"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601301"
+      recipientcount: 44
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 01），欢迎联系专属服务工程师。"
+      senton: "2026-12-02"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-02"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 02"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601302"
+      recipientcount: 48
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 02），欢迎联系专属服务工程师。"
+      senton: "2026-12-03"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-03"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 03"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601303"
+      recipientcount: 52
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 03），欢迎联系专属服务工程师。"
+      senton: "2026-12-04"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-04"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 04"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601304"
+      recipientcount: 56
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 04），欢迎联系专属服务工程师。"
+      senton: "2026-12-05"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-05"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 05"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601305"
+      recipientcount: 60
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 05），欢迎联系专属服务工程师。"
+      senton: "2026-12-06"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-06"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 06"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601306"
+      recipientcount: 64
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 06），欢迎联系专属服务工程师。"
+      senton: "2026-12-07"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-07"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 07"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601307"
+      recipientcount: 68
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 07），欢迎联系专属服务工程师。"
+      senton: "2026-12-01"
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-08"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 08"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601308"
+      recipientcount: 72
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 08），欢迎联系专属服务工程师。"
+      senton: "2026-12-02"
+    then:
+      - {action: cancel}
+  - type: crm.erp_sms_center
+    id: "xh-crm-smsb-09"
+    values:
+      title: "长三角客户冬季设备巡检提醒批次 09"
+      audience: "emailgroup"
+      emailgroup: "xh-crm-egrp-01"
+      recipientmobile: "13812601309"
+      recipientcount: 76
+      messagebody: "【星河智造】冬季产线预防性保养预约通道已开启（批次 09），欢迎联系专属服务工程师。"
+      senton: "2026-12-03"
+    then:
+      - {action: cancel}
+  - type: crm.activity
+    id: "xh-crm-act-01"
+    values:
+      subject: "重点客户季度技术路线回访任务 01"
+      kind: "meeting"
+      account: "xh-crm-acc-01"
+      contact: "xh-crm-con-01"
+      deal: "xh-crm-deal-01"
+      due: "2026-12-13"
+      details: "核对下一代机台节拍需求与总线轴数规划。"
+      priority: "high"
+    then:
+      - {action: complete, with: {outcome: "已完成客户现场总工纪要确认"}}
+  - type: crm.activity
+    id: "xh-crm-act-02"
+    values:
+      subject: "重点客户季度技术路线回访任务 02"
+      kind: "call"
+      account: "xh-crm-acc-02"
+      contact: "xh-crm-con-02"
+      deal: "xh-crm-deal-02"
+      due: "2026-12-14"
+      details: "核对下一代机台节拍需求与总线轴数规划。"
+      priority: "high"
+    then:
+      - {action: complete, with: {outcome: "已完成客户现场总工纪要确认"}}
+  - type: crm.activity
+    id: "xh-crm-act-03"
+    values:
+      subject: "重点客户季度技术路线回访任务 03"
+      kind: "demo"
+      account: "xh-crm-acc-03"
+      contact: "xh-crm-con-03"
+      deal: "xh-crm-deal-03"
+      due: "2026-12-15"
+      details: "核对下一代机台节拍需求与总线轴数规划。"
+      priority: "normal"
+  - type: crm.activity
+    id: "xh-crm-act-04"
+    values:
+      subject: "重点客户季度技术路线回访任务 04"
+      kind: "email"
+      account: "xh-crm-acc-04"
+      contact: "xh-crm-con-01"
+      deal: "xh-crm-deal-01"
+      due: "2026-12-16"
+      details: "核对下一代机台节拍需求与总线轴数规划。"
+      priority: "normal"
+  - type: crm.activity
+    id: "xh-crm-act-05"
+    values:
+      subject: "重点客户季度技术路线回访任务 05"
+      kind: "todo"
+      account: "xh-crm-acc-05"
+      contact: "xh-crm-con-02"
+      deal: "xh-crm-deal-02"
+      due: "2026-12-17"
+      details: "核对下一代机台节拍需求与总线轴数规划。"
+      priority: "normal"
+    then:
+      - {action: cancel}
+  - type: crm.note
+    id: "xh-crm-note-01"
+    values:
+      title: "大客户产线工艺选型备忘录 01"
+      account: "xh-crm-acc-01"
+      deal: "xh-crm-deal-01"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: true
+  - type: crm.note
+    id: "xh-crm-note-02"
+    values:
+      title: "大客户产线工艺选型备忘录 02"
+      account: "xh-crm-acc-02"
+      deal: "xh-crm-deal-02"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: true
+  - type: crm.note
+    id: "xh-crm-note-03"
+    values:
+      title: "大客户产线工艺选型备忘录 03"
+      account: "xh-crm-acc-03"
+      deal: "xh-crm-deal-03"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: false
+  - type: crm.note
+    id: "xh-crm-note-04"
+    values:
+      title: "大客户产线工艺选型备忘录 04"
+      account: "xh-crm-acc-04"
+      deal: "xh-crm-deal-01"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: false
+  - type: crm.note
+    id: "xh-crm-note-05"
+    values:
+      title: "大客户产线工艺选型备忘录 05"
+      account: "xh-crm-acc-05"
+      deal: "xh-crm-deal-02"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: false
+  - type: crm.note
+    id: "xh-crm-note-06"
+    values:
+      title: "大客户产线工艺选型备忘录 06"
+      account: "xh-crm-acc-01"
+      deal: "xh-crm-deal-03"
+      content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
+      pinned: false

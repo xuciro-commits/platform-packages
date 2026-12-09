@@ -237,3 +237,1132 @@ records:
       expensetype: office
       amount: {amount: 24500, currency: CNY}
       description: Whiteboard markers and notebooks
+# === XINGHE UNIFIED SEED START ===
+  - type: hr.employmenttype
+    id: "xh-hr-et-01"
+    values:
+      title: "驻场技术专家制"
+  - type: hr.employmenttype
+    id: "xh-hr-et-02"
+    values:
+      title: "博士后联合培养"
+  - type: hr.employmenttype
+    id: "xh-hr-et-03"
+    values:
+      title: "退休返聘高级技师"
+  - type: hr.employmenttype
+    id: "xh-hr-et-04"
+    values:
+      title: "校企定向管培生"
+  - type: hr.employmenttype
+    id: "xh-hr-et-05"
+    values:
+      title: "产线季节性派遣"
+  - type: hr.employmenttype
+    id: "xh-hr-et-06"
+    values:
+      title: "海外子公司外派"
+  - type: hr.expensetype
+    id: "xh-hr-exp-01"
+    values:
+      title: "驻场调试津贴"
+      description: "客户现场联调差旅补贴"
+  - type: hr.expensetype
+    id: "xh-hr-exp-02"
+    values:
+      title: "研发样机加急快递"
+      description: "跨厂区样件顺丰专送费"
+  - type: hr.expensetype
+    id: "xh-hr-exp-03"
+    values:
+      title: "计量仪器送检费"
+      description: "第三方法定计量校准规费"
+  - type: hr.expensetype
+    id: "xh-hr-exp-04"
+    values:
+      title: "安全生产劳保购置"
+      description: "防静电服与绝缘鞋采购报销"
+  - type: hr.leavetype
+    id: "xh-hr-lt-01"
+    values:
+      title: "法定婚假"
+      paid: true
+      maxdays: 10
+      description: "江苏省延长婚假带薪假期"
+  - type: hr.leavetype
+    id: "xh-hr-lt-02"
+    values:
+      title: "陪产护理假"
+      paid: true
+      maxdays: 15
+      description: "配偶生育带薪护理假"
+  - type: hr.leavetype
+    id: "xh-hr-lt-03"
+    values:
+      title: "驻场项目调休假"
+      paid: true
+      maxdays: 20
+      description: "周末驻场联调调休额度"
+  - type: hr.leavetype
+    id: "xh-hr-lt-04"
+    values:
+      title: "独生子女父母护理假"
+      paid: true
+      maxdays: 10
+      description: "法定带薪敬老护理假"
+  - type: hr.leavetype
+    id: "xh-hr-lt-05"
+    values:
+      title: "职业技能认证考试假"
+      paid: true
+      maxdays: 3
+      description: "职称与特种作业复审假"
+  - type: hr.leavetype
+    id: "xh-hr-lt-06"
+    values:
+      title: "工伤康复假"
+      paid: true
+      maxdays: 60
+      description: "法定工伤医疗康复期"
+  - type: enterprise.element
+    id: "xh-hr-person-01"
+    values:
+      stereotype: "ActualPerson"
+      name: "沈清晏"
+  - type: enterprise.element
+    id: "xh-hr-person-02"
+    values:
+      stereotype: "ActualPerson"
+      name: "顾景川"
+  - type: enterprise.element
+    id: "xh-hr-person-03"
+    values:
+      stereotype: "ActualPerson"
+      name: "苏晚晴"
+  - type: enterprise.element
+    id: "xh-hr-person-04"
+    values:
+      stereotype: "ActualPerson"
+      name: "陆知行"
+  - type: enterprise.element
+    id: "xh-hr-person-05"
+    values:
+      stereotype: "ActualPerson"
+      name: "周牧白"
+  - type: enterprise.element
+    id: "xh-hr-person-06"
+    values:
+      stereotype: "ActualPerson"
+      name: "唐书瑶"
+  - type: enterprise.element
+    id: "xh-hr-person-07"
+    values:
+      stereotype: "ActualPerson"
+      name: "许寒山"
+  - type: enterprise.element
+    id: "xh-hr-person-08"
+    values:
+      stereotype: "ActualPerson"
+      name: "韩若水"
+  - type: hr.designation
+    id: "xh-hr-desig-01"
+    values:
+      title: "运动控制算法架构师"
+  - type: hr.designation
+    id: "xh-hr-desig-02"
+    values:
+      title: "精密装配车间主任"
+  - type: hr.designation
+    id: "xh-hr-desig-03"
+    values:
+      title: "驻场交付高级工程师"
+  - type: hr.designation
+    id: "xh-hr-desig-04"
+    values:
+      title: "供应链计划主管"
+  - type: hr.designation
+    id: "xh-hr-desig-05"
+    values:
+      title: "三坐标计量工程师"
+  - type: hr.designation
+    id: "xh-hr-desig-06"
+    values:
+      title: "总账财务主管"
+  - type: hr.department
+    id: "xh-hr-dept-01"
+    values:
+      code: "XH-DEPT-ROOT"
+      title: "星河智造科技（苏州）总部"
+      isgroup: true
+      headcountquota: 500
+  - type: hr.department
+    id: "xh-hr-dept-02"
+    values:
+      code: "XH-DEPT-RND"
+      title: "运动控制研发中心"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 85
+  - type: hr.department
+    id: "xh-hr-dept-03"
+    values:
+      code: "XH-DEPT-MFG"
+      title: "苏州精密智造制造部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 160
+  - type: hr.department
+    id: "xh-hr-dept-04"
+    values:
+      code: "XH-DEPT-QA"
+      title: "全面质量与计量部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 35
+  - type: hr.department
+    id: "xh-hr-dept-05"
+    values:
+      code: "XH-DEPT-SCM"
+      title: "供应链与采购管理部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 30
+  - type: hr.department
+    id: "xh-hr-dept-06"
+    values:
+      code: "XH-DEPT-SALES"
+      title: "国内行业营销中心"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 65
+  - type: hr.department
+    id: "xh-hr-dept-07"
+    values:
+      code: "XH-DEPT-CS"
+      title: "客户工程与现场服务部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 45
+  - type: hr.department
+    id: "xh-hr-dept-08"
+    values:
+      code: "XH-DEPT-FIN"
+      title: "财务与经营核算部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 18
+  - type: hr.department
+    id: "xh-hr-dept-09"
+    values:
+      code: "XH-DEPT-IT"
+      title: "数字化与工业互联网部"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 22
+  - type: hr.department
+    id: "xh-hr-dept-10"
+    values:
+      code: "XH-DEPT-OLD"
+      title: "旧版脉冲事业组（已撤销）"
+      isgroup: false
+      parent: "xh-hr-dept-01"
+      headcountquota: 0
+    then:
+      - {action: deactivate}
+  - type: hr.shifttype
+    id: "xh-hr-shf-01"
+    values:
+      title: "行政研发标准白班"
+      starttime: "08:30"
+      endtime: "17:30"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-02"
+    values:
+      title: "SMT车间早班 A"
+      starttime: "07:30"
+      endtime: "16:00"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-03"
+    values:
+      title: "SMT车间中班 B"
+      starttime: "16:00"
+      endtime: "00:30"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-04"
+    values:
+      title: "老化测试夜班 C"
+      starttime: "00:30"
+      endtime: "08:30"
+      standardhours: 7.5
+  - type: hr.shifttype
+    id: "xh-hr-shf-05"
+    values:
+      title: "立体仓收发早班"
+      starttime: "08:00"
+      endtime: "17:00"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-06"
+    values:
+      title: "立体仓装车晚班"
+      starttime: "13:00"
+      endtime: "22:00"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-07"
+    values:
+      title: "7x24客服热线早班"
+      starttime: "08:00"
+      endtime: "16:00"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-08"
+    values:
+      title: "7x24客服热线晚班"
+      starttime: "16:00"
+      endtime: "24:00"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-09"
+    values:
+      title: "弹性算法研发班"
+      starttime: "09:30"
+      endtime: "18:30"
+      standardhours: 8
+  - type: hr.shifttype
+    id: "xh-hr-shf-10"
+    values:
+      title: "历史三班倒旧班次（停用）"
+      starttime: "06:00"
+      endtime: "14:00"
+      standardhours: 8
+    then:
+      - {action: deactivate}
+  - type: hr.employee
+    id: "xh-hr-emp-01"
+    values:
+      base: "xh-hr-person-01"
+      hrdepartment: "xh-hr-dept-02"
+      designation: "xh-hr-desig-01"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.01@xinghe-mfg.example"
+      mobile: "13862005101"
+      emergencycontact: "家属联系人-01（13962005201）"
+  - type: hr.employee
+    id: "xh-hr-emp-02"
+    values:
+      base: "xh-hr-person-02"
+      hrdepartment: "xh-hr-dept-03"
+      designation: "xh-hr-desig-02"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.02@xinghe-mfg.example"
+      mobile: "13862005102"
+      emergencycontact: "家属联系人-02（13962005202）"
+  - type: hr.employee
+    id: "xh-hr-emp-03"
+    values:
+      base: "xh-hr-person-03"
+      hrdepartment: "xh-hr-dept-04"
+      designation: "xh-hr-desig-03"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.03@xinghe-mfg.example"
+      mobile: "13862005103"
+      emergencycontact: "家属联系人-03（13962005203）"
+  - type: hr.employee
+    id: "xh-hr-emp-04"
+    values:
+      base: "xh-hr-person-04"
+      hrdepartment: "xh-hr-dept-05"
+      designation: "xh-hr-desig-04"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.04@xinghe-mfg.example"
+      mobile: "13862005104"
+      emergencycontact: "家属联系人-04（13962005204）"
+  - type: hr.employee
+    id: "xh-hr-emp-05"
+    values:
+      base: "xh-hr-person-05"
+      hrdepartment: "xh-hr-dept-06"
+      designation: "xh-hr-desig-05"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.05@xinghe-mfg.example"
+      mobile: "13862005105"
+      emergencycontact: "家属联系人-05（13962005205）"
+  - type: hr.employee
+    id: "xh-hr-emp-06"
+    values:
+      base: "xh-hr-person-06"
+      hrdepartment: "xh-hr-dept-07"
+      designation: "xh-hr-desig-06"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.06@xinghe-mfg.example"
+      mobile: "13862005106"
+      emergencycontact: "家属联系人-06（13962005206）"
+  - type: hr.employee
+    id: "xh-hr-emp-07"
+    values:
+      base: "xh-hr-person-07"
+      hrdepartment: "xh-hr-dept-08"
+      designation: "xh-hr-desig-01"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.07@xinghe-mfg.example"
+      mobile: "13862005107"
+      emergencycontact: "家属联系人-07（13962005207）"
+  - type: hr.employee
+    id: "xh-hr-emp-08"
+    values:
+      base: "xh-hr-person-08"
+      hrdepartment: "xh-hr-dept-09"
+      designation: "xh-hr-desig-02"
+      employmenttype: "fulltime"
+      joined: "2024-03-01"
+      email: "emp.08@xinghe-mfg.example"
+      mobile: "13862005108"
+      emergencycontact: "家属联系人-08（13962005208）"
+  - type: hr.allocation
+    id: "xh-hr-alloc-01"
+    values:
+      employee: "xh-hr-emp-01"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-01"
+    values:
+      allocation: "xh-hr-alloc-01"
+      fromdate: "2026-12-15"
+      todate: "2026-12-16"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+    then:
+      - {action: submit}
+  - type: hr.claim
+    id: "xh-hr-clm-01"
+    values:
+      purpose: "华东客户产线联调差旅报销单 01"
+      employee: "xh-hr-emp-01"
+  - type: hr.claimline
+    id: "xh-hr-clml-01"
+    values:
+      claim: "xh-hr-clm-01"
+      spent: "2026-12-03"
+      expensetype: "travel"
+      amount: {amount: 80000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.allocation
+    id: "xh-hr-alloc-02"
+    values:
+      employee: "xh-hr-emp-02"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-02"
+    values:
+      allocation: "xh-hr-alloc-02"
+      fromdate: "2026-12-16"
+      todate: "2026-12-17"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+    then:
+      - {action: submit}
+  - type: hr.claim
+    id: "xh-hr-clm-02"
+    values:
+      purpose: "华东客户产线联调差旅报销单 02"
+      employee: "xh-hr-emp-02"
+  - type: hr.claimline
+    id: "xh-hr-clml-02"
+    values:
+      claim: "xh-hr-clm-02"
+      spent: "2026-12-03"
+      expensetype: "lodging"
+      amount: {amount: 92000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.allocation
+    id: "xh-hr-alloc-03"
+    values:
+      employee: "xh-hr-emp-03"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-03"
+    values:
+      allocation: "xh-hr-alloc-03"
+      fromdate: "2026-12-17"
+      todate: "2026-12-18"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+    then:
+      - {action: submit}
+  - type: hr.claim
+    id: "xh-hr-clm-03"
+    values:
+      purpose: "华东客户产线联调差旅报销单 03"
+      employee: "xh-hr-emp-03"
+  - type: hr.claimline
+    id: "xh-hr-clml-03"
+    values:
+      claim: "xh-hr-clm-03"
+      spent: "2026-12-03"
+      expensetype: "travel"
+      amount: {amount: 104000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.allocation
+    id: "xh-hr-alloc-04"
+    values:
+      employee: "xh-hr-emp-04"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-04"
+    values:
+      allocation: "xh-hr-alloc-04"
+      fromdate: "2026-12-18"
+      todate: "2026-12-19"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+  - type: hr.claim
+    id: "xh-hr-clm-04"
+    values:
+      purpose: "华东客户产线联调差旅报销单 04"
+      employee: "xh-hr-emp-04"
+  - type: hr.claimline
+    id: "xh-hr-clml-04"
+    values:
+      claim: "xh-hr-clm-04"
+      spent: "2026-12-03"
+      expensetype: "lodging"
+      amount: {amount: 116000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.allocation
+    id: "xh-hr-alloc-05"
+    values:
+      employee: "xh-hr-emp-05"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-05"
+    values:
+      allocation: "xh-hr-alloc-05"
+      fromdate: "2026-12-19"
+      todate: "2026-12-20"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+  - type: hr.claim
+    id: "xh-hr-clm-05"
+    values:
+      purpose: "华东客户产线联调差旅报销单 05"
+      employee: "xh-hr-emp-05"
+  - type: hr.claimline
+    id: "xh-hr-clml-05"
+    values:
+      claim: "xh-hr-clm-05"
+      spent: "2026-12-03"
+      expensetype: "travel"
+      amount: {amount: 128000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.allocation
+    id: "xh-hr-alloc-06"
+    values:
+      employee: "xh-hr-emp-06"
+      leavetype: "annual"
+      validfrom: "2026-01-01"
+      validto: "2026-12-31"
+      days: 12
+  - type: hr.leave
+    id: "xh-hr-lv-06"
+    values:
+      allocation: "xh-hr-alloc-06"
+      fromdate: "2026-12-20"
+      todate: "2026-12-21"
+      halfday: false
+      reason: "年末家庭事务调休请假"
+    then:
+      - {action: cancel}
+  - type: hr.claim
+    id: "xh-hr-clm-06"
+    values:
+      purpose: "华东客户产线联调差旅报销单 06"
+      employee: "xh-hr-emp-06"
+  - type: hr.claimline
+    id: "xh-hr-clml-06"
+    values:
+      claim: "xh-hr-clm-06"
+      spent: "2026-12-03"
+      expensetype: "lodging"
+      amount: {amount: 140000, currency: "CNY"}
+      description: "高铁往返及客户园区协议酒店住宿票据"
+  - type: hr.claim
+    id: "xh-hr-clm-01"
+    then:
+      - {action: submit}
+  - type: hr.claim
+    id: "xh-hr-clm-02"
+    then:
+      - {action: submit}
+  - type: hr.claim
+    id: "xh-hr-clm-03"
+    then:
+      - {action: submit}
+  - type: hr.attendance
+    id: "xh-hr-att-01"
+    values:
+      employee: "xh-hr-emp-01"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-01"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-02"
+    values:
+      employee: "xh-hr-emp-02"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-02"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-03"
+    values:
+      employee: "xh-hr-emp-03"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-03"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-04"
+    values:
+      employee: "xh-hr-emp-04"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-04"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-05"
+    values:
+      employee: "xh-hr-emp-05"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-05"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-06"
+    values:
+      employee: "xh-hr-emp-06"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-01"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-07"
+    values:
+      employee: "xh-hr-emp-07"
+      attendancedate: "2026-12-01"
+      shift: "xh-hr-shf-02"
+      attendancekind: "wfh"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: confirmattendance}
+  - type: hr.attendance
+    id: "xh-hr-att-08"
+    values:
+      employee: "xh-hr-emp-01"
+      attendancedate: "2026-12-02"
+      shift: "xh-hr-shf-03"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+  - type: hr.attendance
+    id: "xh-hr-att-09"
+    values:
+      employee: "xh-hr-emp-02"
+      attendancedate: "2026-12-02"
+      shift: "xh-hr-shf-04"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+  - type: hr.attendance
+    id: "xh-hr-att-10"
+    values:
+      employee: "xh-hr-emp-03"
+      attendancedate: "2026-12-02"
+      shift: "xh-hr-shf-05"
+      attendancekind: "present"
+      workinghours: 8
+      remarks: "园区人脸门禁与工位终端考勤打卡。"
+    then:
+      - {action: voidattendance}
+  - type: hr.onboarding
+    id: "xh-hr-onb-01"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-01"
+      employee: "xh-hr-emp-01"
+      hrdepartment: "xh-hr-dept-02"
+      designation: "xh-hr-desig-01"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-01"
+    values:
+      parent: "xh-hr-onb-01"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+    then:
+      - {action: finishactivity}
+  - type: hr.onboarding
+    id: "xh-hr-onb-02"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-02"
+      employee: "xh-hr-emp-02"
+      hrdepartment: "xh-hr-dept-03"
+      designation: "xh-hr-desig-02"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-02"
+    values:
+      parent: "xh-hr-onb-02"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+    then:
+      - {action: finishactivity}
+  - type: hr.onboarding
+    id: "xh-hr-onb-03"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-03"
+      employee: "xh-hr-emp-03"
+      hrdepartment: "xh-hr-dept-04"
+      designation: "xh-hr-desig-03"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-03"
+    values:
+      parent: "xh-hr-onb-03"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+    then:
+      - {action: finishactivity}
+  - type: hr.onboarding
+    id: "xh-hr-onb-04"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-04"
+      employee: "xh-hr-emp-04"
+      hrdepartment: "xh-hr-dept-05"
+      designation: "xh-hr-desig-04"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-04"
+    values:
+      parent: "xh-hr-onb-04"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+    then:
+      - {action: finishactivity}
+  - type: hr.onboarding
+    id: "xh-hr-onb-05"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-05"
+      employee: "xh-hr-emp-05"
+      hrdepartment: "xh-hr-dept-06"
+      designation: "xh-hr-desig-05"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-05"
+    values:
+      parent: "xh-hr-onb-05"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboarding
+    id: "xh-hr-onb-06"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-06"
+      employee: "xh-hr-emp-06"
+      hrdepartment: "xh-hr-dept-07"
+      designation: "xh-hr-desig-06"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-06"
+    values:
+      parent: "xh-hr-onb-06"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboarding
+    id: "xh-hr-onb-07"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-07"
+      employee: "xh-hr-emp-07"
+      hrdepartment: "xh-hr-dept-08"
+      designation: "xh-hr-desig-01"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-07"
+    values:
+      parent: "xh-hr-onb-07"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboarding
+    id: "xh-hr-onb-08"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-08"
+      employee: "xh-hr-emp-01"
+      hrdepartment: "xh-hr-dept-09"
+      designation: "xh-hr-desig-02"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-08"
+    values:
+      parent: "xh-hr-onb-08"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboarding
+    id: "xh-hr-onb-09"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-09"
+      employee: "xh-hr-emp-02"
+      hrdepartment: "xh-hr-dept-02"
+      designation: "xh-hr-desig-03"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-09"
+    values:
+      parent: "xh-hr-onb-09"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboarding
+    id: "xh-hr-onb-10"
+    values:
+      title: "2026冬季校招与社招工程师入职引导 ONB-10"
+      employee: "xh-hr-emp-03"
+      hrdepartment: "xh-hr-dept-03"
+      designation: "xh-hr-desig-04"
+      beginson: "2026-12-01"
+      joiningdate: "2026-12-05"
+      notes: "发放研发工作站、开通 Magterm 账号与车间三级安全培训。"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-10"
+    values:
+      parent: "xh-hr-onb-10"
+      idx: 1
+      activityname: "完成车间EHS三级安全教育与防静电考核"
+      ownerrole: "EHS安全专员"
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-11"
+    values:
+      parent: "xh-hr-onb-01"
+      idx: 2
+      activityname: "配置企业邮箱与研发代码库权限"
+      ownerrole: "IT运维"
+    then:
+      - {action: finishactivity}
+  - type: hr.onboardingtask
+    id: "xh-hr-onbt-12"
+    values:
+      parent: "xh-hr-onb-05"
+      idx: 2
+      activityname: "导师一对一试用期目标设定"
+      ownerrole: "部门主管"
+  - type: hr.onboarding
+    id: "xh-hr-onb-01"
+    then:
+      - {action: beginonboarding}
+      - {action: completeonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-02"
+    then:
+      - {action: beginonboarding}
+      - {action: completeonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-03"
+    then:
+      - {action: beginonboarding}
+      - {action: completeonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-04"
+    then:
+      - {action: beginonboarding}
+      - {action: completeonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-05"
+    then:
+      - {action: beginonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-06"
+    then:
+      - {action: beginonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-07"
+    then:
+      - {action: beginonboarding}
+  - type: hr.onboarding
+    id: "xh-hr-onb-10"
+    then:
+      - {action: cancel}
+  - type: hr.separation
+    id: "xh-hr-sep-01"
+    values:
+      title: "员工离职工作与资产交接单 SEP-01"
+      employee: "xh-hr-emp-08"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-01"
+    values:
+      parent: "xh-hr-sep-01"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+    then:
+      - {action: finishclearance}
+  - type: hr.separation
+    id: "xh-hr-sep-02"
+    values:
+      title: "员工离职工作与资产交接单 SEP-02"
+      employee: "xh-hr-emp-02"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-02"
+    values:
+      parent: "xh-hr-sep-02"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+    then:
+      - {action: finishclearance}
+  - type: hr.separation
+    id: "xh-hr-sep-03"
+    values:
+      title: "员工离职工作与资产交接单 SEP-03"
+      employee: "xh-hr-emp-03"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-03"
+    values:
+      parent: "xh-hr-sep-03"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+    then:
+      - {action: finishclearance}
+  - type: hr.separation
+    id: "xh-hr-sep-04"
+    values:
+      title: "员工离职工作与资产交接单 SEP-04"
+      employee: "xh-hr-emp-04"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-04"
+    values:
+      parent: "xh-hr-sep-04"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-05"
+    values:
+      title: "员工离职工作与资产交接单 SEP-05"
+      employee: "xh-hr-emp-05"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-05"
+    values:
+      parent: "xh-hr-sep-05"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-06"
+    values:
+      title: "员工离职工作与资产交接单 SEP-06"
+      employee: "xh-hr-emp-06"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-06"
+    values:
+      parent: "xh-hr-sep-06"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-07"
+    values:
+      title: "员工离职工作与资产交接单 SEP-07"
+      employee: "xh-hr-emp-07"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-07"
+    values:
+      parent: "xh-hr-sep-07"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-08"
+    values:
+      title: "员工离职工作与资产交接单 SEP-08"
+      employee: "xh-hr-emp-01"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-08"
+    values:
+      parent: "xh-hr-sep-08"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-09"
+    values:
+      title: "员工离职工作与资产交接单 SEP-09"
+      employee: "xh-hr-emp-02"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-09"
+    values:
+      parent: "xh-hr-sep-09"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separation
+    id: "xh-hr-sep-10"
+    values:
+      title: "员工离职工作与资产交接单 SEP-10"
+      employee: "xh-hr-emp-03"
+      beginson: "2026-12-01"
+      lastworkingday: "2026-12-15"
+      exitreason: "个人职业发展规划调整，正常友好交接。"
+  - type: hr.separationtask
+    id: "xh-hr-sept-10"
+    values:
+      parent: "xh-hr-sep-10"
+      idx: 1
+      activityname: "归还测试电脑、门禁卡并回收系统权限"
+      clearanceunit: "IT与行政资产组"
+  - type: hr.separationtask
+    id: "xh-hr-sept-11"
+    values:
+      parent: "xh-hr-sep-01"
+      idx: 2
+      activityname: "在研客户项目技术文档归档签收"
+      clearanceunit: "研发管理办"
+    then:
+      - {action: finishclearance}
+  - type: hr.separationtask
+    id: "xh-hr-sept-12"
+    values:
+      parent: "xh-hr-sep-04"
+      idx: 2
+      activityname: "备用金与差旅报销结清核验"
+      clearanceunit: "财务结算组"
+  - type: hr.separation
+    id: "xh-hr-sep-01"
+    then:
+      - {action: beginseparation}
+      - {action: completeseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-02"
+    then:
+      - {action: beginseparation}
+      - {action: completeseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-03"
+    then:
+      - {action: beginseparation}
+      - {action: completeseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-04"
+    then:
+      - {action: beginseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-05"
+    then:
+      - {action: beginseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-06"
+    then:
+      - {action: beginseparation}
+  - type: hr.separation
+    id: "xh-hr-sep-10"
+    then:
+      - {action: cancel}
+  - type: hr.employee
+    id: "xh-hr-emp-08"
+    then:
+      - {action: offboard, with: {leftdate: "2026-12-08", reason: "已完成全部离职交接手续。"}}

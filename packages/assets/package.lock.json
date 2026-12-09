@@ -5,7 +5,7 @@
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:6ff6a9de250ec848dda52b3c7f3fc4ad3ef7a2fb47342b13c754d5fd37da73ba",
+  "artifact": "sha256:c9d81ed7a460746ab976bb339d097d5470a83b7c407e714a1bc3b3cf8a06eb68",
   "assets": {
     "app/assets": {
       "digest": "sha256:c8a9bd37f6e098ef7c646a12ebd55288d90c7e62fe84960bea1c2a8c0bba33e7",

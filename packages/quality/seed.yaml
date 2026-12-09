@@ -33,3 +33,1976 @@ records:
       template: demo-qlt-fb-1
       position: 1
       prompt: Did packaging and dimensional tolerances meet the purchase specification?
+# === XINGHE UNIFIED SEED START ===
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-01"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-01"
+      code: "XH-IQC-TPL-01"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-01"
+    values:
+      template: "xh-qlt-tpl-01"
+      title: "主轴同轴度与绝缘耐压关键项 01"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-02"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-02"
+      code: "XH-IQC-TPL-02"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-02"
+    values:
+      template: "xh-qlt-tpl-02"
+      title: "主轴同轴度与绝缘耐压关键项 02"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-03"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-03"
+      code: "XH-IQC-TPL-03"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-03"
+    values:
+      template: "xh-qlt-tpl-03"
+      title: "主轴同轴度与绝缘耐压关键项 03"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-04"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-04"
+      code: "XH-IQC-TPL-04"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-04"
+    values:
+      template: "xh-qlt-tpl-04"
+      title: "主轴同轴度与绝缘耐压关键项 04"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-05"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-05"
+      code: "XH-IQC-TPL-05"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-05"
+    values:
+      template: "xh-qlt-tpl-05"
+      title: "主轴同轴度与绝缘耐压关键项 05"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-06"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-06"
+      code: "XH-IQC-TPL-06"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-06"
+    values:
+      template: "xh-qlt-tpl-06"
+      title: "主轴同轴度与绝缘耐压关键项 06"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-07"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-07"
+      code: "XH-IQC-TPL-07"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-07"
+    values:
+      template: "xh-qlt-tpl-07"
+      title: "主轴同轴度与绝缘耐压关键项 07"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-08"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-08"
+      code: "XH-IQC-TPL-08"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-08"
+    values:
+      template: "xh-qlt-tpl-08"
+      title: "主轴同轴度与绝缘耐压关键项 08"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-09"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-09"
+      code: "XH-IQC-TPL-09"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-09"
+    values:
+      template: "xh-qlt-tpl-09"
+      title: "主轴同轴度与绝缘耐压关键项 09"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-10"
+    values:
+      title: "星河精密驱动质量检验规程 TPL-10"
+      code: "XH-IQC-TPL-10"
+      versioncode: 1
+  - type: quality.criterion
+    id: "xh-qlt-crit-10"
+    values:
+      template: "xh-qlt-tpl-10"
+      title: "主轴同轴度与绝缘耐压关键项 10"
+      method: "range"
+      lowerbound: 9.95
+      upperbound: 10.05
+      instructions: "使用三坐标测量仪或千分表在恒温 20±1°C 条件下双轴向测量。"
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-01"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-02"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-03"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-04"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-05"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-06"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-07"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-08"
+    then:
+      - {action: activate}
+  - type: quality.inspectiontemplate
+    id: "xh-qlt-tpl-08"
+    then:
+      - {action: retire}
+  - type: quality.inspection
+    id: "xh-qlt-insp-01"
+    values:
+      title: "XH-QC-202612-01"
+      template: "xh-qlt-tpl-01"
+      material: "xh-itm-fg-01"
+      direction: "inprocess"
+      source: "XH-BATCH-2612-01"
+      samplecount: 1
+      inspectedon: "2026-12-02"
+  - type: quality.reading
+    id: "xh-qlt-rd-01"
+    values:
+      inspection: "xh-qlt-insp-01"
+      criterion: "xh-qlt-crit-01"
+      sampleindex: 1
+      value: 10
+  - type: quality.inspection
+    id: "xh-qlt-insp-02"
+    values:
+      title: "XH-QC-202612-02"
+      template: "xh-qlt-tpl-02"
+      material: "xh-itm-fg-02"
+      direction: "outgoing"
+      source: "XH-BATCH-2612-02"
+      samplecount: 1
+      inspectedon: "2026-12-03"
+  - type: quality.reading
+    id: "xh-qlt-rd-02"
+    values:
+      inspection: "xh-qlt-insp-02"
+      criterion: "xh-qlt-crit-02"
+      sampleindex: 1
+      value: 10
+  - type: quality.inspection
+    id: "xh-qlt-insp-03"
+    values:
+      title: "XH-QC-202612-03"
+      template: "xh-qlt-tpl-03"
+      material: "xh-itm-fg-03"
+      direction: "incoming"
+      source: "XH-BATCH-2612-03"
+      samplecount: 1
+      inspectedon: "2026-12-04"
+  - type: quality.reading
+    id: "xh-qlt-rd-03"
+    values:
+      inspection: "xh-qlt-insp-03"
+      criterion: "xh-qlt-crit-03"
+      sampleindex: 1
+      value: 10
+  - type: quality.inspection
+    id: "xh-qlt-insp-04"
+    values:
+      title: "XH-QC-202612-04"
+      template: "xh-qlt-tpl-04"
+      material: "xh-itm-fg-04"
+      direction: "inprocess"
+      source: "XH-BATCH-2612-04"
+      samplecount: 1
+      inspectedon: "2026-12-05"
+  - type: quality.reading
+    id: "xh-qlt-rd-04"
+    values:
+      inspection: "xh-qlt-insp-04"
+      criterion: "xh-qlt-crit-04"
+      sampleindex: 1
+      value: 10
+  - type: quality.inspection
+    id: "xh-qlt-insp-05"
+    values:
+      title: "XH-QC-202612-05"
+      template: "xh-qlt-tpl-05"
+      material: "xh-itm-fg-05"
+      direction: "outgoing"
+      source: "XH-BATCH-2612-05"
+      samplecount: 1
+      inspectedon: "2026-12-06"
+  - type: quality.reading
+    id: "xh-qlt-rd-05"
+    values:
+      inspection: "xh-qlt-insp-05"
+      criterion: "xh-qlt-crit-05"
+      sampleindex: 1
+      value: 10
+  - type: quality.inspection
+    id: "xh-qlt-insp-06"
+    values:
+      title: "XH-QC-202612-06"
+      template: "xh-qlt-tpl-06"
+      material: "xh-itm-fg-06"
+      direction: "incoming"
+      source: "XH-BATCH-2612-06"
+      samplecount: 1
+      inspectedon: "2026-12-07"
+  - type: quality.reading
+    id: "xh-qlt-rd-06"
+    values:
+      inspection: "xh-qlt-insp-06"
+      criterion: "xh-qlt-crit-06"
+      sampleindex: 1
+      value: 10.18
+  - type: quality.inspection
+    id: "xh-qlt-insp-07"
+    values:
+      title: "XH-QC-202612-07"
+      template: "xh-qlt-tpl-07"
+      material: "xh-itm-fg-01"
+      direction: "inprocess"
+      source: "XH-BATCH-2612-07"
+      samplecount: 1
+      inspectedon: "2026-12-01"
+  - type: quality.reading
+    id: "xh-qlt-rd-07"
+    values:
+      inspection: "xh-qlt-insp-07"
+      criterion: "xh-qlt-crit-07"
+      sampleindex: 1
+      value: 10.18
+  - type: quality.inspection
+    id: "xh-qlt-insp-08"
+    values:
+      title: "XH-QC-202612-08"
+      template: "xh-qlt-tpl-01"
+      material: "xh-itm-fg-02"
+      direction: "outgoing"
+      source: "XH-BATCH-2612-08"
+      samplecount: 1
+      inspectedon: "2026-12-02"
+  - type: quality.reading
+    id: "xh-qlt-rd-08"
+    values:
+      inspection: "xh-qlt-insp-08"
+      criterion: "xh-qlt-crit-01"
+      sampleindex: 1
+      value: 10.18
+  - type: quality.inspection
+    id: "xh-qlt-insp-09"
+    values:
+      title: "XH-QC-202612-09"
+      template: "xh-qlt-tpl-02"
+      material: "xh-itm-fg-03"
+      direction: "incoming"
+      source: "XH-BATCH-2612-09"
+      samplecount: 4
+      inspectedon: "2026-12-03"
+  - type: quality.inspection
+    id: "xh-qlt-insp-10"
+    values:
+      title: "XH-QC-202612-10"
+      template: "xh-qlt-tpl-03"
+      material: "xh-itm-fg-04"
+      direction: "inprocess"
+      source: "XH-BATCH-2612-10"
+      samplecount: 1
+      inspectedon: "2026-12-04"
+  - type: quality.reading
+    id: "xh-qlt-rd-09"
+    values:
+      inspection: "xh-qlt-insp-09"
+      criterion: "xh-qlt-crit-02"
+      sampleindex: 1
+      value: 10.01
+  - type: quality.reading
+    id: "xh-qlt-rd-10"
+    values:
+      inspection: "xh-qlt-insp-09"
+      criterion: "xh-qlt-crit-02"
+      sampleindex: 2
+      value: 10.01
+  - type: quality.reading
+    id: "xh-qlt-rd-11"
+    values:
+      inspection: "xh-qlt-insp-09"
+      criterion: "xh-qlt-crit-02"
+      sampleindex: 3
+      value: 10.01
+  - type: quality.reading
+    id: "xh-qlt-rd-12"
+    values:
+      inspection: "xh-qlt-insp-09"
+      criterion: "xh-qlt-crit-02"
+      sampleindex: 4
+      value: 10.01
+  - type: quality.inspection
+    id: "xh-qlt-insp-01"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-02"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-03"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-04"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-05"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-06"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-07"
+    then:
+      - {action: review}
+  - type: quality.inspection
+    id: "xh-qlt-insp-10"
+    then:
+      - {action: cancel}
+  - type: quality.procedure
+    id: "xh-qlt-proc-01"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-01"
+      code: "XH-QP-2026-01"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-01"
+    values:
+      procedure: "xh-qlt-proc-01"
+      title: "标准控制节点 01：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-02"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-02"
+      code: "XH-QP-2026-02"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-02"
+    values:
+      procedure: "xh-qlt-proc-02"
+      title: "标准控制节点 02：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-03"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-03"
+      code: "XH-QP-2026-03"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-03"
+    values:
+      procedure: "xh-qlt-proc-03"
+      title: "标准控制节点 03：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-04"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-04"
+      code: "XH-QP-2026-04"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-04"
+    values:
+      procedure: "xh-qlt-proc-04"
+      title: "标准控制节点 04：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-05"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-05"
+      code: "XH-QP-2026-05"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-05"
+    values:
+      procedure: "xh-qlt-proc-05"
+      title: "标准控制节点 05：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-06"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-06"
+      code: "XH-QP-2026-06"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-06"
+    values:
+      procedure: "xh-qlt-proc-06"
+      title: "标准控制节点 06：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-07"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-07"
+      code: "XH-QP-2026-07"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-07"
+    values:
+      procedure: "xh-qlt-proc-07"
+      title: "标准控制节点 07：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-08"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-08"
+      code: "XH-QP-2026-08"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-08"
+    values:
+      procedure: "xh-qlt-proc-08"
+      title: "标准控制节点 08：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-09"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-09"
+      code: "XH-QP-2026-09"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-09"
+    values:
+      procedure: "xh-qlt-proc-09"
+      title: "标准控制节点 09：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedure
+    id: "xh-qlt-proc-10"
+    values:
+      title: "星河 ISO9001 质量体系标准作业程序 QP-10"
+      code: "XH-QP-2026-10"
+      versioncode: 1
+      owner: "$member"
+      scope: "适用于苏州总部与无锡分厂伺服驱动及精密模组全流程质量控制。"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-10"
+    values:
+      procedure: "xh-qlt-proc-10"
+      title: "标准控制节点 10：首件封样与防错互检"
+      stepnumber: 1
+      instructions: "核对图纸版次、量具校准有效期，完成首件三检并在 MES 上传实测值。"
+      evidence: "MES电子首检表与激光打标追溯码"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-11"
+    values:
+      procedure: "xh-qlt-proc-01"
+      title: "标准控制节点 2：异常隔离与8D升级"
+      stepnumber: 2
+      instructions: "发现超差立即锁定同批次并转入红牌隔离区。"
+      evidence: "不合格品评审单 NCR"
+  - type: quality.procedurestep
+    id: "xh-qlt-pstep-12"
+    values:
+      procedure: "xh-qlt-proc-02"
+      title: "标准控制节点 2：出货OQC抽检放行"
+      stepnumber: 2
+      instructions: "按 GB/T 2828.1 AQL 0.65 二次抽样核验包装与精度报告。"
+      evidence: "出厂合格证 COA"
+  - type: quality.procedure
+    id: "xh-qlt-proc-01"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-02"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-03"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-04"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-05"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-06"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-07"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-08"
+    then:
+      - {action: activate}
+  - type: quality.procedure
+    id: "xh-qlt-proc-08"
+    then:
+      - {action: retire}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-01"
+    values:
+      title: "XH-NCR-202612-01 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-01"
+      inspection: "xh-qlt-insp-01"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "critical"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-02"
+    values:
+      title: "XH-NCR-202612-02 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-02"
+      inspection: "xh-qlt-insp-02"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "critical"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-03"
+    values:
+      title: "XH-NCR-202612-03 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-03"
+      inspection: "xh-qlt-insp-03"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "major"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-04"
+    values:
+      title: "XH-NCR-202612-04 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-04"
+      inspection: "xh-qlt-insp-04"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "major"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-05"
+    values:
+      title: "XH-NCR-202612-05 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-05"
+      inspection: "xh-qlt-insp-05"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "major"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-06"
+    values:
+      title: "XH-NCR-202612-06 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-06"
+      inspection: "xh-qlt-insp-06"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "major"
+      owner: "$member"
+    then:
+      - {action: investigate, with: {rootcause: "电动压机扭矩传感器温漂未按周归零校准。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-07"
+    values:
+      title: "XH-NCR-202612-07 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-07"
+      inspection: "xh-qlt-insp-07"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "minor"
+      owner: "$member"
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-08"
+    values:
+      title: "XH-NCR-202612-08 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-01"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "minor"
+      owner: "$member"
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-09"
+    values:
+      title: "XH-NCR-202612-09 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-02"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "minor"
+      owner: "$member"
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-10"
+    values:
+      title: "XH-NCR-202612-10 制程与来料质量异常单"
+      procedure: "xh-qlt-proc-03"
+      details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
+      severity: "minor"
+      owner: "$member"
+    then:
+      - {action: cancel}
+  - type: quality.improvement
+    id: "xh-qlt-imp-01"
+    values:
+      title: "XH-CAPA-202612-01 纠正与预防措施项"
+      finding: "xh-qlt-nc-01"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-02"
+    values:
+      title: "XH-CAPA-202612-02 纠正与预防措施项"
+      finding: "xh-qlt-nc-02"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-03"
+    values:
+      title: "XH-CAPA-202612-03 纠正与预防措施项"
+      finding: "xh-qlt-nc-03"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-04"
+    values:
+      title: "XH-CAPA-202612-04 纠正与预防措施项"
+      finding: "xh-qlt-nc-04"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "工装治具改造已完成，待连续三班验证。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-05"
+    values:
+      title: "XH-CAPA-202612-05 纠正与预防措施项"
+      finding: "xh-qlt-nc-05"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "工装治具改造已完成，待连续三班验证。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-06"
+    values:
+      title: "XH-CAPA-202612-06 纠正与预防措施项"
+      finding: "xh-qlt-nc-06"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+  - type: quality.improvement
+    id: "xh-qlt-imp-07"
+    values:
+      title: "XH-CAPA-202612-07 纠正与预防措施项"
+      finding: "xh-qlt-nc-07"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+  - type: quality.improvement
+    id: "xh-qlt-imp-08"
+    values:
+      title: "XH-CAPA-202612-08 纠正与预防措施项"
+      finding: "xh-qlt-nc-08"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+  - type: quality.improvement
+    id: "xh-qlt-imp-09"
+    values:
+      title: "XH-CAPA-202612-09 纠正与预防措施项"
+      finding: "xh-qlt-nc-09"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+  - type: quality.improvement
+    id: "xh-qlt-imp-10"
+    values:
+      title: "XH-CAPA-202612-10 纠正与预防措施项"
+      finding: "xh-qlt-nc-01"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-11"
+    values:
+      title: "XH-CAPA-202612-11 纠正与预防措施项"
+      finding: "xh-qlt-nc-02"
+      category: "corrective"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.improvement
+    id: "xh-qlt-imp-12"
+    values:
+      title: "XH-CAPA-202612-12 纠正与预防措施项"
+      finding: "xh-qlt-nc-03"
+      category: "preventive"
+      instructions: "增加每班开机前标准扭矩块自动点检互锁逻辑，未校准禁止启动压装程序。"
+      assignee: "$member"
+      dueon: "2026-12-20"
+    then:
+      - {action: complete, with: {evidence: "已完成 PLC 防错互锁升级并连续跟踪 200 件 CPK=1.67。"}}
+      - {action: verify, with: {notes: "质量部现场复核有效，准予关闭 CAPA。"}}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-01"
+    then:
+      - {action: resolve}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-02"
+    then:
+      - {action: resolve}
+  - type: quality.nonconformance
+    id: "xh-qlt-nc-03"
+    then:
+      - {action: resolve}
+  - type: quality.goal
+    id: "xh-qlt-goal-01"
+    values:
+      title: "2026 星河产线质量战略目标 QG-01"
+      procedure: "xh-qlt-proc-01"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-01"
+    values:
+      goal: "xh-qlt-goal-01"
+      title: "一次交检合格率 FPY 指标 01"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-02"
+    values:
+      title: "2026 星河产线质量战略目标 QG-02"
+      procedure: "xh-qlt-proc-02"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-02"
+    values:
+      goal: "xh-qlt-goal-02"
+      title: "一次交检合格率 FPY 指标 02"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-03"
+    values:
+      title: "2026 星河产线质量战略目标 QG-03"
+      procedure: "xh-qlt-proc-03"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-03"
+    values:
+      goal: "xh-qlt-goal-03"
+      title: "一次交检合格率 FPY 指标 03"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-04"
+    values:
+      title: "2026 星河产线质量战略目标 QG-04"
+      procedure: "xh-qlt-proc-04"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-04"
+    values:
+      goal: "xh-qlt-goal-04"
+      title: "一次交检合格率 FPY 指标 04"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-05"
+    values:
+      title: "2026 星河产线质量战略目标 QG-05"
+      procedure: "xh-qlt-proc-05"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-05"
+    values:
+      goal: "xh-qlt-goal-05"
+      title: "一次交检合格率 FPY 指标 05"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-06"
+    values:
+      title: "2026 星河产线质量战略目标 QG-06"
+      procedure: "xh-qlt-proc-06"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-06"
+    values:
+      goal: "xh-qlt-goal-06"
+      title: "一次交检合格率 FPY 指标 06"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-07"
+    values:
+      title: "2026 星河产线质量战略目标 QG-07"
+      procedure: "xh-qlt-proc-07"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-07"
+    values:
+      goal: "xh-qlt-goal-07"
+      title: "一次交检合格率 FPY 指标 07"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-08"
+    values:
+      title: "2026 星河产线质量战略目标 QG-08"
+      procedure: "xh-qlt-proc-01"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-08"
+    values:
+      goal: "xh-qlt-goal-08"
+      title: "一次交检合格率 FPY 指标 08"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-09"
+    values:
+      title: "2026 星河产线质量战略目标 QG-09"
+      procedure: "xh-qlt-proc-02"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-09"
+    values:
+      goal: "xh-qlt-goal-09"
+      title: "一次交检合格率 FPY 指标 09"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.goal
+    id: "xh-qlt-goal-10"
+    values:
+      title: "2026 星河产线质量战略目标 QG-10"
+      procedure: "xh-qlt-proc-03"
+      owner: "$member"
+      starts: "2026-01-01"
+      ends: "2026-12-31"
+  - type: quality.objective
+    id: "xh-qlt-obj-10"
+    values:
+      goal: "xh-qlt-goal-10"
+      title: "一次交检合格率 FPY 指标 10"
+      target: 98.5
+      unit: "%"
+      direction: "atleast"
+      method: "按 MES 总装终检合格数除以总投产数按月统计。"
+  - type: quality.objective
+    id: "xh-qlt-obj-11"
+    values:
+      goal: "xh-qlt-goal-09"
+      title: "客户退货率 DPPM 上限"
+      target: 150
+      unit: "DPPM"
+      direction: "atmost"
+      method: "按售后确认质量退回件百万分比核算"
+  - type: quality.objective
+    id: "xh-qlt-obj-12"
+    values:
+      goal: "xh-qlt-goal-10"
+      title: "供应商来料批次合格率"
+      target: 99
+      unit: "%"
+      direction: "atleast"
+      method: "按 IQC 检验放行批次占比核算"
+  - type: quality.goal
+    id: "xh-qlt-goal-01"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-02"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-03"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-04"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-05"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-06"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-07"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-08"
+    then:
+      - {action: activate}
+  - type: quality.goal
+    id: "xh-qlt-goal-08"
+    then:
+      - {action: retire}
+  - type: quality.review
+    id: "xh-qlt-rev-01"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-01"
+      goal: "xh-qlt-goal-01"
+      reviewedon: "2026-12-01"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-01"
+    values:
+      review: "xh-qlt-rev-01"
+      objective: "xh-qlt-obj-01"
+      measured: 99.2
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-02"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-02"
+      goal: "xh-qlt-goal-02"
+      reviewedon: "2026-12-02"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-02"
+    values:
+      review: "xh-qlt-rev-02"
+      objective: "xh-qlt-obj-02"
+      measured: 99.2
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-03"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-03"
+      goal: "xh-qlt-goal-03"
+      reviewedon: "2026-12-03"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-03"
+    values:
+      review: "xh-qlt-rev-03"
+      objective: "xh-qlt-obj-03"
+      measured: 99.2
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-04"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-04"
+      goal: "xh-qlt-goal-04"
+      reviewedon: "2026-12-04"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-04"
+    values:
+      review: "xh-qlt-rev-04"
+      objective: "xh-qlt-obj-04"
+      measured: 99.2
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-05"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-05"
+      goal: "xh-qlt-goal-05"
+      reviewedon: "2026-12-05"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-05"
+    values:
+      review: "xh-qlt-rev-05"
+      objective: "xh-qlt-obj-05"
+      measured: 99.2
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-06"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-06"
+      goal: "xh-qlt-goal-06"
+      reviewedon: "2026-12-06"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-06"
+    values:
+      review: "xh-qlt-rev-06"
+      objective: "xh-qlt-obj-06"
+      measured: 97.4
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-07"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-07"
+      goal: "xh-qlt-goal-07"
+      reviewedon: "2026-12-07"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-07"
+    values:
+      review: "xh-qlt-rev-07"
+      objective: "xh-qlt-obj-07"
+      measured: 97.4
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-08"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-08"
+      goal: "xh-qlt-goal-01"
+      reviewedon: "2026-12-08"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-08"
+    values:
+      review: "xh-qlt-rev-08"
+      objective: "xh-qlt-obj-01"
+      measured: 97.4
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-09"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-09"
+      goal: "xh-qlt-goal-09"
+      reviewedon: "2026-12-09"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-09"
+    values:
+      review: "xh-qlt-rev-09"
+      objective: "xh-qlt-obj-09"
+      measured: 97.4
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.review
+    id: "xh-qlt-rev-10"
+    values:
+      title: "2026年12月质量目标达成评审会 REV-10"
+      goal: "xh-qlt-goal-10"
+      reviewedon: "2026-12-10"
+      context: "月度经营质量例会指标复盘。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-10"
+    values:
+      review: "xh-qlt-rev-10"
+      objective: "xh-qlt-obj-10"
+      measured: 97.4
+      evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-11"
+    values:
+      review: "xh-qlt-rev-09"
+      objective: "xh-qlt-obj-11"
+      measured: 110
+      evidence: "售后中心月度质量周报"
+  - type: quality.goalresult
+    id: "xh-qlt-gres-12"
+    values:
+      review: "xh-qlt-rev-10"
+      objective: "xh-qlt-obj-12"
+      measured: 99.3
+      evidence: "IQC月度来料抽检台账"
+  - type: quality.review
+    id: "xh-qlt-rev-01"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-02"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-03"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-04"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-05"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-06"
+    then:
+      - {action: finalize}
+  - type: quality.review
+    id: "xh-qlt-rev-07"
+    then:
+      - {action: finalize}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-01"
+    values:
+      title: "星河客户交付与售后满意度调查模板 01"
+      code: "XH-CSAT-26-01"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-01"
+    values:
+      template: "xh-qlt-fbt-01"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-02"
+    values:
+      title: "星河客户交付与售后满意度调查模板 02"
+      code: "XH-CSAT-26-02"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-02"
+    values:
+      template: "xh-qlt-fbt-02"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-03"
+    values:
+      title: "星河客户交付与售后满意度调查模板 03"
+      code: "XH-CSAT-26-03"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-03"
+    values:
+      template: "xh-qlt-fbt-03"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-04"
+    values:
+      title: "星河客户交付与售后满意度调查模板 04"
+      code: "XH-CSAT-26-04"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-04"
+    values:
+      template: "xh-qlt-fbt-04"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-05"
+    values:
+      title: "星河客户交付与售后满意度调查模板 05"
+      code: "XH-CSAT-26-05"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-05"
+    values:
+      template: "xh-qlt-fbt-05"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-06"
+    values:
+      title: "星河客户交付与售后满意度调查模板 06"
+      code: "XH-CSAT-26-06"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-06"
+    values:
+      template: "xh-qlt-fbt-06"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-07"
+    values:
+      title: "星河客户交付与售后满意度调查模板 07"
+      code: "XH-CSAT-26-07"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-07"
+    values:
+      template: "xh-qlt-fbt-07"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-08"
+    values:
+      title: "星河客户交付与售后满意度调查模板 08"
+      code: "XH-CSAT-26-08"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-08"
+    values:
+      template: "xh-qlt-fbt-08"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-09"
+    values:
+      title: "星河客户交付与售后满意度调查模板 09"
+      code: "XH-CSAT-26-09"
+      versioncode: 1
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-09"
+    values:
+      template: "xh-qlt-fbt-09"
+      position: 1
+      prompt: "星河伺服系统在贵司产线的运行稳定性与精度表现是否达到预期？"
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-10"
+    values:
+      template: "xh-qlt-fbt-08"
+      position: 2
+      prompt: "驻场应用工程师的调试响应速度如何？"
+  - type: quality.feedbackquestion
+    id: "xh-qlt-fbq-11"
+    values:
+      template: "xh-qlt-fbt-09"
+      position: 2
+      prompt: "产品技术手册与总线配置示例是否清晰易用？"
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-01"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-02"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-03"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-04"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-05"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-06"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-07"
+    then:
+      - {action: activate}
+  - type: quality.feedbacktemplate
+    id: "xh-qlt-fbt-07"
+    then:
+      - {action: retire}
+  - type: quality.feedback
+    id: "xh-qlt-fb-01"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-01"
+      template: "xh-qlt-fbt-01"
+      source: "customer"
+      receivedon: "2026-12-02"
+      organization: "xh-org-cust-01"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-01"
+    values:
+      feedback: "xh-qlt-fb-01"
+      question: "xh-qlt-fbq-01"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-02"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-02"
+      template: "xh-qlt-fbt-02"
+      source: "customer"
+      receivedon: "2026-12-03"
+      organization: "xh-org-cust-02"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-02"
+    values:
+      feedback: "xh-qlt-fb-02"
+      question: "xh-qlt-fbq-02"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-03"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-03"
+      template: "xh-qlt-fbt-03"
+      source: "customer"
+      receivedon: "2026-12-04"
+      organization: "xh-org-cust-03"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-03"
+    values:
+      feedback: "xh-qlt-fb-03"
+      question: "xh-qlt-fbq-03"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-04"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-04"
+      template: "xh-qlt-fbt-04"
+      source: "customer"
+      receivedon: "2026-12-05"
+      organization: "xh-org-cust-04"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-04"
+    values:
+      feedback: "xh-qlt-fb-04"
+      question: "xh-qlt-fbq-04"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-05"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-05"
+      template: "xh-qlt-fbt-05"
+      source: "customer"
+      receivedon: "2026-12-06"
+      organization: "xh-org-cust-05"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-05"
+    values:
+      feedback: "xh-qlt-fb-05"
+      question: "xh-qlt-fbq-05"
+      score: 4
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-06"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-06"
+      template: "xh-qlt-fbt-06"
+      source: "customer"
+      receivedon: "2026-12-07"
+      organization: "xh-org-cust-06"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-06"
+    values:
+      feedback: "xh-qlt-fb-06"
+      question: "xh-qlt-fbq-06"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-07"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-07"
+      template: "xh-qlt-fbt-01"
+      source: "customer"
+      receivedon: "2026-12-01"
+      organization: "xh-org-cust-07"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-07"
+    values:
+      feedback: "xh-qlt-fb-07"
+      question: "xh-qlt-fbq-01"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-08"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-08"
+      template: "xh-qlt-fbt-02"
+      source: "customer"
+      receivedon: "2026-12-02"
+      organization: "xh-org-cust-08"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-08"
+    values:
+      feedback: "xh-qlt-fb-08"
+      question: "xh-qlt-fbq-02"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-09"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-09"
+      template: "xh-qlt-fbt-03"
+      source: "member"
+      receivedon: "2026-12-03"
+      respondent: "$member"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-09"
+    values:
+      feedback: "xh-qlt-fb-09"
+      question: "xh-qlt-fbq-03"
+      score: 5
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-10"
+    values:
+      title: "2026 Q4 客户质量回访答卷 FB-10"
+      template: "xh-qlt-fbt-04"
+      source: "member"
+      receivedon: "2026-12-04"
+      respondent: "$member"
+  - type: quality.feedbackanswer
+    id: "xh-qlt-fba-10"
+    values:
+      feedback: "xh-qlt-fb-10"
+      question: "xh-qlt-fbq-04"
+      score: 4
+      comment: "多轴同步控制精度稳定，防震包装完好，技术支持专业及时。"
+  - type: quality.feedback
+    id: "xh-qlt-fb-01"
+    then:
+      - {action: submit}
+      - {action: review, with: {notes: "已归档客户好评并将建议同步至研发与包装工程组。"}}
+  - type: quality.feedback
+    id: "xh-qlt-fb-02"
+    then:
+      - {action: submit}
+      - {action: review, with: {notes: "已归档客户好评并将建议同步至研发与包装工程组。"}}
+  - type: quality.feedback
+    id: "xh-qlt-fb-03"
+    then:
+      - {action: submit}
+      - {action: review, with: {notes: "已归档客户好评并将建议同步至研发与包装工程组。"}}
+  - type: quality.feedback
+    id: "xh-qlt-fb-04"
+    then:
+      - {action: submit}
+      - {action: review, with: {notes: "已归档客户好评并将建议同步至研发与包装工程组。"}}
+  - type: quality.feedback
+    id: "xh-qlt-fb-05"
+    then:
+      - {action: submit}
+  - type: quality.feedback
+    id: "xh-qlt-fb-06"
+    then:
+      - {action: submit}
+  - type: quality.feedback
+    id: "xh-qlt-fb-07"
+    then:
+      - {action: submit}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-01"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-01"
+      scheduledon: "2026-11-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-01"
+    values:
+      meeting: "xh-qlt-mtg-01"
+      position: 1
+      title: "议题 01：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-01"
+    then:
+      - {action: recorddecision, with: {decision: "决议通过工装预防性点检频次加密至每班一次。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-02"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-02"
+      scheduledon: "2026-11-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-02"
+    values:
+      meeting: "xh-qlt-mtg-02"
+      position: 1
+      title: "议题 02：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-02"
+    then:
+      - {action: recorddecision, with: {decision: "决议通过工装预防性点检频次加密至每班一次。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-03"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-03"
+      scheduledon: "2026-11-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-03"
+    values:
+      meeting: "xh-qlt-mtg-03"
+      position: 1
+      title: "议题 03：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-03"
+    then:
+      - {action: recorddecision, with: {decision: "决议通过工装预防性点检频次加密至每班一次。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-04"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-04"
+      scheduledon: "2026-11-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-04"
+    values:
+      meeting: "xh-qlt-mtg-04"
+      position: 1
+      title: "议题 04：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-04"
+    then:
+      - {action: recorddecision, with: {decision: "决议通过工装预防性点检频次加密至每班一次。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-05"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-05"
+      scheduledon: "2026-11-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-05"
+    values:
+      meeting: "xh-qlt-mtg-05"
+      position: 1
+      title: "议题 05：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-05"
+    then:
+      - {action: recorddecision, with: {decision: "决议通过工装预防性点检频次加密至每班一次。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-06"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-06"
+      scheduledon: "2026-12-18"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-06"
+    values:
+      meeting: "xh-qlt-mtg-06"
+      position: 1
+      title: "议题 06：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-06"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-07"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-07"
+      scheduledon: "2026-12-19"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-07"
+    values:
+      meeting: "xh-qlt-mtg-07"
+      position: 1
+      title: "议题 07：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-07"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-08"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-08"
+      scheduledon: "2026-12-20"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-08"
+    values:
+      meeting: "xh-qlt-mtg-08"
+      position: 1
+      title: "议题 08：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-01"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-09"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-09"
+      scheduledon: "2026-12-21"
+      facilitator: "$member"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-09"
+    values:
+      meeting: "xh-qlt-mtg-09"
+      position: 1
+      title: "议题 09：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-02"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-10"
+    values:
+      title: "星河质量管理评审与周质量例会 MTG-10"
+      scheduledon: "2026-12-22"
+      facilitator: "$member"
+    then:
+      - {action: cancel}
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-10"
+    values:
+      meeting: "xh-qlt-mtg-10"
+      position: 1
+      title: "议题 10：关键工序 CPK 趋势与供应商来料专项改进复盘"
+      review: "xh-qlt-rev-03"
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-11"
+    values:
+      meeting: "xh-qlt-mtg-01"
+      position: 2
+      title: "议题 2：客户回访满意度闭环核查"
+      feedback: "xh-qlt-fb-01"
+    then:
+      - {action: recorddecision, with: {decision: "客户满意度全部达标，保持现有驻场响应标准。"}}
+  - type: quality.meetingtopic
+    id: "xh-qlt-mtgt-12"
+    values:
+      meeting: "xh-qlt-mtg-06"
+      position: 2
+      title: "议题 2：年末大促备货 OQC 抽检人力排班"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-01"
+    then:
+      - {action: close, with: {attendees: "质量总监、制造部长、IQC主管、研发代表", minutes: "全部议题均已形成决议并下达 CAPA 跟踪。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-02"
+    then:
+      - {action: close, with: {attendees: "质量总监、制造部长、IQC主管、研发代表", minutes: "全部议题均已形成决议并下达 CAPA 跟踪。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-03"
+    then:
+      - {action: close, with: {attendees: "质量总监、制造部长、IQC主管、研发代表", minutes: "全部议题均已形成决议并下达 CAPA 跟踪。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-04"
+    then:
+      - {action: close, with: {attendees: "质量总监、制造部长、IQC主管、研发代表", minutes: "全部议题均已形成决议并下达 CAPA 跟踪。"}}
+  - type: quality.meeting
+    id: "xh-qlt-mtg-05"
+    then:
+      - {action: close, with: {attendees: "质量总监、制造部长、IQC主管、研发代表", minutes: "全部议题均已形成决议并下达 CAPA 跟踪。"}}
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-01"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 01"
+      customer: "xh-org-cust-01"
+      material: "xh-itm-fg-01"
+      serial: "XH-SN-202612-8001"
+      site: "客户智造工厂 01 号车间自动化产线"
+      scheduledon: "2026-12-11"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-02"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 02"
+      customer: "xh-org-cust-02"
+      material: "xh-itm-fg-02"
+      serial: "XH-SN-202612-8002"
+      site: "客户智造工厂 02 号车间自动化产线"
+      scheduledon: "2026-12-12"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-03"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 03"
+      customer: "xh-org-cust-03"
+      material: "xh-itm-fg-03"
+      serial: "XH-SN-202612-8003"
+      site: "客户智造工厂 03 号车间自动化产线"
+      scheduledon: "2026-12-13"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-04"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 04"
+      customer: "xh-org-cust-04"
+      material: "xh-itm-fg-04"
+      serial: "XH-SN-202612-8004"
+      site: "客户智造工厂 04 号车间自动化产线"
+      scheduledon: "2026-12-14"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-05"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 05"
+      customer: "xh-org-cust-05"
+      material: "xh-itm-fg-05"
+      serial: "XH-SN-202612-8005"
+      site: "客户智造工厂 05 号车间自动化产线"
+      scheduledon: "2026-12-15"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-06"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 06"
+      customer: "xh-org-cust-06"
+      material: "xh-itm-fg-06"
+      serial: "XH-SN-202612-8006"
+      site: "客户智造工厂 06 号车间自动化产线"
+      scheduledon: "2026-12-16"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-07"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 07"
+      customer: "xh-org-cust-07"
+      material: "xh-itm-fg-01"
+      serial: "XH-SN-202612-8007"
+      site: "客户智造工厂 07 号车间自动化产线"
+      scheduledon: "2026-12-17"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-08"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 08"
+      customer: "xh-org-cust-08"
+      material: "xh-itm-fg-02"
+      serial: "XH-SN-202612-8008"
+      site: "客户智造工厂 08 号车间自动化产线"
+      scheduledon: "2026-12-18"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-09"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 09"
+      customer: "xh-org-cust-09"
+      material: "xh-itm-fg-03"
+      serial: "XH-SN-202612-8009"
+      site: "客户智造工厂 09 号车间自动化产线"
+      scheduledon: "2026-12-19"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+    then:
+      - {action: cancel, with: {reason: "客户产线年末不停机赶工，顺延至春节停产窗口执行。"}}
+  - type: quality.maintenance_schedule
+    id: "xh-qlt-ms-10"
+    values:
+      title: "客户现场精密模组年度精度标定巡检计划 10"
+      customer: "xh-org-cust-10"
+      material: "xh-itm-fg-04"
+      serial: "XH-SN-202612-8010"
+      site: "客户智造工厂 10 号车间自动化产线"
+      scheduledon: "2026-12-20"
+      technician: "$member"
+      work: "激光干涉仪全行程螺距补偿复测、导轨润滑脂加注与总线线束紧固。"
+    then:
+      - {action: cancel, with: {reason: "客户产线年末不停机赶工，顺延至春节停产窗口执行。"}}
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-01"
+    values:
+      schedule: "xh-qlt-ms-01"
+      visitedon: "2026-12-02"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-02"
+    values:
+      schedule: "xh-qlt-ms-02"
+      visitedon: "2026-12-03"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-03"
+    values:
+      schedule: "xh-qlt-ms-03"
+      visitedon: "2026-12-04"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-04"
+    values:
+      schedule: "xh-qlt-ms-04"
+      visitedon: "2026-12-05"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-05"
+    values:
+      schedule: "xh-qlt-ms-05"
+      visitedon: "2026-12-06"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-06"
+    values:
+      schedule: "xh-qlt-ms-06"
+      visitedon: "2026-12-07"
+      outcome: "partial"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-07"
+    values:
+      schedule: "xh-qlt-ms-01"
+      visitedon: "2026-12-01"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-08"
+    values:
+      schedule: "xh-qlt-ms-02"
+      visitedon: "2026-12-02"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-09"
+    values:
+      schedule: "xh-qlt-ms-03"
+      visitedon: "2026-12-03"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-10"
+    values:
+      schedule: "xh-qlt-ms-04"
+      visitedon: "2026-12-04"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-11"
+    values:
+      schedule: "xh-qlt-ms-05"
+      visitedon: "2026-12-05"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"
+  - type: quality.maintenance_visit
+    id: "xh-qlt-mv-12"
+    values:
+      schedule: "xh-qlt-ms-06"
+      visitedon: "2026-12-06"
+      outcome: "complete"
+      work: "已完成机械传动间隙复测与伺服刚性自整定参数备份，运行状态优良。"

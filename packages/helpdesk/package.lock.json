@@ -5,7 +5,7 @@
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:c36971a824bf23d131fc70348c09fbfc06920dfdf282ecc0f52fe374f67ada99",
+  "artifact": "sha256:6591349a36d0f6a8e37c7a48e93bfb81cbd6dbe78128cca792f3beba1f0f183e",
   "assets": {
     "app/helpdesk": {
       "digest": "sha256:dece5ec3dba4a44ca373f746af47e8728526f672913bd60ec578be934968f1b8",

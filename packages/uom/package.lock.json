@@ -1,9 +1,9 @@
 {
   "format": 2,
   "package": "uom",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "requires": [],
-  "artifact": "sha256:fc5bcfc8f8564049b5363feaf830d263d6c9693d0557949ee3f39d32242d8cac",
+  "artifact": "sha256:e8b35ef2cfd49c8794748dbeb0f88a5a3bbe6e18dc06dd0433d874f1bd78699c",
   "assets": {
     "app/uom": {
       "digest": "sha256:f923d1081b0e4c13d4617625657579336799bf6cb8fdd1ba73ddb32dfd132410",

@@ -168,3 +168,1150 @@ records:
       summary: Shared role scoping steps and waiting for confirmation
       body: Please grant the contractor role with team scope under Admin -> Members and let us know if the visibility matches your expectations.
       visibility: public
+# === XINGHE UNIFIED SEED START ===
+  - type: helpdesk.category
+    id: "xh-hd-cat-01"
+    values:
+      title: "EtherCAT总线丢包报警"
+      position: 7
+      color: "red"
+  - type: helpdesk.category
+    id: "xh-hd-cat-02"
+    values:
+      title: "伺服刚性与振动整定"
+      position: 8
+      color: "orange"
+  - type: helpdesk.category
+    id: "xh-hd-cat-03"
+    values:
+      title: "固件升级与ESI文件支持"
+      position: 9
+      color: "blue"
+  - type: helpdesk.category
+    id: "xh-hd-cat-04"
+    values:
+      title: "返厂RMA保内鉴定"
+      position: 10
+      color: "purple"
+  - type: helpdesk.channel
+    id: "xh-hd-chn-01"
+    values:
+      title: "400全国服务专线"
+      position: 6
+  - type: helpdesk.channel
+    id: "xh-hd-chn-02"
+    values:
+      title: "企业微信专属服务群"
+      position: 7
+  - type: helpdesk.channel
+    id: "xh-hd-chn-03"
+    values:
+      title: "驻场工程师代提单"
+      position: 8
+  - type: helpdesk.channel
+    id: "xh-hd-chn-04"
+    values:
+      title: "设备IoT云端故障自报"
+      position: 9
+  - type: helpdesk.channel
+    id: "xh-hd-chn-05"
+    values:
+      title: "机台二维码扫码报修"
+      position: 10
+  - type: helpdesk.priority
+    id: "xh-hd-pri-01"
+    values:
+      title: "整线停机特级P0"
+      position: 5
+      responsehours: 1
+      resolvehours: 4
+      color: "red"
+  - type: helpdesk.priority
+    id: "xh-hd-pri-02"
+    values:
+      title: "关键单机停机P1"
+      position: 6
+      responsehours: 2
+      resolvehours: 8
+      color: "orange"
+  - type: helpdesk.priority
+    id: "xh-hd-pri-03"
+    values:
+      title: "试产联调卡点P2"
+      position: 7
+      responsehours: 4
+      resolvehours: 16
+      color: "amber"
+  - type: helpdesk.priority
+    id: "xh-hd-pri-04"
+    values:
+      title: "备件紧急借用P2+"
+      position: 8
+      responsehours: 4
+      resolvehours: 24
+      color: "purple"
+  - type: helpdesk.priority
+    id: "xh-hd-pri-05"
+    values:
+      title: "例行参数优化咨询"
+      position: 9
+      responsehours: 8
+      resolvehours: 48
+      color: "blue"
+  - type: helpdesk.priority
+    id: "xh-hd-pri-06"
+    values:
+      title: "技术资料与图纸索取"
+      position: 10
+      responsehours: 12
+      resolvehours: 72
+      color: "gray"
+  - type: helpdesk.queue
+    id: "xh-hd-que-01"
+    values:
+      title: "华东伺服应用专家组"
+      position: 5
+      description: "负责苏锡常沪多轴伺服现场疑难问题"
+  - type: helpdesk.queue
+    id: "xh-hd-que-02"
+    values:
+      title: "直线模组与机械传动组"
+      position: 6
+      description: "负责直线电机与谐波减速机售后支持"
+  - type: helpdesk.queue
+    id: "xh-hd-que-03"
+    values:
+      title: "运动控制器PLC软件组"
+      position: 7
+      description: "负责IEC61131-3与电子凸轮编程支持"
+  - type: helpdesk.queue
+    id: "xh-hd-que-04"
+    values:
+      title: "苏州返厂RMA维修中心"
+      position: 8
+      description: "负责返厂检测、更换板卡与负载复测"
+  - type: helpdesk.queue
+    id: "xh-hd-que-05"
+    values:
+      title: "华南与华中驻场调度台"
+      position: 9
+      description: "负责珠三角与武汉区域现场派工"
+  - type: helpdesk.queue
+    id: "xh-hd-que-06"
+    values:
+      title: "战略VIP客户重保专班"
+      position: 10
+      description: "负责锂电与光伏头部客户7x24重保"
+  - type: helpdesk.resolution
+    id: "xh-hd-res-01"
+    values:
+      title: "远程在线整定参数解决"
+      position: 7
+  - type: helpdesk.resolution
+    id: "xh-hd-res-02"
+    values:
+      title: "升级最新驱动固件修复"
+      position: 8
+  - type: helpdesk.resolution
+    id: "xh-hd-res-03"
+    values:
+      title: "备件先行寄送替换恢复"
+      position: 9
+  - type: helpdesk.resolution
+    id: "xh-hd-res-04"
+    values:
+      title: "驻场工程师上门排除接地干扰"
+      position: 10
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-01"
+    values:
+      title: "远程日志诊断中"
+      position: 5
+      color: "blue"
+      description: "正在分析示波器波形与故障码日志"
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-02"
+    values:
+      title: "备件加急发运中"
+      position: 6
+      color: "purple"
+      description: "周转备件已从就近分拨仓发出"
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-03"
+    values:
+      title: "工程师现场处置中"
+      position: 7
+      color: "orange"
+      description: "驻场工程师已抵达客户车间处置"
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-04"
+    values:
+      title: "产线陪产观察期"
+      position: 8
+      color: "cyan"
+      description: "故障恢复后连续观察24小时稳定性"
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-05"
+    values:
+      title: "待客户确认关单"
+      position: 9
+      color: "green"
+      description: "解决方案已验证，等待客户签字确认"
+  - type: helpdesk.ticketstage
+    id: "xh-hd-stg-06"
+    values:
+      title: "已转研发8D改进"
+      position: 10
+      color: "red"
+      description: "批次性疑难问题同步转研发CAPA闭环"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-01"
+    values:
+      code: "XH-HDCFG-01"
+      title: "星河售后服务SLA与自动关单策略 01"
+      trackservicelevelagreement: true
+      allowresettingsla: true
+      closeissueafterdays: 6
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-02"
+    values:
+      code: "XH-HDCFG-02"
+      title: "星河售后服务SLA与自动关单策略 02"
+      trackservicelevelagreement: true
+      allowresettingsla: true
+      closeissueafterdays: 7
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-03"
+    values:
+      code: "XH-HDCFG-03"
+      title: "星河售后服务SLA与自动关单策略 03"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 8
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-04"
+    values:
+      code: "XH-HDCFG-04"
+      title: "星河售后服务SLA与自动关单策略 04"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 9
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-05"
+    values:
+      code: "XH-HDCFG-05"
+      title: "星河售后服务SLA与自动关单策略 05"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 10
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-06"
+    values:
+      code: "XH-HDCFG-06"
+      title: "星河售后服务SLA与自动关单策略 06"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 11
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-07"
+    values:
+      code: "XH-HDCFG-07"
+      title: "星河售后服务SLA与自动关单策略 07"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 12
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-08"
+    values:
+      code: "XH-HDCFG-08"
+      title: "星河售后服务SLA与自动关单策略 08"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 13
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-09"
+    values:
+      code: "XH-HDCFG-09"
+      title: "星河售后服务SLA与自动关单策略 09"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 14
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.erp_settings
+    id: "xh-hd-cfg-10"
+    values:
+      code: "XH-HDCFG-10"
+      title: "星河售后服务SLA与自动关单策略 10"
+      trackservicelevelagreement: true
+      allowresettingsla: false
+      closeissueafterdays: 15
+      portalgreeting: "欢迎访问星河智造工业技术支持中心，整线停机故障请直拨 400-888-2026。"
+  - type: helpdesk.customer
+    id: "xh-hd-cust-01"
+    values:
+      base: "xh-org-cust-01"
+      tier: "enterprise"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-01"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 01 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-01"
+    values:
+      title: "星河客服标准快速响应话术 01"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-02"
+    values:
+      base: "xh-org-cust-02"
+      tier: "enterprise"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-02"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 02 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-02"
+    values:
+      title: "星河客服标准快速响应话术 02"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-03"
+    values:
+      base: "xh-org-cust-03"
+      tier: "enterprise"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-03"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 03 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-03"
+    values:
+      title: "星河客服标准快速响应话术 03"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-04"
+    values:
+      base: "xh-org-cust-04"
+      tier: "premium"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-04"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 04 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-04"
+    values:
+      title: "星河客服标准快速响应话术 04"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-05"
+    values:
+      base: "xh-org-cust-05"
+      tier: "premium"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-05"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 05 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-05"
+    values:
+      title: "星河客服标准快速响应话术 05"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-06"
+    values:
+      base: "xh-org-cust-06"
+      tier: "premium"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-06"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 06 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-06"
+    values:
+      title: "星河客服标准快速响应话术 06"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-07"
+    values:
+      base: "xh-org-cust-07"
+      tier: "standard"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-07"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 07 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+    then:
+      - {action: release}
+      - {action: retire}
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-07"
+    values:
+      title: "星河客服标准快速响应话术 07"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: true
+  - type: helpdesk.customer
+    id: "xh-hd-cust-08"
+    values:
+      base: "xh-org-cust-08"
+      tier: "standard"
+      notes: "星河签约工业装备客户，享有长三角 4 小时备件直达保障。"
+  - type: helpdesk.article
+    id: "xh-hd-art-08"
+    values:
+      title: "SV660N 伺服常见报警代码与 EMC 接地排查指南（第 08 篇）"
+      summary: "现场总线抖动、编码器过温与再生制动电阻选型标准排障手册。"
+      body: "1. 检查屏蔽层 360 度环接机柜接地铜排；2. 在星河调试软件中开启陷波滤波器自动扫频；3. 核对 DC 母线泄放阈值。"
+      category: "xh-hd-cat-01"
+  - type: helpdesk.cannedreply
+    id: "xh-hd-can-08"
+    values:
+      title: "星河客服标准快速响应话术 08"
+      category: "xh-hd-cat-02"
+      body: "您好！星河应用专家组已接单，请导出驱动器最近 10 次故障快照（.xhlog）并拍摄铭牌序列号，我们将在 15 分钟内给出诊断方案。"
+      active: false
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-01"
+    values:
+      subject: "高速贴装线第 3 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-01"
+      contact: "xh-con-cust-01"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+    then:
+      - {action: resolve, with: {resolution: "xh-hd-res-01", notes: "远程启用二阶机械共振陷波并调高速度前馈至 85%，连续运行无报警。", article: "xh-hd-art-01"}}
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-02"
+    values:
+      subject: "高速贴装线第 4 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-02"
+      contact: "xh-con-cust-02"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+    then:
+      - {action: resolve, with: {resolution: "xh-hd-res-01", notes: "远程启用二阶机械共振陷波并调高速度前馈至 85%，连续运行无报警。", article: "xh-hd-art-01"}}
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-03"
+    values:
+      subject: "高速贴装线第 5 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-03"
+      contact: "xh-con-cust-03"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+    then:
+      - {action: resolve, with: {resolution: "xh-hd-res-01", notes: "远程启用二阶机械共振陷波并调高速度前馈至 85%，连续运行无报警。", article: "xh-hd-art-01"}}
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-04"
+    values:
+      subject: "高速贴装线第 6 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-04"
+      contact: "xh-con-cust-04"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+    then:
+      - {action: resolve, with: {resolution: "xh-hd-res-02", notes: "升级 V2.14 固件消除同步周期边界抖动。", article: "xh-hd-art-02"}}
+      - {action: close, with: {csat: "5", feedback: "星河工程师 20 分钟远程搞定，产线零耽误！"}}
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-05"
+    values:
+      subject: "高速贴装线第 7 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-05"
+      contact: "xh-con-cust-05"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+    then:
+      - {action: resolve, with: {resolution: "xh-hd-res-02", notes: "升级 V2.14 固件消除同步周期边界抖动。", article: "xh-hd-art-02"}}
+      - {action: close, with: {csat: "5", feedback: "星河工程师 20 分钟远程搞定，产线零耽误！"}}
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-06"
+    values:
+      subject: "高速贴装线第 8 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-06"
+      contact: "xh-con-cust-06"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+  - type: helpdesk.ticket
+    id: "xh-hd-tkt-07"
+    values:
+      subject: "高速贴装线第 9 轴伺服偶发跟随误差超限报警请求远程会诊"
+      description: "夜班满节拍运行时偶发 Er.B10 位置偏差过大报警，重启可恢复，需协助优化刚性等级与前馈增益。"
+      customer: "xh-hd-cust-07"
+      contact: "xh-con-cust-07"
+      channel: "xh-hd-chn-02"
+      category: "xh-hd-cat-02"
+      queue: "xh-hd-que-01"
+      stage: "xh-hd-stg-01"
+      priority: "high"
+      responsesla: "met"
+      resolutionsla: "met"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-01"
+    values:
+      ticket: "xh-hd-tkt-01"
+      summary: "远程示波器频谱分析结论与参数调整记录 01"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-02"
+    values:
+      ticket: "xh-hd-tkt-02"
+      summary: "远程示波器频谱分析结论与参数调整记录 02"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-03"
+    values:
+      ticket: "xh-hd-tkt-03"
+      summary: "远程示波器频谱分析结论与参数调整记录 03"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "internal"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-04"
+    values:
+      ticket: "xh-hd-tkt-04"
+      summary: "远程示波器频谱分析结论与参数调整记录 04"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-05"
+    values:
+      ticket: "xh-hd-tkt-05"
+      summary: "远程示波器频谱分析结论与参数调整记录 05"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-06"
+    values:
+      ticket: "xh-hd-tkt-06"
+      summary: "远程示波器频谱分析结论与参数调整记录 06"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "internal"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-07"
+    values:
+      ticket: "xh-hd-tkt-07"
+      summary: "远程示波器频谱分析结论与参数调整记录 07"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.reply
+    id: "xh-hd-rep-08"
+    values:
+      ticket: "xh-hd-tkt-01"
+      summary: "远程示波器频谱分析结论与参数调整记录 08"
+      body: "经采集母线电流与扭矩指令FFT频谱，确认在 420Hz 处存在联轴器扭振峰，已配置自适应陷波器予以抑制。"
+      visibility: "public"
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-01"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-01"
+      customertier: "vip"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-01"
+    values:
+      parent: "xh-hd-sla-01"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-02"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-02"
+      customertier: "vip"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-02"
+    values:
+      parent: "xh-hd-sla-02"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-03"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-03"
+      customertier: "vip"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-03"
+    values:
+      parent: "xh-hd-sla-03"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-04"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-04"
+      customertier: "vip"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-04"
+    values:
+      parent: "xh-hd-sla-04"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-05"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-05"
+      customertier: "enterprise"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-05"
+    values:
+      parent: "xh-hd-sla-05"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-06"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-06"
+      customertier: "enterprise"
+      supportwindow: "7x24 全天候重保响应"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-06"
+    values:
+      parent: "xh-hd-sla-06"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-07"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-07"
+      customertier: "enterprise"
+      supportwindow: "周一至周六 08:30-20:30"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-07"
+    values:
+      parent: "xh-hd-sla-07"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-08"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-08"
+      customertier: "enterprise"
+      supportwindow: "周一至周六 08:30-20:30"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-08"
+    values:
+      parent: "xh-hd-sla-08"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-09"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-09"
+      customertier: "standard"
+      supportwindow: "周一至周六 08:30-20:30"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-09"
+    values:
+      parent: "xh-hd-sla-09"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-10"
+    values:
+      title: "星河智造行业大客户服务等级协议 SLA-10"
+      customertier: "standard"
+      supportwindow: "周一至周六 08:30-20:30"
+      notes: "明确首响时限、备件先行与驻场到厂承诺。"
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-10"
+    values:
+      parent: "xh-hd-sla-10"
+      idx: 1
+      priority: "urgent"
+      firstresponsehours: 1
+      resolutionhours: 8
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-11"
+    values:
+      parent: "xh-hd-sla-01"
+      idx: 2
+      priority: "high"
+      firstresponsehours: 2
+      resolutionhours: 12
+  - type: helpdesk.slatarget
+    id: "xh-hd-slat-12"
+    values:
+      parent: "xh-hd-sla-02"
+      idx: 2
+      priority: "medium"
+      firstresponsehours: 4
+      resolutionhours: 24
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-01"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-02"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-03"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-04"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-05"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-06"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-07"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-08"
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_service_level_agreement
+    id: "xh-hd-sla-08"
+    then:
+      - {action: deactivate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-01"
+    values:
+      title: "XH-RMA-202612-01 保内质保索赔申请单"
+      customer: "xh-hd-cust-01"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8001"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+      - {action: resolveclaim, with: {resolutiondetails: "苏州RMA中心当日寄出全新周转驱动器并免费更换接口板。"}}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-01"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-01"
+      customer: "xh-hd-cust-01"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-02"
+    values:
+      title: "XH-RMA-202612-02 保内质保索赔申请单"
+      customer: "xh-hd-cust-02"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8002"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+      - {action: resolveclaim, with: {resolutiondetails: "苏州RMA中心当日寄出全新周转驱动器并免费更换接口板。"}}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-02"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-02"
+      customer: "xh-hd-cust-02"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-03"
+    values:
+      title: "XH-RMA-202612-03 保内质保索赔申请单"
+      customer: "xh-hd-cust-03"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8003"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+      - {action: resolveclaim, with: {resolutiondetails: "苏州RMA中心当日寄出全新周转驱动器并免费更换接口板。"}}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-03"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-03"
+      customer: "xh-hd-cust-03"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-04"
+    values:
+      title: "XH-RMA-202612-04 保内质保索赔申请单"
+      customer: "xh-hd-cust-04"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8004"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+      - {action: resolveclaim, with: {resolutiondetails: "苏州RMA中心当日寄出全新周转驱动器并免费更换接口板。"}}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-04"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-04"
+      customer: "xh-hd-cust-04"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-05"
+    values:
+      title: "XH-RMA-202612-05 保内质保索赔申请单"
+      customer: "xh-hd-cust-05"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8005"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-05"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-05"
+      customer: "xh-hd-cust-05"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-06"
+    values:
+      title: "XH-RMA-202612-06 保内质保索赔申请单"
+      customer: "xh-hd-cust-06"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8006"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-06"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-06"
+      customer: "xh-hd-cust-06"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-07"
+    values:
+      title: "XH-RMA-202612-07 保内质保索赔申请单"
+      customer: "xh-hd-cust-07"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8007"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: startwork}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-07"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-07"
+      customer: "xh-hd-cust-07"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: activate}
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-08"
+    values:
+      title: "XH-RMA-202612-08 保内质保索赔申请单"
+      customer: "xh-hd-cust-08"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8008"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-08"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-08"
+      customer: "xh-hd-cust-08"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-09"
+    values:
+      title: "XH-RMA-202612-09 保内质保索赔申请单"
+      customer: "xh-hd-cust-01"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8009"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-09"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-09"
+      customer: "xh-hd-cust-01"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+  - type: helpdesk.erp_warranty_claim
+    id: "xh-hd-wc-10"
+    values:
+      title: "XH-RMA-202612-10 保内质保索赔申请单"
+      customer: "xh-hd-cust-02"
+      itemname: "星河 EtherCAT 总线伺服驱动器 1.5kW"
+      serialno: "XH-SN-202612-8010"
+      complaintdate: "2026-12-03"
+      warrantyexpiry: "2028-06-30"
+      complaint: "现场雷击浪涌导致 STO 安全接口光耦损坏，申请保内快换周转机。"
+    then:
+      - {action: cancel}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-10"
+    values:
+      title: "2026 冬季客户产线驻场预防性巡检排程 MSCH-10"
+      customer: "xh-hd-cust-02"
+      equipment: "星河32轴高速直线电机与伺服电控系统整线"
+      startdate: "2026-12-01"
+      enddate: "2026-12-31"
+      plannedvisits: 1
+    then:
+      - {action: cancel}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-01"
+    values:
+      title: "XH-VISIT-202612-01 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-01"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-02"
+    values:
+      title: "XH-VISIT-202612-02 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-02"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-03"
+    values:
+      title: "XH-VISIT-202612-03 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-03"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-04"
+    values:
+      title: "XH-VISIT-202612-04 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-04"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-05"
+    values:
+      title: "XH-VISIT-202612-05 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-05"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-06"
+    values:
+      title: "XH-VISIT-202612-06 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-06"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: completevisit}
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-07"
+    values:
+      title: "XH-VISIT-202612-07 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-07"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-08"
+    values:
+      title: "XH-VISIT-202612-08 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-01"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-09"
+    values:
+      title: "XH-VISIT-202612-09 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-02"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+  - type: helpdesk.erp_maintenance_visit
+    id: "xh-hd-mvis-10"
+    values:
+      title: "XH-VISIT-202612-10 驻场巡检服务回执单"
+      schedule: "xh-hd-msch-03"
+      visitdate: "2026-12-06"
+      worksummary: "完成全线32轴散热风道除尘、母线电容ESR检测及参数全量云端备份。"
+    then:
+      - {action: cancel}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-01"
+    then:
+      - {action: completeschedule}
+  - type: helpdesk.erp_maintenance_schedule
+    id: "xh-hd-msch-02"
+    then:
+      - {action: completeschedule}
