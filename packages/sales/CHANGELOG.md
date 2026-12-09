@@ -1,3 +1,9 @@
+# Changelog
+
+## 0.3.4 - 2026-12-09
+
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
+
 ## 0.3.2
 
 - Add cleanable `seed.yaml` demo customer, price list, item price, and draft quotation for first-open exploration.
@@ -5,7 +11,6 @@
 
 ## 0.3.3 - 2026-12-08
 
-- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Promote canonical `sales.order`, `sales.delivery`, `sales.invoice`, and `sales.customergroup` object pages with inline `view.lines` across all 8 sales & POS parent documents; eliminate duplicate pages and `Additional operations`.
 
 ## 0.3.1

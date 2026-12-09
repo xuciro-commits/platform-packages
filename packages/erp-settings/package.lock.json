@@ -1,9 +1,9 @@
 {
   "format": 2,
   "package": "erp-settings",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "requires": [],
-  "artifact": "sha256:f9edbb40edf86c08511225ce87f72c15847776c08859e3c2f896293f55917e71",
+  "artifact": "sha256:0b7fc4acaccdd7e58e4ea1554fd65a4eb5dcbe490e6954c2cca009ebb4c37cae",
   "assets": {
     "app/erpsettings": {
       "digest": "sha256:0ac3a9d36c62f2bbaebb1272bbf09bdf973f52e5b041a088269c5e26bf8472ea",

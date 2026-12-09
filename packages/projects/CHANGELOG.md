@@ -1,8 +1,11 @@
 # Changelog
 
-## 0.1.7 - 2026-12-08
+## 0.1.8 - 2026-12-09
 
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
+
+## 0.1.7 - 2026-12-08
+
 - Embed inline `view.lines` on project templates, remove duplicate Setup alias pages and child task lines from `Settings`, eliminate duplicate `Reports` group, and refine Chinese group labels.
 ## 0.1.6
 

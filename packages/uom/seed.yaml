@@ -37,7 +37,6 @@ records:
       symbol: "kW"
       dimension: "xh-dim-power"
       factor: 1000
-      base: false
   - type: uom.unit
     id: "xh-unit-w"
     values:
@@ -45,7 +44,6 @@ records:
       symbol: "W"
       dimension: "xh-dim-power"
       factor: 1
-      base: true
   - type: uom.unit
     id: "xh-unit-mpa"
     values:
@@ -53,7 +51,6 @@ records:
       symbol: "MPa"
       dimension: "xh-dim-pressure"
       factor: 1000000
-      base: false
   - type: uom.unit
     id: "xh-unit-amp"
     values:
@@ -61,7 +58,6 @@ records:
       symbol: "A"
       dimension: "xh-dim-current"
       factor: 1
-      base: true
   - type: uom.unit
     id: "xh-unit-volt"
     values:
@@ -69,7 +65,6 @@ records:
       symbol: "V"
       dimension: "xh-dim-voltage"
       factor: 1
-      base: true
   - type: uom.unit
     id: "xh-unit-nm"
     values:
@@ -77,4 +72,3 @@ records:
       symbol: "N·m"
       dimension: "xh-dim-torque"
       factor: 1
-      base: true

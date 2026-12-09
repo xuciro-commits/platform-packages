@@ -1,5 +1,5 @@
 id: sales
-version: "0.3.3"
+version: "0.3.4"
 title: Sales
 namespace: sales
 description: Manage customers, sales orders with stock reservation, delivery notes with outbound costing, and sales invoices optionally connected to general ledger and MRP.

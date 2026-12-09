@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "crm",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "requires": [
     "party@^0.2.0",
     "uom@^0.1.3",
@@ -9,7 +9,7 @@
     "call@^0.1.0",
     "messaging-contract@^0.1.0"
   ],
-  "artifact": "sha256:a768aea045b91092aad90dced3819cb56c99b9c865a6c150973c1470dd9aba15",
+  "artifact": "sha256:66ee152ed638b647b8c8968b5c2c22240f97adf8b175f5f322024cd12264d33e",
   "assets": {
     "app/crm": {
       "digest": "sha256:78ed7f145723ad388b3219bdb5f7a125fa0d8313d44438cfb9131a14407d15a9",

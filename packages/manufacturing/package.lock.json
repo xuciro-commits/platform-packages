@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "manufacturing",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
@@ -9,7 +9,7 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:e24e8a074f5cdf1e0324a7d1564d7cdad22be2e6ee35a1f782295fb3334a2a79",
+  "artifact": "sha256:21d21d9c7909f5ad93176836d1f469523e8c53edf6f848479de10dddbffb91e9",
   "assets": {
     "app/manufacturing": {
       "digest": "sha256:d8becab844c74cf397d9841f31a2b572c764cb3d788a65733e3729c09fa91aeb",

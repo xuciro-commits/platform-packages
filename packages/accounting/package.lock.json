@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "accounting",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "requires": [
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:1e9ed7f3ba81481e1c72609ffc2ed58442e38b6dc80711250d0a66fa87ef509f",
+  "artifact": "sha256:ba6e186fb6ec072c8aa13ff09c84d0a702c8880cb2a4e0adaf3977e2d441aed4",
   "assets": {
     "app/accounting": {
       "digest": "sha256:bdcd6c75971d88b3219c171341f30e924199b5da96515246ed900dfe16baff22",

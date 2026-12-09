@@ -1,3 +1,9 @@
+# Changelog
+
+## 0.4.6 - 2026-12-09
+
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
+
 ## 0.4.2
 
 - Align `crm.product` and `crm.dealline` with shared `item-master` (`item.master` and `uom.unit` snapshots) and add the `crm.item` shared master-data view while keeping existing standalone products upgrade-safe (`UNK-W1-001`).
@@ -5,7 +11,6 @@
 
 ## 0.4.5 - 2026-12-08
 
-- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Align cross-package shared customer group link to canonical `sales.customergroup` object page.
 
 ## 0.4.1

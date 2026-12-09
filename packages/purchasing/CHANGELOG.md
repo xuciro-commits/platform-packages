@@ -1,3 +1,9 @@
+# Changelog
+
+## 0.2.12 - 2026-12-09
+
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
+
 ## 0.2.10
 
 - Add cleanable `seed.yaml` demo supplier and draft multi-line purchase requisition.
@@ -5,7 +11,6 @@
 
 ## 0.2.11 - 2026-12-08
 
-- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Embed master-detail inline `view.lines` across all 7 purchasing parent documents (including RFQ lines), eliminate `Additional operations` and duplicate `Reports` group, and refine Chinese sidebar labels.
 
 ## 0.2.9

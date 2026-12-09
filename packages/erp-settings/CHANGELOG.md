@@ -1,3 +1,9 @@
+# Changelog
+
+## 0.2.4 - 2026-12-09
+
+- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
+
 ## 0.2.1
 
 - Add cleanable `seed.yaml` demo global defaults, branch, holiday calendar, and authorization rule, and update package documentation.
@@ -5,7 +11,6 @@
 
 ## 0.2.3 - 2026-12-08
 
-- 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 - Embed inline `view.lines` on holiday lists and code lists, remove top-level `holiday_entry` child table (`Additional operations`), and refine Chinese sidebar group labels.
 
 ## 0.2.0

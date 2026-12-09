@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "sales",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "requires": [
     "geo@^0.1.0",
     "party@^0.2.2",
@@ -11,7 +11,7 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:398922f547ccc5fb44a896f30b1c103dfc1b96fc2b6f0d36bf74cb2add0d8823",
+  "artifact": "sha256:da4a75162e2956d5f48af8a7cf5eddabe5f0d50507bfca65ac0af9da4818515a",
   "assets": {
     "app/sales": {
       "digest": "sha256:63e8ebeb135485dc91fa180cb17be06944f7e39de9bd8ace9799b4f78c1d5ab9",

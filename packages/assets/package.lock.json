@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "assets",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:c9d81ed7a460746ab976bb339d097d5470a83b7c407e714a1bc3b3cf8a06eb68",
+  "artifact": "sha256:edd52d101f991016aadde29864aec08a73baf0feee1257834a90c5fa70ec933d",
   "assets": {
     "app/assets": {
       "digest": "sha256:c8a9bd37f6e098ef7c646a12ebd55288d90c7e62fe84960bea1c2a8c0bba33e7",
