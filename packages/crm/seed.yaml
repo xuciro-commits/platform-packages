@@ -2847,8 +2847,6 @@ records:
       subject: "重点客户季度技术路线回访任务 01"
       kind: "meeting"
       account: "xh-crm-acc-01"
-      contact: "xh-crm-con-01"
-      deal: "xh-crm-deal-01"
       due: "2026-12-13"
       details: "核对下一代机台节拍需求与总线轴数规划。"
       priority: "high"
@@ -2860,8 +2858,6 @@ records:
       subject: "重点客户季度技术路线回访任务 02"
       kind: "call"
       account: "xh-crm-acc-02"
-      contact: "xh-crm-con-02"
-      deal: "xh-crm-deal-02"
       due: "2026-12-14"
       details: "核对下一代机台节拍需求与总线轴数规划。"
       priority: "high"
@@ -2873,8 +2869,6 @@ records:
       subject: "重点客户季度技术路线回访任务 03"
       kind: "demo"
       account: "xh-crm-acc-03"
-      contact: "xh-crm-con-03"
-      deal: "xh-crm-deal-03"
       due: "2026-12-15"
       details: "核对下一代机台节拍需求与总线轴数规划。"
       priority: "normal"
@@ -2884,8 +2878,6 @@ records:
       subject: "重点客户季度技术路线回访任务 04"
       kind: "email"
       account: "xh-crm-acc-04"
-      contact: "xh-crm-con-01"
-      deal: "xh-crm-deal-01"
       due: "2026-12-16"
       details: "核对下一代机台节拍需求与总线轴数规划。"
       priority: "normal"
@@ -2895,8 +2887,6 @@ records:
       subject: "重点客户季度技术路线回访任务 05"
       kind: "todo"
       account: "xh-crm-acc-05"
-      contact: "xh-crm-con-02"
-      deal: "xh-crm-deal-02"
       due: "2026-12-17"
       details: "核对下一代机台节拍需求与总线轴数规划。"
       priority: "normal"
@@ -2907,7 +2897,6 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 01"
       account: "xh-crm-acc-01"
-      deal: "xh-crm-deal-01"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: true
   - type: crm.note
@@ -2915,7 +2904,6 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 02"
       account: "xh-crm-acc-02"
-      deal: "xh-crm-deal-02"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: true
   - type: crm.note
@@ -2923,7 +2911,6 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 03"
       account: "xh-crm-acc-03"
-      deal: "xh-crm-deal-03"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: false
   - type: crm.note
@@ -2931,7 +2918,6 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 04"
       account: "xh-crm-acc-04"
-      deal: "xh-crm-deal-01"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: false
   - type: crm.note
@@ -2939,7 +2925,6 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 05"
       account: "xh-crm-acc-05"
-      deal: "xh-crm-deal-02"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: false
   - type: crm.note
@@ -2947,6 +2932,5 @@ records:
     values:
       title: "大客户产线工艺选型备忘录 06"
       account: "xh-crm-acc-01"
-      deal: "xh-crm-deal-03"
       content: "客户要求驱动器支持 STO 安全转矩关断与 125μs EtherCAT 同步周期，星河 SV660N 原生满足。"
       pinned: false

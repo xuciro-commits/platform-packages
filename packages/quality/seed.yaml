@@ -653,7 +653,7 @@ records:
     values:
       title: "XH-NCR-202612-01 制程与来料质量异常单"
       procedure: "xh-qlt-proc-01"
-      inspection: "xh-qlt-insp-01"
+      inspection: "xh-qlt-insp-06"
       details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
       severity: "critical"
       owner: "$member"
@@ -664,7 +664,7 @@ records:
     values:
       title: "XH-NCR-202612-02 制程与来料质量异常单"
       procedure: "xh-qlt-proc-02"
-      inspection: "xh-qlt-insp-02"
+      inspection: "xh-qlt-insp-07"
       details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
       severity: "critical"
       owner: "$member"
@@ -675,7 +675,7 @@ records:
     values:
       title: "XH-NCR-202612-03 制程与来料质量异常单"
       procedure: "xh-qlt-proc-03"
-      inspection: "xh-qlt-insp-03"
+      inspection: "xh-qlt-insp-06"
       details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
       severity: "major"
       owner: "$member"
@@ -686,7 +686,7 @@ records:
     values:
       title: "XH-NCR-202612-04 制程与来料质量异常单"
       procedure: "xh-qlt-proc-04"
-      inspection: "xh-qlt-insp-04"
+      inspection: "xh-qlt-insp-07"
       details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
       severity: "major"
       owner: "$member"
@@ -697,7 +697,7 @@ records:
     values:
       title: "XH-NCR-202612-05 制程与来料质量异常单"
       procedure: "xh-qlt-proc-05"
-      inspection: "xh-qlt-insp-05"
+      inspection: "xh-qlt-insp-06"
       details: "抽检发现部分批次轴承压装预紧力矩偏离中心值，发起 8D 根因排查。"
       severity: "major"
       owner: "$member"
@@ -1231,42 +1231,42 @@ records:
     id: "xh-qlt-rev-09"
     values:
       title: "2026年12月质量目标达成评审会 REV-09"
-      goal: "xh-qlt-goal-09"
+      goal: "xh-qlt-goal-02"
       reviewedon: "2026-12-09"
       context: "月度经营质量例会指标复盘。"
   - type: quality.goalresult
     id: "xh-qlt-gres-09"
     values:
       review: "xh-qlt-rev-09"
-      objective: "xh-qlt-obj-09"
+      objective: "xh-qlt-obj-02"
       measured: 97.4
       evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
   - type: quality.review
     id: "xh-qlt-rev-10"
     values:
       title: "2026年12月质量目标达成评审会 REV-10"
-      goal: "xh-qlt-goal-10"
+      goal: "xh-qlt-goal-03"
       reviewedon: "2026-12-10"
       context: "月度经营质量例会指标复盘。"
   - type: quality.goalresult
     id: "xh-qlt-gres-10"
     values:
       review: "xh-qlt-rev-10"
-      objective: "xh-qlt-obj-10"
+      objective: "xh-qlt-obj-03"
       measured: 97.4
       evidence: "导出自星河 MES 12月第一周终检质量看板实绩。"
   - type: quality.goalresult
     id: "xh-qlt-gres-11"
     values:
       review: "xh-qlt-rev-09"
-      objective: "xh-qlt-obj-11"
+      objective: "xh-qlt-obj-02"
       measured: 110
       evidence: "售后中心月度质量周报"
   - type: quality.goalresult
     id: "xh-qlt-gres-12"
     values:
       review: "xh-qlt-rev-10"
-      objective: "xh-qlt-obj-12"
+      objective: "xh-qlt-obj-03"
       measured: 99.3
       evidence: "IQC月度来料抽检台账"
   - type: quality.review
@@ -1764,8 +1764,6 @@ records:
       title: "星河质量管理评审与周质量例会 MTG-10"
       scheduledon: "2026-12-22"
       facilitator: "$member"
-    then:
-      - {action: cancel}
   - type: quality.meetingtopic
     id: "xh-qlt-mtgt-10"
     values:
@@ -1773,6 +1771,10 @@ records:
       position: 1
       title: "议题 10：关键工序 CPK 趋势与供应商来料专项改进复盘"
       review: "xh-qlt-rev-03"
+  - type: quality.meeting
+    id: "xh-qlt-mtg-10"
+    then:
+      - {action: cancel}
   - type: quality.meetingtopic
     id: "xh-qlt-mtgt-11"
     values:

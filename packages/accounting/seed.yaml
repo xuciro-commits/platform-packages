@@ -2841,7 +2841,7 @@ records:
       parent: "xh-acc-itt-06"
       idx: 1
       taxaccount: "ACC-2222"
-      taxrate: 0
+      taxrate: 2
   - type: accounting.sales_tax_template
     id: "xh-acc-stax-07"
     values:

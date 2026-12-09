@@ -868,6 +868,20 @@ records:
       quantity: 85
       neededon: "2026-12-22"
       description: "多物料集中请购明细行 12"
+  - type: purchasing.requisition
+    id: "xh-pur-req-07"
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-08"
+    then:
+      - {action: submit}
+      - {action: approve}
+  - type: purchasing.requisition
+    id: "xh-pur-req-09"
+    then:
+      - {action: submit}
   - type: purchasing.rfq
     id: "xh-pur-rfq-01"
     values:
@@ -908,7 +922,7 @@ records:
     id: "xh-pur-rfq-04"
     values:
       title: "XH-RFQ-2612-04"
-      request: "xh-pur-req-04"
+      request: "xh-pur-req-02"
       supplier: "xh-pur-sup-04"
       issuedon: "2026-11-18"
       deadline: "2026-12-31"
@@ -920,7 +934,7 @@ records:
     id: "xh-pur-rfq-05"
     values:
       title: "XH-RFQ-2612-05"
-      request: "xh-pur-req-05"
+      request: "xh-pur-req-03"
       supplier: "xh-pur-sup-05"
       issuedon: "2026-11-18"
       deadline: "2026-12-31"
@@ -1170,6 +1184,8 @@ records:
       terms: "月结 30 天，原厂质保 18 个月"
       quantity: 40
       unitprice: 470
+    then:
+      - {action: record}
   - type: purchasing.quotation
     id: "xh-pur-qt-08"
     values:
@@ -1328,7 +1344,7 @@ records:
     values:
       title: "XH-QCMP-2612-01 双供方比价单"
       leftquote: "xh-pur-qt-01"
-      rightquote: "xh-pur-qt-02"
+      rightquote: "xh-pur-qt-07"
       request: "xh-pur-req-01"
       quantity: 40
       currency: "CNY"
@@ -1339,7 +1355,7 @@ records:
     values:
       title: "XH-QCMP-2612-02 双供方比价单"
       leftquote: "xh-pur-qt-02"
-      rightquote: "xh-pur-qt-03"
+      rightquote: "xh-pur-qt-04"
       request: "xh-pur-req-02"
       quantity: 40
       currency: "CNY"
@@ -1350,7 +1366,7 @@ records:
     values:
       title: "XH-QCMP-2612-03 双供方比价单"
       leftquote: "xh-pur-qt-03"
-      rightquote: "xh-pur-qt-04"
+      rightquote: "xh-pur-qt-05"
       request: "xh-pur-req-03"
       quantity: 40
       currency: "CNY"
@@ -1360,9 +1376,9 @@ records:
     id: "xh-pur-qcmp-04"
     values:
       title: "XH-QCMP-2612-04 双供方比价单"
-      leftquote: "xh-pur-qt-04"
-      rightquote: "xh-pur-qt-05"
-      request: "xh-pur-req-04"
+      leftquote: "xh-pur-qt-07"
+      rightquote: "xh-pur-qt-01"
+      request: "xh-pur-req-01"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1371,9 +1387,9 @@ records:
     id: "xh-pur-qcmp-05"
     values:
       title: "XH-QCMP-2612-05 双供方比价单"
-      leftquote: "xh-pur-qt-05"
-      rightquote: "xh-pur-qt-01"
-      request: "xh-pur-req-05"
+      leftquote: "xh-pur-qt-04"
+      rightquote: "xh-pur-qt-02"
+      request: "xh-pur-req-02"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1382,9 +1398,9 @@ records:
     id: "xh-pur-qcmp-06"
     values:
       title: "XH-QCMP-2612-06 双供方比价单"
-      leftquote: "xh-pur-qt-01"
-      rightquote: "xh-pur-qt-02"
-      request: "xh-pur-req-01"
+      leftquote: "xh-pur-qt-05"
+      rightquote: "xh-pur-qt-03"
+      request: "xh-pur-req-03"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1393,9 +1409,9 @@ records:
     id: "xh-pur-qcmp-07"
     values:
       title: "XH-QCMP-2612-07 双供方比价单"
-      leftquote: "xh-pur-qt-02"
-      rightquote: "xh-pur-qt-03"
-      request: "xh-pur-req-02"
+      leftquote: "xh-pur-qt-01"
+      rightquote: "xh-pur-qt-07"
+      request: "xh-pur-req-01"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1404,9 +1420,9 @@ records:
     id: "xh-pur-qcmp-08"
     values:
       title: "XH-QCMP-2612-08 双供方比价单"
-      leftquote: "xh-pur-qt-03"
+      leftquote: "xh-pur-qt-02"
       rightquote: "xh-pur-qt-04"
-      request: "xh-pur-req-03"
+      request: "xh-pur-req-02"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1415,9 +1431,9 @@ records:
     id: "xh-pur-qcmp-09"
     values:
       title: "XH-QCMP-2612-09 双供方比价单"
-      leftquote: "xh-pur-qt-04"
+      leftquote: "xh-pur-qt-03"
       rightquote: "xh-pur-qt-05"
-      request: "xh-pur-req-04"
+      request: "xh-pur-req-03"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"
@@ -1426,9 +1442,9 @@ records:
     id: "xh-pur-qcmp-10"
     values:
       title: "XH-QCMP-2612-10 双供方比价单"
-      leftquote: "xh-pur-qt-05"
+      leftquote: "xh-pur-qt-07"
       rightquote: "xh-pur-qt-01"
-      request: "xh-pur-req-05"
+      request: "xh-pur-req-01"
       quantity: 40
       currency: "CNY"
       capturedon: "2026-12-03"

@@ -593,7 +593,7 @@ records:
       title: "XH-IN-202612-01"
       material: "xh-itm-fg-01"
       warehouse: "xh-inv-wh-01"
-      quantity: 25
+      quantity: 80
       amount: 41250
       on: "2026-12-01"
       sourcetype: "manufacturing.workorder"
@@ -603,8 +603,8 @@ records:
     values:
       title: "XH-IN-202612-02"
       material: "xh-itm-fg-02"
-      warehouse: "xh-inv-wh-02"
-      quantity: 30
+      warehouse: "xh-inv-wh-01"
+      quantity: 80
       amount: 72600
       on: "2026-12-02"
       sourcetype: "manufacturing.workorder"
@@ -614,8 +614,8 @@ records:
     values:
       title: "XH-IN-202612-03"
       material: "xh-itm-fg-03"
-      warehouse: "xh-inv-wh-03"
-      quantity: 35
+      warehouse: "xh-inv-wh-01"
+      quantity: 80
       amount: 311500
       on: "2026-12-03"
       sourcetype: "manufacturing.workorder"
@@ -625,8 +625,8 @@ records:
     values:
       title: "XH-IN-202612-04"
       material: "xh-itm-fg-04"
-      warehouse: "xh-inv-wh-04"
-      quantity: 20
+      warehouse: "xh-inv-wh-01"
+      quantity: 80
       amount: 63000
       on: "2026-12-04"
       sourcetype: "manufacturing.workorder"
@@ -636,8 +636,8 @@ records:
     values:
       title: "XH-IN-202612-05"
       material: "xh-itm-fg-05"
-      warehouse: "xh-inv-wh-05"
-      quantity: 25
+      warehouse: "xh-inv-wh-01"
+      quantity: 80
       amount: 280000
       on: "2026-12-05"
       sourcetype: "manufacturing.workorder"
@@ -647,8 +647,8 @@ records:
     values:
       title: "XH-IN-202612-06"
       material: "xh-itm-fg-06"
-      warehouse: "xh-inv-wh-06"
-      quantity: 30
+      warehouse: "xh-inv-wh-01"
+      quantity: 80
       amount: 32400
       on: "2026-12-06"
       sourcetype: "manufacturing.workorder"
@@ -761,6 +761,116 @@ records:
       on: "2026-12-04"
       sourcetype: "purchasing.receipt"
       sourceid: "xh-pur-rcp-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-17"
+    values:
+      title: "XH-IN-WIP-202612-17"
+      material: "xh-itm-raw-01"
+      warehouse: "xh-inv-wh-03"
+      quantity: 300
+      amount: 114000
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-18"
+    values:
+      title: "XH-IN-WIP-202612-18"
+      material: "xh-itm-raw-02"
+      warehouse: "xh-inv-wh-03"
+      quantity: 300
+      amount: 156000
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-19"
+    values:
+      title: "XH-IN-WIP-202612-19"
+      material: "xh-itm-raw-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 300
+      amount: 78000
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-03"
+  - type: inventory.movement
+    id: "xh-inv-mov-20"
+    values:
+      title: "XH-IN-WIP-202612-20"
+      material: "xh-itm-sub-01"
+      warehouse: "xh-inv-wh-03"
+      quantity: 120
+      amount: 81600
+      on: "2026-12-01"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-01"
+  - type: inventory.movement
+    id: "xh-inv-mov-21"
+    values:
+      title: "XH-IN-WIP-202612-21"
+      material: "xh-itm-sub-02"
+      warehouse: "xh-inv-wh-03"
+      quantity: 120
+      amount: 88800
+      on: "2026-12-01"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-02"
+  - type: inventory.movement
+    id: "xh-inv-mov-22"
+    values:
+      title: "XH-IN-WIP-202612-22"
+      material: "xh-itm-sub-03"
+      warehouse: "xh-inv-wh-03"
+      quantity: 120
+      amount: 96000
+      on: "2026-12-01"
+      sourcetype: "manufacturing.workorder"
+      sourceid: "xh-mfg-wo-03"
+  - type: inventory.movement
+    id: "xh-inv-mov-23"
+    values:
+      title: "XH-IN-RAW-202612-23"
+      material: "xh-itm-raw-03"
+      warehouse: "xh-inv-wh-02"
+      quantity: 200
+      amount: 52000
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-03"
+  - type: inventory.movement
+    id: "xh-inv-mov-24"
+    values:
+      title: "XH-IN-RAW-202612-24"
+      material: "xh-itm-sub-01"
+      warehouse: "xh-inv-wh-02"
+      quantity: 80
+      amount: 54400
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-04"
+  - type: inventory.movement
+    id: "xh-inv-mov-25"
+    values:
+      title: "XH-IN-RAW-202612-25"
+      material: "xh-itm-sub-02"
+      warehouse: "xh-inv-wh-02"
+      quantity: 80
+      amount: 59200
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-05"
+  - type: inventory.movement
+    id: "xh-inv-mov-26"
+    values:
+      title: "XH-IN-RAW-202612-26"
+      material: "xh-itm-sub-03"
+      warehouse: "xh-inv-wh-02"
+      quantity: 80
+      amount: 64000
+      on: "2026-12-01"
+      sourcetype: "purchasing.receipt"
+      sourceid: "xh-pur-rcp-06"
   - type: inventory.batch
     id: "xh-inv-lot-01"
     values:
@@ -1115,8 +1225,6 @@ records:
       quantity: 5
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-01"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-01"
     values:
@@ -1147,8 +1255,6 @@ records:
       quantity: 6
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-02"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-02"
     values:
@@ -1179,8 +1285,6 @@ records:
       quantity: 7
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-03"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-03"
     values:
@@ -1211,8 +1315,6 @@ records:
       quantity: 4
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-04"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-04"
     values:
@@ -1243,8 +1345,6 @@ records:
       quantity: 5
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-05"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-05"
     values:
@@ -1275,8 +1375,6 @@ records:
       quantity: 6
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-06"
-    then:
-      - {action: reserve}
   - type: inventory.count
     id: "xh-inv-cnt-06"
     values:
@@ -1306,7 +1404,6 @@ records:
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-07"
     then:
-      - {action: reserve}
       - {action: release}
   - type: inventory.count
     id: "xh-inv-cnt-07"
@@ -1335,7 +1432,6 @@ records:
       sourcetype: "sales.order"
       sourceid: "xh-sal-ord-08"
     then:
-      - {action: reserve}
       - {action: release}
   - type: inventory.count
     id: "xh-inv-cnt-08"

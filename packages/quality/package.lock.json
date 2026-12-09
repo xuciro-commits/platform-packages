@@ -6,7 +6,7 @@
     "item-master@^0.1.2",
     "party@^0.2.2"
   ],
-  "artifact": "sha256:fe4d237097dc10735ed105cbd84708d8a10d81af8923549077e4b71c73cb7745",
+  "artifact": "sha256:d63039954d7bd2535eb41c3fc03f16b38274898c5aadadf7ee07d098da7b02c3",
   "assets": {
     "app/quality": {
       "digest": "sha256:4ab2758ca6fc7da557ea68158e6e12e6245731f46de926229a5eb44c85c509ca",

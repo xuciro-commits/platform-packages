@@ -8,7 +8,7 @@
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:0247e4953f0095795ea1cbbafa7e8de3c2751400f2058b4107808a5be529ffd7",
+  "artifact": "sha256:cb381838b6ba20eba179a3953efdb55e569c1244d8a9019a15d053a3af300eb2",
   "assets": {
     "app/inventory": {
       "digest": "sha256:35ed04a667e66e198fda24708c8ffad872edfa66825a602e9c2f696ddf82be8d",
