@@ -42,7 +42,7 @@ packages/crm/
 
 ## 对象
 
-输入顺序：系统自动生成、上下文派生、引用选择、有限选项、受约束实际值，最后才是人工自由文本。已有主数据用 `reference`，不要再次填写名称或编码；可推导的值用 `from` / `formula` 或只读动作赋值。`pkg check` 对已发行包的新增可写文本及首次发布的非测试包要求明确 `sourceType: user-input` 或 `sourceType: external-input`，已有派生、只读与动态引用除外；不允许已有引用或枚举退化为自由文本。历史快照及跨系统标识须保留其真实语义，不得凭名称猜测映射。
+输入顺序：系统自动生成、上下文派生、引用选择、有限选项、受约束实际值，最后才是人工自由文本。已有主数据用 `reference`，不要再次填写名称或编码；可推导的值用 `from` / `formula` 或只读动作赋值。`pkg check` 对已发行包的新增可写文本、显式动作的文本参数及首次发布的非测试包要求明确 `sourceType: user-input` 或 `sourceType: external-input`，已有派生、只读与动态引用除外；不允许已有引用或枚举退化为自由文本。历史快照及跨系统标识须保留其真实语义，不得凭名称猜测映射。 引用选择条件使用 `refWhere: [{field: state, in: [active]}, {field: kind, in: [goods, material]}]`，所有条件同时满足；前端筛选与服务端新设、改选引用的校验复用这份声明，不再为同一选择规则另写对象约束。
 
 ```yaml
 name: deal

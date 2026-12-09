@@ -7,11 +7,10 @@ display: title
 description: Register individual identity only. A serial registration does not establish stock or location.
 fields:
   - {name: title, title: Serial number, type: text, required: true, search: true}
-  - {name: material, title: Item, type: reference, ref: item.master, required: true}
+  - {name: material, title: Item, type: reference, ref: item.master, required: true, refWhere: [{field: state, in: [active]}, {field: kind, in: [goods, material]}]}
   - {name: batch, title: Batch register, type: reference, ref: inventory.batch}
 constraints:
   - {name: serialidentity, kind: unique, fields: [title], message: Serial number must be unique.}
-  - {name: stockitem, kind: expression, fields: [material], expr: "material.state = 'active' and material.kind != 'service'", message: Select an active stock item.}
   - {name: matchingbatch, kind: expression, fields: [material, batch], expr: "batch = empty or batch.material = material", message: The batch must belong to the same item.}
 access:
   - {role: reader, read: all}

@@ -85,6 +85,13 @@ steps:
   - {do: inventory.landedcostline.create, on: inventory.landedcostline/LCVL-2, as: keeper1, with: {voucher: LCV-1, material: IFIFO, basequantity: 5, baseamount: 25, allocatedcharge: 10}}
   - {do: inventory.landed_cost.apply, on: inventory.landed_cost/LCV-1, as: keeper1, expect: {state: applied, allocatedtotal: 30}}
 
+  - {do: item.master.create, on: item.master/LOT-SERVICE, with: {title: Installation service, code: LOT-SERVICE, kind: service, unit: pcs}}
+  - {do: item.master.create, on: item.master/LOT-INACTIVE, with: {title: Inactive material, code: LOT-INACTIVE, kind: material, unit: pcs}}
+  - {do: item.master.deactivate, on: item.master/LOT-INACTIVE}
+  - {do: inventory.batch.create, on: inventory.batch/LOT-BAD-SERVICE, as: keeper1, with: {title: Service lot, material: LOT-SERVICE, manufacturedon: "2026-11-01"}, refused: true}
+  - {do: inventory.batch.create, on: inventory.batch/LOT-BAD-INACTIVE, as: keeper1, with: {title: Inactive lot, material: LOT-INACTIVE, manufacturedon: "2026-11-01"}, refused: true}
+  - {do: inventory.serial.create, on: inventory.serial/SN-BAD-SERVICE, as: keeper1, with: {title: Service serial, material: LOT-SERVICE}, refused: true}
+  - {do: inventory.serial.create, on: inventory.serial/SN-BAD-INACTIVE, as: keeper1, with: {title: Inactive serial, material: LOT-INACTIVE}, refused: true}
   - {do: inventory.batch.create, on: inventory.batch/LOT-01, as: keeper1, with: {title: LOT-202611, material: IMA, manufacturedon: "2026-11-01", expireson: "2027-11-01"}}
   - {do: inventory.serial.create, on: inventory.serial/SN-01, as: keeper1, with: {title: SN-IMA-0001, material: IMA, batch: LOT-01}}
   - {do: inventory.serial_batch_bundle.create, on: inventory.serial_batch_bundle/SBB-1, as: keeper1, with: {title: SBB-OUT-01, material: IMA, warehouse: MAIN, direction: outbound, sourcedocument: DN-101}}

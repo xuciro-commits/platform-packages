@@ -8,7 +8,7 @@
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:cb381838b6ba20eba179a3953efdb55e569c1244d8a9019a15d053a3af300eb2",
+  "artifact": "sha256:924e401da9a39c9710ee342d64a108bd4786a446a502a539083be43ffcc15fcf",
   "assets": {
     "app/inventory": {
       "digest": "sha256:35ed04a667e66e198fda24708c8ffad872edfa66825a602e9c2f696ddf82be8d",
@@ -16,13 +16,17 @@
       "sourceVersion": "1"
     },
     "object/inventory.batch": {
-      "digest": "sha256:7d4181c7961b1f9446d68ee9165ed94aa3443db9e1edbe4fd4a4cbcdbd75171f",
+      "digest": "sha256:80ce00e1ec8cc7d44ac2bf0f2a4850b8f513d5368a21cea6da5c8d26afb8ebd0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.d3642afab5015b73f3f08f309a663c2df89ad742f4ceb320bef4a8a3fad277eb",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.ffe12f7d044ac4a587b2b41572f097690091fac1bc3610fdd3b1d681ef1ba83e",
+          "family": 2
         }
       ]
     },
@@ -185,13 +189,17 @@
       ]
     },
     "object/inventory.serial": {
-      "digest": "sha256:9630e9311796dad13b88872ff6e7443f98f2f3d1cbb8285b04f699c893870e07",
+      "digest": "sha256:2299b1a4ad9f6e3c22ada216b94e1ce82b13c177eed344b9cbcdcee873f6d17c",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.c900f58d0a038e8306aad29f7f047f31ce35593d42c59054f752454f091a2d67",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.3ea7b331f09b0670716923d0d4c5be9f761393a66cd47c1d67cff982fa4cf171",
+          "family": 2
         }
       ]
     },

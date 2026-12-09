@@ -2,6 +2,8 @@
 
 ## 0.3.9 - 2026-12-09
 
+- Batch and serial registration select active physical items only; the reference filter replaces the former duplicate selection guard.
+
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。
 
 ## 0.3.7
