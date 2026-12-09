@@ -42,6 +42,8 @@ packages/crm/
 
 ## 对象
 
+输入顺序：系统自动生成、上下文派生、引用选择、有限选项、受约束实际值，最后才是人工自由文本。已有主数据用 `reference`，不要再次填写名称或编码；可推导的值用 `from` / `formula` 或只读动作赋值。`pkg check` 对已发行包的新增可写文本及首次发布的非测试包要求明确 `sourceType: user-input` 或 `sourceType: external-input`，已有派生、只读与动态引用除外；不允许已有引用或枚举退化为自由文本。历史快照及跨系统标识须保留其真实语义，不得凭名称猜测映射。
+
 ```yaml
 name: deal
 namespace: crm
