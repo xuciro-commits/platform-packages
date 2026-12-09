@@ -1,7 +1,7 @@
 {
   "format": 2,
   "package": "manufacturing",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "requires": [
     "item-master@^0.1.2",
     "uom@^0.1.3",
@@ -9,15 +9,15 @@
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:5d08693fa13b6237eeb48d402eb1ebe6b2ebdc7ebbe0eafdce12af97e7a78b15",
+  "artifact": "sha256:0f67fce4360049577424def6cdfd6e94219779125776dd18a0fd43eb1f241406",
   "assets": {
     "app/manufacturing": {
-      "digest": "sha256:d7cfa59b590095050a259cc9028b106f1617546942f52942a3749813eb955d9f",
+      "digest": "sha256:d8becab844c74cf397d9841f31a2b572c764cb3d788a65733e3729c09fa91aeb",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
     "object/manufacturing.bom": {
-      "digest": "sha256:349f238d51496720368948e25d618dace924d7d2601a30ae879e91895e543703",
+      "digest": "sha256:dce7fd88c1f9460cf35d0a344f0fd8be7ecb4068ba5ed93ebbe8de0bc2749e14",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -182,7 +182,7 @@
       ]
     },
     "object/manufacturing.routing": {
-      "digest": "sha256:db1608f47f7784db315c1f1e44f509e41f6064d2620e5d2a5f7932551004e6d8",
+      "digest": "sha256:661ff7b6cc1c7a1db8781bc38d2e5292c064c2e6ef2fe669b1e53bfbaf676e64",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -281,7 +281,7 @@
       ]
     },
     "object/manufacturing.workorder": {
-      "digest": "sha256:9c285a2c253937c03b18bf406ab24ebc7503ed2b178ab3aa4f02c2a7fc284018",
+      "digest": "sha256:88a99775eeae584d3aec6249f345e5a021dd651b00c9387433c0f9295453566f",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -328,18 +328,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/manufacturing.bom_creator_line": {
-      "digest": "sha256:9ddf2fcedf31fc0c701dd5c2b15e63dd41f3e57e30e430cbe66b534cc63125e8",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/manufacturing.bom_update_tool": {
       "digest": "sha256:56763dc7368457065f538f991a3f0cfab0e8edcf634e97c40ccce225c71b6e70",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/manufacturing.bomline": {
-      "digest": "sha256:9f1dfae1f41d8a8aed1d44350a383c0e04c9e13d4cfc1da93de95c78eadc7924",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -350,11 +340,6 @@
     },
     "page/manufacturing.downtime_entry": {
       "digest": "sha256:a366c9e172c0270a70bfbefaba126838198b5d069eb9135778a9b17141907c22",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/manufacturing.inward_order_line": {
-      "digest": "sha256:f5a63cc305810d055332f529475a06fee4eeef385a9fa44d24c92c5e1c47e7b9",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -393,11 +378,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/manufacturing.routingstep": {
-      "digest": "sha256:69a0ac450e4f99481906c8716abc8cb1dfa8a5d43045a4670f61823b224ea736",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/manufacturing.settings": {
       "digest": "sha256:8cfa4c23a6ae5220b62fff8b7416d3646aa1b1df25f380d49ff0473404195b64",
       "contractVersion": 1,
@@ -405,11 +385,6 @@
     },
     "page/manufacturing.stock_entry": {
       "digest": "sha256:d2261a726ee207ba517159d76bd94933b1daa43e8d587c2db16066f4f130ce78",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/manufacturing.stock_entry_line": {
-      "digest": "sha256:aed3b5c62f4c8841b1824feb29940eda68ef2edae5719b226c168fad49b29ba1",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -435,11 +410,6 @@
     },
     "page/manufacturing.workorder": {
       "digest": "sha256:398546a0d4d01056377c07818ae536a727633e57cb90fd3602499fda697fa952",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/manufacturing.workorderline": {
-      "digest": "sha256:f1fe120809731194a4de329a72209ff760c75bca76be195a2c68850a7f378fb1",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

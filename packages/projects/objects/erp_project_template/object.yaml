@@ -91,13 +91,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "title",
-      "projecttype",
-      "taskcount",
-      "totalestimatedhours",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "title",
@@ -108,6 +101,13 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "title",
+      "projecttype",
+      "taskcount",
+      "totalestimatedhours",
+      "state"
+    ],
     "lines": {
       "field": "tasks",
       "columns": [

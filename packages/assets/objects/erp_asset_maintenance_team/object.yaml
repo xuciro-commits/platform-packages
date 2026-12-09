@@ -74,11 +74,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "title",
-      "membercount",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "title",
@@ -89,6 +84,11 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "title",
+      "membercount",
+      "state"
+    ],
     "lines": {
       "field": "members",
       "columns": [

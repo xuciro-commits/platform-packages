@@ -12,8 +12,7 @@
     "erpsettings.pos",
     "erpsettings.subscription",
     "erpsettings.currency_exchange",
-    "erpsettings.appointment_booking",
-    "erpsettings.holiday_entry"
+    "erpsettings.appointment_booking"
   ],
   "groups": [
     {
@@ -29,7 +28,7 @@
       ]
     },
     {
-      "title": "Organization",
+      "title": "Org & Calendar",
       "pages": [
         "erpsettings.branch",
         "erpsettings.holiday_list"
@@ -50,13 +49,13 @@
       ]
     },
     {
-      "title": "Access",
+      "title": "Authorization",
       "pages": [
         "erpsettings.authorization_rule"
       ]
     },
     {
-      "title": "Integrations",
+      "title": "Codes & Calls",
       "pages": [
         "erpsettings.code_list",
         "erpsettings.common_code"
@@ -71,7 +70,7 @@
       ]
     },
     {
-      "title": "Settings",
+      "title": "Global Policies",
       "pages": [
         "erpsettings.global_defaults",
         "erpsettings.pos",
@@ -146,12 +145,6 @@
           "title": "Stock reposting policies",
           "body": "[Open Stock reposting policies](/inventory/inventory.stock_reposting_settings)"
         }
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "erpsettings.holiday_entry"
       ]
     }
   ],

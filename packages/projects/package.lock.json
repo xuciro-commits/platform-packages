@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "projects",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:6b969bb72afcf601f17d2a69d65b621144f71bf9504b2664d576b009adee4c64",
+  "artifact": "sha256:4cd2d65b8621353b688c1c53ae8730302e4257da6f31e7d9e7bb71f8ade1f9f7",
   "assets": {
     "app/projects": {
-      "digest": "sha256:0cfaaf46638592604aa1ab13b0c75956883d56c8fa31e7e707dd81b465e2ef5e",
+      "digest": "sha256:4895cc30031ebdbe446dea3c8d601ee6cac2afe6a141a200b452fd1224764a65",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -40,7 +40,7 @@
       ]
     },
     "object/projects.erp_project_template": {
-      "digest": "sha256:3300b3a84e2099c333899b2d1d88c2ae28f8e95ed4bd3520f826401aae5044e8",
+      "digest": "sha256:f07bdd02eeda22d4f94dd68a17d9415b16d39e69557529f58488f8dfd13ae844",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -174,18 +174,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/projects.erp_activity_type": {
-      "digest": "sha256:46674072e78d2c766e4e69c24cbc37bcfcd4ab1e3e90181ae4c83e289199328a",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/projects.erp_project_template": {
       "digest": "sha256:87aa053a9077dfa01d412eeffa22b3a4289b1b3bd4d687ac96286d6e87382294",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/projects.erp_project_type": {
-      "digest": "sha256:91c9bf56b7ca79159b56a3f8762549fde72df474f51171b788efe6a526222e95",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -226,11 +216,6 @@
     },
     "page/projects.task": {
       "digest": "sha256:da9c679a3c7549d6a91f068e6bb99649cf2b3c50e688546250c67a435052183e",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/projects.templatetask": {
-      "digest": "sha256:1ad97a06bff58cacc369dc68a95aded57d60848581573e6f77746b0f4116fe03",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

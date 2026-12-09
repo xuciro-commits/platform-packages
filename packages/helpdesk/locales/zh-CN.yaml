@@ -1,16 +1,16 @@
 Helpdesk: 售后中心
 Support: 工单支持
-Customers: 客户档案
-Knowledge: 知识与模板
-Settings: 设置
+"Customers": "客户档案"
+"Knowledge": "知识与话术"
+"Settings": "基础设置"
 Ticket: 工单
-Tickets: 工单
+"Tickets": "客服工单"
 Ticket reply: 工单回复
 Ticket replies: 工单回复
 Knowledge article: 知识文章
-Knowledge base: 知识库
+"Knowledge base": "知识库"
 Canned reply: 常用回复
-Canned replies: 常用回复
+"Canned replies": "快捷话术"
 Customer: 客户
 Contact: 联系人
 Contacts: 联系人
@@ -227,7 +227,7 @@ agent: 客服坐席
 "Overview": "概览"
 "First response time for issues": "工单首次响应时效统计"
 "Service level agreement": "服务级别协议"
-"Service level agreements": "服务级别协议"
+"Service level agreements": "SLA 协议"
 "SLA policy name": "协议名称"
 "Customer tier": "适用客户等级"
 "Strategic VIP": "战略大客户"
@@ -248,7 +248,7 @@ agent: 客服坐席
 "Row number must be positive.": "行号必须为正整数。"
 "First response hours must be positive and resolution hours at least first response hours.": "首响时限须为正整数，且解决时限不能小于首响时限。"
 "Warranty claim": "保修索赔单"
-"Warranty claims": "保修索赔单"
+"Warranty claims": "保修索赔"
 "Claim reference": "索赔单号"
 "Product or equipment": "保修产品设备"
 "Serial number": "设备序列号"
@@ -262,7 +262,7 @@ agent: 客服坐席
 "Close warranty claim": "办结保修索赔"
 "Cancel warranty claim": "取消保修索赔"
 "Support maintenance schedule": "售后巡检计划"
-"Support maintenance schedules": "售后巡检计划"
+"Support maintenance schedules": "维保计划"
 "Schedule reference": "巡检计划单号"
 "Covered equipment": "维保设备范围"
 "Contract start": "计划开始日"
@@ -277,7 +277,7 @@ agent: 客服坐席
 "Completing the maintenance schedule requires all planned visits completed.": "完结巡检计划需要已完成全部计划巡检次数。"
 "Cancel maintenance schedule": "取消巡检计划"
 "Support maintenance visit": "售后上门记录"
-"Support maintenance visits": "售后上门记录"
+"Support maintenance visits": "巡检记录"
 "Visit reference": "上门单号"
 "Maintenance schedule": "关联巡检计划"
 "Visit date": "上门日期"
@@ -287,7 +287,7 @@ agent: 客服坐席
 "Completing a field visit requires an active maintenance schedule.": "确认完成上门服务需要关联启用中的巡检计划。"
 "Cancel field visit": "取消上门记录"
 "Support policy": "客服支持策略"
-"Support policies": "客服支持策略"
+"Support policies": "客服策略"
 "Profile code": "策略编码"
 "Policy title": "策略名称"
 "Track service level agreements": "启用服务级别协议(SLA)追踪"
@@ -296,3 +296,6 @@ agent: 客服坐席
 "Support portal greeting": "客服门户欢迎语"
 "Support policy profile code must be unique.": "客服支持策略编码必须唯一。"
 "Auto-close days cannot be negative.": "自动关单天数不能为负数。"
+
+"Service Levels": "服务协议"
+"Policy Config": "策略配置"

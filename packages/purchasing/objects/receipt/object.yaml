@@ -40,3 +40,4 @@ view:
   filters: []
   search: ""
   print: {title: Purchase receipt, fields: [title, order, supplier, warehouse, receivedon, deliverynote, totalquantity, total]}
+  lines: {field: lines, columns: [material, unit, warehouse, quantity, unitprice, amount, posted]}

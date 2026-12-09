@@ -729,9 +729,7 @@
       }
     }
   ],
-  "additional": [
-    "erpsettings.holiday_entry"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -746,7 +744,7 @@
       ]
     },
     {
-      "title": "Organization",
+      "title": "Org & Calendar",
       "pages": [
         "erpsettings.branch",
         "erpsettings.holiday_list"
@@ -767,13 +765,13 @@
       ]
     },
     {
-      "title": "Access",
+      "title": "Authorization",
       "pages": [
         "erpsettings.authorization_rule"
       ]
     },
     {
-      "title": "Integrations",
+      "title": "Codes & Calls",
       "pages": [
         "erpsettings.code_list",
         "erpsettings.common_code"
@@ -788,7 +786,7 @@
       ]
     },
     {
-      "title": "Settings",
+      "title": "Global Policies",
       "pages": [
         "erpsettings.global_defaults",
         "erpsettings.pos",
@@ -864,17 +862,18 @@
           "body": "[Open Stock reposting policies](/inventory/inventory.stock_reposting_settings)"
         }
       ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "erpsettings.holiday_entry"
-      ]
     }
   ],
   "limitations": [
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Organization": "Org & Calendar",
+    "Access": "Authorization",
+    "Integrations": "Codes & Calls",
+    "Settings": "Global Policies"
+  },
+  "additionalGroups": []
 }

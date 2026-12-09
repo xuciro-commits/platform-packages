@@ -25,4 +25,4 @@ access:
   - {role: reader, read: all}
   - {role: inspector, read: all}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, procedure, owner, starts, ends, objectivecount, state], sort: [{sortKey: ends, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, procedure, owner, starts, ends, objectivecount, state], sort: [{sortKey: ends, direction: ascending}], group: state, lanes: "", filters: [], search: "", lines: {field: objectives, columns: [title, target, unit, direction, method]}}

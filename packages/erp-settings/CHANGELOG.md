@@ -3,6 +3,10 @@
 - Add cleanable `seed.yaml` demo global defaults, branch, holiday calendar, and authorization rule, and update package documentation.
 - Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
 
+## 0.2.3 - 2026-12-08
+
+- Embed inline `view.lines` on holiday lists and code lists, remove top-level `holiday_entry` child table (`Additional operations`), and refine Chinese sidebar group labels.
+
 ## 0.2.0
 
 - Add `branch`, `holiday_list` + `holiday_entry`, `authorization_rule`, `code_list` + `common_code`, `pos`, `subscription`, `currency_exchange`, and `appointment_booking` objects with `try.yaml` behavioral coverage.

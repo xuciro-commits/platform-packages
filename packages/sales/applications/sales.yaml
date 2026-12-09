@@ -5,32 +5,21 @@
   "pages": [
     "sales.customer",
     "sales.quotation",
-    "sales.sales_order",
-    "sales.delivery_note",
-    "sales.sales_invoice",
+    "sales.order",
+    "sales.delivery",
+    "sales.costentry",
+    "sales.invoice",
     "sales.item",
     "sales.price_list",
+    "sales.itemprice",
     "sales.pricing_rule",
     "sales.pos",
     "sales.pos_profile",
     "sales.pos_invoice",
-    "sales.customer_group",
+    "sales.customergroup",
     "sales.territory",
     "sales.sales_person",
-    "sales.settings",
-    "sales.order",
-    "sales.orderline",
-    "sales.delivery",
-    "sales.deliveryline",
-    "sales.costentry",
-    "sales.invoice",
-    "sales.invoiceline",
-    "sales.customergroup",
-    "sales.quotationline",
-    "sales.itemprice",
-    "sales.pricing_rule_item",
-    "sales.pos_payment_method",
-    "sales.pos_invoice_line"
+    "sales.settings"
   ],
   "groups": [
     {
@@ -38,16 +27,18 @@
       "pages": [
         "sales.customer",
         "sales.quotation",
-        "sales.sales_order",
-        "sales.delivery_note",
-        "sales.sales_invoice"
+        "sales.order",
+        "sales.delivery",
+        "sales.costentry",
+        "sales.invoice"
       ]
     },
     {
-      "title": "Items",
+      "title": "Catalog & Pricing",
       "pages": [
         "sales.item",
         "sales.price_list",
+        "sales.itemprice",
         "sales.pricing_rule"
       ]
     },
@@ -60,30 +51,12 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Territory & Policy",
       "pages": [
-        "sales.customer_group",
+        "sales.customergroup",
         "sales.territory",
         "sales.sales_person",
         "sales.settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "sales.order",
-        "sales.orderline",
-        "sales.delivery",
-        "sales.deliveryline",
-        "sales.costentry",
-        "sales.invoice",
-        "sales.invoiceline",
-        "sales.customergroup",
-        "sales.quotationline",
-        "sales.itemprice",
-        "sales.pricing_rule_item",
-        "sales.pos_payment_method",
-        "sales.pos_invoice_line"
       ]
     }
   ],

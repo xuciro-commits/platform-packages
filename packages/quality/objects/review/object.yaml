@@ -44,3 +44,4 @@ view:
   search: ""
   reports:
     - {name: review_outcomes, title: Review outcomes, group: state, subGroup: goal, measure: count}
+  lines: {field: results, columns: [objective, measured, met, evidence]}

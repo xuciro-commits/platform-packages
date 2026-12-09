@@ -49,3 +49,4 @@ view:
   search: ""
   reports:
     - {name: inspection_summary, title: Inspection summary, group: state, subGroup: material, measure: count}
+  lines: {field: readings, columns: [criterion, sampleindex, value, visualresult, passed, recordedby]}

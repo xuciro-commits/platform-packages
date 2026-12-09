@@ -22,4 +22,4 @@ access:
   - {role: reader, read: all}
   - {role: buyer, read: all}
   - {role: manager, read: all, create: true, edit: true}
-view: {version: 1, layout: table, columns: [code, title, currency, itemcount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [code, title, currency, itemcount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: "", lines: {field: prices, columns: [supplier, material, unit, minqty, unitprice, leadtimedays, validfrom, validuntil]}}

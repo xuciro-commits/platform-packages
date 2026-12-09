@@ -61,7 +61,7 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Sales Order",
-      "target": "sales.sales_order",
+      "target": "sales.order",
       "group": "Overview",
       "implementation": "partial",
       "status": "partial",
@@ -73,7 +73,7 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Delivery Note",
-      "target": "sales.delivery_note",
+      "target": "sales.delivery",
       "group": "Overview",
       "implementation": "partial",
       "status": "partial",
@@ -85,7 +85,7 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Sales Invoice",
-      "target": "sales.sales_invoice",
+      "target": "sales.invoice",
       "group": "Overview",
       "implementation": "partial",
       "status": "partial",
@@ -261,7 +261,7 @@
       "kind": "page",
       "sourceType": "DocType",
       "sourceTarget": "Customer Group",
-      "target": "sales.customer_group",
+      "target": "sales.customergroup",
       "group": "Setup",
       "implementation": "partial",
       "status": "partial",
@@ -305,37 +305,25 @@
       "note": "Selling policy profile governing SO/delivery prerequisites, analytics update cadence, and price override rules."
     }
   ],
-  "additional": [
-    "sales.order",
-    "sales.orderline",
-    "sales.delivery",
-    "sales.deliveryline",
-    "sales.costentry",
-    "sales.invoice",
-    "sales.invoiceline",
-    "sales.customergroup",
-    "sales.quotationline",
-    "sales.itemprice",
-    "sales.pricing_rule_item",
-    "sales.pos_payment_method",
-    "sales.pos_invoice_line"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
       "pages": [
         "sales.customer",
         "sales.quotation",
-        "sales.sales_order",
-        "sales.delivery_note",
-        "sales.sales_invoice"
+        "sales.order",
+        "sales.delivery",
+        "sales.costentry",
+        "sales.invoice"
       ]
     },
     {
-      "title": "Items",
+      "title": "Catalog & Pricing",
       "pages": [
         "sales.item",
         "sales.price_list",
+        "sales.itemprice",
         "sales.pricing_rule"
       ]
     },
@@ -348,30 +336,12 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Territory & Policy",
       "pages": [
-        "sales.customer_group",
+        "sales.customergroup",
         "sales.territory",
         "sales.sales_person",
         "sales.settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "sales.order",
-        "sales.orderline",
-        "sales.delivery",
-        "sales.deliveryline",
-        "sales.costentry",
-        "sales.invoice",
-        "sales.invoiceline",
-        "sales.customergroup",
-        "sales.quotationline",
-        "sales.itemprice",
-        "sales.pricing_rule_item",
-        "sales.pos_payment_method",
-        "sales.pos_invoice_line"
       ]
     }
   ],
@@ -379,5 +349,34 @@
     "Flat group projection only; no browser verification.",
     "Placeholders contain no business operations."
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Items": "Catalog & Pricing",
+    "Setup": "Territory & Policy"
+  },
+  "supplemental": [
+    {
+      "reference": "Outbound Cost Entries",
+      "kind": "page",
+      "group": "Overview",
+      "before": "sales.invoice",
+      "target": "sales.costentry",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Outbound delivery cost of goods sold valuation records."
+    },
+    {
+      "reference": "Item Prices",
+      "kind": "page",
+      "group": "Catalog & Pricing",
+      "before": "sales.pricing_rule",
+      "target": "sales.itemprice",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Tiered item selling prices linked to active price lists."
+    }
+  ],
+  "additionalGroups": []
 }

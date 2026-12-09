@@ -284,15 +284,7 @@
       "note": "Purchasing policy profile governing PO/receipt prerequisites, price consistency, and over-receipt tolerance."
     }
   ],
-  "additional": [
-    "purchasing.orderline",
-    "purchasing.receiptline",
-    "purchasing.requisitionline",
-    "purchasing.rfqline",
-    "purchasing.quotationline",
-    "purchasing.invoiceline",
-    "purchasing.supplierprice"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -307,37 +299,27 @@
       ]
     },
     {
-      "title": "Reports",
+      "title": "Sourcing & Tracking",
       "pages": [
-        "purchasing.quotecomparison"
+        "purchasing.quotecomparison",
+        "purchasing.orderline"
       ]
     },
     {
-      "title": "Items",
+      "title": "Items & Pricing",
       "pages": [
         "purchasing.item",
         "purchasing.item_group",
-        "purchasing.price_list"
+        "purchasing.price_list",
+        "purchasing.supplierprice"
       ]
     },
     {
-      "title": "Setup",
+      "title": "Suppliers & Policy",
       "pages": [
         "purchasing.suppliergroup",
         "purchasing.supplier_scorecard",
         "purchasing.buying_settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "purchasing.orderline",
-        "purchasing.receiptline",
-        "purchasing.requisitionline",
-        "purchasing.rfqline",
-        "purchasing.quotationline",
-        "purchasing.invoiceline",
-        "purchasing.supplierprice"
       ]
     }
   ],
@@ -345,5 +327,33 @@
     "The current package declares flat sidebar groups.",
     "All pages require actual browser verification. Placeholder pages expose only read-only empty technical marker object, no fake business records or create actions."
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Reports": "Sourcing & Tracking",
+    "Items": "Items & Pricing",
+    "Setup": "Suppliers & Policy"
+  },
+  "supplemental": [
+    {
+      "reference": "Order Fulfillment Lines",
+      "kind": "page",
+      "group": "Sourcing & Tracking",
+      "target": "purchasing.orderline",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Order line fulfillment and open receipt tracking ledger backing Purchase Order Analysis."
+    },
+    {
+      "reference": "Supplier Agreement Prices",
+      "kind": "page",
+      "group": "Items & Pricing",
+      "target": "purchasing.supplierprice",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Agreed supplier item pricing and lead-time tiers."
+    }
+  ],
+  "additionalGroups": []
 }

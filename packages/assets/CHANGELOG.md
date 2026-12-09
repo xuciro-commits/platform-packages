@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.5 - 2026-12-08
+
+- Embed inline `view.lines` on depreciation schedules, capitalizations, and maintenance teams; remove duplicate Setup alias pages and child line tables from `Settings`; refine Chinese sidebar group labels.
 ## 0.1.4
 
 - Add marketplace `assets/cover.avif` and promote package listing stage to `preview` on Platform `v0.3.4`.

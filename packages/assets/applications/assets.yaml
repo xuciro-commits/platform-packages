@@ -1,13 +1,13 @@
 name: assets
 title: Assets
 icon: cube
-pages: ["assets.asset","assets.erp_depreciation_schedule","assets.movement","assets.erp_asset_capitalization","assets.erp_asset_value_adjustment","assets.maintenance","assets.erp_asset_maintenance_log","assets.erp_asset_repair","assets.erp_asset_maintenance_team","assets.erp_asset_category","assets.erp_location","assets.category","assets.location","assets.depreciationline","assets.capitalizationline","assets.maintenanceteammember"]
+pages: ["assets.asset","assets.erp_depreciation_schedule","assets.movement","assets.erp_asset_capitalization","assets.erp_asset_value_adjustment","assets.maintenance","assets.erp_asset_maintenance_log","assets.erp_asset_repair","assets.erp_asset_maintenance_team","assets.category","assets.location"]
 groups:
   - {"title":"Overview","pages":["assets.asset","assets.erp_depreciation_schedule","assets.movement"]}
   - {"title":"Value Changes","pages":["assets.erp_asset_capitalization","assets.erp_asset_value_adjustment"]}
   - {"title":"Maintenance","pages":["assets.maintenance","assets.erp_asset_maintenance_log","assets.erp_asset_repair","assets.erp_asset_maintenance_team"]}
-  - {"title":"Setup","pages":["assets.erp_asset_category","assets.erp_location"],"entries":[{"kind":"note","id":"accounts_settings","title":"Accounting policies","body":"[Open Accounting policies](/accounting/accounting.settings)"}],"roles":["custodian"]}
-  - {"title":"Settings","layout":"settings","roles":["custodian"],"pages":["assets.category","assets.location","assets.depreciationline","assets.capitalizationline","assets.maintenanceteammember"]}
+  - {"title":"Finance Link","pages":[],"entries":[{"kind":"note","id":"accounts_settings","title":"Accounting policies","body":"[Open Accounting policies](/accounting/accounting.settings)"}],"roles":["custodian"]}
+  - {"title":"Settings","layout":"settings","roles":["custodian"],"pages":["assets.category","assets.location"]}
 dashboard:
   - {title: In use, kind: metric, object: assets.asset, domain: [[state, "=", inuse]]}
   - {title: In stock, kind: metric, object: assets.asset, domain: [[state, "=", available]]}

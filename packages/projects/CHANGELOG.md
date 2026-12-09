@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.7 - 2026-12-08
+
+- Embed inline `view.lines` on project templates, remove duplicate Setup alias pages and child task lines from `Settings`, eliminate duplicate `Reports` group, and refine Chinese group labels.
 ## 0.1.6
 
 - Add marketplace `assets/cover.avif` and promote package listing stage to `preview` on Platform `v0.3.4`.

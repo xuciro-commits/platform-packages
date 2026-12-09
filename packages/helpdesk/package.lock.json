@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "helpdesk",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:61d8039961fc301fe1e54631b00cad77bd48f54b0f41afeb010e6219a4280682",
+  "artifact": "sha256:c36971a824bf23d131fc70348c09fbfc06920dfdf282ecc0f52fe374f67ada99",
   "assets": {
     "app/helpdesk": {
-      "digest": "sha256:a91da839d297065bafbabff48a8a94078beb07b62e7ef7a70b20326a786c2cf1",
+      "digest": "sha256:dece5ec3dba4a44ca373f746af47e8728526f672913bd60ec578be934968f1b8",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -114,7 +114,7 @@
       ]
     },
     "object/helpdesk.erp_service_level_agreement": {
-      "digest": "sha256:6cc1be2b440c930fa4bf3915fe0f88451097b4bb81061e0c73ac42168a9195aa",
+      "digest": "sha256:bbf208768b90dad8ad22b964b1712afe60155f3e891f1864a44879525216008d",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -202,7 +202,7 @@
       ]
     },
     "object/helpdesk.ticket": {
-      "digest": "sha256:41f993d76113e4ec6b7d2acbeb8325f1136f0cbe86c28dbb4990c4e2b2ec4ae3",
+      "digest": "sha256:622f8a4415ac51ac8c24355fa3ea7e6a5f5bfc2fc2fe5c3b3e2c8bf91d2e8aa3",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -252,16 +252,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/helpdesk.erp_issue_priority": {
-      "digest": "sha256:123d8eafa18b0100c72aaa1e38598a25ac7bef43eb66d18e6f7984873a48fb04",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/helpdesk.erp_issue_type": {
-      "digest": "sha256:f6fb5cff88866b971915e559d35f7f465e3a1a92f146c774bb94ff8e4657423d",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/helpdesk.erp_maintenance_schedule": {
       "digest": "sha256:4922513c0a9ae27a8e2221866677f003c8d28f5b33475dfb0cc9d4fec16bbe4f",
       "contractVersion": 1,
@@ -297,18 +287,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/helpdesk.reply": {
-      "digest": "sha256:20a4e830863edb3d8cc318a824c16a00d90d03b4be525f25a56b6c06cad54c98",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/helpdesk.resolution": {
       "digest": "sha256:fff286719714f4663e4fa535197490fd3ec317110af456eaf8f961d399940873",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/helpdesk.slatarget": {
-      "digest": "sha256:919432b1af22e4f860a5ddc6a4a012e1140e25e7ec5a14a2f79083aa2324f671",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

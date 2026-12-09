@@ -129,6 +129,15 @@
       "weeklyoff",
       "totalholidays",
       "state"
-    ]
+    ],
+    "lines": {
+      "field": "holidays",
+      "columns": [
+        "idx",
+        "holidaydate",
+        "description",
+        "isweeklyoff"
+      ]
+    }
   }
 }

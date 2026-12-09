@@ -122,11 +122,11 @@
       "browserVerified": true,
       "note": "Delivery documents use the sales package and can post movements to the connected stock provider.",
       "title": "Sales deliveries",
-      "body": "[Open Sales delivery notes](/sales/sales.delivery_note)",
+      "body": "[Open Sales delivery notes](/sales/sales.delivery)",
       "destination": {
         "package": "sales",
         "app": "sales",
-        "page": "sales.delivery_note"
+        "page": "sales.delivery"
       }
     },
     {
@@ -392,13 +392,7 @@
       "note": "Stock policy profile covering default valuation method, negative stock guard, over-delivery tolerance, and reservation toggle."
     }
   ],
-  "additional": [
-    "inventory.layer",
-    "inventory.pickline",
-    "inventory.packingline",
-    "inventory.landedcostline",
-    "inventory.bundleline"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -421,13 +415,16 @@
           "kind": "note",
           "id": "sales_deliveries",
           "title": "Sales deliveries",
-          "body": "[Open Sales delivery notes](/sales/sales.delivery_note)"
+          "body": "[Open Sales delivery notes](/sales/sales.delivery)"
         }
       ]
     },
     {
-      "title": "Reports",
-      "pages": [],
+      "title": "Ledger & Valuation",
+      "pages": [
+        "inventory.layer",
+        "inventory.stockbook"
+      ],
       "entries": [
         {
           "kind": "note",
@@ -444,7 +441,7 @@
       ]
     },
     {
-      "title": "Tools",
+      "title": "Fulfillment Ops",
       "pages": [
         "inventory.pick_list",
         "inventory.landed_cost",
@@ -460,7 +457,7 @@
       ]
     },
     {
-      "title": "Serial & Batch",
+      "title": "Batch & Serial",
       "pages": [
         "inventory.serial",
         "inventory.batch",
@@ -468,7 +465,7 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Master & Policy",
       "pages": [
         "inventory.item_group",
         "inventory.item_attribute",
@@ -478,18 +475,7 @@
         "inventory.stock_settings",
         "inventory.variant_settings",
         "inventory.delivery_settings",
-        "inventory.stock_reposting_settings",
-        "inventory.stockbook"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "inventory.layer",
-        "inventory.pickline",
-        "inventory.packingline",
-        "inventory.landedcostline",
-        "inventory.bundleline"
+        "inventory.stock_reposting_settings"
       ]
     }
   ],
@@ -502,7 +488,7 @@
       "reference": "Available quantity",
       "kind": "page",
       "target": "reservation_availability",
-      "group": "Reports",
+      "group": "Ledger & Valuation",
       "implementation": "shared",
       "status": "partial",
       "source": "user screenshot",
@@ -517,10 +503,30 @@
       "note": "Shows availability at the time of the reservation, from on-hand stock and existing reservations."
     },
     {
+      "reference": "Valuation layers",
+      "kind": "page",
+      "target": "inventory.layer",
+      "group": "Ledger & Valuation",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "FIFO and moving-average inbound/consumed cost valuation layers backing Stock Ageing."
+    },
+    {
+      "reference": "Stock ledger controls",
+      "kind": "page",
+      "target": "inventory.stockbook",
+      "group": "Ledger & Valuation",
+      "implementation": "partial",
+      "status": "partial",
+      "browserVerified": false,
+      "note": "Controls the earliest posting date for inventory movements."
+    },
+    {
       "reference": "Item variant settings",
       "kind": "page",
       "target": "inventory.variant_settings",
-      "group": "Setup",
+      "group": "Master & Policy",
       "implementation": "partial",
       "status": "implemented",
       "source": "user screenshot",
@@ -531,7 +537,7 @@
       "reference": "Delivery settings",
       "kind": "page",
       "target": "inventory.delivery_settings",
-      "group": "Setup",
+      "group": "Master & Policy",
       "implementation": "partial",
       "status": "implemented",
       "source": "user screenshot",
@@ -542,7 +548,7 @@
       "reference": "Stock cost reposting settings",
       "kind": "page",
       "target": "inventory.stock_reposting_settings",
-      "group": "Setup",
+      "group": "Master & Policy",
       "implementation": "partial",
       "status": "implemented",
       "source": "user screenshot",
@@ -559,17 +565,14 @@
       "status": "partial",
       "browserVerified": false,
       "note": "Tracks active and released stock reservations."
-    },
-    {
-      "reference": "Stock ledger controls",
-      "kind": "page",
-      "target": "inventory.stockbook",
-      "group": "Setup",
-      "implementation": "partial",
-      "status": "partial",
-      "browserVerified": false,
-      "note": "Controls the earliest posting date for inventory movements."
     }
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Reports": "Ledger & Valuation",
+    "Tools": "Fulfillment Ops",
+    "Serial & Batch": "Batch & Serial",
+    "Setup": "Master & Policy"
+  },
+  "additionalGroups": []
 }

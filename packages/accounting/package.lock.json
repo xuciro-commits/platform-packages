@@ -1,15 +1,15 @@
 {
   "format": 2,
   "package": "accounting",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "requires": [
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:823dfb31f4a0b500e69ae017c80073bed6fe1c9e759ea8c6f1b857caa8a77f1b",
+  "artifact": "sha256:5ff9df02ab5b7bc2ad413cabaa817bbd51ee68f7222480047920db2d30ec9185",
   "assets": {
     "app/accounting": {
-      "digest": "sha256:d6d0461115c4103349453f5dc39306d24a9c59daa61b27f23ea103c0b3901f17",
+      "digest": "sha256:9b43f5e7adcbae101879e706f88f2a9e3c22339a49642c9f2a6bfc0d924fe0a5",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -95,7 +95,7 @@
       ]
     },
     "object/accounting.banking": {
-      "digest": "sha256:1d39eafef130c6896158c2e1a575ac5f8e7dc24f1b82a806967a2ad9c157ae5a",
+      "digest": "sha256:8da004b62527561ed0611331976fe093a512f120dfece704bdac4f9cb898ed77",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -209,7 +209,7 @@
       ]
     },
     "object/accounting.financial_report_template": {
-      "digest": "sha256:01cd1f7e7113dff5e1eef9fe8852f8392e80f63774009796b215f3b735000c55",
+      "digest": "sha256:50f9077717121004b3aaf2e20c26a633b559da0978e6090723910d264fc70e50",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -455,18 +455,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/accounting.allocation_percentage": {
-      "digest": "sha256:40da59ffc99d9f98c3bb1721037eee210b741f87b5589805e1223ea9de545736",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/accounting.bank_account": {
       "digest": "sha256:ca722543891f081bd8e7e254204bcff8147b17ebbb784622bb274b4cb269c66b",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/accounting.bank_allocation": {
-      "digest": "sha256:96b51fa7f37cefbcda9c13dfbe84c785726fb28815ab14e471f5cd1c352109a4",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -510,21 +500,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/accounting.dimension_default": {
-      "digest": "sha256:6391cbcca7335f9a99c26657b5271f18437b61dc8e37df4591dfc20e9f29268b",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/accounting.distribution_percentage": {
-      "digest": "sha256:40e2f669d24766e66e358e33daae3879104074551078ef48e97ca6f247ebc567",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/accounting.entryline": {
-      "digest": "sha256:9d66ee6053c6f3263c3c3b20f1439d450d14457d14e5319970cba774e60c7b1a",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/accounting.financial_report_template": {
       "digest": "sha256:cb1e29eb9cd0471b645d5c62288dacd5e20c38f4887ea416e587002b25902f8c",
       "contractVersion": 1,
@@ -532,11 +507,6 @@
     },
     "page/accounting.fiscal_year": {
       "digest": "sha256:0ab27b1577770bd8daf45c00d48673d4266e89c7877f6740e320a587f61f8460",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/accounting.item_tax_rate": {
-      "digest": "sha256:a5fb77f043718ea197d05f73de14432fff781535deab0ab3eecd65eca05e6550",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -590,11 +560,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/accounting.report_row": {
-      "digest": "sha256:b56f3e6507ece0f8db66474e8ef1a9abc7b07a672c4e0aaf630a4ee4c496d4cc",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/accounting.sales_tax_template": {
       "digest": "sha256:5a291dcfd93e48e5c8218047d844a57fc2e90897963fe55c2e91504736698157",
       "contractVersion": 1,
@@ -612,11 +577,6 @@
     },
     "page/accounting.tax_withholding_category": {
       "digest": "sha256:5283a73ce37b320c7b098c65741884b8e36612ac758d40fc4baff4cd06fbf710",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/accounting.withholding_rate": {
-      "digest": "sha256:1d8c11898969dcb417cbe0dd69f46e8d9b7b053775fb280f9e30c94fa17af5d4",
       "contractVersion": 1,
       "sourceVersion": "1"
     }

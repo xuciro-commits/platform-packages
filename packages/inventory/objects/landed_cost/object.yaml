@@ -27,4 +27,4 @@ constraints:
 access:
   - {role: reader, read: all}
   - {role: keeper, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, receiptreference, warehouse, basis, freightamount, allocatedtotal, postedon, state], sort: [{sortKey: postedon, direction: descending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, receiptreference, warehouse, basis, freightamount, allocatedtotal, postedon, state], sort: [{sortKey: postedon, direction: descending}], group: state, lanes: "", filters: [], search: "", lines: {field: lines, columns: [material, unit, basequantity, baseamount, allocatedcharge]}}

@@ -26,4 +26,4 @@ access:
   - {role: reader, read: all}
   - {role: inspector, read: all}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, scheduledon, facilitator, topiccount, undecidedcount, state], sort: [{sortKey: scheduledon, direction: descending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, scheduledon, facilitator, topiccount, undecidedcount, state], sort: [{sortKey: scheduledon, direction: descending}], group: state, lanes: "", filters: [], search: "", lines: {field: topics, columns: [position, title, review, feedback, decision]}}

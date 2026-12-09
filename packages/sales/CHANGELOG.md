@@ -3,6 +3,10 @@
 - Add cleanable `seed.yaml` demo customer, price list, item price, and draft quotation for first-open exploration.
 - Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
 
+## 0.3.3 - 2026-12-08
+
+- Promote canonical `sales.order`, `sales.delivery`, `sales.invoice`, and `sales.customergroup` object pages with inline `view.lines` across all 8 sales & POS parent documents; eliminate duplicate pages and `Additional operations`.
+
 ## 0.3.1
 
 - Add `sales.settings` policy profile governing SO/delivery prerequisites, analytics update cadence, and price override rules, completing 22/22 `selling-navigation-contract.json` entries.

@@ -129,6 +129,16 @@
   "view": {
     "version": 1,
     "layout": "table",
+    "sort": [
+      {
+        "sortKey": "joiningdate",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": "",
     "columns": [
       "title",
       "employee",
@@ -140,16 +150,6 @@
       "donecount",
       "state"
     ],
-    "sort": [
-      {
-        "sortKey": "joiningdate",
-        "direction": "ascending"
-      }
-    ],
-    "group": "state",
-    "lanes": "",
-    "filters": [],
-    "search": "",
     "dates": "joiningdate",
     "lines": {
       "field": "tasks",

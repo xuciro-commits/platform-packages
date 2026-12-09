@@ -233,16 +233,7 @@
       "note": "Versioned templates publish an ordered set of questions with scores or written responses."
     }
   ],
-  "additional": [
-    "quality.criterion",
-    "quality.reading",
-    "quality.procedurestep",
-    "quality.objective",
-    "quality.goalresult",
-    "quality.meetingtopic",
-    "quality.feedbackquestion",
-    "quality.feedbackanswer"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -256,37 +247,24 @@
       ]
     },
     {
-      "title": "Meetings & Feedback",
+      "title": "Reviews & Feedback",
       "pages": [
         "quality.meeting",
         "quality.feedback"
       ]
     },
     {
-      "title": "Maintenance",
+      "title": "Preventive Care",
       "pages": [
         "quality.maintenance_schedule",
         "quality.maintenance_visit"
       ]
     },
     {
-      "title": "Setup",
+      "title": "Templates",
       "pages": [
         "quality.inspectiontemplate",
         "quality.feedbacktemplate"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "quality.criterion",
-        "quality.reading",
-        "quality.procedurestep",
-        "quality.objective",
-        "quality.goalresult",
-        "quality.meetingtopic",
-        "quality.feedbackquestion",
-        "quality.feedbackanswer"
       ]
     }
   ],
@@ -294,5 +272,11 @@
     "Dashboard, summary, feedback and meeting routes were checked with installed package data. Other browser scenarios are recorded on their source entries.",
     "Placeholders contain no business operations."
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Meetings & Feedback": "Reviews & Feedback",
+    "Maintenance": "Preventive Care",
+    "Setup": "Templates"
+  },
+  "additionalGroups": []
 }

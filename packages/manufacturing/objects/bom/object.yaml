@@ -36,3 +36,4 @@ view:
   filters: []
   search: ""
   print: {title: Bill of materials, fields: [title, product, unit, versioncode, linecount, state]}
+  lines: {field: lines, columns: [component, unit, quantity, scraprate, effratio]}

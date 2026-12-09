@@ -1,13 +1,12 @@
 name: purchasing
 title: Purchasing
 icon: briefcase
-pages: ["purchasing.supplier","purchasing.requisition","purchasing.rfq","purchasing.quotation","purchasing.order","purchasing.receipt","purchasing.purchase_invoice","purchasing.quotecomparison","purchasing.item","purchasing.item_group","purchasing.price_list","purchasing.suppliergroup","purchasing.supplier_scorecard","purchasing.buying_settings","purchasing.orderline","purchasing.receiptline","purchasing.requisitionline","purchasing.rfqline","purchasing.quotationline","purchasing.invoiceline","purchasing.supplierprice"]
+pages: ["purchasing.supplier","purchasing.requisition","purchasing.rfq","purchasing.quotation","purchasing.order","purchasing.receipt","purchasing.purchase_invoice","purchasing.quotecomparison","purchasing.orderline","purchasing.item","purchasing.item_group","purchasing.price_list","purchasing.supplierprice","purchasing.suppliergroup","purchasing.supplier_scorecard","purchasing.buying_settings"]
 groups:
   - {"title":"Overview","pages":["purchasing.supplier","purchasing.requisition","purchasing.rfq","purchasing.quotation","purchasing.order","purchasing.receipt","purchasing.purchase_invoice"]}
-  - {"title":"Reports","pages":["purchasing.quotecomparison"]}
-  - {"title":"Items","pages":["purchasing.item","purchasing.item_group","purchasing.price_list"]}
-  - {"title":"Setup","pages":["purchasing.suppliergroup","purchasing.supplier_scorecard","purchasing.buying_settings"]}
-  - {"title":"Additional operations","pages":["purchasing.orderline","purchasing.receiptline","purchasing.requisitionline","purchasing.rfqline","purchasing.quotationline","purchasing.invoiceline","purchasing.supplierprice"]}
+  - {"title":"Sourcing & Tracking","pages":["purchasing.quotecomparison","purchasing.orderline"]}
+  - {"title":"Items & Pricing","pages":["purchasing.item","purchasing.item_group","purchasing.price_list","purchasing.supplierprice"]}
+  - {"title":"Suppliers & Policy","pages":["purchasing.suppliergroup","purchasing.supplier_scorecard","purchasing.buying_settings"]}
 dashboard:
   - {title: Pending requisitions, kind: metric, object: purchasing.requisition, domain: [[state, "=", requested]]}
   - {title: Open invitations, kind: metric, object: purchasing.rfq, domain: [[state, "=", open]]}

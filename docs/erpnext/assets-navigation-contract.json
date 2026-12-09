@@ -226,10 +226,11 @@
       "sourceTarget": "Asset Category",
       "target": "assets.erp_asset_category",
       "group": "Setup",
-      "implementation": "alias",
-      "status": "partial",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Existing authoritative object, not duplicated."
+      "note": "Existing authoritative object, not duplicated.",
+      "reason": "Authoritative asset categories are managed in unified Settings (assets.category); duplicate Setup alias omitted."
     },
     {
       "reference": "Location",
@@ -238,10 +239,11 @@
       "sourceTarget": "Location",
       "target": "assets.erp_location",
       "group": "Setup",
-      "implementation": "alias",
-      "status": "partial",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Existing authoritative object, not duplicated."
+      "note": "Existing authoritative object, not duplicated.",
+      "reason": "Authoritative asset locations are managed in unified Settings (assets.location); duplicate Setup alias omitted."
     },
     {
       "reference": "Settings",
@@ -265,10 +267,7 @@
   ],
   "additional": [
     "assets.category",
-    "assets.location",
-    "assets.depreciationline",
-    "assets.capitalizationline",
-    "assets.maintenanceteammember"
+    "assets.location"
   ],
   "additionalGroups": [
     {
@@ -279,19 +278,18 @@
       ],
       "pages": [
         "assets.category",
-        "assets.location",
-        "assets.depreciationline",
-        "assets.capitalizationline",
-        "assets.maintenanceteammember"
+        "assets.location"
       ]
     }
   ],
   "groupRoles": {
-    "Setup": [
+    "Finance Link": [
       "custodian"
     ]
   },
-  "groupTitles": {},
+  "groupTitles": {
+    "Setup": "Finance Link"
+  },
   "groups": [
     {
       "title": "Overview",
@@ -318,11 +316,8 @@
       ]
     },
     {
-      "title": "Setup",
-      "pages": [
-        "assets.erp_asset_category",
-        "assets.erp_location"
-      ],
+      "title": "Finance Link",
+      "pages": [],
       "entries": [
         {
           "kind": "note",
@@ -343,10 +338,7 @@
       ],
       "pages": [
         "assets.category",
-        "assets.location",
-        "assets.depreciationline",
-        "assets.capitalizationline",
-        "assets.maintenanceteammember"
+        "assets.location"
       ]
     }
   ],

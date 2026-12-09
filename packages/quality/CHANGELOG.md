@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.6 - 2026-12-08
+
+- Embed master-detail inline `view.lines` across all 8 quality inspection, template, procedure, goal, review, meeting, and feedback parent objects, eliminating `Additional operations`.
 ## 0.1.5 - 2026-12-04
 
 - Promote package listing stage from `test` to `preview` in `package.yaml` and `catalog.json`.

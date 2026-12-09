@@ -377,15 +377,7 @@
       "note": "Manufacturing policy profile covering raw-material backflush basis, capacity planning horizon, operation buffer, and overproduction tolerance."
     }
   ],
-  "additional": [
-    "manufacturing.bomline",
-    "manufacturing.workorderline",
-    "manufacturing.costentry",
-    "manufacturing.routingstep",
-    "manufacturing.stock_entry_line",
-    "manufacturing.inward_order_line",
-    "manufacturing.bom_creator_line"
-  ],
+  "additional": [],
   "groups": [
     {
       "title": "Overview",
@@ -395,11 +387,12 @@
         "manufacturing.workorder",
         "manufacturing.job_card",
         "manufacturing.stock_entry",
-        "manufacturing.plannedworkorder"
+        "manufacturing.plannedworkorder",
+        "manufacturing.costentry"
       ]
     },
     {
-      "title": "Reports",
+      "title": "Material Planning",
       "pages": [
         "manufacturing.plannedrequisition"
       ]
@@ -414,7 +407,7 @@
       ]
     },
     {
-      "title": "Tools",
+      "title": "BOM & Downtime",
       "pages": [
         "manufacturing.bom_creator",
         "manufacturing.bom_update_tool",
@@ -423,25 +416,13 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Shopfloor & Policy",
       "pages": [
         "manufacturing.workstation",
         "manufacturing.operation",
         "manufacturing.routing",
         "manufacturing.plant_floor",
         "manufacturing.settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "manufacturing.bomline",
-        "manufacturing.workorderline",
-        "manufacturing.costentry",
-        "manufacturing.routingstep",
-        "manufacturing.stock_entry_line",
-        "manufacturing.inward_order_line",
-        "manufacturing.bom_creator_line"
       ]
     }
   ],
@@ -459,7 +440,24 @@
       "status": "partial",
       "browserVerified": false,
       "note": "The existing list shows MRP work-order proposals and their demand provenance."
+    },
+    {
+      "reference": "Work order cost entries",
+      "kind": "page",
+      "target": "manufacturing.costentry",
+      "group": "Overview",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "WIP material issue and finished-goods receipt cost valuation entries."
     }
   ],
-  "navigationMode": "implemented-only"
+  "navigationMode": "implemented-only",
+  "groupTitles": {
+    "Reports": "Material Planning",
+    "Subcontracting": "Subcontracting",
+    "Tools": "BOM & Downtime",
+    "Setup": "Shopfloor & Policy"
+  },
+  "additionalGroups": []
 }

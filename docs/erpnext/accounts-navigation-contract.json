@@ -56,11 +56,11 @@
       "browserVerified": false,
       "note": "Sales invoices originate in the sales package and post receivables and revenue via gl.post/1.",
       "title": "Sales invoices",
-      "body": "[Open Sales invoices](/sales/sales.sales_invoice)",
+      "body": "[Open Sales invoices](/sales/sales.invoice)",
       "destination": {
         "package": "sales",
         "app": "sales",
-        "page": "sales.sales_invoice"
+        "page": "sales.invoice"
       }
     },
     {
@@ -531,22 +531,13 @@
       "note": "Company accounting policy profile covering book lock date, credit limit policy, stale rate threshold, and auto-reconciliation."
     }
   ],
-  "additional": [
-    "accounting.entryline",
-    "accounting.bank_allocation",
-    "accounting.report_row",
-    "accounting.item_tax_rate",
-    "accounting.withholding_rate",
-    "accounting.allocation_percentage",
-    "accounting.distribution_percentage",
-    "accounting.dimension_default"
-  ],
+  "additional": [],
   "supplemental": [
     {
       "reference": "Accounting books",
       "kind": "page",
       "target": "accounting.book",
-      "group": "Reports",
+      "group": "General Ledger",
       "implementation": "partial",
       "status": "partial",
       "browserVerified": false,
@@ -556,7 +547,7 @@
       "reference": "Posting rules",
       "kind": "page",
       "target": "accounting.postingrule",
-      "group": "Setup",
+      "group": "Org & Policy",
       "before": "accounting.company",
       "implementation": "partial",
       "status": "partial",
@@ -567,7 +558,7 @@
       "reference": "Accounting periods",
       "kind": "page",
       "target": "accounting.period",
-      "group": "Setup",
+      "group": "Org & Policy",
       "before": "accounting.company",
       "implementation": "partial",
       "status": "partial",
@@ -588,7 +579,7 @@
           "kind": "note",
           "id": "sales_invoices",
           "title": "Sales invoices",
-          "body": "[Open Sales invoices](/sales/sales.sales_invoice)"
+          "body": "[Open Sales invoices](/sales/sales.invoice)"
         },
         {
           "kind": "note",
@@ -599,14 +590,14 @@
       ]
     },
     {
-      "title": "Reports",
+      "title": "General Ledger",
       "pages": [
         "accounting.journalline",
         "accounting.book"
       ]
     },
     {
-      "title": "Banking",
+      "title": "Treasury & Bank",
       "pages": [
         "accounting.banking",
         "accounting.bank_account",
@@ -614,7 +605,7 @@
       ]
     },
     {
-      "title": "Taxes",
+      "title": "Taxation",
       "pages": [
         "accounting.sales_tax_template",
         "accounting.purchase_tax_template",
@@ -624,7 +615,7 @@
       ]
     },
     {
-      "title": "Budgeting",
+      "title": "Budget & Cost",
       "pages": [
         "accounting.budget",
         "accounting.cost_center_allocation",
@@ -632,7 +623,7 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Org & Policy",
       "pages": [
         "accounting.postingrule",
         "accounting.period",
@@ -647,27 +638,6 @@
         "accounting.currency_exchange",
         "accounting.settings"
       ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "accounting.entryline",
-        "accounting.bank_allocation",
-        "accounting.report_row",
-        "accounting.item_tax_rate",
-        "accounting.withholding_rate",
-        "accounting.allocation_percentage",
-        "accounting.distribution_percentage",
-        "accounting.dimension_default"
-      ],
-      "entries": [
-        {
-          "kind": "note",
-          "id": "getting-started",
-          "title": "Getting started with accounting",
-          "body": "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book)."
-        }
-      ]
     }
   ],
   "limitations": [
@@ -675,27 +645,12 @@
     "Placeholders contain no business operations."
   ],
   "navigationMode": "implemented-only",
-  "additionalGroups": [
-    {
-      "title": "Additional operations",
-      "pages": [
-        "accounting.entryline",
-        "accounting.bank_allocation",
-        "accounting.report_row",
-        "accounting.item_tax_rate",
-        "accounting.withholding_rate",
-        "accounting.allocation_percentage",
-        "accounting.distribution_percentage",
-        "accounting.dimension_default"
-      ],
-      "entries": [
-        {
-          "kind": "note",
-          "id": "getting-started",
-          "title": "Getting started with accounting",
-          "body": "**Training workspace only.** Review the [chart of accounts](/accounting/accounting.account), [accounting periods](/accounting/accounting.period) and [posting rules](/accounting/accounting.postingrule). Then open [journal vouchers](/accounting/accounting.journal), create a fictional draft and its [entry lines](/accounting/accounting.entryline). Do not post training vouchers in a production workspace. Review the [general ledger](/accounting/accounting.journalline) and [book reconciliation](/accounting/accounting.book)."
-        }
-      ]
-    }
-  ]
+  "additionalGroups": [],
+  "groupTitles": {
+    "Reports": "General Ledger",
+    "Banking": "Treasury & Bank",
+    "Taxes": "Taxation",
+    "Budgeting": "Budget & Cost",
+    "Setup": "Org & Policy"
+  }
 }

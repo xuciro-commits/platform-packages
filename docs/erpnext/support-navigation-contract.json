@@ -82,10 +82,11 @@
       "sourceTarget": "Issue Type",
       "target": "helpdesk.erp_issue_type",
       "group": "Setup",
-      "implementation": "alias",
-      "status": "partial",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Existing authoritative object, not duplicated."
+      "note": "Existing authoritative object, not duplicated.",
+      "reason": "Authoritative ticket categories are managed in unified Settings (helpdesk.category); duplicate Setup alias omitted."
     },
     {
       "reference": "Issue Priority",
@@ -94,10 +95,11 @@
       "sourceTarget": "Issue Priority",
       "target": "helpdesk.erp_issue_priority",
       "group": "Setup",
-      "implementation": "alias",
-      "status": "partial",
+      "implementation": "platform-native",
+      "status": "implemented",
       "browserVerified": false,
-      "note": "Existing authoritative object, not duplicated."
+      "note": "Existing authoritative object, not duplicated.",
+      "reason": "Authoritative ticket priorities are managed in unified Settings (helpdesk.priority); duplicate Setup alias omitted."
     },
     {
       "reference": "Service Level Agreement",
@@ -145,7 +147,6 @@
     }
   ],
   "additional": [
-    "helpdesk.reply",
     "helpdesk.customer",
     "helpdesk.article",
     "helpdesk.cannedreply",
@@ -154,16 +155,9 @@
     "helpdesk.queue",
     "helpdesk.category",
     "helpdesk.channel",
-    "helpdesk.resolution",
-    "helpdesk.slatarget"
+    "helpdesk.resolution"
   ],
   "additionalGroups": [
-    {
-      "title": "Support",
-      "pages": [
-        "helpdesk.reply"
-      ]
-    },
     {
       "title": "Customers",
       "pages": [
@@ -189,17 +183,22 @@
         "helpdesk.queue",
         "helpdesk.category",
         "helpdesk.channel",
-        "helpdesk.resolution",
-        "helpdesk.slatarget"
+        "helpdesk.resolution"
       ]
     }
   ],
   "groupRoles": {
-    "Setup": [
+    "Service Levels": [
+      "supervisor"
+    ],
+    "Policy Config": [
       "supervisor"
     ]
   },
-  "groupTitles": {},
+  "groupTitles": {
+    "Setup": "Service Levels",
+    "Reports": "Policy Config"
+  },
   "groups": [
     {
       "title": "Overview",
@@ -211,10 +210,8 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Service Levels",
       "pages": [
-        "helpdesk.erp_issue_type",
-        "helpdesk.erp_issue_priority",
         "helpdesk.erp_service_level_agreement"
       ],
       "roles": [
@@ -222,15 +219,12 @@
       ]
     },
     {
-      "title": "Reports",
+      "title": "Policy Config",
       "pages": [
         "helpdesk.erp_settings"
-      ]
-    },
-    {
-      "title": "Support",
-      "pages": [
-        "helpdesk.reply"
+      ],
+      "roles": [
+        "supervisor"
       ]
     },
     {
@@ -258,8 +252,7 @@
         "helpdesk.queue",
         "helpdesk.category",
         "helpdesk.channel",
-        "helpdesk.resolution",
-        "helpdesk.slatarget"
+        "helpdesk.resolution"
       ]
     }
   ],

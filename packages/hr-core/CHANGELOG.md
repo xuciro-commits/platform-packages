@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3 - 2026-12-08
+
+- Embed inline `view.lines` on expense claims, onboardings, and separations; remove child task tables from top-level sidebar navigation; refine Chinese sidebar labels.
 ## 0.2.2
 
 - Add hierarchical `department` organization tree (`isgroup` parent guard, headcount quota, and live assigned-employee rollup) bridged to `enterprise.element` units.

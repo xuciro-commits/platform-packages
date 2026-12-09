@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.6 - 2026-12-08
+
+- Embed inline `view.lines` on tickets (`replies`) and SLAs (`targets`), relocate `Support policies` out of `Reports` into `Policy Config`, remove duplicate Setup alias pages, and refine Chinese sidebar labels.
 ## 0.2.5
 
 - Promote package listing stage to `preview` on Platform `v0.3.4`.

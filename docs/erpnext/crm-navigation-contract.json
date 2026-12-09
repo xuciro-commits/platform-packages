@@ -380,11 +380,11 @@
       "browserVerified": false,
       "note": "Customer group master data lives in the sales package.",
       "title": "Customer groups",
-      "body": "[Open Sales customer groups](/sales/sales.customer_group)",
+      "body": "[Open Sales customer groups](/sales/sales.customergroup)",
       "destination": {
         "package": "sales",
         "app": "sales",
-        "page": "sales.customer_group"
+        "page": "sales.customergroup"
       }
     },
     {
@@ -598,7 +598,7 @@
           "kind": "note",
           "id": "customer_groups",
           "title": "Customer groups",
-          "body": "[Open Sales customer groups](/sales/sales.customer_group)"
+          "body": "[Open Sales customer groups](/sales/sales.customergroup)"
         },
         {
           "kind": "note",

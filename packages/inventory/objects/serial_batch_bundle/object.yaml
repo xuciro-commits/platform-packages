@@ -25,4 +25,4 @@ constraints:
 access:
   - {role: reader, read: all}
   - {role: keeper, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, material, warehouse, direction, sourcedocument, linecount, totalquantity, state], sort: [], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, material, warehouse, direction, sourcedocument, linecount, totalquantity, state], sort: [], group: state, lanes: "", filters: [], search: "", lines: {field: lines, columns: [batch, serial, quantity]}}

@@ -14,15 +14,7 @@
     "quality.maintenance_schedule",
     "quality.maintenance_visit",
     "quality.inspectiontemplate",
-    "quality.feedbacktemplate",
-    "quality.criterion",
-    "quality.reading",
-    "quality.procedurestep",
-    "quality.objective",
-    "quality.goalresult",
-    "quality.meetingtopic",
-    "quality.feedbackquestion",
-    "quality.feedbackanswer"
+    "quality.feedbacktemplate"
   ],
   "groups": [
     {
@@ -37,44 +29,82 @@
       ]
     },
     {
-      "title": "Meetings & Feedback",
+      "title": "Reviews & Feedback",
       "pages": [
         "quality.meeting",
         "quality.feedback"
       ]
     },
     {
-      "title": "Maintenance",
+      "title": "Preventive Care",
       "pages": [
         "quality.maintenance_schedule",
         "quality.maintenance_visit"
       ]
     },
     {
-      "title": "Setup",
+      "title": "Templates",
       "pages": [
         "quality.inspectiontemplate",
         "quality.feedbacktemplate"
       ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "quality.criterion",
-        "quality.reading",
-        "quality.procedurestep",
-        "quality.objective",
-        "quality.goalresult",
-        "quality.meetingtopic",
-        "quality.feedbackquestion",
-        "quality.feedbackanswer"
-      ]
     }
   ],
   "dashboard": [
-    {"title": "Open inspections", "kind": "metric", "object": "quality.inspection", "domain": [["state", "=", "draft"]]},
-    {"title": "Inspections by decision", "kind": "bar", "object": "quality.inspection", "domain": [["state", "in", ["accepted", "rejected"]]], "group": "state"},
-    {"title": "Open findings", "kind": "metric", "object": "quality.nonconformance", "domain": [["state", "in", ["open", "investigating"]]]},
-    {"title": "Active goals", "kind": "metric", "object": "quality.goal", "domain": [["state", "=", "active"]]}
+    {
+      "title": "Open inspections",
+      "kind": "metric",
+      "object": "quality.inspection",
+      "domain": [
+        [
+          "state",
+          "=",
+          "draft"
+        ]
+      ]
+    },
+    {
+      "title": "Inspections by decision",
+      "kind": "bar",
+      "object": "quality.inspection",
+      "domain": [
+        [
+          "state",
+          "in",
+          [
+            "accepted",
+            "rejected"
+          ]
+        ]
+      ],
+      "group": "state"
+    },
+    {
+      "title": "Open findings",
+      "kind": "metric",
+      "object": "quality.nonconformance",
+      "domain": [
+        [
+          "state",
+          "in",
+          [
+            "open",
+            "investigating"
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Active goals",
+      "kind": "metric",
+      "object": "quality.goal",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    }
   ]
 }

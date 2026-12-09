@@ -3,6 +3,10 @@
 - Add cleanable `seed.yaml` demo workstation and draft bill of materials.
 - Add marketplace `assets/cover.avif` and promote package listing stage to `preview`.
 
+## 0.3.3 - 2026-12-08
+
+- Embed master-detail inline `view.lines` across BOM, work order, routing, stock entry, subcontracting inward order, and BOM creator objects; eliminate `Additional operations` and duplicate `Reports` group.
+
 ## 0.3.1
 
 - Add `manufacturing.settings` policy profile covering raw-material backflush basis, capacity planning horizon, operation buffer, and overproduction tolerance, completing 28/28 `manufacturing-navigation-contract.json` entries.

@@ -50,3 +50,4 @@ view:
     - {name: accounts_receivable, title: Accounts receivable, group: customer, subGroup: currency, measure: "sum:openreceivable", dates: duedate}
     - {name: accounts_receivable_summary, title: Accounts receivable summary, group: customer, subGroup: state, measure: "sum:openreceivable"}
   print: {title: Sales invoice, fields: [title, order, delivery, customer, postedon, duedate, currency, linecount, revenueamount, taxamount, receivableamount]}
+  lines: {field: lines, columns: [material, unit, quantity, unitprice, taxrate, amount, taxamount]}

@@ -23,4 +23,4 @@ access:
   - {role: reader, read: all}
   - {role: inspector, read: all}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, code, versioncode, questioncount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, code, versioncode, questioncount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: "", lines: {field: questions, columns: [position, prompt]}}

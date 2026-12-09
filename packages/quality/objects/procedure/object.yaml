@@ -25,4 +25,4 @@ access:
   - {role: reader, read: all}
   - {role: inspector, read: all}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [code, title, versioncode, owner, stepcount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [code, title, versioncode, owner, stepcount, state], sort: [{sortKey: code, direction: ascending}], group: state, lanes: "", filters: [], search: "", lines: {field: steps, columns: [stepnumber, title, instructions, evidence]}}

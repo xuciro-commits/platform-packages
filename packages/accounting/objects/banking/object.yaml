@@ -177,7 +177,7 @@
         "payment",
         "matchrule",
         "allocatedamount",
-        "state"
+        "remarks"
       ]
     }
   }

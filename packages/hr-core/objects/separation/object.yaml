@@ -116,15 +116,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "title",
-      "employee",
-      "beginson",
-      "lastworkingday",
-      "taskcount",
-      "donecount",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "lastworkingday",
@@ -135,6 +126,15 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "title",
+      "employee",
+      "beginson",
+      "lastworkingday",
+      "taskcount",
+      "donecount",
+      "state"
+    ],
     "dates": "lastworkingday",
     "lines": {
       "field": "tasks",

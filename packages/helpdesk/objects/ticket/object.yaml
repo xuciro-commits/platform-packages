@@ -58,3 +58,4 @@ view:
   inbox: {member: owner, due: resolveby, open: {state: [open]}}
   reports:
     - {name: erp_first_response_time_for_issues, title: First response time for issues, group: responsesla, subGroup: priority, measure: count, dates: responseby}
+  lines: {field: replies, columns: [summary, visibility, author, body]}

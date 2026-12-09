@@ -40,3 +40,4 @@ view:
   group: none
   filters: []
   search: ""
+  lines: {field: lines, columns: [spent, expensetype, amount, approved, description]}

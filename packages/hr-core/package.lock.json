@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "hr-core",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "requires": [],
-  "artifact": "sha256:12660559cdcbc3b842e88df3786716fca928fd107b39bde50e26154ad4f6a91e",
+  "artifact": "sha256:7ffe08284a55d9fe235087f4a4c4cb5275abe915345ac5686e9151fd650ad978",
   "assets": {
     "app/hr": {
-      "digest": "sha256:5887e332b3d87a1acac45552c0ddc57736f42ae484e464c6508121f24688cffd",
+      "digest": "sha256:768bc5c8a83c259fd0e1342bab63a09381bbe5a55fba71ad4d00c2c631e4d742",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -37,7 +37,7 @@
       ]
     },
     "object/hr.claim": {
-      "digest": "sha256:b4639e8551e6961cb1da3a9a98ba477431464cd5d49626ef2c636230746dce51",
+      "digest": "sha256:7001781db288e75fc9fec603dcaf41f2a5dac1caed59b66748c33fc389810007",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -144,7 +144,7 @@
       ]
     },
     "object/hr.onboarding": {
-      "digest": "sha256:8292921aedd884b0cd8f0f91db968468e088dd804274706b276ad867a934b690",
+      "digest": "sha256:5729832c164271b238f7aa37ea57a900b00e6b91c2fba39fda1cf5c71a55f0c9",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -166,7 +166,7 @@
       ]
     },
     "object/hr.separation": {
-      "digest": "sha256:983be99c59788bcd04e83658951577aee2304362fb597e75eb03964b0757bbb3",
+      "digest": "sha256:28415e3e723bdbcede0730dedfb9310f61c8d2e131762f8f893b2d95a998bdce",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -253,18 +253,8 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/hr.onboardingtask": {
-      "digest": "sha256:b4b058d4456d56162928b8701f9f59d703f37701d37b77886b3a3d01d5b853f8",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/hr.separation": {
       "digest": "sha256:dd6504715862d62be6d15b0ff19598b6e8fcb0bb9f1e8b9402a38aa0a3ffbc27",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/hr.separationtask": {
-      "digest": "sha256:5d8fb13e1f956e8ec140c833a79cb6c1bcd4ce84a1b63580332a703348d132dc",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

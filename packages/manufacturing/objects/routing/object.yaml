@@ -101,13 +101,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "title",
-      "product",
-      "stepcount",
-      "totalminutes",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "title",
@@ -118,6 +111,13 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "title",
+      "product",
+      "stepcount",
+      "totalminutes",
+      "state"
+    ],
     "lines": {
       "field": "steps",
       "columns": [

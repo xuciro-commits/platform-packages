@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.3 - 2026-12-08
+
+- Embed master-detail inline `view.lines` across all 8 voucher, banking, tax, budget, and report template parent objects; eliminate `Additional operations` and duplicate `Reports` group; refine Chinese sidebar group labels.
 ## 0.3.2
 
 - Ship dependent draft journal demo data in `seed.yaml` on Platform `v0.3.4` (`IB-ERP-0010` resolved) and update onboarding documentation.

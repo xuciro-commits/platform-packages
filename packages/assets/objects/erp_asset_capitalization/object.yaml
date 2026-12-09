@@ -89,14 +89,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "postedon",
-      "title",
-      "targetasset",
-      "linecount",
-      "capitalizedtotal",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "postedon",
@@ -107,6 +99,14 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "postedon",
+      "title",
+      "targetasset",
+      "linecount",
+      "capitalizedtotal",
+      "state"
+    ],
     "dates": "postedon",
     "lines": {
       "field": "lines",

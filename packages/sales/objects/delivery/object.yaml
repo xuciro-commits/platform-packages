@@ -46,3 +46,4 @@ view:
   reports:
     - {name: gross_profit, title: Gross profit, group: customer, subGroup: state, measure: "sum:grossprofit", dates: postedon}
   print: {title: Delivery note, fields: [title, order, customer, warehouse, postedon, currency, linecount, totalquantity, total, totalcost]}
+  lines: {field: lines, columns: [material, unit, warehouse, quantity, unitprice, amount, posted]}

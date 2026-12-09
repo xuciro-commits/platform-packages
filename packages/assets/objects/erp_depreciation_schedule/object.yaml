@@ -145,16 +145,6 @@
   "view": {
     "version": 1,
     "layout": "table",
-    "columns": [
-      "title",
-      "asset",
-      "method",
-      "grossvalue",
-      "salvagevalue",
-      "posteddepreciation",
-      "netbookvalue",
-      "state"
-    ],
     "sort": [
       {
         "sortKey": "title",
@@ -165,6 +155,16 @@
     "lanes": "",
     "filters": [],
     "search": "",
+    "columns": [
+      "title",
+      "asset",
+      "method",
+      "grossvalue",
+      "salvagevalue",
+      "posteddepreciation",
+      "netbookvalue",
+      "state"
+    ],
     "lines": {
       "field": "lines",
       "columns": [

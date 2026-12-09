@@ -9,6 +9,7 @@
     "manufacturing.job_card",
     "manufacturing.stock_entry",
     "manufacturing.plannedworkorder",
+    "manufacturing.costentry",
     "manufacturing.plannedrequisition",
     "manufacturing.subcontracting_order",
     "manufacturing.subcontracting_receipt",
@@ -22,14 +23,7 @@
     "manufacturing.operation",
     "manufacturing.routing",
     "manufacturing.plant_floor",
-    "manufacturing.settings",
-    "manufacturing.bomline",
-    "manufacturing.workorderline",
-    "manufacturing.costentry",
-    "manufacturing.routingstep",
-    "manufacturing.stock_entry_line",
-    "manufacturing.inward_order_line",
-    "manufacturing.bom_creator_line"
+    "manufacturing.settings"
   ],
   "groups": [
     {
@@ -40,11 +34,12 @@
         "manufacturing.workorder",
         "manufacturing.job_card",
         "manufacturing.stock_entry",
-        "manufacturing.plannedworkorder"
+        "manufacturing.plannedworkorder",
+        "manufacturing.costentry"
       ]
     },
     {
-      "title": "Reports",
+      "title": "Material Planning",
       "pages": [
         "manufacturing.plannedrequisition"
       ]
@@ -59,7 +54,7 @@
       ]
     },
     {
-      "title": "Tools",
+      "title": "BOM & Downtime",
       "pages": [
         "manufacturing.bom_creator",
         "manufacturing.bom_update_tool",
@@ -68,25 +63,13 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Shopfloor & Policy",
       "pages": [
         "manufacturing.workstation",
         "manufacturing.operation",
         "manufacturing.routing",
         "manufacturing.plant_floor",
         "manufacturing.settings"
-      ]
-    },
-    {
-      "title": "Additional operations",
-      "pages": [
-        "manufacturing.bomline",
-        "manufacturing.workorderline",
-        "manufacturing.costentry",
-        "manufacturing.routingstep",
-        "manufacturing.stock_entry_line",
-        "manufacturing.inward_order_line",
-        "manufacturing.bom_creator_line"
       ]
     }
   ],

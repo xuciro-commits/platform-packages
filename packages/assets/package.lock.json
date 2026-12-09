@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "assets",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "requires": [
     "party@^0.2.0"
   ],
-  "artifact": "sha256:beef464f95cc20ed88c807c907e7fbcc4f151e7a7ee6727199a4ea424c58dace",
+  "artifact": "sha256:6ff6a9de250ec848dda52b3c7f3fc4ad3ef7a2fb47342b13c754d5fd37da73ba",
   "assets": {
     "app/assets": {
-      "digest": "sha256:683a988748fbe65b5da110fb90e6f7c8a03c6159171ad5c0ce04cd998d3e357b",
+      "digest": "sha256:c8a9bd37f6e098ef7c646a12ebd55288d90c7e62fe84960bea1c2a8c0bba33e7",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -62,7 +62,7 @@
       ]
     },
     "object/assets.erp_asset_capitalization": {
-      "digest": "sha256:89a337a173cdbcc03b67c5d22b641cab261a2bb01402c2e22091a9fde83641ec",
+      "digest": "sha256:a285df2fa150c32c83a4150310190fb06f070fb87ca6acf3e4d51694628805db",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -84,7 +84,7 @@
       ]
     },
     "object/assets.erp_asset_maintenance_team": {
-      "digest": "sha256:b4dd9559646d4eb0ce86d67bb09742db28abb3cb1c1e0bc153c0a9df2975ce69",
+      "digest": "sha256:1757b6027ae703aefad5b95f235d83b6a91bd4c09b00ea975533da92cdad28c8",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -117,7 +117,7 @@
       ]
     },
     "object/assets.erp_depreciation_schedule": {
-      "digest": "sha256:d75f0a76dd1c47f2f6622cb2add77446cf4120bb13d9dfadabc1464af22a7b27",
+      "digest": "sha256:c1c10205eb481048f5c4c462da57c06615b00db624f60c8cab06b7437d680844",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -176,28 +176,13 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/assets.capitalizationline": {
-      "digest": "sha256:758676fd9f53d817aab3029df339966ed565b4f9504c2446830b8231fa2eb535",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/assets.category": {
       "digest": "sha256:fe35927a37b9c91cfe6243be005768f930fba5d853531479583d4631f4c7c1a0",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/assets.depreciationline": {
-      "digest": "sha256:df88ecbebfbcea23915f9fb0b334ab0861fd0a7b15c09d80f495104a40366ffe",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/assets.erp_asset_capitalization": {
       "digest": "sha256:a561fa7381a121d0d115798d29b5f613328f95a82264860135f7ef30c9af8b9b",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/assets.erp_asset_category": {
-      "digest": "sha256:eb3b2a7a376e99ebd43889dd5f751cf7cf479df5e0acebd3bf28dec2e8e43db2",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -226,11 +211,6 @@
       "contractVersion": 1,
       "sourceVersion": "1"
     },
-    "page/assets.erp_location": {
-      "digest": "sha256:c829d4dbcda784a126cedf9b58436d7d6da6fcc898f5e3bf51f32af11480e0ee",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
     "page/assets.location": {
       "digest": "sha256:0d21d82bf37d7e0eeb13b9b0a9d7f195049859866ca38f8e49a4a48a3d28a2c3",
       "contractVersion": 1,
@@ -238,11 +218,6 @@
     },
     "page/assets.maintenance": {
       "digest": "sha256:3187fb99117f1defa1fc6c1c1d7c6d7c4d4230e9d26737a59e3287bd42dff8aa",
-      "contractVersion": 1,
-      "sourceVersion": "1"
-    },
-    "page/assets.maintenanceteammember": {
-      "digest": "sha256:de55dc45a3c46d67823b42160a40790133b06a8fec47255eb2d72428743ab3fc",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

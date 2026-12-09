@@ -42,3 +42,4 @@ view:
   filters: []
   search: ""
   print: {title: Sales quotation, fields: [title, customer, quotedon, validuntil, currency, remarks, linecount, total]}
+  lines: {field: lines, columns: [material, unit, quantity, unitprice, amount]}

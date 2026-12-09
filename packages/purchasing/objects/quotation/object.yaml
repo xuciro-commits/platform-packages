@@ -43,4 +43,4 @@ createTransaction:
 access:
   - {role: buyer, read: all, create: true}
   - {role: manager, read: all, create: true}
-view: {version: 1, layout: table, columns: [title, supplier, rfq, mode, quantity, unitprice, currency, grossamount, discountamount, total, validuntil, state], sort: [], group: state, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, supplier, rfq, mode, quantity, unitprice, currency, grossamount, discountamount, total, validuntil, state], sort: [], group: state, lanes: "", filters: [], search: "", lines: {field: lines, columns: [material, unit, quantity, unitprice, discountpercent, amount, leadtime, expectedon]}}

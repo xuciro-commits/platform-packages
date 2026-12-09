@@ -54,3 +54,4 @@ view:
   reports:
     - {name: sales_analytics, title: Sales analytics, group: customer, subGroup: state, measure: "sum:total", dates: orderedon}
   print: {title: Sales order, fields: [title, customer, orderedon, deliverydate, warehouse, currency, linecount, totalquantity, total]}
+  lines: {field: lines, columns: [material, unit, quantity, unitprice, amount, deliveredqty, openqty, warehouse, deliverydate]}
