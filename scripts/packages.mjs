@@ -154,6 +154,14 @@ function writeCatalog(list, out) {
   for (const item of previous) {
     if (released(item)) add(item);
   }
+  // Marketplace art belongs to the package identity, not to an immutable runtime version.
+  for (const entry of merged.values()) {
+    const source = sources.get(entry.id);
+    if (source && existsSync(join(source.dir, "assets", "cover.avif"))) {
+      entry.listing ??= {};
+      entry.listing.cover = `packages/${source.name}/assets/cover.avif`;
+    }
+  }
   doc.packages = [...merged.values()].sort((a, b) =>
     a.id !== b.id ? a.id.localeCompare(b.id) : compareVersions(b.version, a.version),
   );

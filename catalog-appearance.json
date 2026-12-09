@@ -77,7 +77,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/accounting/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -119,7 +120,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/accounting/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -161,7 +163,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/accounting/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -248,7 +251,8 @@
           "version": "v15.x",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/assets/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -291,7 +295,8 @@
           "version": "v15.x",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/assets/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -537,7 +542,7 @@
           "relation": "redesign"
         },
         "icon": "user-group",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/88ecbf4c4feae9d4b791f342b63fb8823e7390a0/packages/crm/assets/cover.avif"
+        "cover": "packages/crm/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -573,7 +578,7 @@
           "sales"
         ],
         "icon": "user-group",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/8f9c6c2fd69e1bf1a17e07146105172c5b1402c1/packages/crm/assets/cover.avif"
+        "cover": "packages/crm/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -608,7 +613,8 @@
         "domains": [
           "sales"
         ],
-        "icon": "user-group"
+        "icon": "user-group",
+        "cover": "packages/crm/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -643,7 +649,8 @@
         "domains": [
           "sales"
         ],
-        "icon": "user-group"
+        "icon": "user-group",
+        "cover": "packages/crm/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -747,7 +754,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/erp-settings/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -783,7 +791,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/erp-settings/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -848,7 +857,8 @@
           "master-data"
         ],
         "stage": "preview",
-        "icon": "globe-alt"
+        "icon": "globe-alt",
+        "cover": "packages/geo/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -874,7 +884,8 @@
         "domains": [
           "master-data"
         ],
-        "icon": "globe-alt"
+        "icon": "globe-alt",
+        "cover": "packages/geo/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -943,7 +954,8 @@
           "ecosystem": "platform",
           "app": "gl",
           "relation": "original"
-        }
+        },
+        "cover": "packages/gl-contract/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {
@@ -1115,7 +1127,7 @@
           "relation": "redesign"
         },
         "icon": "lifebuoy",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/8f9c6c2fd69e1bf1a17e07146105172c5b1402c1/packages/helpdesk/assets/cover.avif"
+        "cover": "packages/helpdesk/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -1151,7 +1163,8 @@
           "service",
           "knowledge"
         ],
-        "icon": "lifebuoy"
+        "icon": "lifebuoy",
+        "cover": "packages/helpdesk/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -1187,7 +1200,8 @@
           "service",
           "knowledge"
         ],
-        "icon": "lifebuoy"
+        "icon": "lifebuoy",
+        "cover": "packages/helpdesk/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -1301,7 +1315,7 @@
           "relation": "redesign"
         },
         "icon": "users",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/8f9c6c2fd69e1bf1a17e07146105172c5b1402c1/packages/hr-core/assets/cover.avif"
+        "cover": "packages/hr-core/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -1334,7 +1348,8 @@
         "domains": [
           "hr"
         ],
-        "icon": "users"
+        "icon": "users",
+        "cover": "packages/hr-core/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -1413,7 +1428,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/inventory/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1455,7 +1471,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/inventory/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1497,7 +1514,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/inventory/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1578,7 +1596,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/item-master/assets/cover.avif"
       },
       "kind": "master-data",
       "locales": {
@@ -1661,7 +1680,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/manufacturing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1702,7 +1722,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/manufacturing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1743,7 +1764,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/manufacturing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -1846,7 +1868,7 @@
         ],
         "stage": "preview",
         "icon": "globe-alt",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/88ecbf4c4feae9d4b791f342b63fb8823e7390a0/packages/party/assets/cover.avif"
+        "cover": "packages/party/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -1873,7 +1895,7 @@
           "master-data"
         ],
         "icon": "globe-alt",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/8f9c6c2fd69e1bf1a17e07146105172c5b1402c1/packages/party/assets/cover.avif"
+        "cover": "packages/party/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -1899,7 +1921,8 @@
         "domains": [
           "master-data"
         ],
-        "icon": "globe-alt"
+        "icon": "globe-alt",
+        "cover": "packages/party/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -2011,7 +2034,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/plan-contract/assets/cover.avif"
       },
       "kind": "capability",
       "locales": {
@@ -2094,7 +2118,8 @@
           "version": "v15.x",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/projects/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2135,7 +2160,8 @@
           "version": "v15.x",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/projects/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2176,7 +2202,8 @@
           "version": "v15.x",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/projects/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2217,7 +2244,8 @@
           "license": "GPL-3.0",
           "relation": "redesign"
         },
-        "icon": "rectangle-group"
+        "icon": "rectangle-group",
+        "cover": "packages/projects/assets/cover.avif"
       },
       "kind": "application"
     },
@@ -2294,7 +2322,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/purchasing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2335,7 +2364,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/purchasing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2376,7 +2406,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/purchasing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2417,7 +2448,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/purchasing/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2530,7 +2562,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/quality/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2567,7 +2600,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/quality/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2604,7 +2638,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/quality/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2640,7 +2675,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/quality/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2725,7 +2761,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/sales/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2767,7 +2804,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/sales/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2809,7 +2847,8 @@
           "version": "v16",
           "license": "GPL-3.0",
           "relation": "redesign"
-        }
+        },
+        "cover": "packages/sales/assets/cover.avif"
       },
       "kind": "application",
       "locales": {
@@ -2911,7 +2950,7 @@
         ],
         "stage": "preview",
         "icon": "scale",
-        "cover": "https://raw.githubusercontent.com/xuciro-commits/platform-packages/88ecbf4c4feae9d4b791f342b63fb8823e7390a0/packages/uom/assets/cover.avif"
+        "cover": "packages/uom/assets/cover.avif"
       },
       "kind": "master-data"
     },
@@ -2936,7 +2975,8 @@
         "domains": [
           "master-data"
         ],
-        "icon": "scale"
+        "icon": "scale",
+        "cover": "packages/uom/assets/cover.avif"
       },
       "kind": "master-data"
     }
