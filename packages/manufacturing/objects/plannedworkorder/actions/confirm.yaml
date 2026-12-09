@@ -4,7 +4,7 @@ from: [draft]
 roles: [planner, manager]
 inputs:
   - {name: bom, title: Bill of materials, type: reference, ref: manufacturing.bom}
-  - {name: warehouse, title: Issue warehouse, type: text}
+  - {name: warehouse, title: Issue warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
 transaction:
   steps:
     - name: wo
@@ -14,8 +14,8 @@ transaction:
         bom: "coalesce(input.bom, bom)"
         product: material
         quantity: quantity
-        warehouse: "coalesce(input.warehouse, 'MAIN')"
-        fgwarehouse: "coalesce(input.warehouse, 'MAIN')"
+        warehouse: input.warehouse
+        fgwarehouse: input.warehouse
         plannedstart: startdate
         duedate: duedate
         sourcetype: "'manufacturing.plannedworkorder'"

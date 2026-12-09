@@ -8,7 +8,7 @@ description: Record demand for one material. Submitting demand does not reserve,
 fields:
   - {name: title, title: Demand reference, type: text, required: true, search: true}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
   - {name: quantity, title: Quantity in base unit, type: decimal, required: true}
   - {name: neededon, title: Needed on, type: date, required: true}
   - {name: reason, title: Demand reason, type: longtext}

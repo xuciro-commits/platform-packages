@@ -12,7 +12,7 @@ fields:
   - {name: title, title: Reference, type: text, required: true, search: true, group: Receipt}
   - {name: order, title: Purchase order, type: reference, ref: purchasing.order, inverse: receipts, group: Receipt}
   - {name: supplier, title: Supplier, type: reference, ref: purchasing.supplier, required: true, group: Receipt}
-  - {name: warehouse, title: Warehouse, type: text, required: true, default: MAIN, group: Receipt}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN, group: Receipt}
   - {name: receivedon, title: Receipt date, type: date, required: true, default: today, group: Receipt}
   - {name: deliverynote, title: Supplier delivery note, type: text, group: Receipt}
   - {name: remarks, title: Remarks, type: longtext, group: Receipt}
@@ -40,4 +40,4 @@ view:
   filters: []
   search: ""
   print: {title: Purchase receipt, fields: [title, order, supplier, warehouse, receivedon, deliverynote, totalquantity, total]}
-  lines: {field: lines, columns: [material, unit, warehouse, quantity, unitprice, amount, posted]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, warehouse, quantity, baseqty, unitprice, amount, posted]}

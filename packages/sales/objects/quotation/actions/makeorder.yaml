@@ -29,6 +29,7 @@ transaction:
             set:
               order: step.generated
               material: row.material
+              itemuom: row.itemuom
               quantity: row.quantity
               unitprice: row.unitprice
     - target: $subject

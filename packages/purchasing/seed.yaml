@@ -1702,7 +1702,7 @@ records:
     values:
       title: "XH-PR-202612-01"
       supplier: "xh-pur-sup-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-03"
       deliverynote: "DN-SUP-2612-01"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1712,7 +1712,7 @@ records:
     values:
       receipt: "xh-pur-rcp-01"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 380
       orderline: "xh-pur-ordl-01"
@@ -1721,7 +1721,7 @@ records:
     values:
       title: "XH-PR-202612-02"
       supplier: "xh-pur-sup-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-04"
       deliverynote: "DN-SUP-2612-02"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1731,7 +1731,7 @@ records:
     values:
       receipt: "xh-pur-rcp-02"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 520
       orderline: "xh-pur-ordl-02"
@@ -1740,7 +1740,7 @@ records:
     values:
       title: "XH-PR-202612-03"
       supplier: "xh-pur-sup-03"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-05"
       deliverynote: "DN-SUP-2612-03"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1750,7 +1750,7 @@ records:
     values:
       receipt: "xh-pur-rcp-03"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 260
       orderline: "xh-pur-ordl-03"
@@ -1759,7 +1759,7 @@ records:
     values:
       title: "XH-PR-202612-04"
       supplier: "xh-pur-sup-04"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-06"
       deliverynote: "DN-SUP-2612-04"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1769,7 +1769,7 @@ records:
     values:
       receipt: "xh-pur-rcp-04"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 380
       orderline: "xh-pur-ordl-04"
@@ -1778,7 +1778,7 @@ records:
     values:
       title: "XH-PR-202612-05"
       supplier: "xh-pur-sup-05"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-07"
       deliverynote: "DN-SUP-2612-05"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1788,7 +1788,7 @@ records:
     values:
       receipt: "xh-pur-rcp-05"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 520
       orderline: "xh-pur-ordl-05"
@@ -1797,7 +1797,7 @@ records:
     values:
       title: "XH-PR-202612-06"
       supplier: "xh-pur-sup-06"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-02"
       deliverynote: "DN-SUP-2612-06"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1807,7 +1807,7 @@ records:
     values:
       receipt: "xh-pur-rcp-06"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 260
       orderline: "xh-pur-ordl-06"
@@ -1816,7 +1816,7 @@ records:
     values:
       title: "XH-PR-202612-07"
       supplier: "xh-pur-sup-07"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-03"
       deliverynote: "DN-SUP-2612-07"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1826,7 +1826,7 @@ records:
     values:
       receipt: "xh-pur-rcp-07"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 380
       orderline: "xh-pur-ordl-07"
@@ -1835,7 +1835,7 @@ records:
     values:
       title: "XH-PR-202612-08"
       supplier: "xh-pur-sup-08"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-04"
       deliverynote: "DN-SUP-2612-08"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1844,7 +1844,7 @@ records:
     values:
       receipt: "xh-pur-rcp-08"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 520
   - type: purchasing.receipt
@@ -1852,7 +1852,7 @@ records:
     values:
       title: "XH-PR-202612-09"
       supplier: "xh-pur-sup-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-05"
       deliverynote: "DN-SUP-2612-09"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1861,7 +1861,7 @@ records:
     values:
       receipt: "xh-pur-rcp-09"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 260
   - type: purchasing.receipt
@@ -1869,7 +1869,7 @@ records:
     values:
       title: "XH-PR-202612-10"
       supplier: "xh-pur-sup-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       receivedon: "2026-12-06"
       deliverynote: "DN-SUP-2612-10"
       remarks: "苏州原材料仓收货并同步发起 IQC 抽检。"
@@ -1878,7 +1878,7 @@ records:
     values:
       receipt: "xh-pur-rcp-10"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 20
       unitprice: 380
   - type: purchasing.receiptline
@@ -1886,7 +1886,7 @@ records:
     values:
       receipt: "xh-pur-rcp-08"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 10
       unitprice: 380
   - type: purchasing.receiptline
@@ -1894,7 +1894,7 @@ records:
     values:
       receipt: "xh-pur-rcp-09"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-RAW"
+      warehouse: "xh-inv-wh-02"
       quantity: 10
       unitprice: 520
   - type: purchasing.receipt

@@ -35,6 +35,6 @@ transaction:
               title: "concat(title, '-', row.id)"
               material: row.material
               warehouse: "coalesce(row.warehouse, warehouse)"
-              quantity: row.quantity
+              quantity: "coalesce(row.baseqty, row.quantity)"
               sourcetype: "'sales.order'"
               sourceid: id

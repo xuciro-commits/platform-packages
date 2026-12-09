@@ -30,13 +30,31 @@
     {
       "name": "customerwarehouse",
       "title": "Customer material warehouse",
-      "type": "text",
-      "required": true
+      "type": "reference",
+      "required": true,
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "deliverywarehouse",
       "title": "Dispatch warehouse",
-      "type": "text"
+      "type": "reference",
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "orderdate",

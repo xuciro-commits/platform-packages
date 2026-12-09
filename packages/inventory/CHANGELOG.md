@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- 仓库字段全面统一引用共享仓库主数据（`item.warehouse`）并限定实体存储仓，预留可用量聚合统一切换至库存核算账簿集合。
+
 ## 0.3.9 - 2026-12-09
 
 - Batch and serial registration select active physical items only; the reference filter replaces the former duplicate selection guard.

@@ -17,8 +17,8 @@ fields:
   - {name: completedqty, title: Completed quantity, type: decimal, readOnly: true, default: "0"}
   - {name: openqty, title: Open quantity, type: decimal, formula: "if(quantity > coalesce(completedqty, 0), quantity - coalesce(completedqty, 0), 0)"}
   - {name: mrpsupplyqty, title: MRP scheduled supply, type: decimal, live: "if(state != 'completed' and state != 'cancelled', openqty, 0)"}
-  - {name: warehouse, title: Issue warehouse, type: text, required: true, default: MAIN}
-  - {name: fgwarehouse, title: Receipt warehouse, type: text, required: true, default: MAIN}
+  - {name: warehouse, title: Issue warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN}
+  - {name: fgwarehouse, title: Receipt warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN}
   - {name: plannedstart, title: Planned start, type: date, required: true, default: today}
   - {name: duedate, title: Due date, type: date, required: true, default: today}
   - {name: issuedon, title: Material issue date, type: date, readOnly: true}

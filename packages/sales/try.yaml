@@ -1,7 +1,7 @@
 roles: {sales: manager, party: user, item: steward, uom: user, geo: user}
 at: 2026-11-26T09:00:00Z
 members:
-  mgr: {roles: {sales: manager, party: user, item: user, uom: user, geo: user}}
+  mgr: {roles: {sales: manager, party: user, item: steward, uom: user, geo: user}}
   rep1: {roles: {sales: rep, party: user, item: user, uom: user, geo: user}}
   reader: {roles: {sales: reader, party: user, item: user, uom: user, geo: user}}
 steps:
@@ -17,6 +17,9 @@ steps:
   - {do: sales.price_list.create, on: sales.price_list/PL-DENIED, as: rep1, with: {title: Standard CNY, code: PL-CNY, currency: CNY}, refused: true}
   - {do: sales.price_list.create, on: sales.price_list/PL-CNY, as: mgr, with: {title: Standard CNY, code: PL-CNY, currency: CNY}, expect: {state: active, itemcount: 0}}
   - {do: item.master.create, on: item.master/I1, with: {title: Servo drive, code: SRV-01, kind: goods, unit: pcs}}
+  - {do: item.master.create, on: item.master/I2, with: {title: Linear module, code: LIN-01, kind: goods, unit: pcs}}
+  - {do: item.uom.create, on: item.uom/I1-BOX, with: {material: I1, uom: box, conversionfactor: 4}}
+  - {do: item.uom.create, on: item.uom/I2-BOX, with: {material: I2, uom: box, conversionfactor: 2}}
   - {do: sales.itemprice.create, on: sales.itemprice/IP-BAD, as: mgr, with: {pricelist: PL-CNY, material: I1, minqty: 0, unitprice: 120}, refused: true}
   - {do: sales.itemprice.create, on: sales.itemprice/IP-1, as: mgr, with: {pricelist: PL-CNY, material: I1, minqty: 1, unitprice: 125, validfrom: "2026-11-01", validuntil: "2026-12-31"}, expect: {unit: pcs, unitprice: 125}}
   - {do: sales.itemprice.revise, on: sales.itemprice/IP-1, as: mgr, with: {minqty: 5, unitprice: 120, validuntil: "2026-12-31"}, expect: {minqty: 5, unitprice: 120}}
@@ -30,7 +33,8 @@ steps:
 
   - {do: sales.order.create, on: sales.order/SO1, as: rep1, with: {title: SO-STANDALONE-01, customer: C1, salesperson: SP-REP1, orderedon: "2026-11-10", deliverydate: "2026-11-15", currency: CNY, warehouse: MAIN}}
   - {do: sales.orderline.create, on: sales.orderline/SOL-BAD, as: rep1, with: {order: SO1, material: I1, quantity: -2, unitprice: 100}, refused: true}
-  - {do: sales.orderline.create, on: sales.orderline/SOL-1, as: rep1, with: {order: SO1, material: I1, quantity: 5, unitprice: 120}, expect: {amount: 600, openqty: 5}}
+  - {do: sales.orderline.create, on: sales.orderline/SOL-WRONG-UOM, as: rep1, with: {order: SO1, material: I1, itemuom: I2-BOX, quantity: 1, unitprice: 120}, refused: true}
+  - {do: sales.orderline.create, on: sales.orderline/SOL-1, as: rep1, with: {order: SO1, material: I1, quantity: 5, unitprice: 120}, expect: {amount: 600, openqty: 5, baseqty: 5}}
   - {do: sales.order.confirm, on: sales.order/SO1, as: rep1, expect: {state: confirmed, salesperson: SP-REP1, linecount: 1, totalquantity: 5, total: 600}}
 
   - {do: sales.delivery.create, on: sales.delivery/DN1, as: rep1, with: {title: DN-STANDALONE-01, order: SO1, customer: C1, warehouse: MAIN, postedon: "2026-11-12", currency: CNY}}
@@ -72,6 +76,7 @@ steps:
   - {do: sales.pricing_rule_item.create, on: sales.pricing_rule_item/PRI-1, as: mgr, with: {parent: PR-1, idx: 1, material: I1}}
   - {do: sales.pricing_rule.activate, on: sales.pricing_rule/PR-1, as: mgr, expect: {state: active, itemcount: 1}}
 
+  - {do: item.warehouse.create, on: item.warehouse/STORE-SH, as: mgr, with: {title: Shanghai Flagship Store Warehouse, code: STORE-SH, nodekind: storage}}
   - {do: sales.pos_profile.create, on: sales.pos_profile/POSP-1, as: mgr, with: {code: STORE-SH, title: Shanghai Flagship POS, warehouse: STORE-SH, defaultcustomer: C1, currency: CNY, writeofflimit: 1}, expect: {state: draft}}
   - {do: sales.pos_profile.activate, on: sales.pos_profile/POSP-1, as: mgr, refused: true}
   - {do: sales.pos_payment_method.create, on: sales.pos_payment_method/POSM-1, as: mgr, with: {parent: POSP-1, idx: 1, methodcode: CASH, methodtitle: Cash RMB, isdefault: true}}

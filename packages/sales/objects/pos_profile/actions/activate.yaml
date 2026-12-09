@@ -14,7 +14,7 @@
         "set": "payments"
       }
     },
-    "guard": "count(payments) > 0 and coalesce(warehouse, '') != ''",
+    "guard": "count(payments) > 0 and warehouse != empty",
     "message": "POS profile requires a store warehouse code and at least one configured payment method.",
     "steps": [
       {

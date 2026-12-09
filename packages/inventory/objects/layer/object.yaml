@@ -7,7 +7,7 @@ display: origin
 ledger: true
 fields:
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, required: true}
   - {name: origin, title: Inbound movement, type: reference, ref: inventory.movement, required: true}
   - {name: consumer, title: Consuming movement, type: reference, ref: inventory.movement, inverse: consumedlayers, required: true}
   - {name: quantity, title: Quantity in base unit, type: decimal, required: true}

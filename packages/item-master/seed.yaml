@@ -34,6 +34,20 @@ records:
       safetystock: 0
       leadtimedays: 5
       description: Fictional M8 fastener kit shared across Purchasing, Quality, and Manufacturing.
+  - type: item.warehouse
+    id: demo-inv-wh-1
+    values:
+      title: Demo staging store
+      code: DEMO-STAGE
+      nodekind: storage
+      address: Bay B2, fictional industrial park
+  - type: item.warehouse
+    id: demo-inv-wh-2
+    values:
+      title: Demo finished-goods store
+      code: DEMO-FG
+      nodekind: storage
+      address: Bay C1, fictional industrial park
 # === XINGHE UNIFIED SEED START ===
   - type: item.category
     id: "xh-itm-cat-01"
@@ -299,7 +313,7 @@ records:
       title: "星河 EtherCAT 总线伺服驱动器 1.5kW"
       code: "XH-SV660N-1R5"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-01"
       brand: "xh-itm-brd-01"
       safetystock: 0
@@ -311,7 +325,7 @@ records:
       title: "星河 EtherCAT 总线伺服驱动器 3.0kW"
       code: "XH-SV660N-3R0"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-01"
       brand: "xh-itm-brd-01"
       safetystock: 0
@@ -323,7 +337,7 @@ records:
       title: "昆仑精密无铁芯直线电机模组 800mm"
       code: "XH-LM120-800"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-02"
       brand: "xh-itm-brd-02"
       safetystock: 0
@@ -335,7 +349,7 @@ records:
       title: "凌云高刚性谐波减速机 25型 1:50"
       code: "XH-HD25-50"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-03"
       brand: "xh-itm-brd-04"
       safetystock: 0
@@ -347,7 +361,7 @@ records:
       title: "太湖 32轴 EtherCAT 运动控制器"
       code: "XH-MC800-32AX"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-04"
       brand: "xh-itm-brd-03"
       safetystock: 0
@@ -359,7 +373,7 @@ records:
       title: "苏动 80法兰永磁同步伺服电机 750W"
       code: "XH-MS80-750W"
       kind: "goods"
-      unit: "pcs"
+      unit: "tai"
       category: "xh-itm-cat-05"
       brand: "xh-itm-brd-08"
       safetystock: 0
@@ -371,7 +385,7 @@ records:
       title: "SV660 控制与功率驱动 PCBA 总成"
       code: "XH-SUB-PCBA660"
       kind: "goods"
-      unit: "pcs"
+      unit: "set"
       category: "xh-itm-cat-08"
       brand: "xh-itm-brd-05"
       safetystock: 0
@@ -383,7 +397,7 @@ records:
       title: "80法兰伺服定子绕组灌封组件"
       code: "XH-SUB-STATOR80"
       kind: "goods"
-      unit: "pcs"
+      unit: "set"
       category: "xh-itm-cat-05"
       brand: "xh-itm-brd-08"
       safetystock: 0
@@ -395,7 +409,7 @@ records:
       title: "23位多圈绝对值光电编码器模组"
       code: "XH-SUB-ENC23"
       kind: "goods"
-      unit: "pcs"
+      unit: "set"
       category: "xh-itm-cat-04"
       brand: "xh-itm-brd-07"
       safetystock: 0
@@ -547,3 +561,164 @@ records:
       material: "xh-itm-raw-03"
       attribute: "xh-itm-attr-02"
       option: "xh-itm-opt-04"
+  - type: item.warehouse
+    id: "xh-inv-wh-grp-01"
+    values:
+      title: "星河苏州与无锡智造总仓群"
+      code: "WH-GRP-EAST"
+      nodekind: "group"
+      address: "江苏省苏州市工业园区星河路 88 号"
+  - type: item.warehouse
+    id: "xh-inv-wh-grp-02"
+    values:
+      title: "星河全国区域备件分拨仓群"
+      code: "WH-GRP-DC"
+      nodekind: "group"
+      address: "上海市浦东新区张江集散中心"
+  - type: item.warehouse
+    id: "xh-inv-wh-01"
+    values:
+      code: "WH-SZ-FG"
+      title: "苏州总部成品立体一仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部成品立体一仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-02"
+    values:
+      code: "WH-SZ-RAW"
+      title: "苏州总部精密原材料恒温仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部精密原材料恒温仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-03"
+    values:
+      code: "WH-SZ-WIP"
+      title: "苏州总部SMT与总装线边仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部SMT与总装线边仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-04"
+    values:
+      code: "WH-SZ-QA"
+      title: "苏州总部IQC待检隔离仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部IQC待检隔离仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-05"
+    values:
+      code: "WH-WX-SUB"
+      title: "无锡分厂直线模组半成品仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "无锡分厂直线模组半成品仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-06"
+    values:
+      code: "WH-SH-DC"
+      title: "上海浦东华东快发分拨仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "上海浦东华东快发分拨仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-07"
+    values:
+      code: "WH-SZS-DC"
+      title: "深圳宝安华南备件中心仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "深圳宝安华南备件中心仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-08"
+    values:
+      code: "WH-WH-DC"
+      title: "武汉光谷华中备件中心仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-02"
+      address: "武汉光谷华中备件中心仓标准高架货位区"
+      notes: "WMS条码与FIFO批次双轨管控仓"
+  - type: item.warehouse
+    id: "xh-inv-wh-09"
+    values:
+      code: "WH-CUST-CONSIGN"
+      title: "苏州总部客供来料专管仓"
+      nodekind: "storage"
+      parent: "xh-inv-wh-grp-01"
+      address: "苏州总部客供来料独立隔离货位区"
+      notes: "委外来料加工客供物料专管仓"
+  - type: item.uom
+    id: "xh-iuom-fg01-box"
+    values:
+      material: "xh-itm-fg-01"
+      uom: "box"
+      conversionfactor: 4
+  - type: item.uom
+    id: "xh-iuom-fg01-plt"
+    values:
+      material: "xh-itm-fg-01"
+      uom: "pallet"
+      conversionfactor: 16
+  - type: item.uom
+    id: "xh-iuom-fg02-box"
+    values:
+      material: "xh-itm-fg-02"
+      uom: "box"
+      conversionfactor: 4
+  - type: item.uom
+    id: "xh-iuom-fg02-plt"
+    values:
+      material: "xh-itm-fg-02"
+      uom: "pallet"
+      conversionfactor: 16
+  - type: item.uom
+    id: "xh-iuom-fg03-box"
+    values:
+      material: "xh-itm-fg-03"
+      uom: "box"
+      conversionfactor: 2
+  - type: item.uom
+    id: "xh-iuom-fg04-box"
+    values:
+      material: "xh-itm-fg-04"
+      uom: "box"
+      conversionfactor: 6
+  - type: item.uom
+    id: "xh-iuom-fg05-box"
+    values:
+      material: "xh-itm-fg-05"
+      uom: "box"
+      conversionfactor: 2
+  - type: item.uom
+    id: "xh-iuom-fg06-box"
+    values:
+      material: "xh-itm-fg-06"
+      uom: "box"
+      conversionfactor: 8
+  - type: item.uom
+    id: "xh-iuom-raw01-box"
+    values:
+      material: "xh-itm-raw-01"
+      uom: "box"
+      conversionfactor: 20
+  - type: item.uom
+    id: "xh-iuom-raw02-pack"
+    values:
+      material: "xh-itm-raw-02"
+      uom: "pack"
+      conversionfactor: 10
+  - type: item.uom
+    id: "xh-iuom-raw03-box"
+    values:
+      material: "xh-itm-raw-03"
+      uom: "box"
+      conversionfactor: 10

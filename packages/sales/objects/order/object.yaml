@@ -16,7 +16,7 @@ fields:
   - {name: orderedon, title: Order date, type: date, required: true, default: today, group: Order}
   - {name: deliverydate, title: Delivery date, type: date, required: true, default: today, group: Order}
   - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR", group: Order}
-  - {name: warehouse, title: Default warehouse, type: text, required: true, default: MAIN, group: Order}
+  - {name: warehouse, title: Default warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN, group: Order}
   - {name: customerpo, title: Customer PO, type: text, search: true, group: Commercial}
   - {name: quotation, title: Source sales quotation, type: reference, ref: sales.quotation, readOnly: true, group: Commercial}
   - {name: salesperson, title: Sales person, type: reference, ref: sales.sales_person, group: Commercial}
@@ -54,4 +54,4 @@ view:
   reports:
     - {name: sales_analytics, title: Sales analytics, group: customer, subGroup: state, measure: "sum:total", dates: orderedon}
   print: {title: Sales order, fields: [title, customer, orderedon, deliverydate, warehouse, currency, linecount, totalquantity, total]}
-  lines: {field: lines, columns: [material, unit, quantity, unitprice, amount, deliveredqty, openqty, warehouse, deliverydate]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, quantity, baseqty, unitprice, amount, deliveredqty, openqty, warehouse, deliverydate]}

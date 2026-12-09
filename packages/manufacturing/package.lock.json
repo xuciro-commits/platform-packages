@@ -1,15 +1,15 @@
 {
   "format": 2,
   "package": "manufacturing",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "requires": [
-    "item-master@^0.1.2",
-    "uom@^0.1.3",
+    "item-master@^0.1.5",
+    "uom@^0.1.5",
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1",
     "plan-contract@^0.1.0"
   ],
-  "artifact": "sha256:21d21d9c7909f5ad93176836d1f469523e8c53edf6f848479de10dddbffb91e9",
+  "artifact": "sha256:be1e73faea325aae12027248d1804dda654b3e37994cac9144b536c51e3655e5",
   "assets": {
     "app/manufacturing": {
       "digest": "sha256:d8becab844c74cf397d9841f31a2b572c764cb3d788a65733e3729c09fa91aeb",
@@ -160,24 +160,32 @@
       ]
     },
     "object/manufacturing.plannedworkorder": {
-      "digest": "sha256:605963b064e49b6b1db0e66dbc913da28ae1526615036b5b6c2bf528aff3012d",
+      "digest": "sha256:b18ac34a34562aff10444448c4c741116ef60d813f21bee9a9cd4049a6e45d32",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.380500ae9a626c955f6d1ff739eb60db2f536eedb42c0cd5addfcdca895b6b56",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.a0f1cbfbe6ad5bfcc51009445ab2500937c049d0a1db2d9a759cae6dd1acf475",
+          "family": 1
         }
       ]
     },
     "object/manufacturing.plant_floor": {
-      "digest": "sha256:bfefb7c960e9a2ac4da73d1f5814a4622e137b16a2611ac0911611c1d353dabb",
+      "digest": "sha256:62a773577c2b9e11f44e46fa430111ed32ee4ef49319e6a0016c30017a488cb0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.df77ed466c45a08e6b34cb7b79409cbaf025585af2a1686cc9cb0e05d4c7a9a1",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.52202a7a51798d283d91def7732c00e93ce057aede33fcb60bd480d9370c9be9",
+          "family": 2
         }
       ]
     },
@@ -215,13 +223,17 @@
       ]
     },
     "object/manufacturing.stock_entry": {
-      "digest": "sha256:3de4093225c67f48de3b425150290222f494130801675c896d5541bce9768b53",
+      "digest": "sha256:dd548ecfce40ce8f6999f14ce93a7f79d97ead816d90c374ad9c0f38e9cc9cbf",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.b47edb6c821146a5480bc3b6bf19d68b752ec77049108ead3133792bca20ef22",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.04075f8b3d93406ef24cbfebf4b42502862a299f05bc403945d16def33a9d3f7",
+          "family": 2
         }
       ]
     },
@@ -248,57 +260,77 @@
       ]
     },
     "object/manufacturing.subcontracting_inward_order": {
-      "digest": "sha256:c7417ba8cf221ffa596557f829e79a13c90983567c0224942c2967b7fcfb24cf",
+      "digest": "sha256:ef525c236a4be5ae15969390aea98fa2c1e63634fd6bf41472328127f31050cc",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.68ab35df66b0d6fd5e9cf75680b9bf46aa81a50c6db84558fe509d690f79c2ad",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.1cc922c28d0ce210d2419220850bb3547d522bda2d08babb6ec491491f060281",
+          "family": 2
         }
       ]
     },
     "object/manufacturing.subcontracting_order": {
-      "digest": "sha256:8084aa3b5aa4eebb35baeeabd2cb5fb8ad8ae773c284fc00324c6b6d2e35d18a",
+      "digest": "sha256:2ec82b52ad63a3ada43483cbe1f415ee4ad884f6f3f08d7bee7a897f357f8c27",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.069d29d4d95fafadc4660955fffd4f4cc82db6100de7c9819e2d469779b7faa0",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.9e523a3d70ce6ffa7fc447e08799f9c68da2f700ea45de7639549a8ce43d13d5",
+          "family": 2
         }
       ]
     },
     "object/manufacturing.subcontracting_receipt": {
-      "digest": "sha256:9f2f741d148b0c4ef63347f220b7edd329568a82df5f9887f6c55b921f71e8d0",
+      "digest": "sha256:d6852d762bc44a543242c3cb78ee2d7b715149dd6150b4504c1c8b68432afd4d",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.338c853d30e8e19cb6ddb2f2b3c3fa0a88df5b747342ff4741d818dbd801effc",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.d54950f7c452ef9ff622aba15d26afa7ebd83abb342d86fba84a7844607cc0d0",
+          "family": 2
         }
       ]
     },
     "object/manufacturing.workorder": {
-      "digest": "sha256:88a99775eeae584d3aec6249f345e5a021dd651b00c9387433c0f9295453566f",
+      "digest": "sha256:27f9abd1c87a39654c5d973f32f5b727767a92a32c854fa4905856410fabcec0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.560fa7b1a8434dc965ebe30b6289d9057a4bc2c495f91eef2e9eeabb08452507",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.28b937b09dbe45f7393a10460142b0f27f549e76af24e13d192f7c7e813c0a78",
+          "family": 2
         }
       ]
     },
     "object/manufacturing.workorderline": {
-      "digest": "sha256:bda7acd8386dc2862cb605d28738f4dbef7f80f6dd92a98a660741a196b71d81",
+      "digest": "sha256:1870fddde813ba248dc3fb55676dc7ffb1850a1288ec75be315eae25f313cdc0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.7756c60f156027fdb0cf74550bea57505206c9b8a17d292d8b6b882431dbb11e",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.f02fbca6137b3fd27acdfb15a3e866c16fce809e524d5f6035154999389918bd",
+          "family": 2
         }
       ]
     },

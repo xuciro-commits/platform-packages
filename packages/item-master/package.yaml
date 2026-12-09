@@ -1,5 +1,5 @@
 id: item-master
-version: "0.1.4"
+version: "0.1.5"
 title: Item master
 namespace: item
 description: Shared identities and base units for goods, materials and services.
@@ -13,4 +13,4 @@ roots:
   - {app: build, kind: app, name: item}
 artifact: item-master.json
 requires:
-  - uom@^0.1.3
+  - uom@^0.1.5

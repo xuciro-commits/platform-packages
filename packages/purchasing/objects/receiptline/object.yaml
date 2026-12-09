@@ -9,8 +9,11 @@ fields:
   - {name: receipt, title: Purchase receipt, type: reference, ref: purchasing.receipt, inverse: lines, required: true}
   - {name: orderline, title: Purchase order line, type: reference, ref: purchasing.orderline, inverse: receipts}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
-  - {name: warehouse, title: Line warehouse, type: text}
+  - {name: itemuom, title: Transaction unit, type: reference, ref: item.uom, refWhere: [{field: material, fromField: material}]}
+  - {name: conversionfactor, title: Conversion factor, type: decimal, readOnly: true, from: "coalesce(itemuom.conversionfactor, 1)"}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: material.unit}
+  - {name: baseqty, title: Converted base quantity, type: decimal, formula: "round(quantity * coalesce(conversionfactor, 1), 4)"}
+  - {name: warehouse, title: Line warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}]}
   - {name: quantity, title: Base quantity, type: decimal, required: true}
   - {name: unitprice, title: Unit price, type: decimal, required: true, default: "0"}
   - {name: amount, title: Net amount, type: decimal, formula: "quantity * unitprice"}
@@ -27,4 +30,4 @@ access:
   - {role: reader, read: all}
   - {role: buyer, read: all, create: true, edit: true}
   - {role: manager, read: all, create: true, edit: true}
-view: {version: 1, layout: table, columns: [receipt, orderline, material, unit, warehouse, quantity, unitprice, amount], sort: [], group: none, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [receipt, orderline, material, itemuom, conversionfactor, unit, warehouse, quantity, baseqty, unitprice, amount], sort: [], group: none, lanes: "", filters: [], search: ""}

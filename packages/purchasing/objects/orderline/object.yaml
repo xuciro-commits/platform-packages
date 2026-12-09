@@ -21,7 +21,10 @@ fields:
   - {name: supplyqty, title: MRP supply quantity, type: decimal, live: "if(order.state = 'approved', openqty, 0)"}
   - {name: supplydue, title: MRP supply date, type: date, live: "coalesce(expectedon, order.expectedon)"}
   - {name: unitprice, title: Unit price, type: decimal, required: true}
-  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: itemuom, title: Transaction unit, type: reference, ref: item.uom, refWhere: [{field: material, fromField: material}]}
+  - {name: conversionfactor, title: Conversion factor, type: decimal, readOnly: true, from: "coalesce(itemuom.conversionfactor, 1)"}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: material.unit}
+  - {name: baseqty, title: Converted base quantity, type: decimal, formula: "round(quantity * coalesce(conversionfactor, 1), 4)"}
   - {name: amount, title: Net amount, type: decimal, formula: "quantity * unitprice"}
 actions: [revise]
 protocols:
@@ -49,7 +52,7 @@ access:
 view:
   version: 1
   layout: table
-  columns: [order, sourcequote, sourcerequest, material, unit, quantity, receivedqty, openqty, unitprice, amount]
+  columns: [order, sourcequote, sourcerequest, material, itemuom, conversionfactor, unit, quantity, baseqty, receivedqty, openqty, unitprice, amount]
   sort: []
   group: none
   lanes: ""

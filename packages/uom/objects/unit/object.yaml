@@ -39,6 +39,12 @@ records:
   - {id: pcs, title: Piece, symbol: "pcs", dimension: count, factor: 1}
   - {id: pair, title: Pair, symbol: "pr", dimension: count, factor: 2}
   - {id: dozen, title: Dozen, symbol: "dz", dimension: count, factor: 12}
+  - {id: tai, title: Machine unit, symbol: "unit", dimension: count, factor: 1}
+  - {id: set, title: Set, symbol: "set", dimension: count, factor: 1}
+  - {id: box, title: Box, symbol: "box", dimension: count, factor: 1}
+  - {id: pack, title: Pack, symbol: "pack", dimension: count, factor: 1}
+  - {id: roll, title: Roll, symbol: "roll", dimension: count, factor: 1}
+  - {id: pallet, title: Pallet, symbol: "plt", dimension: count, factor: 1}
   - {id: mg, title: Milligram, symbol: "mg", dimension: mass, factor: 0.001}
   - {id: g, title: Gram, symbol: "g", dimension: mass, factor: 1}
   - {id: kg, title: Kilogram, symbol: "kg", dimension: mass, factor: 1000}

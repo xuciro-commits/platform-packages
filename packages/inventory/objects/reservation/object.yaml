@@ -5,16 +5,17 @@ plural: Stock reservations
 icon: clipboard-document-list
 display: title
 collections:
-  stock: {of: warehouse, set: stock, object: inventory.movement.stock}
-  reservations: {of: warehouse, set: reservations, object: inventory.reservation}
+  stock: {of: book, set: stock, object: inventory.movement.bookstock}
+  reservations: {of: book, set: reservations, object: inventory.reservation}
 fields:
   - {name: title, title: Reference, type: text, required: true, search: true}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, inverse: reservations, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
+  - {name: book, title: Stock ledger, type: reference, ref: inventory.stockbook, inverse: reservations, required: true, default: DEFAULT, readOnly: true, aside: true}
   - {name: quantity, title: Quantity in base unit, type: decimal, required: true}
   - {name: sourcetype, title: Source document type, type: text}
   - {name: sourceid, title: Source document, type: text, refType: sourcetype, search: true}
-  - {name: available, title: Available quantity, type: decimal, readOnly: true, from: "sum(stock, if(item.material = material, coalesce(item.quantity, 0), 0)) - sum(reservations, if(item.material = material and item.state = 'reserved', coalesce(item.quantity, 0), 0))"}
+  - {name: available, title: Available quantity, type: decimal, readOnly: true, from: "sum(stock, if(item.material = material and item.warehouse = warehouse, coalesce(item.quantity, 0), 0)) - sum(reservations, if(item.material = material and item.warehouse = warehouse and item.state = 'reserved', coalesce(item.quantity, 0), 0))"}
   - {name: shortage, title: Shortage quantity, type: decimal, readOnly: true, from: "if(quantity > available, quantity - available, 0)"}
 states:
   - {name: draft, title: Draft, tone: neutral}

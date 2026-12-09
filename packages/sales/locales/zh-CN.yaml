@@ -356,5 +356,9 @@
   "Enforce minimum margin check": "启用最低毛利率校验",
   "Selling policy profile code must be unique.": "销售策略编码必须唯一。",
   "Catalog & Pricing": "产品与定价",
-  "Territory & Policy": "战区与策略"
+  "Territory & Policy": "战区与策略",
+  "Transaction unit": "计价单位",
+  "Conversion factor": "换算系数",
+  "Base quantity": "折合基本数量",
+  "Store warehouse": "门店发货仓"
 }

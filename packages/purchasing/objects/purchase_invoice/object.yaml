@@ -52,4 +52,4 @@ view:
     - {name: accounts_payable, title: Accounts payable, group: supplier, subGroup: currency, measure: "sum:openpayable", dates: duedate}
     - {name: payable_summary, title: Accounts payable summary, group: supplier, subGroup: state, measure: "sum:openpayable"}
   print: {title: Purchase invoice, fields: [title, supplier, order, receipt, supplierinvoice, postedon, duedate, currency, linecount, expenseamount, taxamount, payableamount]}
-  lines: {field: lines, columns: [material, unit, quantity, unitprice, taxrate, amount, taxamount]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, quantity, baseqty, unitprice, taxrate, amount, taxamount]}

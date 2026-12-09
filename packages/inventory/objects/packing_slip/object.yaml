@@ -10,7 +10,7 @@ sets:
 fields:
   - {name: title, title: Packing slip reference, type: text, required: true, search: true}
   - {name: deliveryreference, title: Delivery reference, type: text, required: true, search: true}
-  - {name: warehouse, title: Dispatch warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: warehouse, title: Dispatch warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
   - {name: fromcase, title: From package no, type: integer, required: true}
   - {name: tocase, title: To package no, type: integer, required: true}
   - {name: packedon, title: Packed date, type: date, required: true, default: today}

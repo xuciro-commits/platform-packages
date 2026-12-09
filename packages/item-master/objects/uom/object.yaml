@@ -1,0 +1,32 @@
+name: uom
+namespace: item
+title: Item unit conversion
+plural: Item unit conversions
+icon: scale
+display: title
+naming: IUOM-{n:6}
+description: Allowed transaction units for an item and how many of the item's base unit each holds.
+fields:
+  - {name: material, title: Item, type: reference, ref: item.master, inverse: uoms, required: true}
+  - {name: uom, title: Unit, type: reference, ref: uom.unit, required: true}
+  - {name: conversionfactor, title: Base units per unit, type: decimal, required: true, default: "1"}
+  - {name: baseunit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: material.unit}
+  - {name: title, title: Selectable unit, type: text, readOnly: true, search: true, from: uom.title}
+constraints:
+  - name: positiveconversion
+    kind: expression
+    fields: [conversionfactor]
+    expr: "conversionfactor > 0"
+    message: Unit conversion factor must be positive.
+    translations:
+      zh-CN: 单位换算系数必须为正数。
+  - name: itemuomunique
+    kind: unique
+    fields: [material, uom]
+    message: This unit is already configured for the item.
+    translations:
+      zh-CN: 该物料已配置此计量单位。
+access:
+  - {role: user, read: all}
+  - {role: steward, read: all, create: true, edit: true, archive: true}
+view: {version: 1, layout: table, columns: [material, uom, conversionfactor, baseunit], sort: [{sortKey: conversionfactor, direction: ascending}], group: material, lanes: "", filters: [], search: ""}

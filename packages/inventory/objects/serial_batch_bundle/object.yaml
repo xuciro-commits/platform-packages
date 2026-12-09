@@ -10,7 +10,7 @@ sets:
 fields:
   - {name: title, title: Bundle reference, type: text, required: true, search: true}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
   - {name: direction, title: Direction, type: choice, required: true, default: outbound, choices: "inbound:Inbound,outbound:Outbound"}
   - {name: sourcedocument, title: Source document reference, type: text, search: true}
   - {name: linecount, title: Bundle entries, type: integer, live: "count(lines)"}

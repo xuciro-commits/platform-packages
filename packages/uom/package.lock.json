@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "uom",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "requires": [],
-  "artifact": "sha256:f086b34911c3c299b96483001562cbdede25096fd321ee9e18e17e44042af7cd",
+  "artifact": "sha256:f715add0543dc351373b3e58612bc53ce0db18f2d4a2a972d21972ba781db523",
   "assets": {
     "app/uom": {
-      "digest": "sha256:f923d1081b0e4c13d4617625657579336799bf6cb8fdd1ba73ddb32dfd132410",
+      "digest": "sha256:3a69da83b614ebc9b3928acaf4a3e919313be539c1e410e121aed47934f38637",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -22,7 +22,7 @@
       ]
     },
     "object/uom.unit": {
-      "digest": "sha256:8f929d146c468ca494a388388be3059a8b43e45f98cdd92c03ff08f3114e91cc",
+      "digest": "sha256:54f39c3d1a9feb10d711a203d0663e8c940ddd0b06f73483c784eabbb33e2407",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [

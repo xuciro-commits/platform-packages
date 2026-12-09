@@ -955,7 +955,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-02"
@@ -965,7 +965,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-03"
@@ -975,7 +975,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-04"
@@ -985,7 +985,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-05"
@@ -995,7 +995,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-06"
@@ -1005,7 +1005,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-07"
@@ -1015,7 +1015,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-08"
@@ -1025,7 +1025,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-09"
@@ -1035,7 +1035,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotation
     id: "xh-sal-qt-10"
@@ -1045,7 +1045,7 @@ records:
       quotedon: "2026-11-18"
       validuntil: "2026-12-31"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       remarks: "含 13% 增值税与华东到厂专车运费。"
   - type: sales.quotationline
     id: "xh-sal-qtl-01"
@@ -1167,7 +1167,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-13"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-01"
       salesperson: "xh-sal-sp-02"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1179,7 +1179,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-14"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-02"
       salesperson: "xh-sal-sp-03"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1191,7 +1191,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-15"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-03"
       salesperson: "xh-sal-sp-04"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1203,7 +1203,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-16"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-04"
       salesperson: "xh-sal-sp-05"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1215,7 +1215,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-17"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-05"
       salesperson: "xh-sal-sp-06"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1227,7 +1227,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-18"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-06"
       salesperson: "xh-sal-sp-07"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1239,7 +1239,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-19"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-07"
       salesperson: "xh-sal-sp-08"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1251,7 +1251,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-20"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-08"
       salesperson: "xh-sal-sp-09"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1263,7 +1263,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-21"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-09"
       salesperson: "xh-sal-sp-02"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1275,7 +1275,7 @@ records:
       orderedon: "2026-12-01"
       deliverydate: "2026-12-22"
       currency: "CNY"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       customerpo: "CUST-PO-2612-10"
       salesperson: "xh-sal-sp-03"
       remarks: "星河苏州成品一仓标准木箱防震包装发运。"
@@ -1284,7 +1284,7 @@ records:
     values:
       order: "xh-sal-ord-01"
       material: "xh-itm-fg-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-13"
       quantity: 8
       unitprice: 2680
@@ -1293,7 +1293,7 @@ records:
     values:
       order: "xh-sal-ord-02"
       material: "xh-itm-fg-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-14"
       quantity: 10
       unitprice: 3950
@@ -1302,7 +1302,7 @@ records:
     values:
       order: "xh-sal-ord-03"
       material: "xh-itm-fg-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-15"
       quantity: 12
       unitprice: 14800
@@ -1311,7 +1311,7 @@ records:
     values:
       order: "xh-sal-ord-04"
       material: "xh-itm-fg-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-16"
       quantity: 6
       unitprice: 5200
@@ -1320,7 +1320,7 @@ records:
     values:
       order: "xh-sal-ord-05"
       material: "xh-itm-fg-05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-17"
       quantity: 8
       unitprice: 18600
@@ -1329,7 +1329,7 @@ records:
     values:
       order: "xh-sal-ord-06"
       material: "xh-itm-fg-06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-18"
       quantity: 10
       unitprice: 1750
@@ -1338,7 +1338,7 @@ records:
     values:
       order: "xh-sal-ord-07"
       material: "xh-itm-fg-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-19"
       quantity: 12
       unitprice: 2680
@@ -1347,16 +1347,26 @@ records:
     values:
       order: "xh-sal-ord-08"
       material: "xh-itm-fg-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-20"
       quantity: 6
       unitprice: 3950
+  - type: sales.orderline
+    id: "xh-sal-ordl-13"
+    values:
+      order: "xh-sal-ord-08"
+      material: "xh-itm-fg-05"
+      itemuom: "xh-iuom-fg05-box"
+      warehouse: "xh-inv-wh-01"
+      deliverydate: "2026-12-20"
+      quantity: 4
+      unitprice: 37200
   - type: sales.orderline
     id: "xh-sal-ordl-09"
     values:
       order: "xh-sal-ord-09"
       material: "xh-itm-fg-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-21"
       quantity: 8
       unitprice: 14800
@@ -1365,7 +1375,7 @@ records:
     values:
       order: "xh-sal-ord-10"
       material: "xh-itm-fg-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-22"
       quantity: 10
       unitprice: 5200
@@ -1374,7 +1384,7 @@ records:
     values:
       order: "xh-sal-ord-01"
       material: "xh-itm-fg-05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-13"
       quantity: 12
       unitprice: 18600
@@ -1383,7 +1393,7 @@ records:
     values:
       order: "xh-sal-ord-02"
       material: "xh-itm-fg-06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       deliverydate: "2026-12-14"
       quantity: 6
       unitprice: 1750
@@ -1424,7 +1434,7 @@ records:
     values:
       title: "XH-DN-202612-01"
       customer: "xh-sal-cust-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-03"
       currency: "CNY"
       carrier: "跨越速运工业件专车"
@@ -1435,7 +1445,7 @@ records:
     values:
       title: "XH-DN-202612-02"
       customer: "xh-sal-cust-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-04"
       currency: "CNY"
       carrier: "顺丰快运重货专线"
@@ -1446,7 +1456,7 @@ records:
     values:
       title: "XH-DN-202612-03"
       customer: "xh-sal-cust-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-05"
       currency: "CNY"
       carrier: "跨越速运工业件专车"
@@ -1457,7 +1467,7 @@ records:
     values:
       title: "XH-DN-202612-04"
       customer: "xh-sal-cust-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-06"
       currency: "CNY"
       carrier: "顺丰快运重货专线"
@@ -1468,7 +1478,7 @@ records:
     values:
       title: "XH-DN-202612-05"
       customer: "xh-sal-cust-05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-07"
       currency: "CNY"
       carrier: "跨越速运工业件专车"
@@ -1479,7 +1489,7 @@ records:
     values:
       title: "XH-DN-202612-06"
       customer: "xh-sal-cust-06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-08"
       currency: "CNY"
       carrier: "顺丰快运重货专线"
@@ -1490,7 +1500,7 @@ records:
     values:
       title: "XH-DN-202612-07"
       customer: "xh-sal-cust-07"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-02"
       currency: "CNY"
       carrier: "跨越速运工业件专车"
@@ -1501,7 +1511,7 @@ records:
     values:
       title: "XH-DN-202612-08"
       customer: "xh-sal-cust-08"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-03"
       currency: "CNY"
       carrier: "顺丰快运重货专线"
@@ -1511,7 +1521,7 @@ records:
     values:
       title: "XH-DN-202612-09"
       customer: "xh-sal-cust-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-04"
       currency: "CNY"
       carrier: "跨越速运工业件专车"
@@ -1521,7 +1531,7 @@ records:
     values:
       title: "XH-DN-202612-10"
       customer: "xh-sal-cust-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-05"
       currency: "CNY"
       carrier: "顺丰快运重货专线"
@@ -1531,7 +1541,7 @@ records:
     values:
       delivery: "xh-sal-dn-01"
       material: "xh-itm-fg-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 2680
       orderline: "xh-sal-ordl-01"
@@ -1540,7 +1550,7 @@ records:
     values:
       delivery: "xh-sal-dn-02"
       material: "xh-itm-fg-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 3950
       orderline: "xh-sal-ordl-02"
@@ -1549,7 +1559,7 @@ records:
     values:
       delivery: "xh-sal-dn-03"
       material: "xh-itm-fg-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 14800
       orderline: "xh-sal-ordl-03"
@@ -1558,7 +1568,7 @@ records:
     values:
       delivery: "xh-sal-dn-04"
       material: "xh-itm-fg-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 5200
       orderline: "xh-sal-ordl-04"
@@ -1567,7 +1577,7 @@ records:
     values:
       delivery: "xh-sal-dn-05"
       material: "xh-itm-fg-05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 18600
       orderline: "xh-sal-ordl-05"
@@ -1576,7 +1586,7 @@ records:
     values:
       delivery: "xh-sal-dn-06"
       material: "xh-itm-fg-06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 1750
       orderline: "xh-sal-ordl-06"
@@ -1585,7 +1595,7 @@ records:
     values:
       delivery: "xh-sal-dn-07"
       material: "xh-itm-fg-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 2680
       orderline: "xh-sal-ordl-07"
@@ -1594,7 +1604,7 @@ records:
     values:
       delivery: "xh-sal-dn-08"
       material: "xh-itm-fg-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 3950
   - type: sales.deliveryline
@@ -1602,7 +1612,7 @@ records:
     values:
       delivery: "xh-sal-dn-09"
       material: "xh-itm-fg-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 14800
   - type: sales.deliveryline
@@ -1610,7 +1620,7 @@ records:
     values:
       delivery: "xh-sal-dn-10"
       material: "xh-itm-fg-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 4
       unitprice: 5200
   - type: sales.deliveryline
@@ -1618,7 +1628,7 @@ records:
     values:
       delivery: "xh-sal-dn-08"
       material: "xh-itm-fg-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 2
       unitprice: 14800
   - type: sales.deliveryline
@@ -1626,7 +1636,7 @@ records:
     values:
       delivery: "xh-sal-dn-09"
       material: "xh-itm-fg-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       quantity: 3
       unitprice: 5200
   - type: sales.delivery
@@ -1913,7 +1923,7 @@ records:
     values:
       code: "XH-POS-01"
       title: "星河智造备件直售中心柜台 01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -1932,7 +1942,7 @@ records:
     values:
       code: "XH-POS-02"
       title: "星河智造备件直售中心柜台 02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -1951,7 +1961,7 @@ records:
     values:
       code: "XH-POS-03"
       title: "星河智造备件直售中心柜台 03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -1970,7 +1980,7 @@ records:
     values:
       code: "XH-POS-04"
       title: "星河智造备件直售中心柜台 04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -1989,7 +1999,7 @@ records:
     values:
       code: "XH-POS-05"
       title: "星河智造备件直售中心柜台 05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2008,7 +2018,7 @@ records:
     values:
       code: "XH-POS-06"
       title: "星河智造备件直售中心柜台 06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2027,7 +2037,7 @@ records:
     values:
       code: "XH-POS-07"
       title: "星河智造备件直售中心柜台 07"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2046,7 +2056,7 @@ records:
     values:
       code: "XH-POS-08"
       title: "星河智造备件直售中心柜台 08"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2065,7 +2075,7 @@ records:
     values:
       code: "XH-POS-09"
       title: "星河智造备件直售中心柜台 09"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2084,7 +2094,7 @@ records:
     values:
       code: "XH-POS-10"
       title: "星河智造备件直售中心柜台 10"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       pricelist: "xh-sal-pl-07"
       defaultcustomer: "xh-sal-cust-01"
       currency: "CNY"
@@ -2168,7 +2178,7 @@ records:
       profile: "xh-sal-posp-01"
       session: "xh-sal-poss-01"
       customer: "xh-sal-cust-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-02"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2198,7 +2208,7 @@ records:
       profile: "xh-sal-posp-02"
       session: "xh-sal-poss-02"
       customer: "xh-sal-cust-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-03"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2228,7 +2238,7 @@ records:
       profile: "xh-sal-posp-03"
       session: "xh-sal-poss-03"
       customer: "xh-sal-cust-03"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-04"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2258,7 +2268,7 @@ records:
       profile: "xh-sal-posp-04"
       session: "xh-sal-poss-04"
       customer: "xh-sal-cust-04"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-05"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2288,7 +2298,7 @@ records:
       profile: "xh-sal-posp-05"
       session: "xh-sal-poss-05"
       customer: "xh-sal-cust-05"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-06"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2318,7 +2328,7 @@ records:
       profile: "xh-sal-posp-06"
       session: "xh-sal-poss-06"
       customer: "xh-sal-cust-06"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-07"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2348,7 +2358,7 @@ records:
       profile: "xh-sal-posp-07"
       session: "xh-sal-poss-07"
       customer: "xh-sal-cust-07"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-01"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2378,7 +2388,7 @@ records:
       profile: "xh-sal-posp-08"
       session: "xh-sal-poss-07"
       customer: "xh-sal-cust-08"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-02"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2408,7 +2418,7 @@ records:
       profile: "xh-sal-posp-01"
       session: "xh-sal-poss-09"
       customer: "xh-sal-cust-01"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-03"
       currency: "CNY"
       paymentmode: "CORP_QR"
@@ -2438,7 +2448,7 @@ records:
       profile: "xh-sal-posp-02"
       session: "xh-sal-poss-10"
       customer: "xh-sal-cust-02"
-      warehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-01"
       postedon: "2026-12-04"
       currency: "CNY"
       paymentmode: "CORP_QR"

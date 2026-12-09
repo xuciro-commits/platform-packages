@@ -9,7 +9,7 @@ fields:
   - {name: workorder, title: Work order, type: reference, ref: manufacturing.workorder, inverse: lines, required: true}
   - {name: material, title: Component item, type: reference, ref: item.master, required: true}
   - {name: unit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: material.unit}
-  - {name: warehouse, title: Issue warehouse, type: text}
+  - {name: warehouse, title: Issue warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}]}
   - {name: quantity, title: Required quantity, type: decimal, required: true}
   - {name: issued, title: Issued, type: boolean}
 constraints:

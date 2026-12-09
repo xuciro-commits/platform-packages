@@ -13,7 +13,8 @@ sets:
 fields:
   - {name: title, title: Reference, type: text, required: true, search: true}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: warehouse, title: Warehouse, type: reference, ref: inventory.warehouse, inverse: stock, required: true}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
+  - {name: book, title: Stock ledger, type: reference, ref: inventory.stockbook, inverse: stock, required: true, default: DEFAULT, readOnly: true, aside: true}
   - {name: quantity, title: Quantity in base unit, type: decimal, required: true}
   - name: amount
     title: Valuation amount
@@ -52,6 +53,13 @@ balances:
         kind: expression
         expr: "quantity >= 0"
         message: Insufficient stock on hand for this item and warehouse.
+  - name: bookstock
+    title: Ledger stock balance
+    keys: [book, material, warehouse]
+    measures: [quantity]
+    access:
+      - {role: reader, read: all}
+      - {role: keeper, read: all}
 constraints:
   - name: nonzero
     kind: expression

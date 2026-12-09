@@ -13,7 +13,7 @@ fields:
   - {name: title, title: Delivery reference, type: text, required: true, search: true, group: Delivery}
   - {name: order, title: Sales order, type: reference, ref: sales.order, inverse: deliveries, group: Delivery}
   - {name: customer, title: Customer, type: reference, ref: sales.customer, required: true, group: Delivery}
-  - {name: warehouse, title: Warehouse, type: text, required: true, default: MAIN, group: Delivery}
+  - {name: warehouse, title: Warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN, group: Delivery}
   - {name: postedon, title: Posting date, type: date, required: true, default: today, group: Delivery}
   - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR", group: Delivery}
   - {name: carrier, title: Carrier, type: text, group: Delivery}
@@ -46,4 +46,4 @@ view:
   reports:
     - {name: gross_profit, title: Gross profit, group: customer, subGroup: state, measure: "sum:grossprofit", dates: postedon}
   print: {title: Delivery note, fields: [title, order, customer, warehouse, postedon, currency, linecount, totalquantity, total, totalcost]}
-  lines: {field: lines, columns: [material, unit, warehouse, quantity, unitprice, amount, posted]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, warehouse, quantity, baseqty, unitprice, amount, posted]}

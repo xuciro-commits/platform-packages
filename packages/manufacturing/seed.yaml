@@ -4,7 +4,7 @@ records:
     values:
       code: DEMO-ZONE-A
       title: Demo assembly floor A
-      warehousecode: DEMO-STAGE
+      warehousecode: demo-inv-wh-1
       supervisor: Shift Lead Chen
   - type: manufacturing.workstation
     id: demo-mfg-ws-1
@@ -128,7 +128,7 @@ records:
     values:
       code: "XH-FLOOR-01"
       title: "星河苏州智造基地 01 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-01"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-01"
@@ -151,7 +151,7 @@ records:
     values:
       code: "XH-FLOOR-02"
       title: "星河苏州智造基地 02 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-02"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-02"
@@ -174,7 +174,7 @@ records:
     values:
       code: "XH-FLOOR-03"
       title: "星河苏州智造基地 03 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-03"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-03"
@@ -197,7 +197,7 @@ records:
     values:
       code: "XH-FLOOR-04"
       title: "星河苏州智造基地 04 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-04"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-04"
@@ -220,7 +220,7 @@ records:
     values:
       code: "XH-FLOOR-05"
       title: "星河苏州智造基地 05 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-05"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-05"
@@ -243,7 +243,7 @@ records:
     values:
       code: "XH-FLOOR-06"
       title: "星河苏州智造基地 06 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-06"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-06"
@@ -266,7 +266,7 @@ records:
     values:
       code: "XH-FLOOR-07"
       title: "星河苏州智造基地 07 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-07"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-07"
@@ -289,7 +289,7 @@ records:
     values:
       code: "XH-FLOOR-08"
       title: "星河苏州智造基地 08 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-08"
   - type: manufacturing.workstation
     id: "xh-mfg-ws-08"
@@ -312,7 +312,7 @@ records:
     values:
       code: "XH-FLOOR-09"
       title: "星河苏州智造基地 09 号洁净产线车间"
-      warehousecode: "WH-SZ-WIP"
+      warehousecode: "xh-inv-wh-03"
       supervisor: "车间主任-09"
     then:
       - {action: deactivate}
@@ -1583,8 +1583,8 @@ records:
       bom: "xh-mfg-bom-01"
       product: "xh-itm-fg-01"
       quantity: 12
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-13"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1593,7 +1593,7 @@ records:
     values:
       workorder: "xh-mfg-wo-01"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 24
   - type: manufacturing.costentry
     id: "xh-mfg-ce-01"
@@ -1621,8 +1621,8 @@ records:
       title: "XH-STE-202612-01"
       entrykind: "materialtransfer"
       workorder: "xh-mfg-wo-01"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-03"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1640,8 +1640,8 @@ records:
       bom: "xh-mfg-bom-02"
       product: "xh-itm-fg-02"
       quantity: 14
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-14"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1650,7 +1650,7 @@ records:
     values:
       workorder: "xh-mfg-wo-02"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 28
   - type: manufacturing.costentry
     id: "xh-mfg-ce-02"
@@ -1678,8 +1678,8 @@ records:
       title: "XH-STE-202612-02"
       entrykind: "manufacture"
       workorder: "xh-mfg-wo-02"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-04"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1697,8 +1697,8 @@ records:
       bom: "xh-mfg-bom-03"
       product: "xh-itm-fg-03"
       quantity: 16
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-15"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1707,7 +1707,7 @@ records:
     values:
       workorder: "xh-mfg-wo-03"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 32
   - type: manufacturing.costentry
     id: "xh-mfg-ce-03"
@@ -1735,8 +1735,8 @@ records:
       title: "XH-STE-202612-03"
       entrykind: "materialreturn"
       workorder: "xh-mfg-wo-03"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-05"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1754,8 +1754,8 @@ records:
       bom: "xh-mfg-bom-04"
       product: "xh-itm-fg-04"
       quantity: 18
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-16"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1764,7 +1764,7 @@ records:
     values:
       workorder: "xh-mfg-wo-04"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 36
   - type: manufacturing.costentry
     id: "xh-mfg-ce-04"
@@ -1792,8 +1792,8 @@ records:
       title: "XH-STE-202612-04"
       entrykind: "materialissue"
       workorder: "xh-mfg-wo-04"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-06"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1811,8 +1811,8 @@ records:
       bom: "xh-mfg-bom-05"
       product: "xh-itm-fg-05"
       quantity: 20
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-17"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1821,7 +1821,7 @@ records:
     values:
       workorder: "xh-mfg-wo-05"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 40
   - type: manufacturing.costentry
     id: "xh-mfg-ce-05"
@@ -1849,8 +1849,8 @@ records:
       title: "XH-STE-202612-05"
       entrykind: "materialtransfer"
       workorder: "xh-mfg-wo-05"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-07"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1868,8 +1868,8 @@ records:
       bom: "xh-mfg-bom-06"
       product: "xh-itm-fg-06"
       quantity: 22
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-18"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1878,7 +1878,7 @@ records:
     values:
       workorder: "xh-mfg-wo-06"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 44
   - type: manufacturing.costentry
     id: "xh-mfg-ce-06"
@@ -1906,8 +1906,8 @@ records:
       title: "XH-STE-202612-06"
       entrykind: "manufacture"
       workorder: "xh-mfg-wo-06"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-02"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1925,8 +1925,8 @@ records:
       bom: "xh-mfg-bom-01"
       product: "xh-itm-fg-01"
       quantity: 24
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-19"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1935,7 +1935,7 @@ records:
     values:
       workorder: "xh-mfg-wo-07"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 48
   - type: manufacturing.costentry
     id: "xh-mfg-ce-07"
@@ -1963,8 +1963,8 @@ records:
       title: "XH-STE-202612-07"
       entrykind: "materialreturn"
       workorder: "xh-mfg-wo-07"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-03"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -1982,8 +1982,8 @@ records:
       bom: "xh-mfg-bom-02"
       product: "xh-itm-fg-02"
       quantity: 26
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-20"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -1992,7 +1992,7 @@ records:
     values:
       workorder: "xh-mfg-wo-08"
       material: "xh-itm-raw-02"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 52
   - type: manufacturing.costentry
     id: "xh-mfg-ce-08"
@@ -2020,8 +2020,8 @@ records:
       title: "XH-STE-202612-08"
       entrykind: "materialissue"
       workorder: "xh-mfg-wo-08"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-04"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -2039,8 +2039,8 @@ records:
       bom: "xh-mfg-bom-03"
       product: "xh-itm-fg-03"
       quantity: 28
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-21"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -2049,7 +2049,7 @@ records:
     values:
       workorder: "xh-mfg-wo-09"
       material: "xh-itm-raw-03"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 56
   - type: manufacturing.costentry
     id: "xh-mfg-ce-09"
@@ -2077,8 +2077,8 @@ records:
       title: "XH-STE-202612-09"
       entrykind: "materialtransfer"
       workorder: "xh-mfg-wo-09"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-05"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -2096,8 +2096,8 @@ records:
       bom: "xh-mfg-bom-04"
       product: "xh-itm-fg-04"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
-      fgwarehouse: "WH-SZ-FG"
+      warehouse: "xh-inv-wh-03"
+      fgwarehouse: "xh-inv-wh-01"
       plannedstart: "2026-12-02"
       duedate: "2026-12-22"
       remarks: "苏州基地总装产线标准批次生产工单。"
@@ -2106,7 +2106,7 @@ records:
     values:
       workorder: "xh-mfg-wo-10"
       material: "xh-itm-raw-01"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 60
   - type: manufacturing.costentry
     id: "xh-mfg-ce-10"
@@ -2136,8 +2136,8 @@ records:
       title: "XH-STE-202612-10"
       entrykind: "manufacture"
       workorder: "xh-mfg-wo-10"
-      sourcewarehouse: "WH-SZ-RAW"
-      targetwarehouse: "WH-SZ-WIP"
+      sourcewarehouse: "xh-inv-wh-02"
+      targetwarehouse: "xh-inv-wh-03"
       postedon: "2026-12-06"
       remarks: "车间工单配套领退料与完工流转单。"
   - type: manufacturing.stock_entry_line
@@ -2153,14 +2153,14 @@ records:
     values:
       workorder: "xh-mfg-wo-01"
       material: "xh-itm-sub-01"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 12
   - type: manufacturing.workorderline
     id: "xh-mfg-wol-12"
     values:
       workorder: "xh-mfg-wo-02"
       material: "xh-itm-sub-02"
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       quantity: 14
   - type: manufacturing.stock_entry_line
     id: "xh-mfg-stel-11"
@@ -2386,7 +2386,7 @@ records:
       suppliername: "星河认证外协热处理厂 01"
       sbom: "xh-mfg-sbom-01"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2399,7 +2399,7 @@ records:
       title: "XH-SCR-202612-01"
       suborder: "xh-mfg-sco-01"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2409,8 +2409,8 @@ records:
     values:
       title: "XH-SCIO-202612-01"
       customername: "长三角客供料代工客户 01"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 4800
   - type: manufacturing.inward_order_line
@@ -2431,7 +2431,7 @@ records:
       suppliername: "星河认证外协热处理厂 02"
       sbom: "xh-mfg-sbom-02"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2444,7 +2444,7 @@ records:
       title: "XH-SCR-202612-02"
       suborder: "xh-mfg-sco-02"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2454,8 +2454,8 @@ records:
     values:
       title: "XH-SCIO-202612-02"
       customername: "长三角客供料代工客户 02"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 5100
   - type: manufacturing.inward_order_line
@@ -2476,7 +2476,7 @@ records:
       suppliername: "星河认证外协热处理厂 03"
       sbom: "xh-mfg-sbom-03"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2489,7 +2489,7 @@ records:
       title: "XH-SCR-202612-03"
       suborder: "xh-mfg-sco-03"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2499,8 +2499,8 @@ records:
     values:
       title: "XH-SCIO-202612-03"
       customername: "长三角客供料代工客户 03"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 5400
   - type: manufacturing.inward_order_line
@@ -2521,7 +2521,7 @@ records:
       suppliername: "星河认证外协热处理厂 04"
       sbom: "xh-mfg-sbom-04"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2534,7 +2534,7 @@ records:
       title: "XH-SCR-202612-04"
       suborder: "xh-mfg-sco-04"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2544,8 +2544,8 @@ records:
     values:
       title: "XH-SCIO-202612-04"
       customername: "长三角客供料代工客户 04"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 5700
   - type: manufacturing.inward_order_line
@@ -2566,7 +2566,7 @@ records:
       suppliername: "星河认证外协热处理厂 05"
       sbom: "xh-mfg-sbom-05"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2579,7 +2579,7 @@ records:
       title: "XH-SCR-202612-05"
       suborder: "xh-mfg-sco-05"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2589,8 +2589,8 @@ records:
     values:
       title: "XH-SCIO-202612-05"
       customername: "长三角客供料代工客户 05"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 6000
   - type: manufacturing.inward_order_line
@@ -2611,7 +2611,7 @@ records:
       suppliername: "星河认证外协热处理厂 06"
       sbom: "xh-mfg-sbom-06"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2623,7 +2623,7 @@ records:
       title: "XH-SCR-202612-06"
       suborder: "xh-mfg-sco-01"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2633,8 +2633,8 @@ records:
     values:
       title: "XH-SCIO-202612-06"
       customername: "长三角客供料代工客户 06"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 6300
   - type: manufacturing.inward_order_line
@@ -2655,7 +2655,7 @@ records:
       suppliername: "星河认证外协热处理厂 07"
       sbom: "xh-mfg-sbom-07"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2667,7 +2667,7 @@ records:
       title: "XH-SCR-202612-07"
       suborder: "xh-mfg-sco-02"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
   - type: manufacturing.subcontracting_inward_order
@@ -2675,8 +2675,8 @@ records:
     values:
       title: "XH-SCIO-202612-07"
       customername: "长三角客供料代工客户 07"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 6600
   - type: manufacturing.inward_order_line
@@ -2695,7 +2695,7 @@ records:
       suppliername: "星河认证外协热处理厂 08"
       sbom: "xh-mfg-sbom-01"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2705,7 +2705,7 @@ records:
       title: "XH-SCR-202612-08"
       suborder: "xh-mfg-sco-03"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
   - type: manufacturing.subcontracting_inward_order
@@ -2713,8 +2713,8 @@ records:
     values:
       title: "XH-SCIO-202612-08"
       customername: "长三角客供料代工客户 08"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 6900
   - type: manufacturing.inward_order_line
@@ -2733,7 +2733,7 @@ records:
       suppliername: "星河认证外协热处理厂 09"
       sbom: "xh-mfg-sbom-02"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2743,7 +2743,7 @@ records:
       title: "XH-SCR-202612-09"
       suborder: "xh-mfg-sco-04"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
   - type: manufacturing.subcontracting_inward_order
@@ -2751,8 +2751,8 @@ records:
     values:
       title: "XH-SCIO-202612-09"
       customername: "长三角客供料代工客户 09"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 7200
   - type: manufacturing.inward_order_line
@@ -2771,7 +2771,7 @@ records:
       suppliername: "星河认证外协热处理厂 10"
       sbom: "xh-mfg-sbom-03"
       quantity: 30
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       orderedon: "2026-12-01"
       duedate: "2026-12-16"
       remarks: "带料委外加工订单。"
@@ -2783,7 +2783,7 @@ records:
       title: "XH-SCR-202612-10"
       suborder: "xh-mfg-sco-05"
       quantity: 5
-      warehouse: "WH-SZ-WIP"
+      warehouse: "xh-inv-wh-03"
       receivedon: "2026-12-06"
       remarks: "委外加工合格回厂入库单。"
     then:
@@ -2793,8 +2793,8 @@ records:
     values:
       title: "XH-SCIO-202612-10"
       customername: "长三角客供料代工客户 10"
-      customerwarehouse: "WH-CUST-CONSIGN"
-      deliverywarehouse: "WH-SZ-FG"
+      customerwarehouse: "xh-inv-wh-09"
+      deliverywarehouse: "xh-inv-wh-01"
       orderdate: "2026-12-02"
       servicefee: 7500
   - type: manufacturing.inward_order_line

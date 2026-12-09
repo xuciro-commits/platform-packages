@@ -10,7 +10,7 @@ steps:
   - {do: item.master.create, on: item.master/I1, with: {title: Steel bolt, code: BOLT-01, kind: material, unit: pcs, category: CAT-MA}}
   - {do: item.master.create, on: item.master/IMA, with: {title: Copper rod, code: ROD-MA, kind: material, unit: pcs, category: CAT-MA}}
   - {do: item.master.create, on: item.master/IFIFO, with: {title: Brass valve, code: VLV-FIFO, kind: material, unit: pcs, category: CAT-FIFO}}
-  - {do: inventory.warehouse.create, on: inventory.warehouse/MAIN, as: keeper1, with: {title: Main warehouse, code: MAIN}}
+  - {read: item.warehouse/MAIN, as: reader, expect: {code: MAIN, nodekind: storage}}
 
   - {do: inventory.movement.create, on: inventory.movement/M1, as: keeper1, with: {title: Opening receipt, material: I1, warehouse: MAIN, quantity: 10, amount: 100, on: "2026-10-25"}}
   - {do: inventory.movement.create, on: inventory.movement/M2, as: keeper1, with: {title: November receipt, material: I1, warehouse: MAIN, quantity: 6, amount: 60, on: "2026-11-05"}}
@@ -105,6 +105,8 @@ steps:
   - {do: inventory.inventory_dimension.create, on: inventory.inventory_dimension/IDIM-DUP, as: keeper1, with: {code: project, title: Duplicate Dimension, referencedoctype: projects.project}, refused: true}
   - {do: inventory.inventory_dimension.disable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: disabled}}
   - {do: inventory.inventory_dimension.enable, on: inventory.inventory_dimension/IDIM-PROJ, as: keeper1, expect: {state: active}}
-  - {read: inventory.warehouse/demo-inv-wh-1, expect: {code: DEMO-STAGE, nodekind: storage}}
+  - {do: inventory.reservation.create, on: inventory.reservation/RSV-TEST-1, as: keeper1, with: {title: RSV-TEST-1, material: IMA, warehouse: MAIN, quantity: 3}, expect: {state: reserved, available: 5}}
+  - {do: inventory.reservation.create, on: inventory.reservation/RSV-TEST-OVER, as: keeper1, with: {title: RSV-TEST-OVER, material: IMA, warehouse: MAIN, quantity: 3}, refused: true}
+  - {read: inventory.inventory_dimension/demo-inv-dim-1, expect: {code: DEMO-PROJECT}}
   - {do: platform.package.clear-demo, on: platform.package/inventory, with: {id: "inventory"}}
-  - {read: inventory.warehouse/demo-inv-wh-1, expect: {archived: true}}
+  - {read: inventory.inventory_dimension/demo-inv-dim-1, expect: {archived: true}}

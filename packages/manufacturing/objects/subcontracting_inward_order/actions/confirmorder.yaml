@@ -14,7 +14,7 @@
         "set": "items"
       }
     },
-    "guard": "count(items) > 0 and coalesce(customerwarehouse, '') != ''",
+    "guard": "count(items) > 0 and customerwarehouse != empty",
     "message": "Inward order requires customer material warehouse and at least one deliverable line.",
     "steps": [
       {

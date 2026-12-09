@@ -29,9 +29,18 @@
     },
     {
       "name": "warehouse",
-      "title": "Store warehouse code",
-      "type": "text",
-      "required": true
+      "title": "Store warehouse",
+      "type": "reference",
+      "required": true,
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "pricelist",

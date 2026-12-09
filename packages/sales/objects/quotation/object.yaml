@@ -13,7 +13,7 @@ fields:
   - {name: quotedon, title: Quoted on, type: date, required: true, default: today}
   - {name: validuntil, title: Valid until, type: date, required: true}
   - {name: currency, title: Currency, type: choice, required: true, default: CNY, choices: "CNY:CNY,USD:USD,EUR:EUR"}
-  - {name: warehouse, title: Default warehouse, type: text, required: true, default: MAIN}
+  - {name: warehouse, title: Default warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true, default: MAIN}
   - {name: remarks, title: Remarks, type: longtext}
   - {name: linecount, title: Line count, type: integer, live: "count(lines)"}
   - {name: inactiveitems, title: Inactive quoted items, type: integer, live: "sum(lines, if(item.material.state = 'active', 0, 1))"}
@@ -42,4 +42,4 @@ view:
   filters: []
   search: ""
   print: {title: Sales quotation, fields: [title, customer, quotedon, validuntil, currency, remarks, linecount, total]}
-  lines: {field: lines, columns: [material, unit, quantity, unitprice, amount]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, quantity, baseqty, unitprice, amount]}

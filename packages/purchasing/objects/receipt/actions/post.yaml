@@ -29,7 +29,7 @@ transaction:
               title: title
               material: row.material
               warehouse: coalesce(row.warehouse, warehouse)
-              quantity: row.quantity
+              quantity: "coalesce(row.baseqty, row.quantity)"
               amount: row.amount
               on: receivedon
               sourcetype: "'purchasing.receipt'"

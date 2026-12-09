@@ -10,7 +10,10 @@ fields:
   - {name: orderline, title: Sales order line, type: reference, ref: sales.orderline}
   - {name: deliveryline, title: Delivery note line, type: reference, ref: sales.deliveryline}
   - {name: material, title: Item, type: reference, ref: item.master, required: true}
-  - {name: unit, title: Base unit, type: reference, ref: uom.unit, from: material.unit}
+  - {name: itemuom, title: Transaction unit, type: reference, ref: item.uom, refWhere: [{field: material, fromField: material}]}
+  - {name: conversionfactor, title: Conversion factor, type: decimal, readOnly: true, from: "coalesce(itemuom.conversionfactor, 1)"}
+  - {name: unit, title: Base unit, type: reference, ref: uom.unit, readOnly: true, from: material.unit}
+  - {name: baseqty, title: Base quantity, type: decimal, formula: "round(quantity * coalesce(conversionfactor, 1), 4)"}
   - {name: quantity, title: Quantity, type: decimal, required: true}
   - {name: unitprice, title: Unit price, type: decimal, required: true}
   - {name: taxrate, title: Tax rate, type: decimal, default: "0"}
@@ -28,4 +31,4 @@ access:
   - {role: reader, read: all}
   - {role: rep, read: all, create: true, edit: true}
   - {role: manager, read: all, create: true, edit: true}
-view: {version: 1, layout: table, columns: [invoice, material, unit, quantity, unitprice, taxrate, amount, taxamount], sort: [], group: none, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [invoice, material, itemuom, conversionfactor, unit, quantity, baseqty, unitprice, taxrate, amount, taxamount], sort: [], group: none, lanes: "", filters: [], search: ""}

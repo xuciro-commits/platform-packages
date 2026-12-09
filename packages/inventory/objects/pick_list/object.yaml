@@ -9,7 +9,7 @@ sets:
   lines: {object: inventory.pickline, limit: 200}
 fields:
   - {name: title, title: Pick list reference, type: text, required: true, search: true}
-  - {name: warehouse, title: Source warehouse, type: reference, ref: inventory.warehouse, required: true}
+  - {name: warehouse, title: Source warehouse, type: reference, ref: item.warehouse, refWhere: [{field: nodekind, in: [storage]}], required: true}
   - {name: purpose, title: Pick purpose, type: choice, required: true, default: delivery, choices: "delivery:Customer delivery,production:Production issue,transfer:Internal transfer"}
   - {name: sourcedocument, title: Source document reference, type: text, search: true}
   - {name: scheduledon, title: Scheduled date, type: date, required: true, default: today}

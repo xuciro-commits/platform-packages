@@ -85,9 +85,18 @@
     {
       "name": "warehouse",
       "title": "Material warehouse",
-      "type": "text",
+      "type": "reference",
       "required": true,
-      "default": "MAIN"
+      "default": "MAIN",
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "orderedon",

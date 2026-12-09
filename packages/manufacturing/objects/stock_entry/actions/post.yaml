@@ -18,7 +18,7 @@
         "set": "items"
       }
     },
-    "guard": "count(items) > 0 and ((entrykind = 'materialissue' and coalesce(sourcewarehouse, '') != '') or (entrykind = 'manufacture' and coalesce(targetwarehouse, '') != '') or ((entrykind = 'materialtransfer' or entrykind = 'materialreturn') and coalesce(sourcewarehouse, '') != '' and coalesce(targetwarehouse, '') != '' and sourcewarehouse != targetwarehouse))",
+    "guard": "count(items) > 0 and ((entrykind = 'materialissue' and sourcewarehouse != empty) or (entrykind = 'manufacture' and targetwarehouse != empty) or ((entrykind = 'materialtransfer' or entrykind = 'materialreturn') and sourcewarehouse != empty and targetwarehouse != empty and sourcewarehouse != targetwarehouse))",
     "message": "Stock entry requires at least one item line and valid distinct source/target warehouse codes for the selected purpose.",
     "steps": [
       {

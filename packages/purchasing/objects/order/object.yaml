@@ -57,4 +57,4 @@ view:
   reports:
     - {name: purchase_analytics, title: Purchase analytics, group: supplier, subGroup: state, measure: "sum:total", dates: orderedon}
   print: {title: Purchase order, fields: [title, supplier, orderedon, expectedon, currency, linecount, total]}
-  lines: {field: lines, columns: [material, unit, quantity, unitprice, amount, receivedqty, openqty, expectedon]}
+  lines: {field: lines, columns: [material, itemuom, conversionfactor, unit, quantity, baseqty, unitprice, amount, receivedqty, openqty, expectedon]}

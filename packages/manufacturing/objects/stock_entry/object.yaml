@@ -37,14 +37,30 @@
     {
       "name": "sourcewarehouse",
       "title": "Source warehouse code",
-      "type": "text",
-      "search": true
+      "type": "reference",
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "targetwarehouse",
       "title": "Target warehouse code",
-      "type": "text",
-      "search": true
+      "type": "reference",
+      "ref": "item.warehouse",
+      "refWhere": [
+        {
+          "field": "nodekind",
+          "in": [
+            "storage"
+          ]
+        }
+      ]
     },
     {
       "name": "postedon",

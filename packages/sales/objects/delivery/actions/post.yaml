@@ -30,7 +30,7 @@ transaction:
               title: "concat(title, '-', row.id)"
               material: row.material
               warehouse: "coalesce(row.warehouse, warehouse)"
-              quantity: "0 - row.quantity"
+              quantity: "0 - coalesce(row.baseqty, row.quantity)"
               on: postedon
               sourcetype: "'sales.order'"
               sourceid: order
@@ -45,7 +45,7 @@ transaction:
               title: "concat(title, '-', row.id)"
               material: row.material
               warehouse: "coalesce(row.warehouse, warehouse)"
-              quantity: "0 - row.quantity"
+              quantity: "0 - coalesce(row.baseqty, row.quantity)"
               on: postedon
               sourcetype: "'sales.delivery'"
               sourceid: id
