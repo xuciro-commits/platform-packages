@@ -797,7 +797,7 @@ records:
       halfday: false
       reason: "年末家庭事务调休请假"
     then:
-      - {action: cancel}
+      - {action: submit}
   - type: hr.claim
     id: "xh-hr-clm-06"
     values:
@@ -928,6 +928,7 @@ records:
       workinghours: 8
       remarks: "园区人脸门禁与工位终端考勤打卡。"
     then:
+      - {action: confirmattendance}
       - {action: voidattendance}
   - type: hr.onboarding
     id: "xh-hr-onb-01"
