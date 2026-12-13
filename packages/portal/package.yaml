@@ -1,5 +1,6 @@
 id: portal
-version: "0.1.0"
+version: "0.1.1"
+minPlatformVersion: "0.6.0"
 title: Portal & Knowledge Base
 namespace: portal
 description: Public product website, interactive capability showcase, visual asset library, inquiry intake, and unified internal/external knowledge base.

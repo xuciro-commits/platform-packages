@@ -1,0 +1,145 @@
+{
+  "name": "bayassignment",
+  "namespace": "manufacturing",
+  "title": "Shopfloor bay assignment",
+  "plural": "Shopfloor bay assignments",
+  "icon": "map-pin",
+  "display": "title",
+  "naming": "BAY-{year}-{n:5}",
+  "description": "2D shopfloor spatial bay assignment linking production work orders to plant floor bays with exclusive bay locking and physical mass and cycle-time quantities.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Bay slot title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "workorder",
+      "title": "Work order",
+      "type": "reference",
+      "ref": "manufacturing.workorder"
+    },
+    {
+      "name": "workstation",
+      "title": "Workstation",
+      "type": "reference",
+      "ref": "manufacturing.workstation"
+    },
+    {
+      "name": "plantfloor",
+      "title": "Plant floor bay",
+      "type": "reference",
+      "ref": "manufacturing.plant_floor"
+    },
+    {
+      "name": "activefloor",
+      "title": "Active bay lock",
+      "type": "reference",
+      "ref": "manufacturing.plant_floor",
+      "readOnly": true
+    },
+    {
+      "name": "batchmass",
+      "title": "Batch alloy mass",
+      "type": "quantity",
+      "dimension": "mass"
+    },
+    {
+      "name": "cycletime",
+      "title": "Planned cycle duration",
+      "type": "quantity",
+      "dimension": "time"
+    }
+  ],
+  "states": [
+    {
+      "name": "queued",
+      "title": "Queued",
+      "tone": "info"
+    },
+    {
+      "name": "baylocked",
+      "title": "Bay locked",
+      "tone": "warning"
+    },
+    {
+      "name": "completed",
+      "title": "Completed",
+      "tone": "success"
+    },
+    {
+      "name": "released",
+      "title": "Released",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "lockbay",
+    "completebay",
+    "releasebay"
+  ],
+  "constraints": [
+    {
+      "name": "activefloorexclusive",
+      "kind": "unique",
+      "fields": [
+        "activefloor"
+      ],
+      "message": "This plant floor bay already holds an active shopfloor assignment."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "operator",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "planner",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "manager",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "plan",
+    "plan": {
+      "zoneField": "plantfloor",
+      "frame": "shopfloor-plan"
+    },
+    "columns": [
+      "title",
+      "workorder",
+      "workstation",
+      "plantfloor",
+      "batchmass",
+      "cycletime",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "dockvisit",
+  "namespace": "inventory",
+  "title": "Dock spatial assignment",
+  "plural": "Dock spatial assignments",
+  "icon": "map-pin",
+  "display": "title",
+  "naming": "DOCK-{year}-{n:5}",
+  "description": "Warehouse dock and staging spatial assignment rendered on the 2D floor plan, backed by exclusive zone locking, UWB/RFID tracker pose telemetry, and conserved mass unloading.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Carrier or pallet reference",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "warehouse",
+      "title": "Warehouse",
+      "type": "reference",
+      "ref": "item.warehouse",
+      "required": true,
+      "default": "MAIN"
+    },
+    {
+      "name": "zone",
+      "title": "Assigned zone",
+      "type": "reference",
+      "ref": "inventory.zone"
+    },
+    {
+      "name": "activezone",
+      "title": "Active zone lock",
+      "type": "reference",
+      "ref": "inventory.zone",
+      "readOnly": true
+    },
+    {
+      "name": "declaredmass",
+      "title": "Declared cargo mass",
+      "type": "quantity",
+      "dimension": "mass",
+      "unitRef": "inventory.packunit"
+    },
+    {
+      "name": "cargovolume",
+      "title": "Cargo volume",
+      "type": "quantity",
+      "dimension": "volume"
+    },
+    {
+      "name": "reason",
+      "title": "Manual verification reason",
+      "type": "text",
+      "readOnly": true
+    }
+  ],
+  "states": [
+    {
+      "name": "scheduled",
+      "title": "Scheduled",
+      "tone": "info"
+    },
+    {
+      "name": "assigned",
+      "title": "Assigned",
+      "tone": "warning"
+    },
+    {
+      "name": "arrived",
+      "title": "Arrived",
+      "tone": "success"
+    },
+    {
+      "name": "unloaded",
+      "title": "Unloaded",
+      "tone": "success"
+    },
+    {
+      "name": "cancelled",
+      "title": "Cancelled",
+      "tone": "neutral"
+    }
+  ],
+  "actions": [
+    "assignzone",
+    "autoarrive",
+    "manualverify",
+    "postunload",
+    "reverseunload",
+    "cancelvisit"
+  ],
+  "constraints": [
+    {
+      "name": "activezoneexclusive",
+      "kind": "unique",
+      "fields": [
+        "activezone"
+      ],
+      "message": "The selected warehouse dock zone already holds an active assignment."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "plan",
+    "plan": {
+      "zoneField": "zone",
+      "frame": "warehouse-floor"
+    },
+    "columns": [
+      "title",
+      "warehouse",
+      "zone",
+      "declaredmass",
+      "cargovolume",
+      "reason",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "state",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

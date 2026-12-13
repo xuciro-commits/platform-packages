@@ -1,0 +1,31 @@
+{
+  "title": "Assign dock zone",
+  "description": "Lock an exclusive warehouse spatial zone for this dock assignment.",
+  "from": [
+    "scheduled"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "inputs": [
+    {
+      "name": "zone",
+      "title": "Assigned zone",
+      "type": "reference",
+      "ref": "inventory.zone",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'assigned'",
+          "zone": "input.zone",
+          "activezone": "input.zone"
+        }
+      }
+    ]
+  }
+}

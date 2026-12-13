@@ -1,0 +1,166 @@
+{
+  "name": "inboundinquiry",
+  "namespace": "crm",
+  "title": "Website inquiry",
+  "plural": "Website inquiries",
+  "icon": "inbox",
+  "display": "name",
+  "naming": "INQ-{year}-{n:5}",
+  "description": "Inbound public portal or partner inquiry received via lead.intake/1 and converted atomically into a live CRM lead.",
+  "fields": [
+    {
+      "name": "name",
+      "title": "Contact name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "email",
+      "title": "Work email",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "phone",
+      "title": "Phone",
+      "type": "text",
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "company",
+      "title": "Company",
+      "type": "text",
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "role",
+      "title": "Role",
+      "type": "text",
+      "sourceType": "external-input"
+    },
+    {
+      "name": "message",
+      "title": "Project inquiry",
+      "type": "longtext",
+      "sourceType": "external-input"
+    },
+    {
+      "name": "source",
+      "title": "Source channel",
+      "type": "text",
+      "default": "portal",
+      "sourceType": "external-input"
+    },
+    {
+      "name": "pageslug",
+      "title": "Source page",
+      "type": "text",
+      "sourceType": "external-input"
+    },
+    {
+      "name": "reference",
+      "title": "Inquiry reference",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "lead",
+      "title": "Converted lead",
+      "type": "reference",
+      "ref": "crm.lead",
+      "readOnly": true
+    },
+    {
+      "name": "receivedat",
+      "title": "Received at",
+      "type": "datetime",
+      "readOnly": true,
+      "default": "now"
+    }
+  ],
+  "states": [
+    {
+      "name": "ingested",
+      "title": "Ingested",
+      "tone": "success"
+    }
+  ],
+  "protocols": [
+    {
+      "name": "lead.intake",
+      "version": 1,
+      "actions": {
+        "ingest": "create"
+      }
+    }
+  ],
+  "createTransaction": {
+    "steps": [
+      {
+        "name": "newlead",
+        "target": "crm.lead",
+        "set": {
+          "fullname": "name",
+          "email": "email",
+          "phone": "phone",
+          "company": "company",
+          "jobtitle": "role",
+          "need": "message"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'ingested'",
+          "lead": "step.newlead"
+        }
+      }
+    ]
+  },
+  "access": [
+    {
+      "role": "salesrep",
+      "read": "all",
+      "create": true
+    },
+    {
+      "role": "salesmanager",
+      "read": "all",
+      "create": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "name",
+      "company",
+      "email",
+      "source",
+      "pageslug",
+      "reference",
+      "lead",
+      "receivedat",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "receivedat",
+        "direction": "descending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

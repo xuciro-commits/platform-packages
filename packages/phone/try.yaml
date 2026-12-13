@@ -198,3 +198,29 @@ steps:
     on: phone.trunk/T1
     with: {active: false}
     expect: {active: false}
+  - do: phone.message.create
+    on: phone.message/MSG1
+    as: amy
+    with: {channel: sms, recipient: "+8613800138000", subject: Appointment Reminder, body: "Your factory acceptance test starts at 09:30.", reference: "crm.erp_appointment/APMT-1"}
+    show: [channel, recipient, state, reference]
+    expect: {channel: sms, state: queued, reference: "crm.erp_appointment/APMT-1"}
+  - do: phone.message.deliver
+    on: phone.message/MSG1
+    as: amy
+    with: {receipt: GW-MSG-9001}
+    refused: true
+  - do: phone.message.deliver
+    on: phone.message/MSG1
+    as: gw
+    with: {receipt: GW-MSG-9001}
+    show: [state, receipt]
+    expect: {state: delivered, receipt: GW-MSG-9001}
+  - do: phone.message.create
+    on: phone.message/MSG2
+    as: gw
+    with: {channel: sms, recipient: "+8613900000000", body: "Verification code", reference: "crm.erp_sms_center/SMSB-1"}
+  - do: phone.message.faildelivery
+    on: phone.message/MSG2
+    as: gw
+    with: {failure: "Carrier rejected destination"}
+    expect: {state: failed, failure: "Carrier rejected destination"}

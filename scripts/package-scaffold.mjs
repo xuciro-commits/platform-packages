@@ -36,8 +36,8 @@ export const RESERVED_ACTIONS = new Set([
 ]);
 
 const FIELD_TYPES = new Set([
-  'text', 'longtext', 'integer', 'decimal', 'money',
-  'boolean', 'date', 'datetime', 'choice', 'reference'
+  'text', 'longtext', 'integer', 'decimal', 'money', 'quantity',
+  'boolean', 'date', 'datetime', 'choice', 'reference', 'member', 'attachment'
 ]);
 const NUMERIC_TYPES = new Set(['integer', 'decimal', 'money']);
 const LAYOUT_FIELDTYPES = new Set(['Section Break', 'Column Break', 'Tab Break', 'Fold', 'HTML', 'Button', 'Heading', 'Image']);

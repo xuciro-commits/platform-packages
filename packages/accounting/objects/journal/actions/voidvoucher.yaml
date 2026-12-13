@@ -6,60 +6,18 @@ roles: [clerk, manager]
 inputs:
   - {name: on, title: Reversal date, type: date}
 transaction:
-  collections:
-    entrylines: {object: accounting.entryline, set: entrylines}
   steps:
-    - name: revdr
-      when: "coalesce(debitline.title, '') != ''"
-      kind: reverse
-      target: $subject.debitline
-      set:
+    - name: revgl
+      kind: post
+      target: accounting.journalline
+      post:
         on: "coalesce(input.on, today())"
-    - name: revdrsle
-      when: "coalesce(debitsubline.title, '') != ''"
-      kind: reverse
-      target: $subject.debitsubline
-      set:
+        reverseBy: journal
+    - name: revsle
+      kind: post
+      target: accounting.subledger_entry
+      post:
         on: "coalesce(input.on, today())"
-    - name: revcr
-      when: "coalesce(creditline.title, '') != ''"
-      kind: reverse
-      target: $subject.creditline
-      set:
-        on: "coalesce(input.on, today())"
-    - name: revcrsle
-      when: "coalesce(creditsubline.title, '') != ''"
-      kind: reverse
-      target: $subject.creditsubline
-      set:
-        on: "coalesce(input.on, today())"
-    - name: revtx
-      when: "coalesce(taxline.title, '') != ''"
-      kind: reverse
-      target: $subject.taxline
-      set:
-        on: "coalesce(input.on, today())"
-    - name: revtxsle
-      when: "coalesce(taxsubline.title, '') != ''"
-      kind: reverse
-      target: $subject.taxsubline
-      set:
-        on: "coalesce(input.on, today())"
-    - name: reventries
-      forEach:
-        set: entrylines
-        steps:
-          - name: reventry
-            when: "coalesce(row.postedline.title, '') != ''"
-            kind: reverse
-            target: row.postedline
-            set:
-              on: "coalesce(input.on, today())"
-          - name: revsles
-            when: "coalesce(row.subledgerline.title, '') != ''"
-            kind: reverse
-            target: row.subledgerline
-            set:
-              on: "coalesce(input.on, today())"
+        reverseBy: journal
     - target: $subject
       set: {state: "'reversed'"}

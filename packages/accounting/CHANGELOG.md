@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 - 2026-12-12
+
+- 消化 Stage 12 复式守恒账本与成组红冲原语（`minPlatformVersion: "0.6.0"`）：将收付款单过账 `payment_entry.post` 升级为内核级 `post.legs` + `conserve: ["net"]` 借贷复式守恒写入，并将总账凭证红冲 `journal.voidvoucher` 与收付款红冲 `payment_entry.voidpayment` 升级为 `post.reverseBy` 成组原子红冲，彻底移除逐行指针枚举循环。
+
 ## 0.3.4 - 2026-12-09
 
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态，并补齐内置账簿、科目、成本中心与过账规则中文翻译。

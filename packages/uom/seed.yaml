@@ -36,6 +36,9 @@ records:
       title: "千瓦"
       symbol: "kW"
       dimension: "xh-dim-power"
+      baseunit: "xh-unit-w"
+      factornum: "1000"
+      factorden: "1"
       factor: 1000
   - type: uom.unit
     id: "xh-unit-w"
@@ -43,6 +46,9 @@ records:
       title: "瓦特"
       symbol: "W"
       dimension: "xh-dim-power"
+      baseunit: "xh-unit-w"
+      factornum: "1"
+      factorden: "1"
       factor: 1
   - type: uom.unit
     id: "xh-unit-mpa"
@@ -50,6 +56,9 @@ records:
       title: "兆帕"
       symbol: "MPa"
       dimension: "xh-dim-pressure"
+      baseunit: "xh-unit-mpa"
+      factornum: "1"
+      factorden: "1"
       factor: 1000000
   - type: uom.unit
     id: "xh-unit-amp"
@@ -57,6 +66,9 @@ records:
       title: "安培"
       symbol: "A"
       dimension: "xh-dim-current"
+      baseunit: "xh-unit-amp"
+      factornum: "1"
+      factorden: "1"
       factor: 1
   - type: uom.unit
     id: "xh-unit-volt"
@@ -64,6 +76,9 @@ records:
       title: "伏特"
       symbol: "V"
       dimension: "xh-dim-voltage"
+      baseunit: "xh-unit-volt"
+      factornum: "1"
+      factorden: "1"
       factor: 1
   - type: uom.unit
     id: "xh-unit-nm"
@@ -71,4 +86,7 @@ records:
       title: "牛米"
       symbol: "N·m"
       dimension: "xh-dim-torque"
+      baseunit: "xh-unit-nm"
+      factornum: "1"
+      factorden: "1"
       factor: 1

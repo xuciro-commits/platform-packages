@@ -23,6 +23,7 @@
     "manufacturing.operation",
     "manufacturing.routing",
     "manufacturing.plant_floor",
+    "manufacturing.bayassignment",
     "manufacturing.settings"
   ],
   "groups": [
@@ -69,6 +70,7 @@
         "manufacturing.operation",
         "manufacturing.routing",
         "manufacturing.plant_floor",
+        "manufacturing.bayassignment",
         "manufacturing.settings"
       ]
     }
@@ -115,6 +117,13 @@
       "kind": "bar",
       "object": "manufacturing.workorder",
       "group": "state"
+    }
+  ],
+  "resources": [
+    {
+      "app": "build",
+      "kind": "compute",
+      "name": "capacitatedschedule"
     }
   ]
 }

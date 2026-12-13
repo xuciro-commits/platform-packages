@@ -1,0 +1,30 @@
+{
+  "title": "Manual verify arrival",
+  "description": "Manually confirm arrival with a required line-of-sight reason when fence pose telemetry is uncertain.",
+  "from": [
+    "assigned"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "inputs": [
+    {
+      "name": "reason",
+      "title": "Verification reason",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'arrived'",
+          "reason": "input.reason"
+        }
+      }
+    ]
+  }
+}

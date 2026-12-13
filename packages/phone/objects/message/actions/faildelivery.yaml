@@ -1,0 +1,12 @@
+title: Mark delivery failed
+description: Record why the communications gateway could not deliver the outbound message.
+from: [queued]
+roles: [gateway, supervisor]
+inputs:
+  - {name: failure, title: Failure reason, type: text, required: true, sourceType: external-input}
+transaction:
+  steps:
+    - target: $subject
+      set:
+        state: "'failed'"
+        failure: input.failure

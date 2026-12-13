@@ -1,0 +1,70 @@
+{
+  "name": "tagbinding",
+  "namespace": "inventory",
+  "title": "Tracker tag binding",
+  "plural": "Tracker tag bindings",
+  "icon": "bolt",
+  "display": "device",
+  "naming": "TAGB-{n:5}",
+  "description": "Temporal UWB or RFID tracker tag binding routing physical telemetry packets strictly to the active dock assignment during [validfrom, validuntil).",
+  "fields": [
+    {
+      "name": "subject",
+      "title": "Dock assignment",
+      "type": "reference",
+      "ref": "inventory.dockvisit",
+      "required": true
+    },
+    {
+      "name": "device",
+      "title": "Tracker device ID",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "validfrom",
+      "title": "Valid from",
+      "type": "datetime",
+      "required": true
+    },
+    {
+      "name": "validuntil",
+      "title": "Valid until",
+      "type": "datetime"
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "device",
+      "subject",
+      "validfrom",
+      "validuntil"
+    ],
+    "sort": [
+      {
+        "sortKey": "validfrom",
+        "direction": "descending"
+      }
+    ],
+    "group": "none",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

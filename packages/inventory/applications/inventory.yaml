@@ -1,16 +1,20 @@
 name: inventory
 title: Inventory
 icon: archive-box
-pages: ["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count","inventory.layer","inventory.stockbook","inventory.pick_list","inventory.landed_cost","inventory.packing_slip","inventory.serial","inventory.batch","inventory.serial_batch_bundle","inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings"]
+pages: ["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count","inventory.layer","inventory.stockbook","inventory.zoneledger","inventory.pick_list","inventory.landed_cost","inventory.packing_slip","inventory.dockvisit","inventory.tagbinding","inventory.serial","inventory.batch","inventory.serial_batch_bundle","inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.packunit","inventory.zone","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings"]
 groups:
   - {"title":"Overview","pages":["inventory.item","inventory.warehouse","inventory.reservation","inventory.request","inventory.movement","inventory.count"],"entries":[{"kind":"note","id":"purchase_receipts","title":"Purchase receipts","body":"[Open Purchasing receipts](/purchasing/purchasing.receipt)"},{"kind":"note","id":"sales_deliveries","title":"Sales deliveries","body":"[Open Sales delivery notes](/sales/sales.delivery)"}]}
-  - {"title":"Ledger & Valuation","pages":["inventory.layer","inventory.stockbook"],"entries":[{"kind":"note","id":"stock_ledger","title":"Stock ledger","body":"[Open posted stock movements](/inventory/inventory.movement)"},{"kind":"note","id":"reservation_availability","title":"Available quantity at reservation","body":"[Open reservation quantities](/inventory/inventory.reservation)"}]}
-  - {"title":"Fulfillment Ops","pages":["inventory.pick_list","inventory.landed_cost","inventory.packing_slip"],"entries":[{"kind":"note","id":"quality_inspections","title":"Quality inspections","body":"[Open Quality inspections](/quality/quality.inspection)"}]}
+  - {"title":"Ledger & Valuation","pages":["inventory.layer","inventory.stockbook","inventory.zoneledger"],"entries":[{"kind":"note","id":"stock_ledger","title":"Stock ledger","body":"[Open posted stock movements](/inventory/inventory.movement)"},{"kind":"note","id":"reservation_availability","title":"Available quantity at reservation","body":"[Open reservation quantities](/inventory/inventory.reservation)"}]}
+  - {"title":"Fulfillment Ops","pages":["inventory.pick_list","inventory.landed_cost","inventory.packing_slip","inventory.dockvisit","inventory.tagbinding"],"entries":[{"kind":"note","id":"quality_inspections","title":"Quality inspections","body":"[Open Quality inspections](/quality/quality.inspection)"}]}
   - {"title":"Batch & Serial","pages":["inventory.serial","inventory.batch","inventory.serial_batch_bundle"]}
-  - {"title":"Master & Policy","pages":["inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings"]}
+  - {"title":"Master & Policy","pages":["inventory.item_group","inventory.item_attribute","inventory.brand","inventory.uom","inventory.packunit","inventory.zone","inventory.inventory_dimension","inventory.stock_settings","inventory.variant_settings","inventory.delivery_settings","inventory.stock_reposting_settings"]}
 dashboard:
   - {title: Posted movements, kind: metric, object: inventory.movement}
   - {title: Active reservations, kind: metric, object: inventory.reservation, domain: [[state, "=", reserved]]}
   - {title: Open material demands, kind: metric, object: inventory.request, domain: [[state, "=", requested]]}
+  - {title: Active dock assignments, kind: metric, object: inventory.dockvisit, domain: [[state, "=", assigned]]}
   - {title: Movements by warehouse, kind: bar, object: inventory.movement, group: warehouse, measure: "sum:quantity"}
   - {title: Demands by state, kind: bar, object: inventory.request, group: state}
+resources:
+  - {app: build, kind: connection, name: telemetryring}
+  - {app: build, kind: observation, name: dockpose}

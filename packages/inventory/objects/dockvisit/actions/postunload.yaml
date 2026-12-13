@@ -1,0 +1,76 @@
+{
+  "title": "Post conserved mass unload",
+  "description": "Post a conserved double-entry mass transfer from carrier clearing into the assigned dock zone across packaging units and release the active zone lock.",
+  "from": [
+    "arrived"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "inputs": [
+    {
+      "name": "on",
+      "title": "Posting date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "clearingmass",
+      "title": "Carrier clearing mass",
+      "type": "quantity",
+      "dimension": "mass",
+      "unitRef": "inventory.packunit",
+      "required": true
+    },
+    {
+      "name": "receivedmass",
+      "title": "Dock received mass",
+      "type": "quantity",
+      "dimension": "mass",
+      "unitRef": "inventory.packunit",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "name": "unloadlegs",
+        "kind": "post",
+        "target": "inventory.zoneledger",
+        "post": {
+          "on": "input.on",
+          "conserve": [
+            "massqty"
+          ],
+          "legs": [
+            {
+              "name": "clearing",
+              "direction": "credit",
+              "set": {
+                "visit": "$subject",
+                "zonecode": "'CARRIER-CLEARING'",
+                "massqty": "input.clearingmass"
+              }
+            },
+            {
+              "name": "dockzone",
+              "direction": "debit",
+              "set": {
+                "visit": "$subject",
+                "zonecode": "coalesce(zone.title, 'Z-DOCK-01')",
+                "massqty": "input.receivedmass"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'unloaded'",
+          "activezone": "''"
+        }
+      }
+    ]
+  }
+}

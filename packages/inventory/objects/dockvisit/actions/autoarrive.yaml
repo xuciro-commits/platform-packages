@@ -1,0 +1,20 @@
+{
+  "title": "Confirm arrival automatically",
+  "description": "Transition an assigned dock visit to arrived when spatial pose telemetry confirms inside containment.",
+  "from": [
+    "assigned"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'arrived'"
+        }
+      }
+    ]
+  }
+}

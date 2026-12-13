@@ -1,0 +1,46 @@
+{
+  "name": "capacitatedschedule",
+  "title": "Capacitated shopfloor schedule proposal",
+  "description": "Finite-capacity shopfloor batch scheduling solver emitting an Inbox-reviewed edit-proposal/v1 batch proposal across bay assignments.",
+  "proposal": true,
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "scenario",
+      "type": "text"
+    },
+    {
+      "name": "floorid",
+      "type": "text"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "proposal",
+      "type": "text"
+    }
+  ],
+  "rows": [
+    {
+      "when": [
+        "rush-shift-a",
+        "FLR-1"
+      ],
+      "then": [
+        "{\"kind\":\"edit-proposal/v1\",\"edits\":[{\"schema\":\"manufacturing.bayassignment.create\",\"type\":\"manufacturing.bayassignment\",\"id\":\"BAY-SOLVE-A1\",\"payload\":\"{\\\"title\\\":\\\"Rush CNC Batch A1\\\",\\\"plantfloor\\\":\\\"FLR-1\\\",\\\"batchmass\\\":{\\\"amount\\\":\\\"120\\\",\\\"unit\\\":\\\"kg\\\"},\\\"cycletime\\\":{\\\"amount\\\":\\\"90\\\",\\\"unit\\\":\\\"min\\\"}}\",\"revision\":0},{\"schema\":\"manufacturing.bayassignment.create\",\"type\":\"manufacturing.bayassignment\",\"id\":\"BAY-SOLVE-A2\",\"payload\":\"{\\\"title\\\":\\\"Rush CNC Batch A2\\\",\\\"batchmass\\\":{\\\"amount\\\":\\\"85\\\",\\\"unit\\\":\\\"kg\\\"},\\\"cycletime\\\":{\\\"amount\\\":\\\"60\\\",\\\"unit\\\":\\\"min\\\"}}\",\"revision\":0}]}"
+      ]
+    },
+    {
+      "when": [
+        "*",
+        "*"
+      ],
+      "then": [
+        "{\"kind\":\"edit-proposal/v1\",\"edits\":[{\"schema\":\"manufacturing.bayassignment.create\",\"type\":\"manufacturing.bayassignment\",\"id\":\"BAY-SOLVE-STD\",\"payload\":\"{\\\"title\\\":\\\"Standard Balanced Batch\\\",\\\"batchmass\\\":{\\\"amount\\\":\\\"50\\\",\\\"unit\\\":\\\"kg\\\"},\\\"cycletime\\\":{\\\"amount\\\":\\\"45\\\",\\\"unit\\\":\\\"min\\\"}}\",\"revision\":0}]}"
+      ]
+    }
+  ]
+}

@@ -11,6 +11,9 @@ fields:
   - {name: symbol, title: Symbol, type: text, required: true, search: true}
   - {name: dimension, title: Dimension, type: reference, ref: uom.dimension, inverse: units, required: true}
   - {name: factor, title: Base units in one, type: decimal, required: true, help: "How many base units of the dimension one of this unit holds: a kilogram holds 1000 grams. Convert a quantity by multiplying with this factor and dividing by the other unit's."}
+  - {name: baseunit, title: Base unit code, type: text, sourceType: user-input, default: "pcs", help: "Canonical base unit code of this dimension used for exact rational quantity sealing."}
+  - {name: factornum, title: Factor numerator, type: text, sourceType: user-input, default: "1", help: "Exact positive integer numerator of the conversion factor to the base unit."}
+  - {name: factorden, title: Factor denominator, type: text, sourceType: user-input, default: "1", help: "Exact positive integer denominator of the conversion factor to the base unit."}
   - {name: base, title: Base unit, type: boolean, formula: factor = 1}
   - {name: rounding, title: Rounding step, type: decimal, help: The smallest step a quantity in this unit is rounded to. Leave empty for no rounding.}
 
@@ -33,39 +36,39 @@ access:
   - {role: user, read: all}
   - {role: steward, read: all, create: true, edit: true, archive: true}
 
-view: {version: 1, layout: table, columns: [title, symbol, dimension, factor, base], sort: [{sortKey: title, direction: ascending}], group: dimension, lanes: "", filters: [], search: ""}
+view: {version: 1, layout: table, columns: [title, symbol, dimension, baseunit, factornum, factorden, factor, base], sort: [{sortKey: title, direction: ascending}], group: dimension, lanes: "", filters: [], search: ""}
 
 records:
-  - {id: pcs, title: Piece, symbol: "pcs", dimension: count, factor: 1}
-  - {id: pair, title: Pair, symbol: "pr", dimension: count, factor: 2}
-  - {id: dozen, title: Dozen, symbol: "dz", dimension: count, factor: 12}
-  - {id: tai, title: Machine unit, symbol: "unit", dimension: count, factor: 1}
-  - {id: set, title: Set, symbol: "set", dimension: count, factor: 1}
-  - {id: box, title: Box, symbol: "box", dimension: count, factor: 1}
-  - {id: pack, title: Pack, symbol: "pack", dimension: count, factor: 1}
-  - {id: roll, title: Roll, symbol: "roll", dimension: count, factor: 1}
-  - {id: pallet, title: Pallet, symbol: "plt", dimension: count, factor: 1}
-  - {id: mg, title: Milligram, symbol: "mg", dimension: mass, factor: 0.001}
-  - {id: g, title: Gram, symbol: "g", dimension: mass, factor: 1}
-  - {id: kg, title: Kilogram, symbol: "kg", dimension: mass, factor: 1000}
-  - {id: t, title: Tonne, symbol: "t", dimension: mass, factor: 1000000}
-  - {id: lb, title: Pound, symbol: "lb", dimension: mass, factor: 453.59237}
-  - {id: jin, title: Jin, symbol: "jin", dimension: mass, factor: 500}
-  - {id: mm, title: Millimetre, symbol: "mm", dimension: length, factor: 1}
-  - {id: cm, title: Centimetre, symbol: "cm", dimension: length, factor: 10}
-  - {id: m, title: Metre, symbol: "m", dimension: length, factor: 1000}
-  - {id: km, title: Kilometre, symbol: "km", dimension: length, factor: 1000000}
-  - {id: in, title: Inch, symbol: "in", dimension: length, factor: 25.4}
-  - {id: ft, title: Foot, symbol: "ft", dimension: length, factor: 304.8}
-  - {id: cm2, title: Square centimetre, symbol: "cm²", dimension: area, factor: 1}
-  - {id: m2, title: Square metre, symbol: "m²", dimension: area, factor: 10000}
-  - {id: ha, title: Hectare, symbol: "ha", dimension: area, factor: 100000000}
-  - {id: mu, title: Mu, symbol: "mu", dimension: area, factor: 6666666.6667}
-  - {id: km2, title: Square kilometre, symbol: "km²", dimension: area, factor: 10000000000}
-  - {id: ml, title: Millilitre, symbol: "ml", dimension: volume, factor: 1}
-  - {id: l, title: Litre, symbol: "l", dimension: volume, factor: 1000}
-  - {id: m3, title: Cubic metre, symbol: "m³", dimension: volume, factor: 1000000}
-  - {id: s, title: Second, symbol: "s", dimension: time, factor: 1}
-  - {id: min, title: Minute, symbol: "min", dimension: time, factor: 60}
-  - {id: h, title: Hour, symbol: "h", dimension: time, factor: 3600}
-  - {id: d, title: Day, symbol: "d", dimension: time, factor: 86400}
+  - {id: pcs, title: Piece, symbol: "pcs", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: pair, title: Pair, symbol: "pr", dimension: count, baseunit: "pcs", factornum: "2", factorden: "1", factor: 2}
+  - {id: dozen, title: Dozen, symbol: "dz", dimension: count, baseunit: "pcs", factornum: "12", factorden: "1", factor: 12}
+  - {id: tai, title: Machine unit, symbol: "unit", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: set, title: Set, symbol: "set", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: box, title: Box, symbol: "box", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: pack, title: Pack, symbol: "pack", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: roll, title: Roll, symbol: "roll", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: pallet, title: Pallet, symbol: "plt", dimension: count, baseunit: "pcs", factornum: "1", factorden: "1", factor: 1}
+  - {id: mg, title: Milligram, symbol: "mg", dimension: mass, baseunit: "g", factornum: "1", factorden: "1000", factor: 0.001}
+  - {id: g, title: Gram, symbol: "g", dimension: mass, baseunit: "g", factornum: "1", factorden: "1", factor: 1}
+  - {id: kg, title: Kilogram, symbol: "kg", dimension: mass, baseunit: "g", factornum: "1000", factorden: "1", factor: 1000}
+  - {id: t, title: Tonne, symbol: "t", dimension: mass, baseunit: "g", factornum: "1000000", factorden: "1", factor: 1000000}
+  - {id: lb, title: Pound, symbol: "lb", dimension: mass, baseunit: "g", factornum: "45359237", factorden: "100000", factor: 453.59237}
+  - {id: jin, title: Jin, symbol: "jin", dimension: mass, baseunit: "g", factornum: "500", factorden: "1", factor: 500}
+  - {id: mm, title: Millimetre, symbol: "mm", dimension: length, baseunit: "mm", factornum: "1", factorden: "1", factor: 1}
+  - {id: cm, title: Centimetre, symbol: "cm", dimension: length, baseunit: "mm", factornum: "10", factorden: "1", factor: 10}
+  - {id: m, title: Metre, symbol: "m", dimension: length, baseunit: "mm", factornum: "1000", factorden: "1", factor: 1000}
+  - {id: km, title: Kilometre, symbol: "km", dimension: length, baseunit: "mm", factornum: "1000000", factorden: "1", factor: 1000000}
+  - {id: in, title: Inch, symbol: "in", dimension: length, baseunit: "mm", factornum: "127", factorden: "5", factor: 25.4}
+  - {id: ft, title: Foot, symbol: "ft", dimension: length, baseunit: "mm", factornum: "1524", factorden: "5", factor: 304.8}
+  - {id: cm2, title: Square centimetre, symbol: "cm²", dimension: area, baseunit: "cm2", factornum: "1", factorden: "1", factor: 1}
+  - {id: m2, title: Square metre, symbol: "m²", dimension: area, baseunit: "cm2", factornum: "10000", factorden: "1", factor: 10000}
+  - {id: ha, title: Hectare, symbol: "ha", dimension: area, baseunit: "cm2", factornum: "100000000", factorden: "1", factor: 100000000}
+  - {id: mu, title: Mu, symbol: "mu", dimension: area, baseunit: "cm2", factornum: "20000000", factorden: "3", factor: 6666666.6667}
+  - {id: km2, title: Square kilometre, symbol: "km²", dimension: area, baseunit: "cm2", factornum: "10000000000", factorden: "1", factor: 10000000000}
+  - {id: ml, title: Millilitre, symbol: "ml", dimension: volume, baseunit: "ml", factornum: "1", factorden: "1", factor: 1}
+  - {id: l, title: Litre, symbol: "l", dimension: volume, baseunit: "ml", factornum: "1000", factorden: "1", factor: 1000}
+  - {id: m3, title: Cubic metre, symbol: "m³", dimension: volume, baseunit: "ml", factornum: "1000000", factorden: "1", factor: 1000000}
+  - {id: s, title: Second, symbol: "s", dimension: time, baseunit: "s", factornum: "1", factorden: "1", factor: 1}
+  - {id: min, title: Minute, symbol: "min", dimension: time, baseunit: "s", factornum: "60", factorden: "1", factor: 60}
+  - {id: h, title: Hour, symbol: "h", dimension: time, baseunit: "s", factornum: "3600", factorden: "1", factor: 3600}
+  - {id: d, title: Day, symbol: "d", dimension: time, baseunit: "s", factornum: "86400", factorden: "1", factor: 86400}

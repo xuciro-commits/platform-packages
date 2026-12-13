@@ -423,7 +423,8 @@
       "title": "Ledger & Valuation",
       "pages": [
         "inventory.layer",
-        "inventory.stockbook"
+        "inventory.stockbook",
+        "inventory.zoneledger"
       ],
       "entries": [
         {
@@ -445,7 +446,9 @@
       "pages": [
         "inventory.pick_list",
         "inventory.landed_cost",
-        "inventory.packing_slip"
+        "inventory.packing_slip",
+        "inventory.dockvisit",
+        "inventory.tagbinding"
       ],
       "entries": [
         {
@@ -471,6 +474,8 @@
         "inventory.item_attribute",
         "inventory.brand",
         "inventory.uom",
+        "inventory.packunit",
+        "inventory.zone",
         "inventory.inventory_dimension",
         "inventory.stock_settings",
         "inventory.variant_settings",
@@ -565,6 +570,58 @@
       "status": "partial",
       "browserVerified": false,
       "note": "Tracks active and released stock reservations."
+    },
+    {
+      "reference": "Zone mass ledger",
+      "kind": "page",
+      "target": "inventory.zoneledger",
+      "group": "Ledger & Valuation",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Conserved double-entry physical mass ledger across packaging units and warehouse dock zones."
+    },
+    {
+      "reference": "Dock spatial assignments",
+      "kind": "page",
+      "target": "inventory.dockvisit",
+      "group": "Fulfillment Ops",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "2D floor-plan dock and staging assignment backed by exclusive zone locks and pose containment telemetry."
+    },
+    {
+      "reference": "Tracker tag bindings",
+      "kind": "page",
+      "target": "inventory.tagbinding",
+      "group": "Fulfillment Ops",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Temporal UWB/RFID tracker SubjectBinding records for dock spatial assignments."
+    },
+    {
+      "reference": "Packaging scale units",
+      "kind": "page",
+      "target": "inventory.packunit",
+      "group": "Master & Policy",
+      "before": "inventory.inventory_dimension",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Rational packaging and weighing unit definitions sealing physical mass quantities."
+    },
+    {
+      "reference": "Warehouse spatial zones",
+      "kind": "page",
+      "target": "inventory.zone",
+      "group": "Master & Policy",
+      "before": "inventory.inventory_dimension",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "2D warehouse floor zone bounding boxes backing PlanView spatial assignments."
     }
   ],
   "navigationMode": "implemented-only",

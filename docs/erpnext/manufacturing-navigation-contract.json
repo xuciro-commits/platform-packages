@@ -422,6 +422,7 @@
         "manufacturing.operation",
         "manufacturing.routing",
         "manufacturing.plant_floor",
+        "manufacturing.bayassignment",
         "manufacturing.settings"
       ]
     }
@@ -450,6 +451,17 @@
       "status": "implemented",
       "browserVerified": false,
       "note": "WIP material issue and finished-goods receipt cost valuation entries."
+    },
+    {
+      "reference": "Shopfloor bay assignments",
+      "kind": "page",
+      "target": "manufacturing.bayassignment",
+      "group": "Shopfloor & Policy",
+      "before": "manufacturing.settings",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "2D shopfloor spatial bay assignments with exclusive bay locking and physical mass/time quantities."
     }
   ],
   "navigationMode": "implemented-only",

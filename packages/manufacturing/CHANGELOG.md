@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 - 2026-12-12
+
+- 消化 Stage 12–13 排产批量提案、物理量纲与二维车间平面图原语（`minPlatformVersion: "0.6.0"`）：
+  - 新增有限产能排产批量提案计算表 `capacitatedschedule`（`proposal: true`），输出进入收件箱逐字段差异审阅的 `edit-proposal/v1` 批量排产提案。
+  - 为车间区域 `manufacturing.plant_floor` 扩展二维空间边界坐标，新增车间二维平面图工位指派 `manufacturing.bayassignment`（`view.layout: "plan"`），落地 `quantity` 物理质量与节拍工时字段及并发工位独占锁。
+
 ## 0.4.0
 
 - 生产工单、工单组件、车间线边仓、委外加工及车间库存转移全部仓库字段统一升级为共享仓库主数据引用（`item.warehouse`）。

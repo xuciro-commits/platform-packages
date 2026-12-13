@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- 闭环 `message.send/1` 消息投递协议（`minPlatformVersion: "0.6.0"`）：新增外发消息记录 `phone.message` 并实现 `messaging-contract` (`message.send/1#send`)，管理员将 `message.send/1` 绑定至本应用后，`crm` 等业务应用的邮件/短信触达动作可直接落库排队并记录网关送达回执或失败原因。
+
 ## 0.1.2
 
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。

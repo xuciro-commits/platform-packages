@@ -1,0 +1,36 @@
+{
+  "title": "Reverse mass unload",
+  "description": "Atomically reverse all zone mass ledger legs posted by this dock assignment via reverseBy.",
+  "from": [
+    "unloaded"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "inputs": [
+    {
+      "name": "on",
+      "title": "Reversal date",
+      "type": "date"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "name": "revlegs",
+        "kind": "post",
+        "target": "inventory.zoneledger",
+        "post": {
+          "on": "coalesce(input.on, today())",
+          "reverseBy": "visit"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'"
+        }
+      }
+    ]
+  }
+}

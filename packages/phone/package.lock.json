@@ -1,15 +1,16 @@
 {
   "format": 2,
   "package": "phone",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "requires": [
     "party@^0.2.0",
-    "call@^0.1.0"
+    "call@^0.1.0",
+    "messaging-contract@^0.1.0"
   ],
-  "artifact": "sha256:9609082f5d1a95ae356b3f11877ffcb3acce0bb03919702839b5aac597be9b04",
+  "artifact": "sha256:d4d0e2335f67d5cd88a9d8dcc749f293df2b63e36433f5eaad97efda831a4fae",
   "assets": {
     "app/phone": {
-      "digest": "sha256:b241fed2e5de7b971c9e8640a97d4573801af7256c3b65563ef4f3a8356fbc5a",
+      "digest": "sha256:6ab29647dbb3eef8317860c1203fdd2ac1215f15865c2dadb13d4af8d18ac53f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -20,6 +21,17 @@
       "schemaVersions": [
         {
           "version": "schema.sha256.69c7f25d68f20149480bdf35ce17f4a78b638cd40348c7c9318b14f088472b99",
+          "family": 1
+        }
+      ]
+    },
+    "object/phone.message": {
+      "digest": "sha256:0452bfcc9c8b7dd5a3ad7a9fe05fbfb5e16864617d5257341b91353f317ec2bd",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.b1b7dc998ad2ebc8620841005ed62f12ee9c5e3fb66003b05f4b6b13d72b0d1d",
           "family": 1
         }
       ]
@@ -37,6 +49,11 @@
     },
     "page/phone.call": {
       "digest": "sha256:6b1ceba31699a4d219942d5732c1680f9b12469719ad0a827963ecbb1c9d3353",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/phone.message": {
+      "digest": "sha256:711e0735fa8d46f13b79dc619fed51133c572bdd66f6ead0351ed15c7700d809",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

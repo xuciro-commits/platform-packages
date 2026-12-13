@@ -1,0 +1,118 @@
+{
+  "name": "packunit",
+  "namespace": "inventory",
+  "title": "Packaging scale unit",
+  "plural": "Packaging scale units",
+  "icon": "scale",
+  "display": "title",
+  "description": "Same-authority rational packaging and weighing unit table used to seal physical mass quantities on warehouse dock receipts and zone ledgers.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Unit name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "dimension",
+      "title": "Dimension",
+      "type": "text",
+      "required": true,
+      "default": "mass",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "baseunit",
+      "title": "Base unit",
+      "type": "text",
+      "required": true,
+      "default": "kg",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "factornum",
+      "title": "Factor numerator",
+      "type": "text",
+      "required": true,
+      "default": "1",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "factorden",
+      "title": "Factor denominator",
+      "type": "text",
+      "required": true,
+      "default": "1",
+      "sourceType": "user-input"
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "dimension",
+      "baseunit",
+      "factornum",
+      "factorden"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "dimension",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  },
+  "records": [
+    {
+      "id": "kg",
+      "title": "Kilogram",
+      "dimension": "mass",
+      "baseunit": "kg",
+      "factornum": "1",
+      "factorden": "1"
+    },
+    {
+      "id": "g",
+      "title": "Gram",
+      "dimension": "mass",
+      "baseunit": "kg",
+      "factornum": "1",
+      "factorden": "1000"
+    },
+    {
+      "id": "box10kg",
+      "title": "Standard 10kg Case",
+      "dimension": "mass",
+      "baseunit": "kg",
+      "factornum": "10",
+      "factorden": "1"
+    },
+    {
+      "id": "bag2500g",
+      "title": "Sealed 2.5kg Bag",
+      "dimension": "mass",
+      "baseunit": "kg",
+      "factornum": "5",
+      "factorden": "2"
+    }
+  ]
+}

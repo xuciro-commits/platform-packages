@@ -2,6 +2,7 @@
   "title": "Activate publicly",
   "description": "Publish this portal page to the public website and documentation center.",
   "from": [
+    "draft",
     "review"
   ],
   "roles": [
@@ -9,7 +10,7 @@
   ],
   "ask": "Publishing this portal page makes it immediately visible to public visitors, search engines, and AI assistants.",
   "transaction": {
-    "guard": "coalesce(submittedby, '') != caller.id",
+    "guard": "state != 'review' or coalesce(submittedby, '') != caller.id",
     "message": "Public release requires verification by a reviewer other than the draft author.",
     "steps": [
       {

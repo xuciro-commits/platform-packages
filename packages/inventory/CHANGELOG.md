@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 - 2026-12-12
+
+- 消化 Stage 12–13 物理量纲、复式质量守恒账本与二维空间数字孪生原语（`minPlatformVersion: "0.6.0"`）：
+  - 新增同域有理数包装称重单位表 `inventory.packunit` 与物理质量复式守恒账本 `inventory.zoneledger`，支持跨包装单位（如 `50000 g` 与 `5 box10kg`）精确有理数守恒过账与 `reverseBy` 原子成组冲销。
+  - 新增仓库空间分区 `inventory.zone`、二维平面图月台指派 `inventory.dockvisit`（`view.layout: "plan"`）、时态标签换绑 `inventory.tagbinding`（`SubjectBinding`）、内部空间遥测环连接 `telemetryring` 与位姿围栏观测决策 `dockpose`。
+
 ## 0.4.0
 
 - 仓库字段全面统一引用共享仓库主数据（`item.warehouse`）并限定实体存储仓，预留可用量聚合统一切换至库存核算账簿集合。

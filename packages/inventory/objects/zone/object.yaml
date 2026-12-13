@@ -1,0 +1,130 @@
+{
+  "name": "zone",
+  "namespace": "inventory",
+  "title": "Warehouse spatial zone",
+  "plural": "Warehouse spatial zones",
+  "icon": "map",
+  "display": "title",
+  "description": "2D warehouse floor zone bounding box backing dock and staging spatial assignments on the warehouse floor plan.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Zone name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "warehouse",
+      "title": "Warehouse",
+      "type": "reference",
+      "ref": "item.warehouse",
+      "required": true,
+      "default": "MAIN"
+    },
+    {
+      "name": "frame",
+      "title": "Coordinate frame",
+      "type": "text",
+      "required": true,
+      "default": "warehouse-floor",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "minx",
+      "title": "Min X (m)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "miny",
+      "title": "Min Y (m)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "maxx",
+      "title": "Max X (m)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "name": "maxy",
+      "title": "Max Y (m)",
+      "type": "decimal",
+      "required": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "validbounds",
+      "kind": "expression",
+      "fields": [
+        "minx",
+        "miny",
+        "maxx",
+        "maxy"
+      ],
+      "expr": "maxx > minx and maxy > miny",
+      "message": "Zone maximum X and Y bounds must exceed minimum X and Y bounds."
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true,
+      "edit": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "warehouse",
+      "frame",
+      "minx",
+      "miny",
+      "maxx",
+      "maxy"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "warehouse",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  },
+  "records": [
+    {
+      "id": "Z-DOCK-01",
+      "title": "Inbound Receiving Dock 01",
+      "warehouse": "MAIN",
+      "frame": "warehouse-floor",
+      "minx": 0,
+      "miny": 0,
+      "maxx": 12,
+      "maxy": 10
+    },
+    {
+      "id": "Z-STAGING-02",
+      "title": "Staging Lane 02",
+      "warehouse": "MAIN",
+      "frame": "warehouse-floor",
+      "minx": 15,
+      "miny": 0,
+      "maxx": 27,
+      "maxy": 10
+    }
+  ]
+}

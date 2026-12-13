@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 - 2026-12-12
+
+- 闭环 `lead.intake/1` 官网留资协议（`minPlatformVersion: "0.6.0"`）：引入 `lead-contract@^0.1.0` 与 `uom@^0.1.6`，新增官网留资接入对象 `crm.inboundinquiry` 实现 `lead.intake/1#ingest`，与 `portal` 官网咨询表单联通并在落库同时自动创建跟进销售线索 `crm.lead`。
+
 ## 0.4.6 - 2026-12-09
 
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。

@@ -1,0 +1,33 @@
+{
+  "title": "Lock shopfloor bay",
+  "description": "Assign and lock an exclusive plant floor bay for this work order batch.",
+  "from": [
+    "queued"
+  ],
+  "roles": [
+    "planner",
+    "operator",
+    "manager"
+  ],
+  "inputs": [
+    {
+      "name": "plantfloor",
+      "title": "Plant floor bay",
+      "type": "reference",
+      "ref": "manufacturing.plant_floor",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'baylocked'",
+          "plantfloor": "input.plantfloor",
+          "activefloor": "input.plantfloor"
+        }
+      }
+    ]
+  }
+}

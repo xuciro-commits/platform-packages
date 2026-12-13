@@ -1,0 +1,22 @@
+{
+  "title": "Cancel dock assignment",
+  "description": "Cancel the dock assignment and release any exclusive warehouse zone lock.",
+  "from": [
+    "scheduled",
+    "assigned"
+  ],
+  "roles": [
+    "keeper"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'cancelled'",
+          "activezone": "''"
+        }
+      }
+    ]
+  }
+}

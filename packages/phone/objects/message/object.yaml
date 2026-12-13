@@ -1,0 +1,47 @@
+name: message
+namespace: phone
+title: Outbound message
+plural: Outbound messages
+icon: chat-bubble-left-right
+display: recipient
+naming: MSG-{n:6}
+description: Outbound SMS or notification dispatch queued through the communications gateway and implementing message.send/1.
+
+fields:
+  - {name: channel, title: Channel, type: text, required: true, search: true, sourceType: external-input}
+  - {name: recipient, title: Recipient, type: text, required: true, search: true, sourceType: external-input}
+  - {name: subject, title: Subject, type: text, search: true, sourceType: user-input}
+  - {name: body, title: Message body, type: longtext, required: true, sourceType: user-input}
+  - {name: reference, title: Source reference, type: text, search: true, sourceType: external-input}
+  - {name: receipt, title: Gateway receipt, type: text, readOnly: true}
+  - {name: failure, title: Failure reason, type: text, readOnly: true, when: state=failed}
+  - {name: queuedat, title: Queued at, type: datetime, readOnly: true, default: now}
+  - {name: deliveredat, title: Delivered at, type: datetime, readOnly: true, when: state=delivered}
+
+states:
+  - {name: queued, title: Queued, tone: info}
+  - {name: delivered, title: Delivered, tone: success}
+  - {name: failed, title: Failed, tone: danger}
+
+actions: [deliver, faildelivery]
+
+protocols:
+  - name: message.send
+    version: 1
+    actions:
+      send: create
+
+access:
+  - {role: agent, read: all, create: true}
+  - {role: gateway, read: all, create: true}
+  - {role: supervisor, read: all, create: true, archive: true}
+
+view:
+  version: 1
+  layout: table
+  columns: [channel, recipient, subject, reference, state, receipt, queuedat, deliveredat]
+  sort: [{sortKey: queuedat, direction: descending}]
+  group: state
+  lanes: ""
+  filters: []
+  search: ""

@@ -1,0 +1,13 @@
+title: Confirm delivery
+description: Record the gateway delivery receipt and timestamp once the carrier accepts the outbound message.
+from: [queued]
+roles: [gateway, supervisor]
+inputs:
+  - {name: receipt, title: Gateway receipt, type: text, required: true, sourceType: external-input}
+transaction:
+  steps:
+    - target: $subject
+      set:
+        state: "'delivered'"
+        receipt: input.receipt
+        deliveredat: now()

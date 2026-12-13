@@ -3,10 +3,11 @@ at: 2026-11-23T09:00:00Z
 members:
   clerk: {roles: {build: user}}
 steps:
-  - {read: uom.unit/kg, as: clerk, show: [symbol, dimension, factor, base], expect: {dimension: mass, base: false}}
+  - {read: uom.unit/kg, as: clerk, show: [symbol, dimension, baseunit, factornum, factorden, factor, base], expect: {dimension: mass, baseunit: g, factornum: "1000", factorden: "1", base: false}}
+  - {read: uom.unit/mu, as: clerk, show: [baseunit, factornum, factorden], expect: {baseunit: cm2, factornum: "20000000", factorden: "3"}}
   - {read: uom.unit/g, as: clerk, show: [base], expect: {base: true}}
   - {do: uom.unit.create, on: uom.unit/crate24, as: clerk, with: {title: Crate, symbol: crt24, dimension: count, factor: 24}, refused: true}
-  - {do: uom.unit.create, on: uom.unit/crate24, with: {title: Crate of 24, symbol: crt24, dimension: count, factor: 24}, show: [factor, base], expect: {base: false}}
+  - {do: uom.unit.create, on: uom.unit/crate24, with: {title: Crate of 24, symbol: crt24, dimension: count, baseunit: pcs, factornum: "24", factorden: "1", factor: 24}, show: [factor, factornum, base], expect: {factornum: "24", base: false}}
   - {do: uom.unit.create, on: uom.unit/kilo, with: {title: Kilo, symbol: kg, dimension: mass, factor: 1000}, refused: true}
   - {do: uom.unit.create, on: uom.unit/zero, with: {title: Zero factor, symbol: zero, dimension: count, factor: 0}, refused: true}
   - {do: uom.unit.create, on: uom.unit/negative, with: {title: Negative factor, symbol: neg, dimension: count, factor: -1}, refused: true}

@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "portal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "requires": [
     "lead-contract@^0.1.0"
   ],
-  "artifact": "sha256:cc58fb1950205c2a2fc157e78804ade4fbc89491253fe347258acee009026e57",
+  "artifact": "sha256:338be676cd463e04901f2a66c4aaaa980fbeb06831de3f8898bc92830ac4c1e6",
   "assets": {
     "app/portal": {
       "digest": "sha256:3e836280455493a9d9e9a9343e2441fb360525017cedd62abe6a08e2a9729d8b",
@@ -13,12 +13,16 @@
       "sourceVersion": "1"
     },
     "object/portal.article": {
-      "digest": "sha256:80021dd90b1c11d43d70e5c0a604f5eba838e651a75f36338d440417038d0397",
+      "digest": "sha256:84ed07ebdfac6ac64d401bb3e499a105bbb2b0c8585e238af8c4c9326bcdcc20",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.4847047ccfe8ad7979ea72f6375830406537397645de24ae2e279313ac5d968d",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.d690923350c8aac6015690bc7759865b79c08591bc0d5ba4f3ea8d7f1d64771d",
           "family": 1
         }
       ]
@@ -68,12 +72,16 @@
       ]
     },
     "object/portal.page": {
-      "digest": "sha256:145ed32290cced59143d74650c339984d5437b83647dcb80211a6f218eaece62",
+      "digest": "sha256:634219a433f8f84fcf0c7a556746283189cc9fd263e249646b25c46d2ed368d6",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.54449dc733696970034e785ec608e4ea2e359c9125b560351cac9528ab43bdac",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.2d4d83ca0549c07085524e3b4bcf8d252a006c1d5aae3ed02721d1ffc2d115b8",
           "family": 1
         }
       ]
@@ -101,12 +109,16 @@
       ]
     },
     "object/portal.site": {
-      "digest": "sha256:99a4c96692e31afa93948daa4c30f8580e042393821bd69e1e671a9aa84f17d4",
+      "digest": "sha256:1d9856f11d2aeaffbec7c92cc269ae1cecd90d4aca14d83afb6964257ab09227",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.e454ca8da63a038a286cc01a7ecff17d3dc933fcaf64d50623c3cca047e140bd",
+          "family": 1
+        },
+        {
+          "version": "schema.sha256.e930e875017c330c7d8ee9d5c9c1ae5a131bb6abcde995a618c1db2474734298",
           "family": 1
         }
       ]

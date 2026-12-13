@@ -11,6 +11,7 @@ fields:
   - {name: title, title: Reference, type: text, required: true, search: true}
   - {name: book, title: Accounting book, type: reference, ref: accounting.book, inverse: bookbalances, required: true, default: DEFAULT}
   - {name: journal, title: Journal voucher, type: reference, ref: accounting.journal, inverse: journalbalances, required: true}
+  - {name: payment, title: Payment entry, type: reference, ref: accounting.payment_entry}
   - {name: account, title: Account, type: reference, ref: accounting.account, inverse: accountbalances, required: true}
   - {name: party, title: Counterparty code, type: text, default: "NONE", search: true}
   - {name: costcenter, title: Cost center, type: reference, ref: accounting.chart_of_cost_centers, default: CC-DEFAULT}

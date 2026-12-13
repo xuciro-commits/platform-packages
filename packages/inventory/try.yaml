@@ -110,3 +110,20 @@ steps:
   - {read: inventory.inventory_dimension/demo-inv-dim-1, expect: {code: DEMO-PROJECT}}
   - {do: platform.package.clear-demo, on: platform.package/inventory, with: {id: "inventory"}}
   - {read: inventory.inventory_dimension/demo-inv-dim-1, expect: {archived: true}}
+
+  # Inventory 0.5.0: Stage 12-13 Spatial PlanView, exclusive zone contention, quantity UnitRef sealing & conserved double-entry mass unload
+  - {do: inventory.dockvisit.create, on: inventory.dockvisit/DOCK-1, as: keeper1, with: {title: Alloy Ingot Carrier A, warehouse: MAIN, declaredmass: {amount: "5", unit: box10kg}, cargovolume: {amount: "1200", unit: l}}, expect: {state: scheduled}}
+  - {do: inventory.dockvisit.create, on: inventory.dockvisit/DOCK-2, as: keeper2, with: {title: Alloy Ingot Carrier B, warehouse: MAIN, declaredmass: {amount: "8", unit: bag2500g}}, expect: {state: scheduled}}
+  - race:
+      expectAccepted: 1
+      expectRefused: 1
+      submissions:
+        - {do: inventory.dockvisit.assignzone, on: inventory.dockvisit/DOCK-1, as: keeper1, with: {zone: Z-DOCK-01}}
+        - {do: inventory.dockvisit.assignzone, on: inventory.dockvisit/DOCK-2, as: keeper2, with: {zone: Z-DOCK-01}}
+  - {do: inventory.dockvisit.create, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {title: Verified Alloy Lot C, warehouse: MAIN, declaredmass: {amount: "5", unit: box10kg}}}
+  - {do: inventory.dockvisit.assignzone, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {zone: Z-STAGING-02}, expect: {state: assigned, zone: Z-STAGING-02, activezone: Z-STAGING-02}}
+  - {do: inventory.tagbinding.create, on: inventory.tagbinding/TAGB-1, as: keeper1, with: {subject: DOCK-3, device: UWB-TAG-01, validfrom: "2026-11-26T08:50:00Z"}}
+  - {do: inventory.dockvisit.manualverify, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {reason: "Line-of-sight dock confirmation at Z-STAGING-02"}, expect: {state: arrived}}
+  - {do: inventory.dockvisit.postunload, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {on: "2026-11-26", clearingmass: {amount: "50000", unit: g}, receivedmass: {amount: "4", unit: box10kg}}, refused: true}
+  - {do: inventory.dockvisit.postunload, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {on: "2026-11-26", clearingmass: {amount: "50000", unit: g}, receivedmass: {amount: "5", unit: box10kg}}, expect: {state: unloaded}}
+  - {do: inventory.dockvisit.reverseunload, on: inventory.dockvisit/DOCK-3, as: keeper1, with: {on: "2026-11-26"}, expect: {state: cancelled}}

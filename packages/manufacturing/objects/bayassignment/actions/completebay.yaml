@@ -1,0 +1,23 @@
+{
+  "title": "Complete bay execution",
+  "description": "Complete shopfloor execution at this bay and release the exclusive bay lock.",
+  "from": [
+    "baylocked"
+  ],
+  "roles": [
+    "operator",
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'completed'",
+          "activefloor": "''"
+        }
+      }
+    ]
+  }
+}

@@ -28,179 +28,218 @@
         }
       },
       {
-        "name": "rcvdr",
+        "name": "rcvgl",
         "when": "direction = 'receive'",
+        "kind": "post",
         "target": "accounting.journalline",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "bankaccount.glaccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "costcenter",
-          "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
-          "debit": "round(amount, 2)",
-          "credit": 0,
-          "net": "round(amount, 2)",
+        "post": {
           "on": "paidon",
-          "sourcetype": "'accounting.payment_entry'",
-          "sourceid": "id"
+          "conserve": [
+            "net"
+          ],
+          "legs": [
+            {
+              "name": "dr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "bankaccount.glaccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": "round(amount, 2)",
+                "credit": 0,
+                "net": "round(amount, 2)",
+                "sourcetype": "'accounting.payment_entry'",
+                "sourceid": "id"
+              }
+            },
+            {
+              "name": "cr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "counteraccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "'none'",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": 0,
+                "credit": "round(amount, 2)",
+                "net": "0 - round(amount, 2)",
+                "sourcetype": "'accounting.payment_entry'",
+                "sourceid": "id"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "rcvdrsle",
+        "name": "rcvsle",
         "when": "direction = 'receive'",
+        "kind": "post",
         "target": "accounting.subledger_entry",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "bankaccount.glaccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
-          "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
-          "debit": "round(amount, 2)",
-          "credit": 0,
-          "net": "round(amount, 2)",
-          "on": "paidon"
+        "post": {
+          "on": "paidon",
+          "conserve": [
+            "net"
+          ],
+          "legs": [
+            {
+              "name": "dr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "bankaccount.glaccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": "round(amount, 2)",
+                "credit": 0,
+                "net": "round(amount, 2)"
+              }
+            },
+            {
+              "name": "cr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "counteraccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "'none'",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": 0,
+                "credit": "round(amount, 2)",
+                "net": "0 - round(amount, 2)"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "rcvcr",
-        "when": "direction = 'receive'",
+        "name": "paygl",
+        "when": "direction = 'pay'",
+        "kind": "post",
         "target": "accounting.journalline",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "counteraccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "costcenter",
-          "cashflowsection": "'none'",
-          "debit": 0,
-          "credit": "round(amount, 2)",
-          "net": "0 - round(amount, 2)",
+        "post": {
           "on": "paidon",
-          "sourcetype": "'accounting.payment_entry'",
-          "sourceid": "id"
+          "conserve": [
+            "net"
+          ],
+          "legs": [
+            {
+              "name": "dr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "counteraccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "'none'",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": "round(amount, 2)",
+                "credit": 0,
+                "net": "round(amount, 2)",
+                "sourcetype": "'accounting.payment_entry'",
+                "sourceid": "id"
+              }
+            },
+            {
+              "name": "cr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "bankaccount.glaccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": 0,
+                "credit": "round(amount, 2)",
+                "net": "0 - round(amount, 2)",
+                "sourcetype": "'accounting.payment_entry'",
+                "sourceid": "id"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "rcvcrsle",
-        "when": "direction = 'receive'",
-        "target": "accounting.subledger_entry",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "counteraccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
-          "cashflowsection": "'none'",
-          "debit": 0,
-          "credit": "round(amount, 2)",
-          "net": "0 - round(amount, 2)",
-          "on": "paidon"
-        }
-      },
-      {
-        "name": "paydr",
+        "name": "paysle",
         "when": "direction = 'pay'",
-        "target": "accounting.journalline",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "counteraccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "costcenter",
-          "cashflowsection": "'none'",
-          "debit": "round(amount, 2)",
-          "credit": 0,
-          "net": "round(amount, 2)",
+        "kind": "post",
+        "target": "accounting.subledger_entry",
+        "post": {
           "on": "paidon",
-          "sourcetype": "'accounting.payment_entry'",
-          "sourceid": "id"
+          "conserve": [
+            "net"
+          ],
+          "legs": [
+            {
+              "name": "dr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "counteraccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "'none'",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": "round(amount, 2)",
+                "credit": 0,
+                "net": "round(amount, 2)"
+              }
+            },
+            {
+              "name": "cr",
+              "set": {
+                "title": "title",
+                "book": "book",
+                "journal": "step.jv",
+                "payment": "$subject",
+                "account": "bankaccount.glaccount",
+                "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
+                "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
+                "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
+                "fiscalyear": "date_part(paidon, 'year')",
+                "fiscalmonth": "date_part(paidon, 'month')",
+                "debit": 0,
+                "credit": "round(amount, 2)",
+                "net": "0 - round(amount, 2)"
+              }
+            }
+          ]
         }
       },
       {
-        "name": "paydrsle",
-        "when": "direction = 'pay'",
-        "target": "accounting.subledger_entry",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "counteraccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
-          "cashflowsection": "'none'",
-          "debit": "round(amount, 2)",
-          "credit": 0,
-          "net": "round(amount, 2)",
-          "on": "paidon"
-        }
-      },
-      {
-        "name": "paycr",
-        "when": "direction = 'pay'",
-        "target": "accounting.journalline",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "bankaccount.glaccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "costcenter",
-          "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
-          "debit": 0,
-          "credit": "round(amount, 2)",
-          "net": "0 - round(amount, 2)",
-          "on": "paidon",
-          "sourcetype": "'accounting.payment_entry'",
-          "sourceid": "id"
-        }
-      },
-      {
-        "name": "paycrsle",
-        "when": "direction = 'pay'",
-        "target": "accounting.subledger_entry",
-        "set": {
-          "title": "title",
-          "book": "book",
-          "journal": "step.jv",
-          "account": "bankaccount.glaccount",
-          "party": "if(coalesce(party, '') != '', party, if(coalesce(partyname, '') != '', partyname, 'NONE'))",
-          "costcenter": "coalesce(costcenter, 'CC-DEFAULT')",
-          "cashflowsection": "if(cashflowsection = 'investing', 'investing', if(cashflowsection = 'financing', 'financing', 'operating'))",
-          "debit": 0,
-          "credit": "round(amount, 2)",
-          "net": "0 - round(amount, 2)",
-          "on": "paidon"
-        }
-      },
-      {
-        "when": "direction = 'receive'",
         "target": "$subject",
         "set": {
           "state": "'posted'",
-          "voucher": "step.jv",
-          "debitline": "step.rcvdr",
-          "creditline": "step.rcvcr",
-          "debitsubline": "step.rcvdrsle",
-          "creditsubline": "step.rcvcrsle"
-        }
-      },
-      {
-        "when": "direction = 'pay'",
-        "target": "$subject",
-        "set": {
-          "state": "'posted'",
-          "voucher": "step.jv",
-          "debitline": "step.paydr",
-          "creditline": "step.paycr",
-          "debitsubline": "step.paydrsle",
-          "creditsubline": "step.paycrsle"
+          "voucher": "step.jv"
         }
       }
     ]

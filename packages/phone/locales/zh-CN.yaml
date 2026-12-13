@@ -93,3 +93,22 @@ Dialing: 拨号
 "Incoming and outgoing calls through the platform's voice gateway, answered and placed in the browser, with a call log matched to business partner contacts. It implements the call/1 capability, so other apps can place calls once an administrator binds it.": 经平台语音网关接打来电与外呼，在浏览器内直接通话，通话记录自动关联往来单位联系人；实现 call/1 通话能力契约，管理员绑定后可供其他应用直接拨号。
 gateway: 语音网关
 supervisor: 通话主管
+"Channel": "渠道"
+"Confirm delivery": "确认送达"
+"Delivered": "已送达"
+"Delivered at": "送达时间"
+"Delivered messages": "已送达消息"
+"Failure reason": "失败原因"
+"Gateway receipt": "网关回执"
+"Mark delivery failed": "记为发送失败"
+"Message body": "消息正文"
+"Outbound SMS or notification dispatch queued through the communications gateway and implementing message.send/1.": "经通信网关排队投递的外发短信与通知记录，实现 message.send/1 消息投递契约。"
+"Outbound message": "外发消息"
+"Outbound messages": "外发消息"
+"Queued": "排队中"
+"Queued at": "入队时间"
+"Recipient": "接收人"
+"Record the gateway delivery receipt and timestamp once the carrier accepts the outbound message.": "运营商确认接收外发消息后，记录网关送达回执与送达时间。"
+"Record why the communications gateway could not deliver the outbound message.": "记录通信网关未能投递该条外发消息的原因。"
+"Source reference": "关联单据"
+"Subject": "主题"

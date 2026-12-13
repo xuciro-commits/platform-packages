@@ -4,6 +4,49 @@
   "packages": [
     {
       "id": "accounting",
+      "version": "0.4.0",
+      "title": "Accounting",
+      "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/accounting/v0.4.0/accounting.json",
+      "sha256": "sha256:860aff64f48520bf08d2bff46bb595761d1beb3f26229864862ac95e21620381",
+      "listing": {
+        "icon": "scale",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "accounting"
+        ],
+        "keywords": [
+          "erp",
+          "accounting",
+          "general-ledger",
+          "trial-balance",
+          "reconciliation",
+          "period-close"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/accounting/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "财务管理",
+          "description": "总账账本事实、客户可改过账规则、带未送达凭证逐笔下钻的存货对账、期间关账三守卫与试算平衡汇总。"
+        }
+      }
+    },
+    {
+      "id": "accounting",
       "version": "0.3.4",
       "title": "Accounting",
       "description": "General ledger facts, customer-editable posting rules, subledger inventory reconciliation with undelivered voucher drilldown, period close guards, and trial balance summaries.",
@@ -426,6 +469,48 @@
         "zh-CN": {
           "title": "语音通话",
           "description": "语音通话能力契约（call/1）。需要外呼的应用在动作上声明 uses call/1#dial，由管理员在“管理 → 能力连接器”中绑定实现；绑定前外呼入口自动隐藏。"
+        }
+      }
+    },
+    {
+      "id": "crm",
+      "version": "0.5.0",
+      "title": "CRM",
+      "description": "Leads with response times and qualification, a stage-based pipeline where every open deal has a next step, accounts and contacts with roles on each deal, products, activities, win and loss analysis, and a sales dashboard.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/crm/v0.5.0/crm.json",
+      "sha256": "sha256:e440f26e0e57ac67997a4e5baed415a4a997a7094dc46d320aa13535a131abc9",
+      "listing": {
+        "icon": "user-group",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "sales"
+        ],
+        "keywords": [
+          "lead",
+          "deal",
+          "pipeline",
+          "forecast",
+          "account",
+          "contact",
+          "activity"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "crm",
+          "version": "v1.x",
+          "license": "AGPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/crm/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "客户关系",
+          "description": "涵盖首响时效与资格认定的线索跟进、每笔在途商机必有下一步动作的阶段漏斗、客户与商机干系人角色、产品报价、跟进纪要、赢单丢单复盘与销售仪表盘。"
         }
       }
     },
@@ -1604,6 +1689,51 @@
     },
     {
       "id": "inventory",
+      "version": "0.5.0",
+      "title": "Inventory",
+      "description": "Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/inventory/v0.5.0/inventory.json",
+      "sha256": "sha256:f33065ccf58629ccc2581ec263b343dc222abdbe77850848b30380e5968f102c",
+      "listing": {
+        "icon": "archive-box",
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "inventory"
+        ],
+        "keywords": [
+          "stock",
+          "warehouse",
+          "movement",
+          "ledger",
+          "valuation",
+          "fifo",
+          "spatial",
+          "telemetry"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/inventory/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "库存",
+          "description": "按物料与仓库跟踪库存账本流水、移动加权与先进先出成本层、期间汇总及余额。"
+        }
+      }
+    },
+    {
+      "id": "inventory",
       "version": "0.4.0",
       "title": "Inventory",
       "description": "Track stock ledger movements, moving-average and FIFO valuation layers, period summaries and balances by item and warehouse.",
@@ -1975,6 +2105,49 @@
         "zh-CN": {
           "title": "线索接入契约",
           "description": "供公开门户、活动与合作伙伴渠道查重转入商业线索并回写下游关联记录的能力契约。"
+        }
+      }
+    },
+    {
+      "id": "manufacturing",
+      "version": "0.5.0",
+      "title": "Manufacturing",
+      "description": "Multi-level bills of materials, production work orders with component issue costing and finished-goods receipt valuation, and idempotent MRP backward scheduling with demand/supply provenance.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/manufacturing/v0.5.0/manufacturing.json",
+      "sha256": "sha256:51f23fc47bf5db28a8a1f5a45b0012b16899b09d0724fabca10421f1a74aa1b6",
+      "listing": {
+        "icon": "building-office",
+        "industries": [
+          "general",
+          "manufacturing"
+        ],
+        "domains": [
+          "production"
+        ],
+        "keywords": [
+          "erp",
+          "manufacturing",
+          "bom",
+          "work-order",
+          "mrp",
+          "scheduling",
+          "spatial"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "frappe",
+          "app": "erpnext",
+          "version": "v16",
+          "license": "GPL-3.0",
+          "relation": "redesign"
+        },
+        "cover": "packages/manufacturing/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "制造管理",
+          "description": "多层物料清单、带领料成本核算与完工入库计价的生产工单，以及带需求供给溯源的幂等物料需求计划（MRP）倒排。"
         }
       }
     },
@@ -2374,6 +2547,47 @@
     },
     {
       "id": "phone",
+      "version": "0.2.0",
+      "title": "Phone",
+      "description": "Incoming and outgoing calls through the platform's voice gateway, answered and placed in the browser, with a call log matched to business partner contacts. It implements the call/1 capability, so other apps can place calls once an administrator binds it.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/phone/v0.2.0/phone.json",
+      "sha256": "sha256:d4d0e2335f67d5cd88a9d8dcc749f293df2b63e36433f5eaad97efda831a4fae",
+      "listing": {
+        "icon": "phone",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "sales",
+          "service"
+        ],
+        "keywords": [
+          "phone",
+          "call",
+          "calllog",
+          "telephony",
+          "sip",
+          "sms",
+          "messaging"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "platform",
+          "app": "phone",
+          "relation": "original"
+        },
+        "cover": "packages/phone/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "电话",
+          "description": "经平台语音网关接打来电与外呼，在浏览器内直接通话，通话记录自动关联往来单位联系人；实现 call/1 通话能力契约，管理员绑定后可供其他应用直接拨号。"
+        }
+      }
+    },
+    {
+      "id": "phone",
       "version": "0.1.2",
       "title": "Phone",
       "description": "Incoming and outgoing calls through the platform's voice gateway, answered and placed in the browser, with a call log matched to business partner contacts. It implements the call/1 capability, so other apps can place calls once an administrator binds it.",
@@ -2527,6 +2741,47 @@
         "zh-CN": {
           "title": "计划契约",
           "description": "跨包需求计划、在途供给读取与采购申请接收契约。"
+        }
+      }
+    },
+    {
+      "id": "portal",
+      "version": "0.1.1",
+      "title": "Portal & Knowledge Base",
+      "description": "Public product website, interactive capability showcase, visual asset library, inquiry intake, and unified internal/external knowledge base.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/portal/v0.1.1/portal.json",
+      "sha256": "sha256:338be676cd463e04901f2a66c4aaaa980fbeb06831de3f8898bc92830ac4c1e6",
+      "listing": {
+        "icon": "globe-alt",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "marketing",
+          "knowledge",
+          "sales"
+        ],
+        "keywords": [
+          "portal",
+          "website",
+          "marketing",
+          "docs",
+          "knowledge-base",
+          "seo"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "platform",
+          "app": "portal",
+          "relation": "original"
+        },
+        "cover": "packages/portal/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "官网与知识库",
+          "description": "集公开产品官网、交互式能力体验、双模视觉素材库、官网咨询留资与内外一体化知识库于一体的门户应用包。"
         }
       }
     },
@@ -3584,6 +3839,38 @@
         "zh-CN": {
           "title": "库存契约",
           "description": "库存过账、冲正、预留、期间关账与余额读取契约 stock.post/1、stock.reserve/1、stock.close/1 与 stock.balance/1。"
+        }
+      }
+    },
+    {
+      "id": "uom",
+      "version": "0.1.6",
+      "title": "Units of measure",
+      "description": "The units every application counts, weighs and measures in, with exact conversion factors, shared once by stock, purchasing, production and time keeping.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/uom/v0.1.6/uom.json",
+      "sha256": "sha256:0e716134bc868ad26fcb90b0e5fb1aee834199c352aa6b43a8a1fc85a17d7ec4",
+      "listing": {
+        "icon": "scale",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "master-data"
+        ],
+        "keywords": [
+          "unit",
+          "measure",
+          "conversion",
+          "master-data"
+        ],
+        "stage": "preview",
+        "cover": "packages/uom/assets/cover.avif"
+      },
+      "kind": "master-data",
+      "locales": {
+        "zh-CN": {
+          "title": "计量单位",
+          "description": "各应用计数、称重与度量所用的单位与精确换算系数，库存、采购、生产与工时共用一份。"
         }
       }
     },

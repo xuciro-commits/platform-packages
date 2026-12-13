@@ -540,7 +540,8 @@
         "crm.lead",
         "crm.deal",
         "crm.account",
-        "crm.contact"
+        "crm.contact",
+        "crm.inboundinquiry"
       ]
     },
     {
@@ -678,6 +679,16 @@
       "status": "implemented",
       "browserVerified": false,
       "note": "Pinned and chronological commercial notes across leads, deals, accounts, and contacts."
+    },
+    {
+      "reference": "Website Inquiry",
+      "kind": "page",
+      "group": "Overview",
+      "target": "crm.inboundinquiry",
+      "implementation": "partial",
+      "status": "implemented",
+      "browserVerified": false,
+      "note": "Inbound portal and partner inquiries ingested via lead.intake/1 and converted into CRM leads."
     }
   ]
 }

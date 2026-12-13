@@ -1,5 +1,6 @@
 id: uom
-version: 0.1.5
+version: "0.1.6"
+minPlatformVersion: "0.6.0"
 title: Units of measure
 namespace: uom
 description: The units every application counts, weighs and measures in, with exact conversion factors, shared once by stock, purchasing, production and time keeping.

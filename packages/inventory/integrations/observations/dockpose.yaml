@@ -1,0 +1,43 @@
+{
+  "name": "dockpose",
+  "title": "Warehouse dock pose containment",
+  "connection": "telemetryring",
+  "object": "inventory.dockvisit",
+  "subjectBinding": {
+    "object": "inventory.tagbinding",
+    "subjectField": "subject",
+    "deviceField": "device",
+    "validFromField": "validfrom",
+    "validUntilField": "validuntil"
+  },
+  "signal": "pose",
+  "unit": "m",
+  "path": "/internal/dockpose",
+  "windowSeconds": 120,
+  "expectedRetentionSeconds": 86400,
+  "expectedGranularitySeconds": 5,
+  "roles": [
+    "*"
+  ],
+  "intervals": {
+    "valueKind": "pose",
+    "fence": {
+      "frame": "warehouse-floor",
+      "minX": 0,
+      "minY": 0,
+      "maxX": 12,
+      "maxY": 10
+    },
+    "when": "sample.inside = true",
+    "maxGapSeconds": 45,
+    "latePolicy": "correct",
+    "latenessSeconds": 90,
+    "maxIntervals": 32
+  },
+  "decision": {
+    "mode": "intervals",
+    "when": "intervals.count > 0",
+    "action": "inventory.dockvisit.autoarrive",
+    "inputs": {}
+  }
+}

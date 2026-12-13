@@ -1,0 +1,23 @@
+{
+  "title": "Release shopfloor bay",
+  "description": "Release a queued or locked shopfloor bay assignment.",
+  "from": [
+    "queued",
+    "baylocked"
+  ],
+  "roles": [
+    "planner",
+    "manager"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'released'",
+          "activefloor": "''"
+        }
+      }
+    ]
+  }
+}

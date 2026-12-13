@@ -1,12 +1,12 @@
 {
   "format": 2,
   "package": "uom",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "requires": [],
-  "artifact": "sha256:f715add0543dc351373b3e58612bc53ce0db18f2d4a2a972d21972ba781db523",
+  "artifact": "sha256:0e716134bc868ad26fcb90b0e5fb1aee834199c352aa6b43a8a1fc85a17d7ec4",
   "assets": {
     "app/uom": {
-      "digest": "sha256:3a69da83b614ebc9b3928acaf4a3e919313be539c1e410e121aed47934f38637",
+      "digest": "sha256:f22728956bf71cf29a2503192eb98f70e2f9730b0e153b19a6c63715d37073f8",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -22,7 +22,7 @@
       ]
     },
     "object/uom.unit": {
-      "digest": "sha256:54f39c3d1a9feb10d711a203d0663e8c940ddd0b06f73483c784eabbb33e2407",
+      "digest": "sha256:0b61f37d86f48955a481c978c46b013445ae2ab672c855479adfaeecc81e0fe3",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -33,6 +33,10 @@
         {
           "version": "schema.sha256.ee6057e4a62cdf52b7300fafeacc66a2347cce361840f9f27134105282ff761c",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.d437050f1de887e383e41ed4f517e90e2751381b9add75158bd3b15c84b9c3bb",
+          "family": 3
         }
       ]
     },
@@ -42,7 +46,7 @@
       "sourceVersion": "1"
     },
     "page/uom.unit": {
-      "digest": "sha256:6fa1c6555c069b8522a2f935cd1658f94f626c95060917f22e938894eaa2b9ff",
+      "digest": "sha256:8b0198f6ed5aea29cded50f71434cb9b29297c5a2f572d08ed56142e8d61b497",
       "contractVersion": 1,
       "sourceVersion": "1"
     }

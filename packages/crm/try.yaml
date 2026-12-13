@@ -278,3 +278,10 @@ steps:
     on: crm.dealline/DL2
     with: {deal: "{crm.lead/L1.deal}", product: P2, quantity: 2, discount: 0}
     expect: {material: CRM-ITEM-1, baseunit: pcs, amount: {amount: 100000, currency: CNY}}
+  # CRM 0.5.0: lead.intake/1 inbound inquiry provider -> automatic CRM lead creation
+  - do: crm.inboundinquiry.create
+    on: crm.inboundinquiry/INQ-PORTAL-1
+    with: {name: Lin Ning, email: lin.ning@yunfan.example, phone: "+8613812345678", company: Yunfan Equipment, role: VP Engineering, message: Requesting enterprise architecture deployment sizing., source: portal, pageslug: pricing, reference: "portal.inquiry/INQ-2026-00001"}
+    expect: {state: ingested, source: portal, reference: "portal.inquiry/INQ-2026-00001"}
+  - read: crm.lead/{crm.inboundinquiry/INQ-PORTAL-1.lead}
+    expect: {fullname: Lin Ning, company: Yunfan Equipment, email: lin.ning@yunfan.example, jobtitle: VP Engineering, state: open}

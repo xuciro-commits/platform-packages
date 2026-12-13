@@ -105,3 +105,13 @@ steps:
   - {read: manufacturing.operation/demo-mfg-op-1, expect: {workstation: demo-mfg-ws-1, state: active}}
   - {do: platform.package.clear-demo, on: platform.package/manufacturing, with: {id: "manufacturing"}}
   - {read: manufacturing.workstation/demo-mfg-ws-1, expect: {archived: true}}
+  # Manufacturing 0.5.0: Stage 12-13 2D Shopfloor PlanView bay assignment, exclusive bay lock contention & physical mass/time quantities
+  - {do: manufacturing.plant_floor.create, on: manufacturing.plant_floor/FLR-BAY-A, as: planner1, with: {code: FLR-BAY-A, title: Five-Axis Bay A, warehousecode: WIP-CNC, supervisor: Lin Wei, frame: shopfloor-plan, minx: 0, miny: 0, maxx: 12, maxy: 8}, expect: {state: active}}
+  - {do: manufacturing.bayassignment.create, on: manufacturing.bayassignment/BAY-1, as: planner1, with: {title: Servo Housing Batch 01, workorder: WO-JC1, workstation: WS-CNC1, batchmass: {amount: "125", unit: kg}, cycletime: {amount: "90", unit: min}}, expect: {state: queued}}
+  - {do: manufacturing.bayassignment.create, on: manufacturing.bayassignment/BAY-2, as: op1, with: {title: Servo Housing Batch 02, workorder: WO-JC1, workstation: WS-CNC1, batchmass: {amount: "80", unit: kg}, cycletime: {amount: "60", unit: min}}, expect: {state: queued}}
+  - race:
+      expectAccepted: 1
+      expectRefused: 1
+      submissions:
+        - {do: manufacturing.bayassignment.lockbay, on: manufacturing.bayassignment/BAY-1, as: planner1, with: {plantfloor: FLR-BAY-A}}
+        - {do: manufacturing.bayassignment.lockbay, on: manufacturing.bayassignment/BAY-2, as: op1, with: {plantfloor: FLR-BAY-A}}

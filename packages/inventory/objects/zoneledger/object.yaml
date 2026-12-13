@@ -1,0 +1,92 @@
+{
+  "name": "zoneledger",
+  "namespace": "inventory",
+  "title": "Zone mass ledger entry",
+  "plural": "Zone mass ledger entries",
+  "icon": "queue-list",
+  "display": "zonecode",
+  "naming": "ZML-{n:6}",
+  "ledger": true,
+  "description": "Conserved double-entry physical mass ledger tracking carrier clearing vs warehouse dock zone receipts with sealed unit conversion factors.",
+  "fields": [
+    {
+      "name": "visit",
+      "title": "Dock assignment",
+      "type": "reference",
+      "ref": "inventory.dockvisit",
+      "required": true
+    },
+    {
+      "name": "zonecode",
+      "title": "Zone or clearing pool",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input"
+    },
+    {
+      "name": "massqty",
+      "title": "Physical mass",
+      "type": "quantity",
+      "dimension": "mass",
+      "unitRef": "inventory.packunit",
+      "required": true
+    }
+  ],
+  "balances": [
+    {
+      "name": "zonepool",
+      "title": "Zone mass balance",
+      "keys": [
+        "zonecode"
+      ],
+      "measures": [
+        "massqty"
+      ],
+      "access": [
+        {
+          "role": "reader",
+          "read": "all"
+        },
+        {
+          "role": "keeper",
+          "read": "all"
+        }
+      ]
+    }
+  ],
+  "access": [
+    {
+      "role": "reader",
+      "read": "all"
+    },
+    {
+      "role": "keeper",
+      "read": "all",
+      "create": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "on",
+      "visit",
+      "zonecode",
+      "massqty",
+      "reversed",
+      "reverses"
+    ],
+    "sort": [
+      {
+        "sortKey": "on",
+        "direction": "descending"
+      }
+    ],
+    "group": "zonecode",
+    "lanes": "",
+    "filters": [],
+    "search": "",
+    "dates": "on"
+  }
+}

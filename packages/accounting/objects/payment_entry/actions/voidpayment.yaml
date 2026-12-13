@@ -17,39 +17,21 @@
   "transaction": {
     "steps": [
       {
-        "name": "revdr",
-        "when": "coalesce(debitline.title, '') != ''",
-        "kind": "reverse",
-        "target": "$subject.debitline",
-        "set": {
-          "on": "coalesce(input.on, today())"
+        "name": "revgl",
+        "kind": "post",
+        "target": "accounting.journalline",
+        "post": {
+          "on": "coalesce(input.on, today())",
+          "reverseBy": "payment"
         }
       },
       {
-        "name": "revdrsle",
-        "when": "coalesce(debitsubline.title, '') != ''",
-        "kind": "reverse",
-        "target": "$subject.debitsubline",
-        "set": {
-          "on": "coalesce(input.on, today())"
-        }
-      },
-      {
-        "name": "revcr",
-        "when": "coalesce(creditline.title, '') != ''",
-        "kind": "reverse",
-        "target": "$subject.creditline",
-        "set": {
-          "on": "coalesce(input.on, today())"
-        }
-      },
-      {
-        "name": "revcrsle",
-        "when": "coalesce(creditsubline.title, '') != ''",
-        "kind": "reverse",
-        "target": "$subject.creditsubline",
-        "set": {
-          "on": "coalesce(input.on, today())"
+        "name": "revsle",
+        "kind": "post",
+        "target": "accounting.subledger_entry",
+        "post": {
+          "on": "coalesce(input.on, today())",
+          "reverseBy": "payment"
         }
       },
       {
