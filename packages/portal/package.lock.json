@@ -1,14 +1,14 @@
 {
   "format": 2,
   "package": "portal",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "requires": [
     "lead-contract@^0.1.0"
   ],
-  "artifact": "sha256:338be676cd463e04901f2a66c4aaaa980fbeb06831de3f8898bc92830ac4c1e6",
+  "artifact": "sha256:421aac11cbc40140cb90ab132c85e37f1a5fbdd688ac84a555dd251612ea547b",
   "assets": {
     "app/portal": {
-      "digest": "sha256:3e836280455493a9d9e9a9343e2441fb360525017cedd62abe6a08e2a9729d8b",
+      "digest": "sha256:2f8dff9900ef08502a5b43003338181f9a374a6d50b6e39dc70cc2da849a9244",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
