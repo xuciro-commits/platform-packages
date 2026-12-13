@@ -15,35 +15,35 @@
   ],
   "groups": [
     {
-      "title": "Overview",
+      "title": "Publishing",
       "pages": [
-        "portal.site",
         "portal.page",
+        "portal.article",
         "portal.inquiry"
       ]
     },
     {
-      "title": "Page Builder",
+      "title": "Library",
       "pages": [
-        "portal.section",
-        "portal.sectionitem",
+        "portal.docspace",
         "portal.asset"
       ]
     },
     {
-      "title": "Knowledge Base",
+      "title": "Page components",
       "pages": [
-        "portal.docspace",
-        "portal.article"
+        "portal.section",
+        "portal.sectionitem"
       ]
     },
     {
-      "title": "Settings",
+      "title": "Site settings",
       "layout": "settings",
       "roles": [
         "publisher"
       ],
       "pages": [
+        "portal.site",
         "portal.navitem"
       ]
     }

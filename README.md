@@ -31,7 +31,7 @@
 | [helpdesk](packages/helpdesk) | `0.2.7` | 售后支持工单、首响与解决双时限 SLA 策略、均衡派单、结构化升级、在保索赔核验、巡检计划记录与知识库 | 预览 (`preview`) |
 | [erp-settings](packages/erp-settings) | `0.2.4` | 租户级 ERP 全局默认参数、分支机构、节假日日历、金额阈值授权规则、UN/CEFACT 标准编码字典及跨包设置中枢 | 预览 (`preview`) |
 | [phone](packages/phone) | `0.1.2` | 经平台语音网关在浏览器内接打来电与外呼，通话记录自动关联往来单位联系人；实现 `call/1` 通话能力契约 | 预览 (`preview`) |
-| [portal](packages/portal) | `0.1.0` | 多页面企业官网、交互式工作台能力展窗、四象限双模视觉素材库、官网咨询留资与内外同源的一体化知识库 | 预览 (`preview`) |
+| [portal](packages/portal) | `0.2.0` | 多页面企业官网、交互式工作台能力展窗、四象限双模视觉素材库、官网咨询留资与内外同源的一体化知识库 | 预览 (`preview`) |
 
 ### 主数据包（4）
 

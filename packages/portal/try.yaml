@@ -70,3 +70,28 @@ steps:
     on: portal.inquiry/TRY-INQ-1
     expect:
       state: converted
+  - do: portal.page.create
+    on: portal.page/TRY-PAGE
+    with:
+      site: SITE-MAIN
+      slug: new-guide
+      title: Start here
+    expect:
+      state: draft
+  - do: portal.section.create
+    on: portal.section/TRY-CATALOG
+    with:
+      page: TRY-PAGE
+      sectionkind: feature_grid
+      sourceref: packages
+      rowposition: 10
+      title: Packages
+    expect:
+      sectionkind: feature_grid
+      sourceref: packages
+  - do: portal.section.edit
+    on: portal.section/TRY-CATALOG
+    with:
+      body: "## Installation"
+    expect:
+      body: "## Installation"

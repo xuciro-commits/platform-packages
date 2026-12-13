@@ -2746,6 +2746,47 @@
     },
     {
       "id": "portal",
+      "version": "0.2.0",
+      "title": "Portal & Knowledge Base",
+      "description": "Public product website, interactive capability showcase, visual asset library, inquiry intake, and unified internal/external knowledge base.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/portal/v0.2.0/portal.json",
+      "sha256": "sha256:421aac11cbc40140cb90ab132c85e37f1a5fbdd688ac84a555dd251612ea547b",
+      "listing": {
+        "icon": "globe-alt",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "marketing",
+          "knowledge",
+          "sales"
+        ],
+        "keywords": [
+          "portal",
+          "website",
+          "marketing",
+          "docs",
+          "knowledge-base",
+          "seo"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "platform",
+          "app": "portal",
+          "relation": "original"
+        },
+        "cover": "packages/portal/assets/cover.avif"
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "官网与知识库",
+          "description": "集公开产品官网、交互式能力体验、双模视觉素材库、官网咨询留资与内外一体化知识库于一体的门户应用包。"
+        }
+      }
+    },
+    {
+      "id": "portal",
       "version": "0.1.1",
       "title": "Portal & Knowledge Base",
       "description": "Public product website, interactive capability showcase, visual asset library, inquiry intake, and unified internal/external knowledge base.",
