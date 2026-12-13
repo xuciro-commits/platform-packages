@@ -1,0 +1,98 @@
+{
+  "name": "navitem",
+  "namespace": "portal",
+  "title": "Navigation item",
+  "plural": "Navigation items",
+  "icon": "queue-list",
+  "display": "label",
+  "description": "Ordered top-navigation link belonging to a portal site.",
+  "fields": [
+    {
+      "name": "site",
+      "title": "Site",
+      "type": "reference",
+      "ref": "portal.site",
+      "inverse": "navitems",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "rowposition",
+      "title": "Position",
+      "type": "integer",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "labelzh",
+      "title": "Label (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "labelen",
+      "title": "Label (en)",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "href",
+      "title": "Target path",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "navkind",
+      "title": "Kind",
+      "type": "choice",
+      "choices": "page:Page,docs:Docs,action:Action",
+      "default": "page",
+      "aside": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "label",
+      "href",
+      "navkind",
+      "rowposition",
+      "site"
+    ],
+    "sort": [
+      {
+        "sortKey": "rowposition",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "site",
+    "lanes": ""
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ]
+}

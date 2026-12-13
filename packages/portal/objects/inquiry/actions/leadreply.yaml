@@ -1,0 +1,46 @@
+{
+  "title": "Record converted lead",
+  "description": "Write back the downstream CRM lead type and record identifier after intake completes.",
+  "confirmationOnly": true,
+  "from": [
+    "converted"
+  ],
+  "roles": [
+    "editor",
+    "publisher"
+  ],
+  "inputs": [
+    {
+      "name": "outcome",
+      "title": "Delivery outcome",
+      "type": "text",
+      "sourceType": "external-input",
+      "required": true
+    },
+    {
+      "name": "ref",
+      "title": "Downstream target reference",
+      "type": "text",
+      "sourceType": "external-input"
+    },
+    {
+      "name": "call",
+      "title": "Downstream record ID",
+      "type": "text",
+      "sourceType": "external-input"
+    }
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "name": "writeback",
+        "when": "input.outcome = 'accepted' and coalesce(input.ref, '') != '' and coalesce(input.call, '') != ''",
+        "target": "$subject",
+        "set": {
+          "downstreamreftype": "replace(coalesce(input.ref, ''), concat('/', coalesce(input.call, '')), '')",
+          "downstreamref": "coalesce(input.call, '')"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+roles:
+  portal: editor
+members:
+  reviewer:
+    roles:
+      portal: publisher
+steps:
+  - do: portal.article.create
+    on: portal.article/TRY-ART-1
+    with:
+      docspace: DSP-ARCH
+      slug: try-quickstart
+      visibility: public
+      title: Quickstart Check
+      titlezh: 快速验证
+      body: "## Quickstart\n\nVerified human review workflow."
+    expect:
+      state: draft
+  - do: portal.article.submitreview
+    on: portal.article/TRY-ART-1
+    expect:
+      state: review
+      submittedby: author
+  - do: portal.article.activate
+    as: reviewer
+    on: portal.article/TRY-ART-1
+    expect:
+      state: active
+      reviewedby: reviewer
+  - do: portal.article.withdraw
+    as: reviewer
+    on: portal.article/TRY-ART-1
+    expect:
+      state: withdrawn
+  - do: portal.article.submitreview
+    as: reviewer
+    on: portal.article/TRY-ART-1
+    expect:
+      state: review
+      submittedby: reviewer
+  - do: portal.article.activate
+    as: reviewer
+    on: portal.article/TRY-ART-1
+    refused: true
+    reason: Public release requires verification by a reviewer other than the draft author.
+  - do: portal.asset.create
+    on: portal.asset/TRY-BAD-ANATOMY
+    with:
+      title: Broken Single Mode SVG
+      track: anatomy
+      alt: Missing dark mode SVG
+      lightpath: /media/anatomy/portal-kernel.light.svg
+    refused: true
+    reason: Diagram assets require both light and dark SVG sources.
+  - do: portal.inquiry.create
+    on: portal.inquiry/TRY-INQ-1
+    with:
+      name: Zhou Ming
+      email: zhou.ming@acme-mfg.example
+      company: Acme Manufacturing
+      pageslug: pricing
+      message: Requesting on-premise cluster deployment sizing.
+    expect:
+      state: received
+  - do: portal.inquiry.triage
+    on: portal.inquiry/TRY-INQ-1
+    expect:
+      state: triaged
+  - do: portal.inquiry.qualify
+    on: portal.inquiry/TRY-INQ-1
+    expect:
+      state: converted

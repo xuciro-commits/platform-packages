@@ -1,0 +1,21 @@
+{
+  "title": "Triage inquiry",
+  "description": "Claim ownership and mark this inquiry as in progress.",
+  "from": [
+    "received"
+  ],
+  "roles": [
+    "editor",
+    "publisher"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'triaged'"
+        }
+      }
+    ]
+  }
+}

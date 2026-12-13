@@ -1,0 +1,27 @@
+id: lead-contract
+version: "0.1.0"
+title: Lead Intake Contract
+namespace: leadintake
+description: Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.
+listing:
+  industries:
+  - general
+  domains:
+  - sales
+  - marketing
+  keywords:
+  - lead
+  - intake
+  - portal
+  - inquiry
+  - contract
+  stage: preview
+  source:
+    ecosystem: platform
+    app: lead-intake
+    relation: original
+roots:
+- app: build
+  kind: contract
+  name: lead.intake
+artifact: lead-contract.json

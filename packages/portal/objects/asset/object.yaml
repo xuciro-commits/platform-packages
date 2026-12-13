@@ -1,0 +1,234 @@
+{
+  "name": "asset",
+  "namespace": "portal",
+  "title": "Visual asset",
+  "plural": "Visual assets",
+  "icon": "photo",
+  "display": "title",
+  "description": "Visual asset registry supporting light/dark SVG diagrams, localized UI screenshots, and static photography.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Asset name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Metadata"
+    },
+    {
+      "name": "track",
+      "title": "Visual track",
+      "type": "choice",
+      "choices": "anatomy:Light/Dark Diagram SVG,snapshot:Localized UI Screenshot,photo:Static Photo",
+      "required": true,
+      "default": "anatomy",
+      "aside": true
+    },
+    {
+      "name": "alt",
+      "title": "Accessible alt text",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input",
+      "group": "Metadata"
+    },
+    {
+      "name": "altzh",
+      "title": "Alt text (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "alten",
+      "title": "Alt text (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "caption",
+      "title": "Caption",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Metadata"
+    },
+    {
+      "name": "captionzh",
+      "title": "Caption (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "captionen",
+      "title": "Caption (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "lightfile",
+      "title": "Light SVG / image",
+      "type": "attachment",
+      "group": "Attachments"
+    },
+    {
+      "name": "darkfile",
+      "title": "Dark SVG / image",
+      "type": "attachment",
+      "group": "Attachments"
+    },
+    {
+      "name": "lightzhfile",
+      "title": "Light zh-CN snapshot",
+      "type": "attachment",
+      "when": "track=snapshot",
+      "group": "Attachments"
+    },
+    {
+      "name": "darkzhfile",
+      "title": "Dark zh-CN snapshot",
+      "type": "attachment",
+      "when": "track=snapshot",
+      "group": "Attachments"
+    },
+    {
+      "name": "lightenfile",
+      "title": "Light en snapshot",
+      "type": "attachment",
+      "when": "track=snapshot",
+      "group": "Attachments"
+    },
+    {
+      "name": "darkenfile",
+      "title": "Dark en snapshot",
+      "type": "attachment",
+      "when": "track=snapshot",
+      "group": "Attachments"
+    },
+    {
+      "name": "file",
+      "title": "Primary file",
+      "type": "attachment",
+      "when": "track=photo",
+      "group": "Attachments"
+    },
+    {
+      "name": "lightpath",
+      "title": "Built-in light /media path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "darkpath",
+      "title": "Built-in dark /media path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "lightzhpath",
+      "title": "Built-in light zh-CN /media path",
+      "type": "text",
+      "when": "track=snapshot",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "darkzhpath",
+      "title": "Built-in dark zh-CN /media path",
+      "type": "text",
+      "when": "track=snapshot",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "lightenpath",
+      "title": "Built-in light en /media path",
+      "type": "text",
+      "when": "track=snapshot",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "darkenpath",
+      "title": "Built-in dark en /media path",
+      "type": "text",
+      "when": "track=snapshot",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    },
+    {
+      "name": "filepath",
+      "title": "Built-in primary /media path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Built-in Media"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "track",
+      "alt",
+      "lightpath",
+      "darkpath"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "track",
+    "lanes": ""
+  },
+  "constraints": [
+    {
+      "name": "anatomydualmode",
+      "kind": "expression",
+      "fields": [
+        "track",
+        "lightpath",
+        "darkpath"
+      ],
+      "expr": "track != 'anatomy' or (lightpath != empty and darkpath != empty)",
+      "message": "Diagram assets require both light and dark SVG sources."
+    },
+    {
+      "name": "snapshotfourquadrants",
+      "kind": "expression",
+      "fields": [
+        "track",
+        "lightzhpath",
+        "darkzhpath",
+        "lightenpath",
+        "darkenpath"
+      ],
+      "expr": "track != 'snapshot' or (lightzhpath != empty and darkzhpath != empty and lightenpath != empty and darkenpath != empty)",
+      "message": "UI snapshot assets require all four localized light and dark variants."
+    }
+  ],
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ]
+}

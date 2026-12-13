@@ -1,0 +1,23 @@
+{
+  "title": "Submit for review",
+  "description": "Submit this portal site draft for review before publication.",
+  "from": [
+    "draft",
+    "withdrawn"
+  ],
+  "roles": [
+    "editor",
+    "publisher"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'review'",
+          "submittedby": "me()"
+        }
+      }
+    ]
+  }
+}

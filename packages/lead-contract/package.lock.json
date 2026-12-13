@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "package": "lead-contract",
+  "version": "0.1.0",
+  "requires": [],
+  "artifact": "sha256:1fac914797874c066a35eb53305418307167b01862df008110bc845c1b724449",
+  "assets": {
+    "contract/lead.intake": {
+      "digest": "sha256:0487c661239fa828aa7ee901048669df3f6fe8818cbc35189f788f6c26fad991",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    }
+  }
+}

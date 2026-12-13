@@ -1,0 +1,31 @@
+name: lead.intake
+major: 1
+title: Inbound lead intake
+description: Accept a qualified public inquiry, deduplicate by contact email or organization, and return the downstream business record identity.
+actions:
+  - name: ingest
+    title: Ingest public inquiry
+    description: Create or match a commercial lead from an accepted public portal inquiry.
+    payload:
+      - {name: name, label: Contact name, type: text, required: true}
+      - {name: email, label: Work email, type: text, required: true}
+      - {name: phone, label: Phone, type: text}
+      - {name: company, label: Company, type: text}
+      - {name: role, label: Role, type: text}
+      - {name: message, label: Inquiry details, type: longtext}
+      - {name: source, label: Acquisition source, type: text}
+      - {name: pageslug, label: Source page slug, type: text}
+      - {name: reference, label: Inquiry record ID, type: text, required: true}
+tests:
+  - name: ingests
+    title: Ingests a qualified enterprise architecture inquiry
+    action: ingest
+    payload:
+      name: Linnea Berg
+      email: linnea@northwind.example
+      company: Northwind Tooling
+      role: VP Engineering
+      message: Evaluating single-binary private deployment for 1,200 manufacturing operators.
+      source: portal
+      pageslug: architecture
+      reference: INQ-2026-00001

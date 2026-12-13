@@ -1,0 +1,178 @@
+{
+  "name": "inquiry",
+  "namespace": "portal",
+  "title": "Public inquiry",
+  "plural": "Public inquiries",
+  "icon": "inbox",
+  "display": "name",
+  "naming": "INQ-{year}-{n:5}",
+  "description": "Consultation or demo request submitted from the public website directly into the workspace.",
+  "fields": [
+    {
+      "name": "name",
+      "title": "Contact name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input",
+      "group": "Contact"
+    },
+    {
+      "name": "email",
+      "title": "Work email",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "external-input",
+      "group": "Contact"
+    },
+    {
+      "name": "phone",
+      "title": "Phone",
+      "type": "text",
+      "sourceType": "external-input",
+      "group": "Contact"
+    },
+    {
+      "name": "company",
+      "title": "Company",
+      "type": "text",
+      "search": true,
+      "sourceType": "external-input",
+      "group": "Contact"
+    },
+    {
+      "name": "role",
+      "title": "Role",
+      "type": "text",
+      "sourceType": "external-input",
+      "group": "Contact"
+    },
+    {
+      "name": "message",
+      "title": "Inquiry message",
+      "type": "longtext",
+      "sourceType": "external-input",
+      "group": "Context"
+    },
+    {
+      "name": "pageslug",
+      "title": "Origin page slug",
+      "type": "text",
+      "sourceType": "external-input",
+      "aside": true
+    },
+    {
+      "name": "source",
+      "title": "Source",
+      "type": "text",
+      "default": "portal",
+      "sourceType": "external-input",
+      "aside": true
+    },
+    {
+      "name": "utmsource",
+      "title": "UTM source",
+      "type": "text",
+      "sourceType": "external-input",
+      "group": "Attribution"
+    },
+    {
+      "name": "utmmedium",
+      "title": "UTM medium",
+      "type": "text",
+      "sourceType": "external-input",
+      "group": "Attribution"
+    },
+    {
+      "name": "utmcampaign",
+      "title": "UTM campaign",
+      "type": "text",
+      "sourceType": "external-input",
+      "group": "Attribution"
+    },
+    {
+      "name": "owner",
+      "title": "Assigned owner",
+      "type": "member",
+      "aside": true
+    },
+    {
+      "name": "downstreamreftype",
+      "title": "Downstream object type",
+      "type": "text",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "downstreamref",
+      "title": "Downstream record",
+      "type": "text",
+      "refType": "downstreamreftype",
+      "readOnly": true,
+      "aside": true
+    }
+  ],
+  "states": [
+    {
+      "name": "received",
+      "title": "Received",
+      "tone": "info",
+      "description": "Submitted from the website and awaiting follow-up."
+    },
+    {
+      "name": "triaged",
+      "title": "Triaged",
+      "tone": "warning",
+      "description": "Assigned to a team member for follow-up."
+    },
+    {
+      "name": "converted",
+      "title": "Converted",
+      "tone": "success",
+      "description": "Converted into a CRM lead."
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "name",
+      "company",
+      "email",
+      "pageslug",
+      "owner",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "name",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "none",
+    "lanes": "state"
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "triage",
+    "qualify",
+    "leadreply"
+  ]
+}

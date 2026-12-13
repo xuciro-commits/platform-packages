@@ -1,0 +1,222 @@
+{
+  "name": "site",
+  "namespace": "portal",
+  "title": "Portal site",
+  "plural": "Portal sites",
+  "icon": "globe-alt",
+  "display": "title",
+  "description": "Public website configuration governing domain binding, top navigation, online assistant, and default landing routes.",
+  "fields": [
+    {
+      "name": "title",
+      "title": "Site title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Identity"
+    },
+    {
+      "name": "titlezh",
+      "title": "Site title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Site title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "tagline",
+      "title": "Tagline",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Identity"
+    },
+    {
+      "name": "taglinezh",
+      "title": "Tagline (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "taglineen",
+      "title": "Tagline (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "announcement",
+      "title": "Top announcement",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Identity"
+    },
+    {
+      "name": "announcementzh",
+      "title": "Top announcement (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "announcementen",
+      "title": "Top announcement (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "announcementhref",
+      "title": "Announcement link",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Identity"
+    },
+    {
+      "name": "hostdomain",
+      "title": "Custom host domain",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "defaultpage",
+      "title": "Default page slug",
+      "type": "text",
+      "required": true,
+      "default": "home",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "defaultdocspace",
+      "title": "Default doc space slug",
+      "type": "text",
+      "default": "architecture",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "webchatenabled",
+      "title": "Enable public AI assistant",
+      "type": "boolean",
+      "default": "true",
+      "aside": true
+    },
+    {
+      "name": "signupbundle",
+      "title": "Onboarding package bundle",
+      "type": "text",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "submittedby",
+      "title": "Submitted by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "reviewedby",
+      "title": "Approved by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    }
+  ],
+  "sets": [
+    {
+      "name": "navitems",
+      "from": "navitems",
+      "direction": "inverse",
+      "object": "portal.navitem",
+      "order": [
+        {
+          "expr": {
+            "op": "",
+            "kind": "integer",
+            "ref": "rowposition"
+          }
+        }
+      ],
+      "limit": 50
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral",
+      "description": "Editable working draft invisible to anonymous visitors."
+    },
+    {
+      "name": "review",
+      "title": "In review",
+      "tone": "warning",
+      "description": "Submitted for editorial verification; requires reviewer activation."
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success",
+      "description": "Published live to the public website, search, and sitemap."
+    },
+    {
+      "name": "withdrawn",
+      "title": "Withdrawn",
+      "tone": "neutral",
+      "description": "Removed from public pages while preserving full revision history."
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "hostdomain",
+      "defaultpage",
+      "webchatenabled",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "none",
+    "lanes": "state"
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "submitreview",
+    "activate",
+    "withdraw"
+  ]
+}

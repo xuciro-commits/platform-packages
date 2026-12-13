@@ -1,0 +1,115 @@
+{
+  "name": "docspace",
+  "namespace": "portal",
+  "title": "Documentation space",
+  "plural": "Documentation spaces",
+  "icon": "folder",
+  "display": "title",
+  "description": "Documentation category separating internal team handbooks from public user guides.",
+  "fields": [
+    {
+      "name": "slug",
+      "title": "Space slug",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "audience",
+      "title": "Audience boundary",
+      "type": "choice",
+      "choices": "internal:Internal Workspace Only,public:Public & Internal",
+      "required": true,
+      "default": "internal",
+      "aside": true
+    },
+    {
+      "name": "sortorder",
+      "title": "Sort order",
+      "type": "integer",
+      "default": "10",
+      "aside": true
+    },
+    {
+      "name": "title",
+      "title": "Title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Details"
+    },
+    {
+      "name": "titlezh",
+      "title": "Title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "description",
+      "title": "Description",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Details"
+    },
+    {
+      "name": "descriptionzh",
+      "title": "Description (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "descriptionen",
+      "title": "Description (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "slug",
+      "audience",
+      "sortorder"
+    ],
+    "sort": [
+      {
+        "sortKey": "sortorder",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "audience",
+    "lanes": ""
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Convert to commercial lead",
+  "description": "Mark inquiry converted and hand off to CRM lead intake.",
+  "from": [
+    "received",
+    "triaged"
+  ],
+  "roles": [
+    "editor",
+    "publisher"
+  ],
+  "uses": [
+    "lead.intake/1#ingest"
+  ],
+  "transaction": {
+    "guard": "coalesce(email, '') != ''",
+    "message": "Valid email is required before qualifying an inquiry.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'converted'"
+        }
+      },
+      {
+        "name": "handofflead",
+        "request": "lead.intake/1#ingest",
+        "deferred": true,
+        "optional": true,
+        "reply": "portal.inquiry.leadreply",
+        "key": "concat('PORTAL-INQ-', id)",
+        "with": {
+          "name": "name",
+          "email": "email",
+          "phone": "coalesce(phone, '')",
+          "company": "coalesce(company, '')",
+          "role": "coalesce(role, '')",
+          "message": "coalesce(message, '')",
+          "source": "coalesce(source, 'portal')",
+          "pageslug": "coalesce(pageslug, '')",
+          "reference": "id"
+        }
+      }
+    ]
+  }
+}

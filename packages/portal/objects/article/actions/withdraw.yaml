@@ -1,0 +1,22 @@
+{
+  "title": "Withdraw from public",
+  "description": "Unpublish this knowledge article from public pages while keeping the record.",
+  "from": [
+    "active",
+    "review"
+  ],
+  "roles": [
+    "editor",
+    "publisher"
+  ],
+  "transaction": {
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'withdrawn'"
+        }
+      }
+    ]
+  }
+}

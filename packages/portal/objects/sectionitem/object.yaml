@@ -1,0 +1,297 @@
+{
+  "name": "sectionitem",
+  "namespace": "portal",
+  "title": "Section item",
+  "plural": "Section items",
+  "icon": "list-bullet",
+  "display": "title",
+  "description": "Highlight metric, capability tab, comparison row, pricing tier, FAQ, or update log item belonging to a page section.",
+  "fields": [
+    {
+      "name": "section",
+      "title": "Section",
+      "type": "reference",
+      "ref": "portal.section",
+      "inverse": "items",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "rowposition",
+      "title": "Position",
+      "type": "integer",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "tone",
+      "title": "Status tone",
+      "type": "choice",
+      "choices": "success:Verified,info:Info,warning:In Review,neutral:Neutral",
+      "default": "success",
+      "aside": true
+    },
+    {
+      "name": "badge",
+      "title": "Badge / tab label",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "badgezh",
+      "title": "Badge (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "badgeen",
+      "title": "Badge (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "title",
+      "title": "Title / criterion",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "titlezh",
+      "title": "Title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "value",
+      "title": "Primary value / Platform column",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "valuezh",
+      "title": "Primary value (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "valueen",
+      "title": "Primary value (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "col2",
+      "title": "Comparison column 2",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "col2zh",
+      "title": "Column 2 (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "col2en",
+      "title": "Column 2 (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "col3",
+      "title": "Comparison column 3 / CTA label",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "col3zh",
+      "title": "Column 3 (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "col3en",
+      "title": "Column 3 (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "description",
+      "title": "Explanation",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "descriptionzh",
+      "title": "Explanation (zh-CN)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "descriptionen",
+      "title": "Explanation (en)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "code",
+      "title": "Code / Diff snippet",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Code"
+    },
+    {
+      "name": "codelanguage",
+      "title": "Code language",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code"
+    },
+    {
+      "name": "asset",
+      "title": "Visual asset",
+      "type": "reference",
+      "ref": "portal.asset",
+      "aside": true
+    },
+    {
+      "name": "href",
+      "title": "Target link",
+      "type": "text",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "sourceref",
+      "title": "Reference",
+      "type": "text",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "author",
+      "title": "Proposed by",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "authorzh",
+      "title": "Proposed by (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "authoren",
+      "title": "Proposed by (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "role",
+      "title": "Author role",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "rolezh",
+      "title": "Author role (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "roleen",
+      "title": "Author role (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedby",
+      "title": "Review status",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyzh",
+      "title": "Review status (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyen",
+      "title": "Review status (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "badge",
+      "value",
+      "rowposition",
+      "section"
+    ],
+    "sort": [
+      {
+        "sortKey": "rowposition",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "section",
+    "lanes": ""
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ]
+}

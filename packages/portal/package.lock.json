@@ -1,0 +1,160 @@
+{
+  "format": 2,
+  "package": "portal",
+  "version": "0.1.0",
+  "requires": [
+    "lead-contract@^0.1.0"
+  ],
+  "artifact": "sha256:cc58fb1950205c2a2fc157e78804ade4fbc89491253fe347258acee009026e57",
+  "assets": {
+    "app/portal": {
+      "digest": "sha256:3e836280455493a9d9e9a9343e2441fb360525017cedd62abe6a08e2a9729d8b",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "object/portal.article": {
+      "digest": "sha256:80021dd90b1c11d43d70e5c0a604f5eba838e651a75f36338d440417038d0397",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.4847047ccfe8ad7979ea72f6375830406537397645de24ae2e279313ac5d968d",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.asset": {
+      "digest": "sha256:74f70f164afb6180c2afc16913e578235ce0fbcf615f2e3cdf86f1b3a8a0f3e7",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.605536913337f2513ac8534114f31041cd6d26814a9b150559759213856d55c2",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.docspace": {
+      "digest": "sha256:1a8d8830676c1ec7bd168bf35bac8ae6115a2fffbf381e8b29acbe66439b029e",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.67f2cc5ce058a94e76c3e82797faba092891e76a82fa7a213bb5ffa03a16efca",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.inquiry": {
+      "digest": "sha256:f192c36ed768b9180edddb4ea11a76910004756b38431135295ab374e4dcebee",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.dd1d8f6bbfbc676858c80a64c975357bedeaf74dd99022a0631836a2a8ffb654",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.navitem": {
+      "digest": "sha256:31aa331931d6657d34ba6c7cdfec9098579a45742c31a404ee2561e5dfdae240",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.486703e63195a49cf71e8d518137ac4a03188f8b3b5fabc67537f1f023e88a63",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.page": {
+      "digest": "sha256:145ed32290cced59143d74650c339984d5437b83647dcb80211a6f218eaece62",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.54449dc733696970034e785ec608e4ea2e359c9125b560351cac9528ab43bdac",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.section": {
+      "digest": "sha256:bceced2ec571dcbdd130767ad242cf74c2858e014ed22a7364de8303d244591e",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.508da37a14c69bffe96e287a050e4cef831b534c15e76d7bb017721b683faa31",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.sectionitem": {
+      "digest": "sha256:04779a4d8c2c8777e0d77172bd1750605040f782155c79ab8df0733d638caa77",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.058dd4b64171113b166bc518ead9310851adc99e0f9f5d98190a6e3f73958030",
+          "family": 1
+        }
+      ]
+    },
+    "object/portal.site": {
+      "digest": "sha256:99a4c96692e31afa93948daa4c30f8580e042393821bd69e1e671a9aa84f17d4",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.e454ca8da63a038a286cc01a7ecff17d3dc933fcaf64d50623c3cca047e140bd",
+          "family": 1
+        }
+      ]
+    },
+    "page/portal.article": {
+      "digest": "sha256:66244246fabdb77d921f43b734a61e2ba9df3dede5b923abb6c6f3ba3c5a441d",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.asset": {
+      "digest": "sha256:d2da70edcff4527409bea8705194d1a90b421832a7c8e98cd8183f3d7440b083",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.docspace": {
+      "digest": "sha256:4b1b0d3ce023f435ac9214287c818b4519ad8a45cdccc27205dce8247ab1fa43",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.inquiry": {
+      "digest": "sha256:95e28ee964b8483b59b9747743041f64a753ac7f6b879099bd11fb09870d375d",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.navitem": {
+      "digest": "sha256:d516291a42282389caaa03efee2ce31dcd5f8a7e291f1aa42c7fd827e937f5ff",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.page": {
+      "digest": "sha256:8b06e18fabb5699297379f3105b55d6b17bdf3a3a29a9f3780b3068f2070eeb7",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.section": {
+      "digest": "sha256:c1b3a335ef1054db6532b984ec1fed15ec781aa6c23881d09fab2f0175b0a7e6",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.sectionitem": {
+      "digest": "sha256:f264ab014fc0c148ddec858c26b97cd29470772813be64537b0ef4f7711d75e7",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/portal.site": {
+      "digest": "sha256:b157d4f5e68fb479d0bff86694a7293a311b455e9ac4e1eceb27c77c51fe31ae",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    }
+  }
+}

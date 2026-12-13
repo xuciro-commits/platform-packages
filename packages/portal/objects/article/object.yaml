@@ -1,0 +1,244 @@
+{
+  "name": "article",
+  "namespace": "portal",
+  "title": "Knowledge article",
+  "plural": "Knowledge articles",
+  "icon": "book-open",
+  "knowledge": true,
+  "display": "title",
+  "naming": "DOC-{year}-{n:4}",
+  "description": "Knowledge base article shared across internal workspace search and (when public and active) public docs, online Q&A, and /llms.txt.",
+  "fields": [
+    {
+      "name": "docspace",
+      "title": "Documentation space",
+      "type": "reference",
+      "ref": "portal.docspace",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "parent",
+      "title": "Parent article",
+      "type": "reference",
+      "ref": "portal.article",
+      "aside": true
+    },
+    {
+      "name": "slug",
+      "title": "Article slug",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "visibility",
+      "title": "Visibility scope",
+      "type": "choice",
+      "choices": "internal:Internal Only,public:Public & Internal",
+      "required": true,
+      "default": "internal",
+      "aside": true
+    },
+    {
+      "name": "sortorder",
+      "title": "Sort order",
+      "type": "integer",
+      "default": "10",
+      "aside": true
+    },
+    {
+      "name": "refdeclaration",
+      "title": "Referenced module",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "title",
+      "title": "Title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Article"
+    },
+    {
+      "name": "titlezh",
+      "title": "Title (zh-CN)",
+      "type": "text",
+      "search": true,
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Title (en)",
+      "type": "text",
+      "search": true,
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "summary",
+      "title": "Summary",
+      "type": "text",
+      "search": true,
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Article"
+    },
+    {
+      "name": "summaryzh",
+      "title": "Summary (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "summaryen",
+      "title": "Summary (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "body",
+      "title": "Markdown body",
+      "type": "longtext",
+      "required": true,
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Article"
+    },
+    {
+      "name": "bodyzh",
+      "title": "Markdown body (zh-CN)",
+      "type": "longtext",
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "bodyen",
+      "title": "Markdown body (en)",
+      "type": "longtext",
+      "knowledge": true,
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "verifiedby",
+      "title": "Reviewed by",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyzh",
+      "title": "Reviewed by (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyen",
+      "title": "Reviewed by (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "pdfattachment",
+      "title": "PDF attachment",
+      "type": "attachment",
+      "aside": true
+    },
+    {
+      "name": "submittedby",
+      "title": "Submitted by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "reviewedby",
+      "title": "Approved by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral",
+      "description": "Editable working draft invisible to anonymous visitors."
+    },
+    {
+      "name": "review",
+      "title": "In review",
+      "tone": "warning",
+      "description": "Submitted for editorial verification; requires reviewer activation."
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success",
+      "description": "Published live to the public website, search, and sitemap."
+    },
+    {
+      "name": "withdrawn",
+      "title": "Withdrawn",
+      "tone": "neutral",
+      "description": "Removed from public pages while preserving full revision history."
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "docspace",
+      "visibility",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "sortorder",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "docspace",
+    "lanes": "state"
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "submitreview",
+    "activate",
+    "withdraw"
+  ]
+}

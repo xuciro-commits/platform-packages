@@ -1,0 +1,118 @@
+{
+  "name": "portal",
+  "title": "Portal & Knowledge",
+  "icon": "globe-alt",
+  "pages": [
+    "portal.site",
+    "portal.page",
+    "portal.section",
+    "portal.sectionitem",
+    "portal.asset",
+    "portal.docspace",
+    "portal.article",
+    "portal.inquiry",
+    "portal.navitem"
+  ],
+  "groups": [
+    {
+      "title": "Overview",
+      "pages": [
+        "portal.site",
+        "portal.page",
+        "portal.inquiry"
+      ]
+    },
+    {
+      "title": "Page Builder",
+      "pages": [
+        "portal.section",
+        "portal.sectionitem",
+        "portal.asset"
+      ]
+    },
+    {
+      "title": "Knowledge Base",
+      "pages": [
+        "portal.docspace",
+        "portal.article"
+      ]
+    },
+    {
+      "title": "Settings",
+      "layout": "settings",
+      "roles": [
+        "publisher"
+      ],
+      "pages": [
+        "portal.navitem"
+      ]
+    }
+  ],
+  "dashboard": [
+    {
+      "title": "Active public pages",
+      "kind": "metric",
+      "object": "portal.page",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ]
+      ]
+    },
+    {
+      "title": "Public knowledge articles",
+      "kind": "metric",
+      "object": "portal.article",
+      "domain": [
+        [
+          "state",
+          "=",
+          "active"
+        ],
+        [
+          "visibility",
+          "=",
+          "public"
+        ]
+      ]
+    },
+    {
+      "title": "Internal handbooks",
+      "kind": "metric",
+      "object": "portal.article",
+      "domain": [
+        [
+          "visibility",
+          "=",
+          "internal"
+        ]
+      ]
+    },
+    {
+      "title": "Pending inquiries",
+      "kind": "metric",
+      "object": "portal.inquiry",
+      "domain": [
+        [
+          "state",
+          "=",
+          "received"
+        ]
+      ]
+    },
+    {
+      "title": "Inquiries by stage",
+      "kind": "funnel",
+      "object": "portal.inquiry",
+      "group": "state"
+    },
+    {
+      "title": "Articles by visibility",
+      "kind": "share",
+      "object": "portal.article",
+      "group": "visibility"
+    }
+  ]
+}

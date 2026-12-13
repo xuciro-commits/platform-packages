@@ -1,0 +1,35 @@
+id: portal
+version: "0.1.0"
+title: Portal & Knowledge Base
+namespace: portal
+description: Public product website, interactive capability showcase, visual asset library, inquiry intake, and unified internal/external knowledge base.
+listing:
+  icon: globe-alt
+  industries:
+  - general
+  domains:
+  - marketing
+  - knowledge
+  - sales
+  keywords:
+  - portal
+  - website
+  - marketing
+  - docs
+  - knowledge-base
+  - seo
+  stage: preview
+  source:
+    ecosystem: platform
+    app: portal
+    relation: original
+roots:
+- app: build
+  kind: app
+  name: portal
+artifact: portal.json
+contracts:
+  optional:
+  - lead.intake/1
+requires:
+- lead-contract@^0.1.0

@@ -1,0 +1,307 @@
+{
+  "name": "section",
+  "namespace": "portal",
+  "title": "Page section",
+  "plural": "Page sections",
+  "icon": "squares-2x2",
+  "display": "title",
+  "description": "Typed presentation section rendered via standard Astryx design components.",
+  "fields": [
+    {
+      "name": "page",
+      "title": "Page",
+      "type": "reference",
+      "ref": "portal.page",
+      "inverse": "sections",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "rowposition",
+      "title": "Order",
+      "type": "integer",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "sectionkind",
+      "title": "Section archetype",
+      "type": "choice",
+      "required": true,
+      "choices": "hero:Hero & Highlights,architecture:Capability Tabs,code_showcase:Code & Diff Showcase,live_sandbox:Interactive Preview,comparison:Comparison Table,agent_pulse:Update & Review Log,feature_grid:Feature Grid,pricing:Deployment Editions,testimonial:Customer Outcomes,faq:FAQ,cta_band:CTA & Inquiry Form",
+      "aside": true
+    },
+    {
+      "name": "eyebrow",
+      "title": "Eyebrow tag",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Copy"
+    },
+    {
+      "name": "eyebrowzh",
+      "title": "Eyebrow (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "eyebrowen",
+      "title": "Eyebrow (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "title",
+      "title": "Heading",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Copy"
+    },
+    {
+      "name": "titlezh",
+      "title": "Heading (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Heading (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "body",
+      "title": "Lead prose",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Copy"
+    },
+    {
+      "name": "bodyzh",
+      "title": "Lead prose (zh-CN)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "bodyen",
+      "title": "Lead prose (en)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "asset",
+      "title": "Visual asset",
+      "type": "reference",
+      "ref": "portal.asset",
+      "aside": true
+    },
+    {
+      "name": "sourceref",
+      "title": "Source reference",
+      "type": "text",
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "verifiedby",
+      "title": "Verification note",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyzh",
+      "title": "Verification note (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "verifiedbyen",
+      "title": "Verification note (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Provenance"
+    },
+    {
+      "name": "code",
+      "title": "Code snippet",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "codelanguage",
+      "title": "Code language",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "codetitle",
+      "title": "Code block title",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "codetitlezh",
+      "title": "Code title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "codetitleen",
+      "title": "Code title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "matrixheaders",
+      "title": "Matrix column headers (comma-separated)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "matrixheaderszh",
+      "title": "Matrix headers (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "matrixheadersen",
+      "title": "Matrix headers (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "sandboxtype",
+      "title": "Sandbox default model",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Code & Matrix"
+    },
+    {
+      "name": "ctaprimarylabel",
+      "title": "Primary CTA",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctaprimarylabelzh",
+      "title": "Primary CTA (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctaprimarylabelen",
+      "title": "Primary CTA (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctaprimaryhref",
+      "title": "Primary CTA path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondarylabel",
+      "title": "Secondary CTA",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondarylabelzh",
+      "title": "Secondary CTA (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondarylabelen",
+      "title": "Secondary CTA (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondaryhref",
+      "title": "Secondary CTA path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    }
+  ],
+  "sets": [
+    {
+      "name": "items",
+      "from": "items",
+      "direction": "inverse",
+      "object": "portal.sectionitem",
+      "order": [
+        {
+          "expr": {
+            "op": "",
+            "kind": "integer",
+            "ref": "rowposition"
+          }
+        }
+      ],
+      "limit": 100
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "sectionkind",
+      "rowposition",
+      "page"
+    ],
+    "sort": [
+      {
+        "sortKey": "rowposition",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "page",
+    "lanes": ""
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ]
+}

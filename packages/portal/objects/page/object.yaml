@@ -1,0 +1,234 @@
+{
+  "name": "page",
+  "namespace": "portal",
+  "title": "Portal page",
+  "plural": "Portal pages",
+  "icon": "rectangle-group",
+  "display": "title",
+  "description": "Public landing or topic page assembled from structured presentation sections.",
+  "fields": [
+    {
+      "name": "site",
+      "title": "Site",
+      "type": "reference",
+      "ref": "portal.site",
+      "required": true,
+      "aside": true
+    },
+    {
+      "name": "slug",
+      "title": "URL slug",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "aside": true
+    },
+    {
+      "name": "title",
+      "title": "Page title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "titlezh",
+      "title": "Page title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "titleen",
+      "title": "Page title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "summary",
+      "title": "Summary",
+      "type": "longtext",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Content"
+    },
+    {
+      "name": "summaryzh",
+      "title": "Summary (zh-CN)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "summaryen",
+      "title": "Summary (en)",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Localization"
+    },
+    {
+      "name": "seotitle",
+      "title": "SEO title",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "SEO"
+    },
+    {
+      "name": "seotitlezh",
+      "title": "SEO title (zh-CN)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "SEO"
+    },
+    {
+      "name": "seotitleen",
+      "title": "SEO title (en)",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "SEO"
+    },
+    {
+      "name": "seodescription",
+      "title": "SEO description",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "SEO"
+    },
+    {
+      "name": "heroasset",
+      "title": "Hero visual asset",
+      "type": "reference",
+      "ref": "portal.asset",
+      "aside": true
+    },
+    {
+      "name": "ctaprimarylabel",
+      "title": "Primary CTA label",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctaprimaryhref",
+      "title": "Primary CTA path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondarylabel",
+      "title": "Secondary CTA label",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "ctasecondaryhref",
+      "title": "Secondary CTA path",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Actions"
+    },
+    {
+      "name": "submittedby",
+      "title": "Submitted by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "reviewedby",
+      "title": "Approved by",
+      "type": "member",
+      "readOnly": true,
+      "aside": true
+    }
+  ],
+  "sets": [
+    {
+      "name": "sections",
+      "from": "sections",
+      "direction": "inverse",
+      "object": "portal.section",
+      "order": [
+        {
+          "expr": {
+            "op": "",
+            "kind": "integer",
+            "ref": "rowposition"
+          }
+        }
+      ],
+      "limit": 100
+    }
+  ],
+  "states": [
+    {
+      "name": "draft",
+      "title": "Draft",
+      "tone": "neutral",
+      "description": "Editable working draft invisible to anonymous visitors."
+    },
+    {
+      "name": "review",
+      "title": "In review",
+      "tone": "warning",
+      "description": "Submitted for editorial verification; requires reviewer activation."
+    },
+    {
+      "name": "active",
+      "title": "Active",
+      "tone": "success",
+      "description": "Published live to the public website, search, and sitemap."
+    },
+    {
+      "name": "withdrawn",
+      "title": "Withdrawn",
+      "tone": "neutral",
+      "description": "Removed from public pages while preserving full revision history."
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "slug",
+      "site",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "slug",
+        "direction": "ascending"
+      }
+    ],
+    "filters": [],
+    "search": "",
+    "group": "site",
+    "lanes": "state"
+  },
+  "access": [
+    {
+      "role": "editor",
+      "read": "all",
+      "create": true,
+      "edit": true
+    },
+    {
+      "role": "publisher",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "submitreview",
+    "activate",
+    "withdraw"
+  ]
+}
