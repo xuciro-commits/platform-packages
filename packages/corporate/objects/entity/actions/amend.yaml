@@ -1,0 +1,105 @@
+{
+  "title": "Record registry amendment",
+  "description": "Apply an approved corporate registry change and seal an immutable amendment record.",
+  "from": [
+    "registered"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "ask": "Recording a corporate registry amendment updates authoritative legal entity master data used across contracts, invoices, and portals.",
+  "inputs": [
+    {
+      "name": "amendmentkind",
+      "title": "Amendment category",
+      "type": "choice",
+      "required": true,
+      "choices": "scope:Business Scope,capital:Registered Capital,address:Registered Address,legalrep:Legal Representative,name:Legal Name,shareholder:Equity & Shareholders,multiple:Combined Filing"
+    },
+    {
+      "name": "amendedon",
+      "title": "Approval date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "authority",
+      "title": "Approval authority",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "summary",
+      "title": "Filing summary",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "newlegalname",
+      "title": "Updated legal name",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "newlegalnameen",
+      "title": "Updated English legal name",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "newlegalrep",
+      "title": "Updated legal representative",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "newregisteredcapital",
+      "title": "Updated subscribed capital",
+      "type": "money"
+    },
+    {
+      "name": "newstreet",
+      "title": "Updated street address",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "newscope",
+      "title": "Updated business scope",
+      "type": "longtext",
+      "sourceType": "user-input"
+    }
+  ],
+  "transaction": {
+    "guard": "input.summary != ''",
+    "message": "Provide a clear summary of the approved corporate registry amendment.",
+    "steps": [
+      {
+        "name": "filing",
+        "target": "corporate.amendment",
+        "set": {
+          "entity": "$subject",
+          "amendedon": "input.amendedon",
+          "amendmentkind": "input.amendmentkind",
+          "authority": "coalesce(input.authority, registrationauthority)",
+          "summary": "input.summary",
+          "previousrecord": "businessscope",
+          "approvedrecord": "coalesce(input.newscope, businessscope)"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "legalname": "coalesce(input.newlegalname, legalname)",
+          "legalnameen": "coalesce(input.newlegalnameen, legalnameen)",
+          "legalrep": "coalesce(input.newlegalrep, legalrep)",
+          "registeredcapital": "coalesce(input.newregisteredcapital, registeredcapital)",
+          "street": "coalesce(input.newstreet, street)",
+          "businessscope": "coalesce(input.newscope, businessscope)",
+          "lastamendedon": "input.amendedon"
+        }
+      }
+    ]
+  }
+}

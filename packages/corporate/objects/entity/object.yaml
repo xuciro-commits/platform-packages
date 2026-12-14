@@ -1,0 +1,361 @@
+{
+  "name": "entity",
+  "namespace": "corporate",
+  "title": "Legal entity",
+  "plural": "Legal entities",
+  "icon": "building-library",
+  "display": "legalname",
+  "naming": "ENT-{n:4}",
+  "description": "A registered company, subsidiary or branch of your own enterprise group. Applications reference it downward for contracts, accounting books, invoicing cards, PDF documents and brand copyright attribution.",
+  "sets": {
+    "shareholders": {
+      "object": "corporate.shareholder",
+      "limit": 200
+    },
+    "amendments": {
+      "object": "corporate.amendment",
+      "limit": 500
+    },
+    "credentials": {
+      "object": "corporate.credential",
+      "limit": 500
+    },
+    "ipassets": {
+      "object": "corporate.ip",
+      "limit": 500
+    }
+  },
+  "states": [
+    {
+      "name": "preparatory",
+      "title": "Preparatory",
+      "tone": "warning",
+      "description": "Name pre-approved or incorporation filing in progress."
+    },
+    {
+      "name": "registered",
+      "title": "Active & registered",
+      "tone": "success",
+      "description": "Registered and legally operating."
+    },
+    {
+      "name": "deregistered",
+      "title": "Deregistered",
+      "tone": "neutral",
+      "description": "Legally dissolved and deregistered with historical records preserved."
+    }
+  ],
+  "fields": [
+    {
+      "name": "name",
+      "title": "Short name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registration"
+    },
+    {
+      "name": "legalname",
+      "title": "Registered legal name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registration"
+    },
+    {
+      "name": "legalnameen",
+      "title": "English legal name",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registration"
+    },
+    {
+      "name": "entitykind",
+      "title": "Entity type",
+      "type": "choice",
+      "required": true,
+      "default": "limited",
+      "choices": "limited:Limited Liability Company,jointstock:Joint-Stock Company,branch:Branch Office,partnership:Limited Partnership,overseas:Overseas Subsidiary",
+      "group": "Registration"
+    },
+    {
+      "name": "parent",
+      "title": "Parent entity",
+      "type": "reference",
+      "ref": "corporate.entity",
+      "inverse": "subsidiaries",
+      "group": "Registration"
+    },
+    {
+      "name": "creditcode",
+      "title": "Unified social credit code",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registration",
+      "help": "18-character Unified Social Credit Code or overseas company registration / tax ID."
+    },
+    {
+      "name": "legalrep",
+      "title": "Legal representative",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registration"
+    },
+    {
+      "name": "registrationauthority",
+      "title": "Registration authority",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Registration"
+    },
+    {
+      "name": "incorporatedon",
+      "title": "Incorporation date",
+      "type": "date",
+      "group": "Registration"
+    },
+    {
+      "name": "operatinguntil",
+      "title": "Operating term until",
+      "type": "date",
+      "group": "Registration",
+      "help": "Leave empty for indefinite / long-term operating duration."
+    },
+    {
+      "name": "registeredcapital",
+      "title": "Subscribed capital",
+      "type": "money",
+      "group": "Capital & Governance"
+    },
+    {
+      "name": "paidincapital",
+      "title": "Paid-in capital",
+      "type": "money",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Capital & Governance"
+    },
+    {
+      "name": "sealcustodian",
+      "title": "Official seal custody",
+      "type": "text",
+      "sourceType": "user-input",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Capital & Governance"
+    },
+    {
+      "name": "businessscope",
+      "title": "Approved business scope",
+      "type": "longtext",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Business Scope"
+    },
+    {
+      "name": "licenseditems",
+      "title": "Licensed business items",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Business Scope"
+    },
+    {
+      "name": "taxpayerkind",
+      "title": "Taxpayer qualification",
+      "type": "choice",
+      "required": true,
+      "default": "general",
+      "choices": "general:General VAT Taxpayer,smallscale:Small-Scale Taxpayer,overseas:Overseas Tax Entity",
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "invoicetitle",
+      "title": "Invoice title",
+      "type": "text",
+      "readOnly": true,
+      "live": "legalname",
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "bankname",
+      "title": "Primary deposit bank",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "bankaccount",
+      "title": "Primary bank account",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "billingphone",
+      "title": "Registered billing phone",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "treasurynotes",
+      "title": "Treasury & tax U-Key custody",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Tax & Invoicing"
+    },
+    {
+      "name": "country",
+      "title": "Country or region",
+      "type": "reference",
+      "ref": "geo.country",
+      "group": "Registered Address"
+    },
+    {
+      "name": "region",
+      "title": "Administrative division",
+      "type": "reference",
+      "ref": "geo.division",
+      "when": "country=CN",
+      "search": true,
+      "group": "Registered Address"
+    },
+    {
+      "name": "street",
+      "title": "Registered street address",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Registered Address"
+    },
+    {
+      "name": "postcode",
+      "title": "Postal code",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Registered Address"
+    },
+    {
+      "name": "lastamendedon",
+      "title": "Last amended on",
+      "type": "date",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "deregisteredon",
+      "title": "Deregistered on",
+      "type": "date",
+      "readOnly": true,
+      "aside": true
+    },
+    {
+      "name": "shareholdercount",
+      "title": "Shareholders",
+      "type": "integer",
+      "readOnly": true,
+      "aside": true,
+      "live": "count(shareholders)"
+    },
+    {
+      "name": "amendmentcount",
+      "title": "Amendments",
+      "type": "integer",
+      "readOnly": true,
+      "aside": true,
+      "live": "count(amendments)"
+    },
+    {
+      "name": "credentialcount",
+      "title": "Licenses",
+      "type": "integer",
+      "readOnly": true,
+      "aside": true,
+      "live": "count(credentials)"
+    },
+    {
+      "name": "ipcount",
+      "title": "IP & trademarks",
+      "type": "integer",
+      "readOnly": true,
+      "aside": true,
+      "live": "count(ipassets)"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "uniquecreditcode",
+      "kind": "unique",
+      "fields": [
+        "creditcode"
+      ],
+      "message": "Another legal entity already holds this unified social credit code.",
+      "translations": {
+        "zh-CN": "已有法人主体登记了该统一社会信用代码。"
+      }
+    }
+  ],
+  "access": [
+    {
+      "role": "user",
+      "read": "all"
+    },
+    {
+      "role": "steward",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "register",
+    "amend",
+    "deregister"
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "name",
+      "legalname",
+      "creditcode",
+      "legalrep",
+      "region",
+      "state",
+      "ipcount"
+    ],
+    "sort": [
+      {
+        "sortKey": "name",
+        "direction": "ascending"
+      }
+    ],
+    "group": "none",
+    "lanes": "state",
+    "filters": [],
+    "search": ""
+  }
+}

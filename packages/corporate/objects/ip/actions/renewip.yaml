@@ -1,0 +1,30 @@
+{
+  "title": "Renew protection",
+  "description": "Extend the renewal due date after completing trademark or domain renewal.",
+  "from": [
+    "registered"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "inputs": [
+    {
+      "name": "expireson",
+      "title": "New renewal due date",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "transaction": {
+    "guard": "expireson = empty or input.expireson > expireson",
+    "message": "New renewal due date must extend beyond the current expiry date.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "expireson": "input.expireson"
+        }
+      }
+    ]
+  }
+}

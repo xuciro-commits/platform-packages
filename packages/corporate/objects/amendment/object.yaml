@@ -1,0 +1,111 @@
+{
+  "name": "amendment",
+  "namespace": "corporate",
+  "title": "Registry amendment",
+  "plural": "Registry amendments",
+  "icon": "clipboard-document-list",
+  "display": "summary",
+  "naming": "AMD-{year}-{n:4}",
+  "description": "Historical ledger of approved industrial and commercial registry filings for legal entities.",
+  "fields": [
+    {
+      "name": "entity",
+      "title": "Legal entity",
+      "type": "reference",
+      "ref": "corporate.entity",
+      "inverse": "amendments",
+      "required": true,
+      "group": "Filing"
+    },
+    {
+      "name": "amendedon",
+      "title": "Approval date",
+      "type": "date",
+      "required": true,
+      "group": "Filing"
+    },
+    {
+      "name": "amendmentkind",
+      "title": "Amendment category",
+      "type": "choice",
+      "required": true,
+      "default": "scope",
+      "choices": "scope:Business Scope,capital:Registered Capital,address:Registered Address,legalrep:Legal Representative,name:Legal Name,shareholder:Equity & Shareholders,multiple:Combined Filing",
+      "group": "Filing"
+    },
+    {
+      "name": "authority",
+      "title": "Approval authority",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Filing"
+    },
+    {
+      "name": "summary",
+      "title": "Filing summary",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Filing"
+    },
+    {
+      "name": "previousrecord",
+      "title": "Before amendment",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "approvedrecord",
+      "title": "After amendment",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Comparison"
+    },
+    {
+      "name": "approvalnotice",
+      "title": "Approval notice scan",
+      "type": "attachment",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aside": true
+    }
+  ],
+  "access": [
+    {
+      "role": "user",
+      "read": "all"
+    },
+    {
+      "role": "steward",
+      "read": "all",
+      "create": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "entity",
+      "amendedon",
+      "amendmentkind",
+      "summary",
+      "authority"
+    ],
+    "sort": [
+      {
+        "sortKey": "amendedon",
+        "direction": "descending"
+      }
+    ],
+    "group": "entity",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

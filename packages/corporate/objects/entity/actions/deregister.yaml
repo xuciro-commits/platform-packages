@@ -1,0 +1,53 @@
+{
+  "title": "Complete deregistration",
+  "description": "Mark this legal entity as officially dissolved and deregistered after tax and registry clearance.",
+  "from": [
+    "registered"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "ask": "Deregistering a legal entity closes it for active operations while retaining its historical ledger.",
+  "inputs": [
+    {
+      "name": "deregisteredon",
+      "title": "Deregistration date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "summary",
+      "title": "Clearance & deregistration note",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input"
+    }
+  ],
+  "transaction": {
+    "guard": "input.summary != ''",
+    "message": "Provide the tax and commercial deregistration clearance note.",
+    "steps": [
+      {
+        "name": "filing",
+        "target": "corporate.amendment",
+        "set": {
+          "entity": "$subject",
+          "amendedon": "input.deregisteredon",
+          "amendmentkind": "'multiple'",
+          "authority": "registrationauthority",
+          "summary": "input.summary",
+          "previousrecord": "legalname",
+          "approvedrecord": "input.summary"
+        }
+      },
+      {
+        "target": "$subject",
+        "set": {
+          "state": "'deregistered'",
+          "deregisteredon": "input.deregisteredon",
+          "lastamendedon": "input.deregisteredon"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Complete registration",
+  "description": "Confirm industrial and commercial registration once the business license and unified social credit code are issued.",
+  "from": [
+    "preparatory"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "inputs": [
+    {
+      "name": "creditcode",
+      "title": "Unified social credit code",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "incorporatedon",
+      "title": "Incorporation date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "registrationauthority",
+      "title": "Registration authority",
+      "type": "text",
+      "sourceType": "user-input"
+    }
+  ],
+  "transaction": {
+    "guard": "coalesce(coalesce(input.creditcode, creditcode), '') != '' and coalesce(legalrep, '') != '' and coalesce(businessscope, '') != ''",
+    "message": "Unified social credit code, legal representative, and approved business scope are required to complete registration.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "creditcode": "coalesce(input.creditcode, creditcode)",
+          "incorporatedon": "input.incorporatedon",
+          "registrationauthority": "coalesce(input.registrationauthority, registrationauthority)",
+          "state": "'registered'"
+        }
+      }
+    ]
+  }
+}

@@ -473,6 +473,47 @@
       }
     },
     {
+      "id": "corporate",
+      "version": "0.1.0",
+      "title": "Corporate entities",
+      "description": "Your own legal entities, unified social credit codes, approved business scopes, invoicing profiles, licenses and intellectual property shared across finance, contracts, documents and brand portals.",
+      "url": "https://github.com/xuciro-commits/platform-packages/releases/download/corporate/v0.1.0/corporate.json",
+      "sha256": "sha256:df78c20154cf5ae0d33556c97f4bfbb8a0651e73eb2c282f3e15c682a3d9ab72",
+      "listing": {
+        "icon": "building-library",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "master-data",
+          "operations"
+        ],
+        "keywords": [
+          "corporate",
+          "legal-entity",
+          "tax-id",
+          "business-scope",
+          "trademark",
+          "license",
+          "master-data"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "platform",
+          "app": "corporate",
+          "relation": "original"
+        },
+        "cover": "packages/corporate/assets/cover.avif"
+      },
+      "kind": "master-data",
+      "locales": {
+        "zh-CN": {
+          "title": "企业主体与合规",
+          "description": "各应用共用的本企业与集团成员法人主体、统一社会信用代码、核准经营范围、开票资料卡、行政证照与商标软著域名台账，只存一份，供财务、合同、单据打印与品牌门户统一引用。"
+        }
+      }
+    },
+    {
       "id": "crm",
       "version": "0.5.0",
       "title": "CRM",

@@ -1,0 +1,45 @@
+{
+  "title": "Record grant",
+  "description": "Confirm official grant or registration certificate issuance for this intellectual property asset.",
+  "from": [
+    "planned",
+    "applied"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "inputs": [
+    {
+      "name": "registrationno",
+      "title": "Official registration No.",
+      "type": "text",
+      "sourceType": "user-input"
+    },
+    {
+      "name": "grantedon",
+      "title": "Grant / registration date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "expireson",
+      "title": "Protection expiry date",
+      "type": "date"
+    }
+  ],
+  "transaction": {
+    "guard": "coalesce(coalesce(input.registrationno, registrationno), '') != ''",
+    "message": "Official registration number is required before recording grant.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "registrationno": "coalesce(input.registrationno, registrationno)",
+          "grantedon": "input.grantedon",
+          "expireson": "coalesce(input.expireson, expireson)",
+          "state": "'registered'"
+        }
+      }
+    ]
+  }
+}

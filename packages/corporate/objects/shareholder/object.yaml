@@ -1,0 +1,166 @@
+{
+  "name": "shareholder",
+  "namespace": "corporate",
+  "title": "Shareholder",
+  "plural": "Shareholders",
+  "icon": "chart-pie",
+  "display": "holdername",
+  "naming": "SHL-{n:4}",
+  "description": "Cap-table shareholder and subscribed/paid-in capital contribution record for a legal entity.",
+  "fields": [
+    {
+      "name": "entity",
+      "title": "Legal entity",
+      "type": "reference",
+      "ref": "corporate.entity",
+      "inverse": "shareholders",
+      "required": true,
+      "group": "Equity"
+    },
+    {
+      "name": "holdername",
+      "title": "Shareholder name",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Equity"
+    },
+    {
+      "name": "holderkind",
+      "title": "Shareholder type",
+      "type": "choice",
+      "required": true,
+      "default": "individual",
+      "choices": "individual:Natural Person,corporate:Corporate Shareholder,partnership:ESOP / Limited Partnership",
+      "group": "Equity"
+    },
+    {
+      "name": "equitypercent",
+      "title": "Equity share (%)",
+      "type": "decimal",
+      "required": true,
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Equity"
+    },
+    {
+      "name": "subscribedamount",
+      "title": "Subscribed contribution",
+      "type": "money",
+      "required": true,
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Capital"
+    },
+    {
+      "name": "paidinamount",
+      "title": "Paid-in contribution",
+      "type": "money",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Capital"
+    },
+    {
+      "name": "contributionmethod",
+      "title": "Contribution form",
+      "type": "choice",
+      "required": true,
+      "default": "cash",
+      "choices": "cash:Monetary,ip:Intellectual Property,equity:Equity,mixed:Mixed",
+      "group": "Capital"
+    },
+    {
+      "name": "duedate",
+      "title": "Subscription due date",
+      "type": "date",
+      "group": "Capital"
+    },
+    {
+      "name": "notes",
+      "title": "Registry remarks",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aiInput": false,
+      "group": "Capital"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "validsharepercent",
+      "kind": "expression",
+      "fields": [
+        "equitypercent"
+      ],
+      "expr": "equitypercent > 0 and equitypercent <= 100",
+      "message": "Equity share percentage must be greater than 0 and at most 100.",
+      "translations": {
+        "zh-CN": "持股比例必须大于 0 且不超过 100%。"
+      }
+    },
+    {
+      "name": "uniqueholderperentity",
+      "kind": "unique",
+      "fields": [
+        "entity",
+        "holdername"
+      ],
+      "message": "This shareholder is already recorded for the selected legal entity.",
+      "translations": {
+        "zh-CN": "该法人主体下已存在同名股东记录。"
+      }
+    }
+  ],
+  "access": [
+    {
+      "role": "steward",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "entity",
+      "holdername",
+      "holderkind",
+      "equitypercent",
+      "subscribedamount",
+      "duedate"
+    ],
+    "sort": [
+      {
+        "sortKey": "equitypercent",
+        "direction": "descending"
+      }
+    ],
+    "group": "entity",
+    "lanes": "",
+    "filters": [],
+    "search": ""
+  }
+}

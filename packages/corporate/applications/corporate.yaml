@@ -1,0 +1,8 @@
+name: corporate
+title: Corporate entities
+icon: building-library
+surface: master-data
+pages: [corporate.entity, corporate.shareholder, corporate.amendment, corporate.credential, corporate.ip]
+groups:
+  - {title: Legal entities, pages: [corporate.entity, corporate.shareholder, corporate.amendment]}
+  - {title: Licenses & IP, pages: [corporate.credential, corporate.ip]}

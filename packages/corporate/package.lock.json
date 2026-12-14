@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "package": "corporate",
+  "version": "0.1.0",
+  "requires": [
+    "geo@^0.1.0"
+  ],
+  "artifact": "sha256:df78c20154cf5ae0d33556c97f4bfbb8a0651e73eb2c282f3e15c682a3d9ab72",
+  "assets": {
+    "app/corporate": {
+      "digest": "sha256:dfeb47816b4f6f1d5fa9a823ba3035ea60fd206a7c139ad6d5537d434a789c18",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "object/corporate.amendment": {
+      "digest": "sha256:8f60c12cc62e3e744d7bed563d0c0c6dc47c4986b61acca918bdc83672af577c",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.7498cda2aaceadc568fa6cd211e5eeb2f09c87ecfe1b6cb719538890c1aa1b7c",
+          "family": 1
+        }
+      ]
+    },
+    "object/corporate.credential": {
+      "digest": "sha256:44b37a2c114161dfe6cc38fcb37f4b20202d335cee593a426afd13a892f353e1",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.819689d2d50498d958f36f74d79f4b74db5f9d8f7966cdfd362607e2b4105fa6",
+          "family": 1
+        }
+      ]
+    },
+    "object/corporate.entity": {
+      "digest": "sha256:b8d29aea4d07fc5d624f6eab07b7fe1fc93e522ead4ca10156e104ec175cdb86",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.72ea09e677637fa88409e5d4cd176f37ca8828c95e63e6e06d258ee7f82cf8b7",
+          "family": 1
+        }
+      ]
+    },
+    "object/corporate.ip": {
+      "digest": "sha256:02737d27b3e4a7af33ad556d0b69c3026ab66ecfa0a8075135ff4c2cb8ee9fdc",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.d387441fd6f3d4a0ea628333a0fd0ee3abd7a74809d7b87be4f3e4f7f3c5e02d",
+          "family": 1
+        }
+      ]
+    },
+    "object/corporate.shareholder": {
+      "digest": "sha256:df54b0ce3dcf8f990e7002faab8d1d1c0bb08ee2e0ff9130dd5e3e7facd9db01",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.b61ebb3abe2db869c7ad9f200f754afb5acea5e7100731804dc82328d8173d95",
+          "family": 1
+        }
+      ]
+    },
+    "page/corporate.amendment": {
+      "digest": "sha256:d42efc50f7a1677e2e16f9f85f35e20e8dc9ce5220a4be7dd0b38e53c65d0e1e",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/corporate.credential": {
+      "digest": "sha256:f5a1800aaf79c7889f2413d95d2d03be6f1c0bdc636acc92a8993df038bffb07",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/corporate.entity": {
+      "digest": "sha256:312c808ab9454ec78aabc47b08b2e96ee2dfa38c22e19c35df30b35a4c808784",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/corporate.ip": {
+      "digest": "sha256:1d025018112f741402ad7d78847e331ad6cc75275a804160b33eda76a344c5cf",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "page/corporate.shareholder": {
+      "digest": "sha256:d062d5c6bf9309c99d8e30f850c4fa306adca05dd5105ed8f245c05f42ed6ff6",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+id: corporate
+version: "0.1.0"
+minPlatformVersion: "0.6.0"
+title: Corporate entities
+namespace: corporate
+description: Your own legal entities, unified social credit codes, approved business scopes, invoicing profiles, licenses and intellectual property shared across finance, contracts, documents and brand portals.
+listing:
+  icon: building-library
+  industries:
+  - general
+  domains:
+  - master-data
+  - operations
+  keywords:
+  - corporate
+  - legal-entity
+  - tax-id
+  - business-scope
+  - trademark
+  - license
+  - master-data
+  stage: preview
+  source:
+    ecosystem: platform
+    app: corporate
+    relation: original
+roots:
+- app: build
+  kind: app
+  name: corporate
+artifact: corporate.json
+requires:
+- geo@^0.1.0

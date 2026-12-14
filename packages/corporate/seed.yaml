@@ -1,0 +1,234 @@
+records:
+  - type: corporate.entity
+    id: "ent-xinger-zhuhai"
+    state: "registered"
+    values:
+      name: "珠海形而科技"
+      legalname: "珠海形而科技有限公司"
+      legalnameen: "Zhuhai Xinger Technology Co., Ltd."
+      entitykind: "limited"
+      creditcode: "91440402MA5XINGER8"
+      legalrep: "许强"
+      registrationauthority: "珠海市香洲区市场监督管理局"
+      incorporatedon: "2026-03-18"
+      registeredcapital: {amount: 500000000, currency: "CNY"}
+      paidincapital: {amount: 200000000, currency: "CNY"}
+      sealcustodian: "公司公章、合同专用章存放于香洲研发总部董办保险柜；财务专用章与法人章分人双控保管。"
+      businessscope: "一般项目：软件开发；人工智能基础软件开发；人工智能应用软件开发；工业互联网数据服务；信息系统集成服务；企业管理咨询；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；货物进出口；技术进出口。"
+      licenseditems: "第二类增值电信业务（按许可证核定范围经营）。"
+      taxpayerkind: "general"
+      bankname: "招商银行股份有限公司珠海分行营业部"
+      bankaccount: "756900882010801"
+      billingphone: "0756-3388600"
+      treasurynotes: "基本户网银经办盾由出纳保管，复核盾与数电票税务认证由财务主管分持。"
+      country: "CN"
+      region: "440402"
+      street: "高新区唐家湾镇大学路软件园创智大厦 12 层"
+      postcode: "519080"
+      lastamendedon: "2026-11-20"
+  - type: corporate.entity
+    id: "ent-xinger-suzhou"
+    state: "registered"
+    values:
+      name: "形而苏州工业软件"
+      legalname: "苏州形而工业软件有限公司"
+      legalnameen: "Suzhou Xinger Industrial Software Co., Ltd."
+      entitykind: "limited"
+      parent: "ent-xinger-zhuhai"
+      creditcode: "91320594MA5XIRANG6"
+      legalrep: "许强"
+      registrationauthority: "苏州工业园区行政审批局"
+      incorporatedon: "2026-06-12"
+      registeredcapital: {amount: 200000000, currency: "CNY"}
+      paidincapital: {amount: 100000000, currency: "CNY"}
+      sealcustodian: "华东交付中心综合办专柜保管，用印走息壤审批单。"
+      businessscope: "一般项目：工业控制计算机及系统软件开发；智能控制系统集成；数字孪生与排程算法技术服务；工业设计服务。"
+      taxpayerkind: "general"
+      bankname: "中国工商银行股份有限公司苏州工业园区支行"
+      bankaccount: "1102020309006628102"
+      billingphone: "0512-62889100"
+      treasurynotes: "纳入集团银企直连与合并核算体系。"
+      country: "CN"
+      region: "320505"
+      street: "苏州工业园区金鸡湖大道人工智能产业园 B2 栋 6 层"
+      postcode: "215123"
+      lastamendedon: "2026-09-15"
+  - type: corporate.entity
+    id: "ent-xinger-hk"
+    state: "preparatory"
+    values:
+      name: "形而国际（香港）"
+      legalname: "形而科技国际有限公司"
+      legalnameen: "Xinger Technology International Limited"
+      entitykind: "overseas"
+      parent: "ent-xinger-zhuhai"
+      legalrep: "许强"
+      registrationauthority: "香港公司注册处"
+      registeredcapital: {amount: 10000000, currency: "HKD"}
+      businessscope: "海外开源生态合作、全球云托管订阅结算与跨境软件授权交付。"
+      taxpayerkind: "overseas"
+      country: "HK"
+      street: "Unit 1608, Harbour Centre, Wan Chai, Hong Kong"
+  - type: corporate.shareholder
+    id: "shl-xinger-founder"
+    values:
+      entity: "ent-xinger-zhuhai"
+      holdername: "许强"
+      holderkind: "individual"
+      equitypercent: 80
+      subscribedamount: {amount: 400000000, currency: "CNY"}
+      paidinamount: {amount: 160000000, currency: "CNY"}
+      contributionmethod: "cash"
+      duedate: "2030-03-17"
+      notes: "创始控股股东。"
+  - type: corporate.shareholder
+    id: "shl-xinger-esop"
+    values:
+      entity: "ent-xinger-zhuhai"
+      holdername: "珠海形而共创企业管理合伙企业（有限合伙）"
+      holderkind: "partnership"
+      equitypercent: 20
+      subscribedamount: {amount: 100000000, currency: "CNY"}
+      paidinamount: {amount: 40000000, currency: "CNY"}
+      contributionmethod: "cash"
+      duedate: "2030-03-17"
+      notes: "核心研发团队持股平台（ESOP）。"
+  - type: corporate.shareholder
+    id: "shl-suzhou-parent"
+    values:
+      entity: "ent-xinger-suzhou"
+      holdername: "珠海形而科技有限公司"
+      holderkind: "corporate"
+      equitypercent: 100
+      subscribedamount: {amount: 200000000, currency: "CNY"}
+      paidinamount: {amount: 100000000, currency: "CNY"}
+      contributionmethod: "cash"
+      duedate: "2029-06-11"
+      notes: "全资工业研发与交付子公司。"
+  - type: corporate.amendment
+    id: "amd-xinger-202611"
+    values:
+      entity: "ent-xinger-zhuhai"
+      amendedon: "2026-11-20"
+      amendmentkind: "scope"
+      authority: "珠海市香洲区市场监督管理局"
+      summary: "新增工业互联网数据服务与技术进出口经营范围"
+      previousrecord: "一般项目：软件开发；人工智能应用软件开发；信息系统集成服务；企业管理咨询。"
+      approvedrecord: "一般项目：软件开发；人工智能基础软件开发；人工智能应用软件开发；工业互联网数据服务；信息系统集成服务；企业管理咨询；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；货物进出口；技术进出口。"
+  - type: corporate.credential
+    id: "crd-xinger-license"
+    state: "valid"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "珠海形而科技有限公司营业执照（正副本）"
+      credentialkind: "businesslicense"
+      certificateno: "91440402MA5XINGER8"
+      issuingauthority: "珠海市香洲区市场监督管理局"
+      issuedon: "2026-11-20"
+      notes: "已完成最新经营范围换证备案。"
+  - type: corporate.credential
+    id: "crd-xinger-bank"
+    state: "valid"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "基本存款账户备案信息表"
+      credentialkind: "bankpermit"
+      certificateno: "J5840012860901"
+      issuingauthority: "中国人民银行珠海市分行"
+      issuedon: "2026-03-26"
+      notes: "招商银行珠海分行基本户开户备案。"
+  - type: corporate.credential
+    id: "crd-xinger-icp"
+    state: "valid"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "形而科技与息壤官方网站 ICP 备案"
+      credentialkind: "icpfiling"
+      certificateno: "粤ICP备2026088101号-1"
+      issuingauthority: "广东省通信管理局"
+      issuedon: "2026-05-10"
+      notes: "供公开门户页脚合规公示引用。"
+  - type: corporate.credential
+    id: "crd-xinger-iso27001"
+    state: "expiring"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "ISO/IEC 27001 信息安全管理体系认证"
+      credentialkind: "iso"
+      certificateno: "CN26-ISO27001-9921"
+      issuingauthority: "中国质量认证中心"
+      issuedon: "2026-04-01"
+      expireson: "2027-03-31"
+      notes: "年度监督审核临期跟进。"
+  - type: corporate.ip
+    id: "ipr-tm-xirang-42"
+    state: "registered"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "息壤（第 42 类 SaaS 与平台软件服务商标）"
+      ipkind: "trademark"
+      brandline: "息壤 · Xirang"
+      registrationno: "TM-CN-78210442"
+      classification: "第 42 类（SaaS / PaaS / 工业软件研发）"
+      authority: "国家知识产权局商标局"
+      appliedon: "2026-03-25"
+      grantedon: "2026-10-14"
+      expireson: "2036-10-13"
+      notes: "核定服务项目：软件即服务（SaaS）、平台即服务（PaaS）、计算机软件设计、工业数据分析。"
+  - type: corporate.ip
+    id: "ipr-tm-xirang-09"
+    state: "registered"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "XIRANG（第 9 类可下载企业级软件商标）"
+      ipkind: "trademark"
+      brandline: "息壤 · Xirang"
+      registrationno: "TM-CN-78210409"
+      classification: "第 9 类（已录制的计算机程序 / 工业控制软件）"
+      authority: "国家知识产权局商标局"
+      appliedon: "2026-03-25"
+      grantedon: "2026-10-14"
+      expireson: "2036-10-13"
+      notes: "保护私有化单二进制分发与终端应用标识。"
+  - type: corporate.ip
+    id: "ipr-tm-xinger-42"
+    state: "registered"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "形而 / XINGER（第 42 类公司主品牌商标）"
+      ipkind: "trademark"
+      brandline: "形而科技 · Xinger"
+      registrationno: "TM-CN-78190042"
+      classification: "第 42 类（技术研究 / 云计算 / 计算机系统设计）"
+      authority: "国家知识产权局商标局"
+      appliedon: "2026-03-20"
+      grantedon: "2026-10-08"
+      expireson: "2036-10-07"
+      notes: "珠海形而科技有限公司商号与企业主品牌核心保护。"
+  - type: corporate.ip
+    id: "ipr-tm-xinger-35"
+    state: "applied"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "息壤 XIRANG（第 35 类企业管理与商业应用市场商标）"
+      ipkind: "trademark"
+      brandline: "息壤 · Xirang"
+      registrationno: "TM-CN-80112035"
+      classification: "第 35 类（商业管理辅助 / 软件市场展示与撮合）"
+      authority: "国家知识产权局商标局"
+      appliedon: "2026-09-12"
+      notes: "覆盖息壤产品包生态市场商业服务分类，实质审查中。"
+  - type: corporate.ip
+    id: "ipr-soft-xirang-v1"
+    state: "registered"
+    values:
+      entity: "ent-xinger-zhuhai"
+      title: "息壤元数据驱动企业业务运行平台软件 [简称：息壤 Xirang]"
+      ipkind: "copyright"
+      brandline: "息壤 · Xirang"
+      registrationno: "软著登字第14289011号"
+      classification: "V0.6"
+      authority: "中国版权保护中心"
+      appliedon: "2026-08-01"
+      grantedon: "2026-09-20"
+      notes: "原始取得全部权利，自有源码以 Apache-2.0 许可证开放。"

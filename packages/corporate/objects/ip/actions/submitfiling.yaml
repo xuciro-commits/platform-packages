@@ -1,0 +1,46 @@
+{
+  "title": "Record filing",
+  "description": "Record official submission of a trademark, software copyright, patent, or domain registration.",
+  "from": [
+    "planned"
+  ],
+  "roles": [
+    "steward"
+  ],
+  "inputs": [
+    {
+      "name": "registrationno",
+      "title": "Application / filing No.",
+      "type": "text",
+      "required": true,
+      "sourceType": "user-input"
+    },
+    {
+      "name": "appliedon",
+      "title": "Filing date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "authority",
+      "title": "Registry / registrar",
+      "type": "text",
+      "sourceType": "user-input"
+    }
+  ],
+  "transaction": {
+    "guard": "input.registrationno != ''",
+    "message": "Provide the official application or filing number.",
+    "steps": [
+      {
+        "target": "$subject",
+        "set": {
+          "registrationno": "input.registrationno",
+          "appliedon": "input.appliedon",
+          "authority": "coalesce(input.authority, authority)",
+          "state": "'applied'"
+        }
+      }
+    ]
+  }
+}

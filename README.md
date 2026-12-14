@@ -8,13 +8,13 @@
 
 *The official package library for Xirang. Each package is declarative (objects, actions, pages, flows, roles) and is installed from the marketplace.*
 
-## 包矩阵（24 个正式包）
+## 包矩阵（25 个正式包）
 
 包分应用、主数据、能力、扩展四种（[包的种类](docs/package-types.md)），再按行业、业务领域与关键词分类（[分类与标签](docs/taxonomy.md)），在平台市场里按这些筛选。
 官方包来自开放应用：读懂它的业务内容与产品设计，按平台的对象、动作、状态与角色重新设计，不逐一复刻。
 每个版本都是 [Releases](https://github.com/xuciro-commits/platform-packages/releases) 里一个不可变的制品，tag 为 `<id>/v<version>`，附 `SHA256SUMS`；`catalog.json` 保留每个包的全部已发布版本，平台市场按包聚合展示并支持按需切换版本。
 
-下表“阶段”与各包 `package.yaml` 的 `listing.stage` 严格对齐（24 个非夹具正式包均已进入市场预览 `preview`，具备 `assets/cover.avif` 封面、双语词条与可重现发行构建）。
+下表“阶段”与各包 `package.yaml` 的 `listing.stage` 严格对齐（25 个非夹具正式包均已进入市场预览 `preview`，具备 `assets/cover.avif` 封面、双语词条与可重现发行构建）。
 
 ### 业务与配置应用（14）
 
@@ -35,10 +35,11 @@
 | [phone](packages/phone) | `0.1.2` | 经平台语音网关在浏览器内接打来电与外呼，通话记录自动关联往来单位联系人；实现 `call/1` 通话能力契约 | 预览 (`preview`) |
 | [portal](packages/portal) | `0.2.0` | 多页面企业官网、交互式工作台能力展窗、四象限双模视觉素材库、官网咨询留资与内外同源的一体化知识库 | 预览 (`preview`) |
 
-### 主数据包（4）
+### 主数据包（5）
 
 | 包 | 最新版本 | 是什么 | 阶段 |
 |---|---|---|---|
+| [corporate](packages/corporate) | `0.1.0` | 各应用共用的本企业与集团成员法人主体、统一社会信用代码、核准经营范围、不可变工商变更台账、开票资料卡、证照备案及商标软著域名产权台账 | 预览 (`preview`) |
 | [party](packages/party) | `0.2.3` | 各应用共用的外部往来组织与联系人主数据，税号唯一校验与查重提示；业务应用以 `extends` 挂载领域字段 | 预览 (`preview`) |
 | [geo](packages/geo) | `0.1.2` | 249 个国家和地区 ISO 代码及中国省、地、县三级官方行政区划代码，供地址与区域引用 | 预览 (`preview`) |
 | [uom](packages/uom) | `0.1.5` | 量纲与常用工业/面积/重量计量单位（含台、套、箱、斤、亩）及精确正数换算系数，供库存、采购、制造、CRM 与工时共用 | 预览 (`preview`) |

@@ -1,0 +1,173 @@
+{
+  "name": "ip",
+  "namespace": "corporate",
+  "title": "Intellectual property",
+  "plural": "Intellectual property",
+  "icon": "shield-check",
+  "display": "title",
+  "naming": "IPR-{year}-{n:4}",
+  "description": "Trademarks (such as company and product brand marks across Nice classes), software copyrights, patents and official domain names owned by legal entities.",
+  "states": [
+    {
+      "name": "planned",
+      "title": "Planned",
+      "tone": "neutral",
+      "description": "Prior-art or trademark clearance in progress before filing."
+    },
+    {
+      "name": "applied",
+      "title": "Filed & pending",
+      "tone": "warning",
+      "description": "Application submitted to registry and awaiting examination."
+    },
+    {
+      "name": "registered",
+      "title": "Registered & active",
+      "tone": "success",
+      "description": "Granted and legally protected."
+    },
+    {
+      "name": "expired",
+      "title": "Lapsed",
+      "tone": "neutral",
+      "description": "Protection period ended without renewal."
+    }
+  ],
+  "fields": [
+    {
+      "name": "entity",
+      "title": "Owner entity",
+      "type": "reference",
+      "ref": "corporate.entity",
+      "inverse": "ipassets",
+      "required": true,
+      "group": "Right"
+    },
+    {
+      "name": "title",
+      "title": "Asset title",
+      "type": "text",
+      "required": true,
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Right"
+    },
+    {
+      "name": "ipkind",
+      "title": "IP category",
+      "type": "choice",
+      "required": true,
+      "default": "trademark",
+      "choices": "trademark:Trademark,copyright:Software Copyright,patent:Patent,domain:Domain Name",
+      "group": "Right"
+    },
+    {
+      "name": "brandline",
+      "title": "Brand or product line",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Right"
+    },
+    {
+      "name": "registrationno",
+      "title": "Application / registration No.",
+      "type": "text",
+      "search": true,
+      "sourceType": "user-input",
+      "group": "Right"
+    },
+    {
+      "name": "classification",
+      "title": "Nice class / software version",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Right"
+    },
+    {
+      "name": "authority",
+      "title": "Registry / registrar",
+      "type": "text",
+      "sourceType": "user-input",
+      "group": "Right"
+    },
+    {
+      "name": "appliedon",
+      "title": "Filing date",
+      "type": "date",
+      "group": "Timeline"
+    },
+    {
+      "name": "grantedon",
+      "title": "Registration / grant date",
+      "type": "date",
+      "group": "Timeline"
+    },
+    {
+      "name": "expireson",
+      "title": "Renewal due date",
+      "type": "date",
+      "group": "Timeline"
+    },
+    {
+      "name": "certificatefile",
+      "title": "Certificate attachment",
+      "type": "attachment",
+      "read": [
+        "steward"
+      ],
+      "write": [
+        "steward"
+      ],
+      "aside": true
+    },
+    {
+      "name": "notes",
+      "title": "Protected classes & remarks",
+      "type": "longtext",
+      "sourceType": "user-input",
+      "group": "Timeline"
+    }
+  ],
+  "access": [
+    {
+      "role": "user",
+      "read": "all"
+    },
+    {
+      "role": "steward",
+      "read": "all",
+      "create": true,
+      "edit": true,
+      "archive": true
+    }
+  ],
+  "actions": [
+    "submitfiling",
+    "confirmgrant",
+    "renewip"
+  ],
+  "view": {
+    "version": 1,
+    "layout": "table",
+    "columns": [
+      "title",
+      "ipkind",
+      "brandline",
+      "classification",
+      "registrationno",
+      "expireson",
+      "state"
+    ],
+    "sort": [
+      {
+        "sortKey": "title",
+        "direction": "ascending"
+      }
+    ],
+    "group": "ipkind",
+    "lanes": "state",
+    "filters": [],
+    "search": ""
+  }
+}

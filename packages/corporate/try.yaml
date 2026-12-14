@@ -1,0 +1,104 @@
+roles: {corporate: steward}
+at: 2026-12-14T09:00:00Z
+members:
+  clerk: {roles: {corporate: user}}
+steps:
+  - do: corporate.entity.create
+    on: corporate.entity/E1
+    with:
+      name: 珠海形而科技
+      legalname: 珠海形而科技有限公司
+      legalnameen: Zhuhai Xinger Technology Co., Ltd.
+      entitykind: limited
+      legalrep: 许强
+      registeredcapital: {amount: 500000000, currency: CNY}
+      paidincapital: {amount: 200000000, currency: CNY}
+      sealcustodian: 董办双锁保险柜
+      businessscope: 一般项目：软件开发；人工智能基础软件开发；工业互联网数据服务。
+      taxpayerkind: general
+      bankname: 招商银行珠海分行
+      bankaccount: "756900882010888"
+      treasurynotes: 网银盾双人分管
+      country: CN
+      region: "440402"
+      street: 高新区唐家湾镇软件园 12 层
+      postcode: "519080"
+    show: [state, invoicetitle, region, amendmentcount]
+    expect: {state: preparatory, invoicetitle: 珠海形而科技有限公司, region: "440402", amendmentcount: 0}
+
+  - {do: corporate.entity.create, on: corporate.entity/E_REFUSED, as: clerk, with: {name: 无权新建, legalname: 无权新建公司, entitykind: limited, taxpayerkind: general}, refused: true}
+
+  - do: corporate.entity.register
+    on: corporate.entity/E1
+    with:
+      creditcode: 91440402MA5XINGER1
+      incorporatedon: "2026-03-18"
+      registrationauthority: 珠海市香洲区市场监督管理局
+    show: [state, creditcode, incorporatedon]
+    expect: {state: registered, creditcode: 91440402MA5XINGER1}
+
+  - {do: corporate.entity.create, on: corporate.entity/E_DUP, with: {name: 重复税号主体, legalname: 重复税号测试有限公司, entitykind: limited, taxpayerkind: general, creditcode: 91440402MA5XINGER1}, refused: true}
+
+  - do: corporate.shareholder.create
+    on: corporate.shareholder/S1
+    with:
+      entity: E1
+      holdername: 许强
+      holderkind: individual
+      equitypercent: 80
+      subscribedamount: {amount: 400000000, currency: CNY}
+      paidinamount: {amount: 160000000, currency: CNY}
+      contributionmethod: cash
+      duedate: "2030-03-17"
+    show: [holdername, equitypercent]
+    expect: {equitypercent: 80}
+
+  - {read: corporate.shareholder/S1, as: clerk, refused: true}
+
+  - read: corporate.entity/E1
+    as: clerk
+    show: [legalname, creditcode, invoicetitle, bankname, bankaccount]
+    expect: {legalname: 珠海形而科技有限公司, creditcode: 91440402MA5XINGER1, invoicetitle: 珠海形而科技有限公司}
+
+  - do: corporate.entity.amend
+    on: corporate.entity/E1
+    with:
+      amendmentkind: scope
+      amendedon: "2026-12-14"
+      authority: 珠海市香洲区市场监督管理局
+      summary: 新增技术进出口与企业管理软件服务
+      newscope: 一般项目：软件开发；人工智能基础软件开发；工业互联网数据服务；技术进出口。
+    show: [lastamendedon, amendmentcount, shareholdercount]
+    expect: {lastamendedon: "2026-12-14", amendmentcount: 1, shareholdercount: 1}
+
+  - do: corporate.credential.create
+    on: corporate.credential/C1
+    with:
+      entity: E1
+      title: 营业执照正副本
+      credentialkind: businesslicense
+      certificateno: 91440402MA5XINGER1
+      issuingauthority: 珠海市香洲区市场监督管理局
+      issuedon: "2026-03-18"
+      expireson: "2027-03-17"
+    show: [state, certificateno]
+    expect: {state: valid}
+
+  - {do: corporate.credential.flagexpiring, on: corporate.credential/C1, show: [state], expect: {state: expiring}}
+  - {do: corporate.credential.renewcredential, on: corporate.credential/C1, with: {issuedon: "2026-12-14", expireson: "2036-12-13"}, show: [state, expireson], expect: {state: valid, expireson: "2036-12-13"}}
+
+  - do: corporate.ip.create
+    on: corporate.ip/IP1
+    with:
+      entity: E1
+      title: 息壤（第 42 类 SaaS 平台商标）
+      ipkind: trademark
+      brandline: 息壤 · Xirang
+      classification: Class 42
+      authority: 国家知识产权局商标局
+    show: [state, brandline]
+    expect: {state: planned}
+
+  - {do: corporate.ip.submitfiling, on: corporate.ip/IP1, with: {registrationno: TM-CN-880042, appliedon: "2026-04-01"}, show: [state, registrationno], expect: {state: applied, registrationno: TM-CN-880042}}
+  - {do: corporate.ip.confirmgrant, on: corporate.ip/IP1, with: {grantedon: "2026-11-01", expireson: "2036-10-31"}, show: [state, expireson], expect: {state: registered, expireson: "2036-10-31"}}
+  - {read: corporate.entity/E1, show: [credentialcount, ipcount], expect: {credentialcount: 1, ipcount: 1}}
