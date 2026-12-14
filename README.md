@@ -1,10 +1,12 @@
-# platform-packages
+# Xirang Packages · 息壤产品包
 
-[Platform](https://github.com/xuciro-commits/platform) 的官方产品包库。
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+[息壤（Xirang）](https://github.com/xuciro-commits/platform) 的官方产品包库。
 行业应用（CRM、酒店、供热、制造……）不写进平台代码，而是做成这里的声明式产品包：对象、动作、页面、流程与角色。
 租户从平台的市场安装、升级、卸载它们；包里没有可执行代码，安装也不授予任何数据或动作权限。
 
-*The official package library for Platform. Each package is declarative (objects, actions, pages, flows, roles) and is installed from the marketplace.*
+*The official package library for Xirang. Each package is declarative (objects, actions, pages, flows, roles) and is installed from the marketplace.*
 
 ## 包矩阵（24 个正式包）
 
@@ -84,7 +86,10 @@ platform.lock     本仓库对齐的平台：发行版（如 v0.3.4）或平台�
 
 ## 许可
 
-本仓库自研的包以 [Apache-2.0](LICENSE) 发布，每个包目录带自己的 `LICENSE`。
-从 GPL 授权的应用转换来的包不在这里，另在独立仓库按原许可发布。
+本仓库全部自有源码与官方自研产品包统一以 [Apache-2.0](LICENSE) 发布，每个包目录带自己的 `LICENSE`。与息壤主仓库采用相同的开放原则：个人与企业可免费使用、商用、自托管、修改、集成、再分发及销售衍生产品，无规模或用量限制，也不要求公开合法的闭源衍生作品。
+
+使用与分发须遵守 Apache-2.0 的版权、许可、修改声明、NOTICE 与专利条款；第三方代码、素材和数据保留其原有授权及归属。从 GPL 授权的应用转换来的包不在这里，另在独立仓库按原许可发布。品牌及商标不因源码开放而获得额外授权。第三方独立开发的产品包由其作者选择许可证。
+
+All first-party source and official first-party packages are licensed under Apache-2.0. Commercial use, self-hosting, modification and redistribution are permitted without organization-size or usage restrictions, subject to the license. Third-party materials retain their own licenses and notices; independent package authors choose their own licenses.
 
 长期产品包工程执行器：[PackageLoop](docs/package-loop.md)；改进账本：[loop/IMPROVEMENTS.md](loop/IMPROVEMENTS.md)。
