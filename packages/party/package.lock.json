@@ -1,11 +1,11 @@
 {
   "format": 2,
   "package": "party",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "requires": [
     "geo@^0.1.0"
   ],
-  "artifact": "sha256:f10425720896f8abd27c1e67e8a75913cc9064afbf20211c30ab8cdf5bd1581e",
+  "artifact": "sha256:c12343a2dd89279482e46dacbb018da5ccf8578325a9b6c84cb8b2cd995a8f40",
   "assets": {
     "app/party": {
       "digest": "sha256:ca938c1c1b4a9be22e5373625958246a296d9f87a134d2b46cd12f8272925aee",
@@ -23,29 +23,37 @@
       "sourceVersion": "1.matching-1"
     },
     "object/party.contact": {
-      "digest": "sha256:fb57b01aeac1add064574198055e3699b971081aea699dee541a4daebd918da1",
+      "digest": "sha256:16f2f3e316e792d42a47cf25110f50eabce245621c5a8831e7c8b1e66699439a",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.a164434c70bd40f607ef4794f2f9f853beece60d5f235306a4801d019549d46d",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.6b5ed14ce06cd0f61237adb308697a39170e37c6b979cee8b12a970aba997ec6",
+          "family": 2
         }
       ]
     },
     "object/party.industry": {
-      "digest": "sha256:f8b6ae1960afeb3aa41ab71dac927c274b7b7e1d53dcffbf4467510a6244d3f1",
+      "digest": "sha256:16f8422f5bdc153f6570dd492cd5be50c95d5fc77cfb7f28e7a6489be0210e04",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.763db72a3571f2750b8b877dfe6d6fdd4d931c42b5a0f90cb155fe980318bd64",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.38ac4860b6bb1b4141554343299ae4d314a1719cb70b68e73cc5f37435139060",
+          "family": 2
         }
       ]
     },
     "object/party.organization": {
-      "digest": "sha256:137c623c17e221a1451d76f495360eb17d942149bc4efa2cfed221e8b2ba378f",
+      "digest": "sha256:e420420b0c4fee4dbc50bd367257b7e3e1b3494b9d384e3f5600f8447ffb5b93",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
@@ -56,6 +64,10 @@
         {
           "version": "schema.sha256.85bd7395d39437471e087e1993c51384f14c97c3c2c7dcbbf9335db1cb5cce6c",
           "family": 2
+        },
+        {
+          "version": "schema.sha256.ff463529c218fd62603579413ed00697122ba0ae69b148d770b921515cc92a1c",
+          "family": 3
         }
       ]
     },

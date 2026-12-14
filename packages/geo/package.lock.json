@@ -1,9 +1,9 @@
 {
   "format": 2,
   "package": "geo",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "requires": [],
-  "artifact": "sha256:8f9a4310de382ae59537dac744bdfa94b140b5881d89f5f83f9b826c391ad96a",
+  "artifact": "sha256:390e9f6d97fa3d6c535a4378560b6184ce8559b6199c3798098de4978fe27c04",
   "assets": {
     "app/geo": {
       "digest": "sha256:b1b76a4745f1bab86a52cf8929d86d080cc741ad885e0069ce25ac1f63975b5c",
@@ -11,24 +11,32 @@
       "sourceVersion": "1"
     },
     "object/geo.country": {
-      "digest": "sha256:f4c9c2e92881bd31f8205df7f327302283d7e49f9292f19a2edc0cb8793167a2",
+      "digest": "sha256:64c3eb956fdf715764ccb474f98281d1cb2e7d0778b2988b2f82f59ad66c3baf",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.af8fc39298ce8782484223fb37fb503a3954ad1ea629a370ffcf4cebff57b055",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.47a56c55ca8d562f5b419b177435693191e1a3f60c9cfee5270c1b54aa7f8520",
+          "family": 2
         }
       ]
     },
     "object/geo.division": {
-      "digest": "sha256:0dd33c3bf80bb82d43ab35fcaf6eb82abaf423cf5219ec969943eb55d8629e58",
+      "digest": "sha256:cd662aa5b29ebc6d69db6b2164497cbb6852998b5dd5c0831ee4feea07a00995",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.0eb2e14aa4a0928405e2309df22f24f5b87dfb7eea35fc8016009829ca5b1776",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.34eadf24ad666a0483ab184bf49247be50489cea6a0e98401b3f44f7a9b2e54e",
+          "family": 2
         }
       ]
     },

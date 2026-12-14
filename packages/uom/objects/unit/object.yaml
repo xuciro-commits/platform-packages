@@ -1,5 +1,6 @@
 name: unit
 namespace: uom
+export: true
 title: Unit
 plural: Units
 icon: tag

@@ -28,6 +28,12 @@
       "search": true
     },
     {
+      "name": "legalentity",
+      "title": "Account holder entity",
+      "type": "reference",
+      "ref": "corporate.entity"
+    },
+    {
       "name": "book",
       "title": "Accounting book",
       "type": "reference",

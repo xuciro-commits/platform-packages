@@ -1,5 +1,6 @@
 name: country
 namespace: geo
+export: true
 title: Country or region
 plural: Countries and regions
 icon: flag

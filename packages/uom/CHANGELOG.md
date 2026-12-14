@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- 包工程治理：为物理量纲与计量单位公共锚点对象（`uom.dimension`、`uom.unit`）显式声明 `export: true` 导出可见性契约。
+
 ## 0.1.6
 
 - 接入 Platform `v0.6.0` 物理量纲代数契约（`minPlatformVersion: "0.6.0"`）：为 `uom.unit` 补齐精确有理数换算字段 `baseunit`、`factornum`、`factorden`，消除英制单位（磅、英寸、英尺）与中国市制单位（亩 `20000000/3 cm²`）的小数截断误差，保持既有 `factor` 字段 100% 向后兼容。

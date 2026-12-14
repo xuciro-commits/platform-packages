@@ -1,5 +1,6 @@
 name: brand
 namespace: item
+export: true
 title: Brand
 plural: Brands
 icon: tag

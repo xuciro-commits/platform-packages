@@ -1,6 +1,7 @@
 {
   "name": "entity",
   "namespace": "corporate",
+  "export": true,
   "title": "Legal entity",
   "plural": "Legal entities",
   "icon": "building-library",

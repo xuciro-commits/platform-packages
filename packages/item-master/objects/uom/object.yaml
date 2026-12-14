@@ -1,5 +1,6 @@
 name: uom
 namespace: item
+export: true
 title: Item unit conversion
 plural: Item unit conversions
 icon: scale

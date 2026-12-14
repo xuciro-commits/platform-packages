@@ -22,6 +22,12 @@
       "search": true
     },
     {
+      "name": "legalentity",
+      "title": "Legal entity",
+      "type": "reference",
+      "ref": "corporate.entity"
+    },
+    {
       "name": "isgroup",
       "title": "Holding group",
       "type": "boolean",
@@ -149,6 +155,7 @@
     "columns": [
       "code",
       "title",
+      "legalentity",
       "isgroup",
       "parent",
       "book",

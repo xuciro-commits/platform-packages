@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- 包工程治理：为物料、共享仓库、物料换算单位、物料分类与产品品牌锚点对象（`item.master`、`item.warehouse`、`item.uom`、`item.category`、`item.brand`）显式声明 `export: true`，并将规格属性与变体赋值表（`item.attribute`、`item.option`、`item.assignment`）收口为包内私有。
+
 ## 0.1.5
 
 - 新增跨应用共享仓库主数据（`item.warehouse`）与物料单位换算子表（`item.uom`），新建物料自动生成基本单位换算行，支持按物料定义多包装单位与换算系数。

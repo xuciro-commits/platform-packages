@@ -36,6 +36,25 @@
       "name": "managername",
       "title": "Branch lead",
       "type": "text"
+    },
+    {
+      "name": "orgunit",
+      "title": "Organization unit",
+      "type": "reference",
+      "ref": "enterprise.element",
+      "stereotype": "ActualOrganization"
+    },
+    {
+      "name": "legalentity",
+      "title": "Legal entity",
+      "type": "reference",
+      "ref": "corporate.entity"
+    },
+    {
+      "name": "region",
+      "title": "Administrative division",
+      "type": "reference",
+      "ref": "geo.division"
     }
   ],
   "states": [

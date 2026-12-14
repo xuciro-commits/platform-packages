@@ -365,6 +365,8 @@ export function compileObjectSpec(namespace, spec, siblingObjects = new Map(), u
   const objDoc = {
     name: spec.name,
     namespace,
+    ...(spec.export ? { export: true } : {}),
+    ...(spec.extends ? { extends: spec.extends } : {}),
     title: spec.title,
     plural: spec.plural,
     ...(spec.icon ? { icon: spec.icon } : {}),

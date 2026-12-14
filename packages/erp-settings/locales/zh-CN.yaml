@@ -173,5 +173,9 @@
   "Org & Calendar": "组织与日历",
   "Authorization": "审批授权",
   "Codes & Calls": "编码与通信",
-  "Global Policies": "全局策略"
+  "Global Policies": "全局策略",
+  "Organization unit": "组织单元",
+  "Legal entity": "法人主体",
+  "Administrative division": "行政区划",
+  "Default legal entity": "默认法人主体"
 }

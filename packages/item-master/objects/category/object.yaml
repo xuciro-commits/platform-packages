@@ -1,5 +1,6 @@
 name: category
 namespace: item
+export: true
 title: Item category
 plural: Item categories
 icon: folder

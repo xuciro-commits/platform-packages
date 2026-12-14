@@ -1,5 +1,5 @@
 id: uom
-version: "0.1.6"
+version: "0.1.7"
 minPlatformVersion: "0.6.0"
 title: Units of measure
 namespace: uom

@@ -1,5 +1,6 @@
 name: division
 namespace: geo
+export: true
 title: Administrative division
 plural: Administrative divisions
 icon: map

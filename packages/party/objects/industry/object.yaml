@@ -1,5 +1,6 @@
 name: industry
 namespace: party
+export: true
 title: Industry
 plural: Industries
 icon: building-storefront

@@ -1,15 +1,16 @@
 {
   "format": 2,
   "package": "accounting",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "requires": [
+    "corporate@^0.1.0",
     "stock-contract@^0.1.3",
     "gl-contract@^0.1.1"
   ],
-  "artifact": "sha256:860aff64f48520bf08d2bff46bb595761d1beb3f26229864862ac95e21620381",
+  "artifact": "sha256:9e56aea543bda193a655ef8b233c610a300e7986ba4ce3d4fe75f736d58c366c",
   "assets": {
     "app/accounting": {
-      "digest": "sha256:bdcd6c75971d88b3219c171341f30e924199b5da96515246ed900dfe16baff22",
+      "digest": "sha256:6225a03787ddd1042d04be674eb6c031ac296912a6a91a8658478c79d7396068",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -62,13 +63,17 @@
       ]
     },
     "object/accounting.bank_account": {
-      "digest": "sha256:34924c050887ed1b8d921503f3fc4e252373c2117f9987912b25de4f5d75afbc",
+      "digest": "sha256:94fe95a6669ed777a625a1fc14336a0b7249569606caa32cdddbfc81eff593f4",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.8755e685285c86efab6cc669fcca075e6e5faf1493042825a4ef539056bffe23",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.f58d6b651fb5739488b03f4f6a72686456fe6d6da045b4177a466abe98c1c611",
+          "family": 2
         }
       ]
     },
@@ -106,13 +111,17 @@
       ]
     },
     "object/accounting.book": {
-      "digest": "sha256:a3bf8017637b2f61493f371449796bccfa835c72e5a9c4a2821cc0c118983a5c",
+      "digest": "sha256:98feb452e9e00abba866ee37e5dc162fdd7b03cd98632a48eb372aca635c672b",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.235432e7ff531c0a263e0736a0e2f1f5c1507c59856fd37725bcd4f5a10f544f",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.21893e69f0409f3dfc36947efe7a3045978003bbe8b65e3eef55e306fcc387c9",
+          "family": 2
         }
       ]
     },
@@ -139,13 +148,17 @@
       ]
     },
     "object/accounting.company": {
-      "digest": "sha256:899dd5fbf5648bc404d29aba5598fc5f7b906c9c20154031c5aba045765b815d",
+      "digest": "sha256:3d879f60972d2a2afca87589d851886eeb7d21b880682ae07386a74ddfa1e4f0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.debc09c9608d95d877781e26928e1aed984b52419c6d27570de03d8b5542d14c",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.0c24190a27a570189bc2101d9f1539740f97cfb9e6af80d9fa5061067da10daa",
+          "family": 2
         }
       ]
     },
@@ -472,7 +485,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.bank_account": {
-      "digest": "sha256:ca722543891f081bd8e7e254204bcff8147b17ebbb784622bb274b4cb269c66b",
+      "digest": "sha256:a6fb0318d8cda6dae7abeb78ff2b34a9c8c0dd389b48ddeae600ce2280b4edf7",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -487,7 +500,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.book": {
-      "digest": "sha256:34402195e0c5b5f9e52fab40542747737ad2a9960757e0425f1ee06ce249be9b",
+      "digest": "sha256:824780806ddcdcf16fe3042b524a96f9188bb88b9d0d7ef516a7d49c823b4cb2",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -502,7 +515,7 @@
       "sourceVersion": "1"
     },
     "page/accounting.company": {
-      "digest": "sha256:fb4ce8e2a0e160df10401886db1dca5efc2001faf71fa7e70487a2e3e37fb52f",
+      "digest": "sha256:a5493f2c78a6f5a6a47f7fdf94949648e1a8d0dd2b8ad4ed4e233095ffec7e81",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

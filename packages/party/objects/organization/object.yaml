@@ -1,5 +1,6 @@
 name: organization
 namespace: party
+export: true
 title: Organization
 plural: Organizations
 icon: building-office

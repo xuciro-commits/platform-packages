@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2026-12-14
+
+- 包边界收敛：向下依赖 `corporate@^0.1.0` 与 `geo@^0.1.3`，为分支机构（`erpsettings.branch`）挂载平台组织单元（`enterprise.element`）、法人主体（`corporate.entity`）与行政区划（`geo.division`）引用，并为全局默认参数（`erpsettings.global_defaults`）关联默认法人主体与国家地区主数据。
+
 ## 0.2.4 - 2026-12-09
 
 - 补齐星河智造全场景中文企业种子数据，覆盖包内全部可创建与台账对象（每类 >= 10 条）及完整生命周期状态。

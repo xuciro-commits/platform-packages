@@ -5,7 +5,7 @@
   "requires": [
     "geo@^0.1.0"
   ],
-  "artifact": "sha256:df78c20154cf5ae0d33556c97f4bfbb8a0651e73eb2c282f3e15c682a3d9ab72",
+  "artifact": "sha256:f5bddf89d9f6876e0fb07f4a21a89a975b614adc2506fd5e3d04070845421a08",
   "assets": {
     "app/corporate": {
       "digest": "sha256:dfeb47816b4f6f1d5fa9a823ba3035ea60fd206a7c139ad6d5537d434a789c18",
@@ -24,34 +24,34 @@
       ]
     },
     "object/corporate.credential": {
-      "digest": "sha256:44b37a2c114161dfe6cc38fcb37f4b20202d335cee593a426afd13a892f353e1",
+      "digest": "sha256:9fabb20878a21ca1e8b8648cfcc80c857fd60ae7e926742b9fefa974c7fc5ac0",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.819689d2d50498d958f36f74d79f4b74db5f9d8f7966cdfd362607e2b4105fa6",
+          "version": "schema.sha256.31415104b244978d1e03665b40755fe66d8785735319747717ba881ce7079dde",
           "family": 1
         }
       ]
     },
     "object/corporate.entity": {
-      "digest": "sha256:b8d29aea4d07fc5d624f6eab07b7fe1fc93e522ead4ca10156e104ec175cdb86",
+      "digest": "sha256:38a05fe3dada15d9cae688cf24eda652ff7e9caad29662904ed664e9b29f224c",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.72ea09e677637fa88409e5d4cd176f37ca8828c95e63e6e06d258ee7f82cf8b7",
+          "version": "schema.sha256.7c22112914f4efbef64c417bdc9d7b699ccb6ba41a6212179ac6dd3c6d09c048",
           "family": 1
         }
       ]
     },
     "object/corporate.ip": {
-      "digest": "sha256:02737d27b3e4a7af33ad556d0b69c3026ab66ecfa0a8075135ff4c2cb8ee9fdc",
+      "digest": "sha256:df7494898f8efdd7bdca82590ef98835b4e0fbca2089fa66eb6cefee1868f400",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
-          "version": "schema.sha256.d387441fd6f3d4a0ea628333a0fd0ee3abd7a74809d7b87be4f3e4f7f3c5e02d",
+          "version": "schema.sha256.036c75065764317e6e14f096353bd2674d4947f4e454dfb55557cf5c4f36509b",
           "family": 1
         }
       ]

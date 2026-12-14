@@ -1,5 +1,6 @@
 name: contact
 namespace: party
+export: true
 title: Contact
 plural: Contacts
 icon: identification

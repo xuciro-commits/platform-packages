@@ -1,12 +1,15 @@
 {
   "format": 2,
   "package": "erp-settings",
-  "version": "0.2.4",
-  "requires": [],
-  "artifact": "sha256:0b7fc4acaccdd7e58e4ea1554fd65a4eb5dcbe490e6954c2cca009ebb4c37cae",
+  "version": "0.2.5",
+  "requires": [
+    "corporate@^0.1.0",
+    "geo@^0.1.3"
+  ],
+  "artifact": "sha256:c694fd8feadc3529933ab1d23e0f93fa3b0d7aea9b233827bd78b0a42026f231",
   "assets": {
     "app/erpsettings": {
-      "digest": "sha256:0ac3a9d36c62f2bbaebb1272bbf09bdf973f52e5b041a088269c5e26bf8472ea",
+      "digest": "sha256:23eec6a2752c7c17cd658951678c1165faf80c32474b344fda7f7e7777bb00e2",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -33,13 +36,17 @@
       ]
     },
     "object/erpsettings.branch": {
-      "digest": "sha256:552b05df0a2e56fd85f7e9792dc7aeae24b7fd28d2c4fdba1fe47e4e802e269a",
+      "digest": "sha256:3c39f317a382e0bfc3405a25ee9b11d74aab8813088c5d666874f5b9171cc673",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.51f294167ed84386c6bb5c63bdb526fff1edb7fa97af8a7dee43d62774b7942b",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.310ec39d0f210c1f0dc16a5c5620549a68a5caede2bce9bd4079175974a8cb6d",
+          "family": 2
         }
       ]
     },
@@ -77,13 +84,17 @@
       ]
     },
     "object/erpsettings.global_defaults": {
-      "digest": "sha256:a2e60fe296797eade8cb5d08d4bf45e5ee064feb8bebf47b46087cda0ca29dc6",
+      "digest": "sha256:0a0629b92ac2ef649e0df7d154777b2025e00f9f3997a9c4dc77882ec89504c2",
       "contractVersion": 1,
       "sourceVersion": "1",
       "schemaVersions": [
         {
           "version": "schema.sha256.e4390c5b2eafb4bbd625d60d58c49cbde3cb37a7811c347dbca3b7037ac9af32",
           "family": 1
+        },
+        {
+          "version": "schema.sha256.c3457498d2b3110899efd2d129770d9ed312fa0f1838431b2130c38fe1ceeb4e",
+          "family": 2
         }
       ]
     },
@@ -142,7 +153,7 @@
       "sourceVersion": "1"
     },
     "page/erpsettings.branch": {
-      "digest": "sha256:94c4b3fe7308596976482b1b49bf1c32bf02873be2f2a25716d6b1bb84a6dc28",
+      "digest": "sha256:109719d30bf13870e936361c3de7b0586b1dc07b58e276e26761a5af5510e09f",
       "contractVersion": 1,
       "sourceVersion": "1"
     },
@@ -162,7 +173,7 @@
       "sourceVersion": "1"
     },
     "page/erpsettings.global_defaults": {
-      "digest": "sha256:83927c7d43e3352c6634b5a8dc1aeff89acd6e776be3d89f2bd85fd59029d451",
+      "digest": "sha256:f5d7e2629a208ff4e93221fd73b7bab5b2f837e5382142ce70ee133b66247a3a",
       "contractVersion": 1,
       "sourceVersion": "1"
     },

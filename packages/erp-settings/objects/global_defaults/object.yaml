@@ -22,6 +22,12 @@
       "search": true
     },
     {
+      "name": "defaultentity",
+      "title": "Default legal entity",
+      "type": "reference",
+      "ref": "corporate.entity"
+    },
+    {
       "name": "defaultcurrency",
       "title": "Default currency",
       "type": "choice",
@@ -35,6 +41,12 @@
       "type": "text",
       "required": true,
       "default": "CN"
+    },
+    {
+      "name": "countryref",
+      "title": "Country or region",
+      "type": "reference",
+      "ref": "geo.country"
     },
     {
       "name": "currentfiscalyear",

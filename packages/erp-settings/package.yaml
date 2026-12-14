@@ -1,5 +1,5 @@
 id: "erp-settings"
-version: "0.2.4"
+version: "0.2.5"
 title: "ERP configuration"
 namespace: "erpsettings"
 description: "Tenant-wide ERP global defaults, branches, holiday calendars, authorization rules, EDI code lists, policy settings, and cross-package setup links."
@@ -12,3 +12,6 @@ listing:
 roots:
   - {"app":"build","kind":"app","name":"erpsettings"}
 artifact: "erp-settings.json"
+requires:
+  - "corporate@^0.1.0"
+  - "geo@^0.1.3"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 - 2026-12-14
+
+- 包边界收敛：向下引入企业主体主数据包（`corporate@^0.1.0`），为财务核算公司（`accounting.company`）、总账账簿（`accounting.book`）与银行账户（`accounting.bank_account`）建立指向权威法人主体（`corporate.entity`）的跨层引用。
+
 ## 0.4.0 - 2026-12-12
 
 - 消化 Stage 12 复式守恒账本与成组红冲原语（`minPlatformVersion: "0.6.0"`）：将收付款单过账 `payment_entry.post` 升级为内核级 `post.legs` + `conserve: ["net"]` 借贷复式守恒写入，并将总账凭证红冲 `journal.voidvoucher` 与收付款红冲 `payment_entry.voidpayment` 升级为 `post.reverseBy` 成组原子红冲，彻底移除逐行指针枚举循环。

@@ -1,5 +1,6 @@
 name: master
 namespace: item
+export: true
 title: Item
 plural: Items
 icon: tag

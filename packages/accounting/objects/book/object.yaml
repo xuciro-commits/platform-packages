@@ -14,6 +14,7 @@ collections:
 fields:
   - {name: title, title: Book name, type: text, required: true, search: true}
   - {name: code, title: Book code, type: text, required: true, search: true}
+  - {name: legalentity, title: Legal entity, type: reference, ref: corporate.entity}
   - {name: currency, title: Book currency, type: choice, required: true, choices: "CNY:CNY,USD:USD,EUR:EUR"}
   - {name: closedbefore, title: Closed before date, type: date, required: true, default: "1970-01-01"}
   - {name: subledgervalue, title: Subledger stock value, type: decimal, live: "round(sum(subledger, coalesce(item.amount, 0)), 2)"}

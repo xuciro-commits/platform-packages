@@ -1,5 +1,6 @@
 name: warehouse
 namespace: item
+export: true
 title: Warehouse
 plural: Warehouses
 icon: building-office

@@ -1,6 +1,7 @@
 {
   "name": "ip",
   "namespace": "corporate",
+  "export": true,
   "title": "Intellectual property",
   "plural": "Intellectual property",
   "icon": "shield-check",
